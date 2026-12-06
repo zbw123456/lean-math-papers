@@ -11,8 +11,9 @@ example {V E F : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (hconn : ∀ v, ((primalGraph M hinj).induce {w | w ≠ v}).Connected) :
     let G := AlonTarsi.underlying (CubicEdgeColoring.lineOrientation star hinj)
     IsLeast {k | CycleTriangleColoring.WithPalette G k} 3 ∧
-      IsLeast {k | CycleTriangleColoring.FromLists G k} 3 :=
-  MathPapers.Integrations.FourColor.corollary_7_5 M hinj hsphere hconn
+      IsLeast {k | CycleTriangleColoring.FromLists G k} 3 := by
+  fail_if_success exact corollary_7_5_from_universal_4ct M hinj hsphere hconn
+  exact MathPapers.Integrations.FourColor.corollary_7_5 M hinj hsphere hconn
 
 open Lean in
 run_cmd do

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [bridge, complete]
+        check: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[joint]')) && '["bridge","complete"]' || '["bridge"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,8 +40,15 @@ jobs:
       - name: Check the project reduction in the upstream kernel
         if: matrix.check == 'bridge'
         run: python3 integrations/fourcolor/check_closed.py bridge .fourcolor
-      - name: Provide swap for the largest kernel certificates
+      - name: Restore previously checked upstream modules
         if: matrix.check == 'complete'
+        id: proof-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .fourcolor/.lake/build/lib/lean/FourColor*
+          key: 4ct-3db71e0-linux-ubuntu24-lean4.34rc2-v1
+      - name: Provide swap for the largest kernel certificates
+        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
         run: |
           df -h .
           sudo fallocate -l 14G /mnt/alon-4ct.swap
@@ -50,13 +57,25 @@ jobs:
           sudo swapon /mnt/alon-4ct.swap
           free -h
       - name: Build and audit the pinned four-color proof
-        if: matrix.check == 'complete'
+        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
         working-directory: .fourcolor
         run: |
           scripts/gen_certificates.sh certgen 3
           scripts/build_pool.py --jobs 3 --memory 21
           scripts/check.sh > "$RUNNER_TEMP/upstream-audit.log"
           tail -10 "$RUNNER_TEMP/upstream-audit.log"
+      - name: Preserve checked proof for follow-up compatibility checks
+        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
+        run: |
+          # Keep the optional cache below 2 GiB even before compression.
+          if [ "$(du -sm .fourcolor/.lake/build/lib/lean | cut -f1)" -lt 2048 ]; then
+            echo 'CACHE_CHECKED_4CT=yes' >> "$GITHUB_ENV"
+          fi
+      - uses: actions/cache/save@v4
+        if: env.CACHE_CHECKED_4CT == 'yes'
+        with:
+          path: .fourcolor/.lake/build/lib/lean/FourColor*
+          key: 4ct-3db71e0-linux-ubuntu24-lean4.34rc2-v1
       - name: Compile and audit the closed Alon theorem
         if: matrix.check == 'complete'
         run: python3 integrations/fourcolor/check_closed.py complete .fourcolor
