@@ -1,4 +1,4 @@
-import integrations.fourcolor.FromUpstream
+import MathPapers.Integrations.FourColor
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 

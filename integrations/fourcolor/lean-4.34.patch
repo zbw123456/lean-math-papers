@@ -106,7 +106,7 @@
  def lineOrientation (star : V → Fin 3 → E) (hinj : ∀ v, Function.Injective (star v)) :
 --- a/MathPapers/Combinatorics/CycleTriangleColoring.lean
 +++ b/MathPapers/Combinatorics/CycleTriangleColoring.lean
-@@ -64,7 +64,7 @@
+@@ -64,29 +64,28 @@
      (T : V ≃ Fin n × Fin 3) (next : V → V) (hn : ∀ v, v ≠ next v) (v : V) :
      endpointCount (cyclicOrientation T next hn).tail Finset.univ v = 2 := by
    rw [← exponentVector_apply]
@@ -114,8 +114,21 @@
 +  simp only [exponentVector, Fintype.sum_sum_type, Finsupp.add_apply, Finsupp.finsetSum_apply,
      cyclicOrientation, Sum.elim_inl, Sum.elim_inr, id_eq, Finsupp.single_apply]
    have h := T.symm.sum_comp (fun x : V => if x = v then 1 else 0)
-   simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at h ⊢
-@@ -82,7 +82,7 @@
+-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at h ⊢
++  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h ⊢
+   omega
+ 
+ /-- The unfactored, indexed polynomial premise has exactly one occurrence for each
+ cycle arc and one for each triangle arc, as in the Fleischner–Stiebitz parity input. -/
+ theorem cycle_triangle_reduction [Fintype V] [DecidableEq V] {n : ℕ}
+     (hnonempty : 0 < n) (T : V ≃ Fin n × Fin 3) (next : V → V) (hn : ∀ v, v ≠ next v)
+-    (hcoeff : MvPolynomial.coeff (∑ v : V, Finsupp.single v 2)
+-      (∏ a : V ⊕ (Fin n × Fin 3), (MvPolynomial.X (Sum.elim id T.symm a) -
+-        MvPolynomial.X (Sum.elim next (fun j => T.symm (j.1, j.2 + 1)) a)) : MvPolynomial V ℤ) ≠ 0) :
++    (hcoeff : (∏ a : V ⊕ (Fin n × Fin 3), (MvPolynomial.X (Sum.elim id T.symm a) -
++        MvPolynomial.X (Sum.elim next (fun j => T.symm (j.1, j.2 + 1)) a)) : MvPolynomial V ℤ).coeff (∑ v : V, Finsupp.single v 2) ≠ 0) :
+     let G := underlying (cyclicOrientation T next hn)
+     IsLeast {k | WithPalette G k} 3 ∧ IsLeast {k | FromLists G k} 3 := by
    let D := cyclicOrientation T next hn
    have hexp : exponentVector D.tail Finset.univ = ∑ v : V, Finsupp.single v 2 := by
      ext v
@@ -124,6 +137,11 @@
    have hne : evenCount D ≠ oddCount D := by
      intro h
      apply hcoeff
+-    change MvPolynomial.coeff _ (orientationPolynomial D) = 0
++    change (orientationPolynomial D).coeff _ = 0
+     rw [← hexp, orientation_coefficient, h, sub_self]
+   let i : Fin n := ⟨0, hnonempty⟩
+   have edge (j : Fin 3) : (underlying D).Adj (T.symm (i, j)) (T.symm (i, j + 1)) :=
 --- a/MathPapers/Combinatorics/PlaneFourColorBridge.lean
 +++ b/MathPapers/Combinatorics/PlaneFourColorBridge.lean
 @@ -1,6 +1,6 @@

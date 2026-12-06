@@ -14,6 +14,7 @@ NAMES = ("AlonTarsi", "CycleTriangleColoring", "CubicEdgeColoring", "PlanarColor
 BRIDGE = [Path("MathPapers/Combinatorics", name + ".lean") for name in NAMES]
 INTEGRATION = Path("integrations/fourcolor")
 ADAPTER = INTEGRATION / "FromUpstream.lean"
+MODULE = Path("MathPapers/Integrations/FourColor.lean")
 AUDIT = INTEGRATION / "CheckClosed.lean"
 PATCH = INTEGRATION / "lean-4.34.patch"
 TOOL = INTEGRATION / "check_closed.py"
@@ -27,7 +28,7 @@ def digests(directory, paths):
 
 def materialize(directory):
     for path in [*BRIDGE, ADAPTER]:
-        target = directory / path
+        target = directory / (MODULE if path == ADAPTER else path)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / path).read_bytes())
     subprocess.run(["git", "apply", "--no-index", str(ROOT / PATCH)],
@@ -39,9 +40,10 @@ def main():
     parser.add_argument("stage", choices=["cache-bridge", "cache-complete", "bridge", "complete"])
     parser.add_argument("upstream", type=Path)
     parser.add_argument("--report", type=Path, help="write evidence from a successful complete check")
+    parser.add_argument("--client", type=Path, help="check a client importing MathPapers.Integrations.FourColor")
     args = parser.parse_args()
-    if args.report and args.stage != "complete":
-        parser.error("--report requires the complete check")
+    if (args.report or args.client) and args.stage != "complete":
+        parser.error("--report and --client require the complete check")
     upstream = args.upstream.resolve()
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=upstream, text=True).strip()
     if rev != REVISION:
@@ -63,7 +65,7 @@ def main():
         env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(compiled), search.strip()]))
         sources = list(BRIDGE)
         if args.stage == "complete":
-            sources.append(ADAPTER)
+            sources.append(MODULE)
         for path in sources:
             out = compiled / path.with_suffix(".olean")
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -75,6 +77,8 @@ def main():
             audit_log = subprocess.check_output(
                 ["lean", "-R", str(ROOT), str(ROOT / AUDIT)], cwd=upstream, env=env, text=True)
             print(audit_log, end="")
+            if args.client:
+                subprocess.run(["lean", str(args.client.resolve())], cwd=upstream, env=env, check=True)
             if args.report:
                 manifest = json.loads((upstream / "lake-manifest.json").read_text())
                 report = {
