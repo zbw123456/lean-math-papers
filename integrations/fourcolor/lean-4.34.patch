@@ -152,6 +152,15 @@
  
  open MathPapers.Combinatorics.PlanarColorSigns MathPapers.Combinatorics.CubicEdgeColoring
  open MathPapers.Combinatorics.CycleTriangleColoring MathPapers.Combinatorics.AlonTarsi
+@@ -113,7 +113,7 @@
+   refine ⟨c, fun v i j hij => ?_⟩
+   apply triangle (fun l => k (v,l)) (fun l eq => he (v,l) (eq.trans (corner (v,l))).symm) i j
+   have H := (agrees (v,i)).symm.trans (hij.trans (agrees (v,j)))
+-  simpa only [col, ← corner] using H
++  simpa only [col, ← corner, next] using H
+ 
+ /-- Alon's planar cubic corollary, reduced once to the universal finite-hypermap 4CT.
+ Euler characteristic and distinct incident faces are geometric input about the same map. -/
 @@ -216,9 +216,11 @@
  def primalGraph (M : TreeCotree star F) (hinj : ∀ v, Function.Injective (star v)) : SimpleGraph V where
    Adj u v := ∃ e, ∃ b : Bool, (M.ends (e,b)).1 = u ∧ (M.ends (e,!b)).1 = v
