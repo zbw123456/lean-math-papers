@@ -28,7 +28,9 @@ jobs:
       - name: Prepare disposable Linux runner
         run: |
           # Reclaim space used by unrelated preinstalled SDKs on this hosted VM.
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+          if [ "$(df -BG --output=avail . | tail -1 | tr -dc 0-9)" -lt 45 ]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+          fi
           sudo apt-get -qq update
           sudo apt-get -y -qq install elan
           cd .fourcolor

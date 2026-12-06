@@ -1,0 +1,119 @@
+--- a/MathPapers/Combinatorics/AlonTarsi.lean
++++ b/MathPapers/Combinatorics/AlonTarsi.lean
+@@ -21,9 +21,11 @@
+ def underlying (D : Orientation V E) : SimpleGraph V where
+   Adj u v := ∃ e, (D.tail e = u ∧ D.head e = v) ∨ (D.tail e = v ∧ D.head e = u)
+   symm := by
++    constructor
+     rintro u v ⟨e, h⟩
+     exact ⟨e, h.symm⟩
+   loopless := by
++    constructor
+     rintro v ⟨e, h | h⟩ <;> exact D.loopless e (h.1.trans h.2.symm)
+ 
+ def endpointCount [DecidableEq V] (f : E → V) (S : Finset E) (v : V) : ℕ := (S.filter (fun e => f e = v)).card
+@@ -33,7 +35,7 @@
+ 
+ theorem exponentVector_apply [DecidableEq V] (f : E → V) (S : Finset E) (v : V) :
+     exponentVector f S v = endpointCount f S v := by
+-  simp [exponentVector, Finsupp.finset_sum_apply, Finsupp.single_apply, endpointCount]
++  simp [exponentVector, Finsupp.finsetSum_apply, Finsupp.single_apply, endpointCount]
+ 
+ theorem exponentVector_degree (f : E → V) (S : Finset E) : (exponentVector f S).degree = S.card := by
+   classical
+@@ -41,7 +43,7 @@
+   | empty => simp [exponentVector]
+   | insert e S he ih =>
+     rw [show exponentVector f (insert e S) = Finsupp.single (f e) 1 + exponentVector f S by
+-      simp [exponentVector, he], Finsupp.degree_add, Finsupp.degree_single, ih, Finset.card_insert_of_not_mem he,
++      simp [exponentVector, he], map_add, Finsupp.degree_single, ih, Finset.card_insert_of_not_mem he,
+       add_comm]
+ 
+ theorem product_variables (f : E → V) (S : Finset E) :
+@@ -50,7 +52,7 @@
+   induction S using Finset.induction_on with
+   | empty => simp [exponentVector, monomial_zero']
+   | insert e S he ih =>
+-    rw [Finset.prod_insert he, ih, X, monomial_mul]
++    rw [Finset.prod_insert he, ih, X, monomial_mul_monomial]
+     simp [exponentVector, he]
+ 
+ variable [Fintype E]
+@@ -66,7 +68,7 @@
+   rw [orientationPolynomial, show (∏ e, (X (D.tail e) - X (D.head e)) : MvPolynomial V ℤ) =
+     ∏ e, (-X (D.head e) + X (D.tail e)) by simp only [sub_eq_add_neg, add_comm], h]
+   refine Finset.sum_congr rfl fun S _ => ?_
+-  rw [Finset.prod_neg, product_variables, product_variables, mul_assoc, monomial_mul, one_mul]
++  rw [Finset.prod_neg, product_variables, product_variables, mul_assoc, monomial_mul_monomial, one_mul]
+   rw [show (-1 : MvPolynomial V ℤ) ^ S.card = C ((-1 : ℤ) ^ S.card) by simp, C_mul_monomial, mul_one]
+ 
+ /-- Spanning edge subsets, allowing isolated vertices and the empty subgraph. -/
+@@ -97,7 +99,7 @@
+   · simp [(Nat.not_even_iff_odd.mp h).neg_one_pow, h, ← Nat.not_even_iff_odd]
+ 
+ theorem orientation_coefficient [Fintype V] [DecidableEq V] [DecidableEq E] (D : Orientation V E) :
+-    coeff (exponentVector D.tail Finset.univ) (orientationPolynomial D) =
++    (orientationPolynomial D).coeff (exponentVector D.tail Finset.univ) =
+       (evenCount D : ℤ) - oddCount D := by
+   rw [orientation_expansion, coeff_sum, ← eulerian_sign_sum]
+   simp only [coeff_monomial, flipped_exponent_eq_iff]
+@@ -120,7 +122,7 @@
+     _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_ite]; simp
+ 
+ theorem ordered_coefficient [Fintype V] [LinearOrder V] [DecidableEq E] (D : Orientation V E) :
+-    coeff (exponentVector D.tail Finset.univ) (orderedPolynomial D) =
++    (orderedPolynomial D).coeff (exponentVector D.tail Finset.univ) =
+       (-1 : ℤ) ^ (Finset.univ.filter fun e => D.head e < D.tail e).card *
+         ((evenCount D : ℤ) - oddCount D) := by
+   rw [ordered_polynomial_sign, coeff_C_mul, orientation_coefficient]
+@@ -140,7 +142,7 @@
+     (orientationPolynomial D).totalDegree ≤ Fintype.card E := by
+   calc
+     _ ≤ ∑ e, (X (D.tail e) - X (D.head e) : MvPolynomial V ℤ).totalDegree :=
+-      totalDegree_finset_prod _ _
++      totalDegree_finsetProd _ _
+     _ ≤ ∑ _ : E, 1 := Finset.sum_le_sum fun e _ => (totalDegree_sub _ _).trans (by simp [totalDegree_X])
+     _ = _ := by simp
+ 
+@@ -148,7 +150,7 @@
+ theorem list_coloring [Fintype V] [DecidableEq V] [DecidableEq E] (D : Orientation V E) (hparity : evenCount D ≠ oddCount D)
+     (L : V → Finset ℤ) (hsize : ∀ v, endpointCount D.tail Finset.univ v < (L v).card) :
+     ∃ c : V → ℤ, (∀ v, c v ∈ L v) ∧ ∀ u v, (underlying D).Adj u v → c u ≠ c v := by
+-  have hc : coeff (exponentVector D.tail Finset.univ) (orientationPolynomial D) ≠ 0 := by
++  have hc : (orientationPolynomial D).coeff (exponentVector D.tail Finset.univ) ≠ 0 := by
+     rw [orientation_coefficient, sub_ne_zero]
+     exact_mod_cast hparity
+   have hd : (orientationPolynomial D).totalDegree = (exponentVector D.tail Finset.univ).degree := by
+--- a/MathPapers/Combinatorics/CubicEdgeColoring.lean
++++ b/MathPapers/Combinatorics/CubicEdgeColoring.lean
+@@ -71,7 +71,7 @@
+   · intro s _ hs
+     simp [hs]
+   · intro h
+-    simp [not_mem_support_iff.mp h]
++    simp [notMem_support_iff.mp h]
+ 
+ /-- At a cubic vertex, orient the triangle on the three incident edge labels cyclically. -/
+ def lineOrientation (star : V → Fin 3 → E) (hinj : ∀ v, Function.Injective (star v)) :
+--- a/MathPapers/Combinatorics/PlaneFourColorBridge.lean
++++ b/MathPapers/Combinatorics/PlaneFourColorBridge.lean
+@@ -1,6 +1,6 @@
+ import MathPapers.Combinatorics.PlanarColorSigns
+ import Mathlib.GroupTheory.Perm.Cycle.Basic
+-import Mathlib.Combinatorics.SimpleGraph.Path
++import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+ 
+ open MathPapers.Combinatorics.PlanarColorSigns MathPapers.Combinatorics.CubicEdgeColoring
+ open MathPapers.Combinatorics.CycleTriangleColoring MathPapers.Combinatorics.AlonTarsi
+@@ -216,9 +216,11 @@
+ def primalGraph (M : TreeCotree star F) (hinj : ∀ v, Function.Injective (star v)) : SimpleGraph V where
+   Adj u v := ∃ e, ∃ b : Bool, (M.ends (e,b)).1 = u ∧ (M.ends (e,!b)).1 = v
+   symm := by
++    constructor
+     rintro _ _ ⟨e,b,rfl,rfl⟩
+     exact ⟨e,!b,rfl,by simp⟩
+   loopless := by
++    constructor
+     rintro _ ⟨e,b,h,t⟩
+     exact ends_ne M hinj e b (h.trans t.symm)
+ 
