@@ -11,11 +11,14 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 REVISION = "3db71e0a786a1f19be04c5266fe3d06fed216885"
 NAMES = ("AlonTarsi", "CycleTriangleColoring", "CubicEdgeColoring", "PlanarColorSigns", "PlaneFourColorBridge")
-BRIDGE = [Path("MathPapers/Combinatorics", name + ".lean") for name in NAMES]
+PROJECT_MODULES = [Path("MathPapers/Combinatorics", name + ".lean") for name in NAMES]
+PROJECT_MODULES += [Path("MathPapers/Examples", name + ".lean")
+                    for name in ("PlanarColorSigns", "PlaneFourColorDomain")]
 INTEGRATION = Path("integrations/fourcolor")
 ADAPTER = INTEGRATION / "FromUpstream.lean"
 MODULE = Path("MathPapers/Integrations/FourColor.lean")
 AUDIT = INTEGRATION / "CheckClosed.lean"
+REDUCTION_AUDIT = INTEGRATION / "CheckReduction.lean"
 PATCH = INTEGRATION / "lean-4.34.patch"
 TOOL = INTEGRATION / "check_closed.py"
 ENDPOINT = "MathPapers.Integrations.FourColor.corollary_7_5"
@@ -27,7 +30,7 @@ def digests(directory, paths):
 
 
 def materialize(directory):
-    for path in [*BRIDGE, ADAPTER]:
+    for path in [*PROJECT_MODULES, ADAPTER]:
         target = directory / (MODULE if path == ADAPTER else path)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / path).read_bytes())
@@ -53,7 +56,7 @@ def main():
         compiled = Path(temp)
         materialize(compiled)
         if args.stage.startswith("cache-"):
-            sources = [compiled / p for p in BRIDGE]
+            sources = [compiled / p for p in PROJECT_MODULES]
             if args.stage == "cache-complete":
                 sources.extend((upstream / "FourColor").rglob("*.lean"))
             imports = {word for path in sources for line in path.read_text().splitlines()
@@ -63,7 +66,7 @@ def main():
             return
         search = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cwd=upstream, text=True)
         env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(compiled), search.strip()]))
-        sources = list(BRIDGE)
+        sources = list(PROJECT_MODULES)
         if args.stage == "complete":
             sources.append(MODULE)
         for path in sources:
@@ -73,10 +76,16 @@ def main():
             print(f"Checking {path}", flush=True)
             subprocess.run(["lean", "-R", str(compiled), "-o", str(out), str(source)],
                            cwd=upstream, env=env, check=True)
+        def check_audit(path):
+            result = subprocess.run(["lean", "-R", str(ROOT), str(ROOT / path)], cwd=upstream,
+                                    env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            print(result.stdout, end="", flush=True)
+            result.check_returncode()
+            return result.stdout
+
+        reduction_log = check_audit(REDUCTION_AUDIT)
         if args.stage == "complete":
-            audit_log = subprocess.check_output(
-                ["lean", "-R", str(ROOT), str(ROOT / AUDIT)], cwd=upstream, env=env, text=True)
-            print(audit_log, end="")
+            audit_log = reduction_log + check_audit(AUDIT)
             if args.client:
                 subprocess.run(["lean", str(args.client.resolve())], cwd=upstream, env=env, check=True)
             if args.report:
@@ -89,7 +98,7 @@ def main():
                     "toolchain": (upstream / "lean-toolchain").read_text().strip(),
                     "lean_version": subprocess.check_output(["lean", "--version"], cwd=upstream, text=True).strip(),
                     "mathlib_commit": next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib"),
-                    "source_sha256": digests(ROOT, [*BRIDGE, ADAPTER, AUDIT, PATCH, TOOL]),
+                    "source_sha256": digests(ROOT, [*PROJECT_MODULES, ADAPTER, AUDIT, REDUCTION_AUDIT, PATCH, TOOL]),
                     "compiled_source_sha256": digests(compiled, sources),
                     "audit_output": audit_log.splitlines(),
                 }

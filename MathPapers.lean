@@ -57,6 +57,7 @@ import MathPapers.Examples.AlonFinalSections
 import MathPapers.Examples.GraphIdeals
 import MathPapers.Examples.PermanentLemma
 import MathPapers.Examples.PlanarColorSigns
+import MathPapers.Examples.PlaneFourColorDomain
 import MathPapers.Combinatorics.IdealCoefficientRings
 import MathPapers.Combinatorics.SphericalRotationColoring
 import MathPapers.Combinatorics.PlaneFourColorBridge

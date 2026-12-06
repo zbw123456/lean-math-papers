@@ -1,4 +1,5 @@
 import MathPapers.Integrations.FourColor
+import MathPapers.Examples.PlaneFourColorDomain
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -15,6 +16,14 @@ example {V E F : Type} [Fintype V] [DecidableEq V] [Nonempty V]
   fail_if_success exact corollary_7_5_from_universal_4ct M hinj hsphere hconn
   exact MathPapers.Integrations.FourColor.corollary_7_5 M hinj hsphere hconn
 
+-- The geometric hypotheses are realised by the tetrahedron. This application uses
+-- genus and vertex deletion, without supplying a Tait colouring or a face colouring.
+open MathPapers.Examples.PlanarColorSigns MathPapers.Examples.PlaneFourColorDomain in
+example : let G := AlonTarsi.underlying (CubicEdgeColoring.lineOrientation tetraStar tetraStar_injective)
+    IsLeast {k | CycleTriangleColoring.WithPalette G k} 3 ∧
+      IsLeast {k | CycleTriangleColoring.FromLists G k} 3 :=
+  MathPapers.Integrations.FourColor.corollary_7_5 tetraMap tetraStar_injective tetra_spherical tetra_vertex_deletion
+
 open Lean in
 run_cmd do
   let env ← getEnv
@@ -23,9 +32,6 @@ run_cmd do
   let localReduction := `MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_from_universal_4ct
   let required : List (Name × List Name) := [
     (endpoint, [closed, localReduction]),
-    (localReduction, [`MathPapers.Combinatorics.PlaneFourColorBridge.no_primal_bridge_of_vertex_deletion,
-      `MathPapers.Combinatorics.PlaneFourColorBridge.distinct_faces_of_no_primal_bridge,
-      `MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_of_hypermap_four_color]),
     (closed, [`FourColor.Hypermap.fourColorable_of_no_minimalCounterExample,
       `FourColor.Hypermap.not_minimalCounterExample, `FourColor.redpartSound_theRedpart,
       `FourColor.reducibility, `FourColor.exclude5, `FourColor.exclude6, `FourColor.exclude7,
