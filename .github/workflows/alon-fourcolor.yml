@@ -1,0 +1,62 @@
+name: Alon 7.5 joint kernel check
+on:
+  push:
+    branches: [codex/alon-7-5-four-color]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [bridge, complete]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch fixed upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: corun1024/4ct
+          ref: 3db71e0a786a1f19be04c5266fe3d06fed216885
+          path: .fourcolor
+          persist-credentials: false
+      - name: Prepare disposable Linux runner
+        run: |
+          # Reclaim space used by unrelated preinstalled SDKs on this hosted VM.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install elan
+          cd .fourcolor
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          df -h .
+      - name: Fetch required mathlib modules
+        run: python3 integrations/fourcolor/check_closed.py cache-${{ matrix.check }} .fourcolor
+      - name: Check the project reduction in the upstream kernel
+        if: matrix.check == 'bridge'
+        run: python3 integrations/fourcolor/check_closed.py bridge .fourcolor
+      - name: Provide swap for the largest kernel certificates
+        if: matrix.check == 'complete'
+        run: |
+          df -h .
+          sudo fallocate -l 14G /mnt/alon-4ct.swap
+          sudo chmod 600 /mnt/alon-4ct.swap
+          sudo mkswap /mnt/alon-4ct.swap
+          sudo swapon /mnt/alon-4ct.swap
+          free -h
+      - name: Build and audit the pinned four-color proof
+        if: matrix.check == 'complete'
+        working-directory: .fourcolor
+        run: |
+          scripts/gen_certificates.sh certgen 3
+          scripts/build_pool.py --jobs 3 --memory 21
+          scripts/check.sh > "$RUNNER_TEMP/upstream-audit.log"
+          tail -10 "$RUNNER_TEMP/upstream-audit.log"
+      - name: Compile and audit the closed Alon theorem
+        if: matrix.check == 'complete'
+        run: python3 integrations/fourcolor/check_closed.py complete .fourcolor
