@@ -1,0 +1,39 @@
+name: Prepare the fixed four-colour proof
+description: Fetch the fixed source and, for kernel jobs, its compiler and mathlib files
+inputs:
+  kernel:
+    description: Install Lean and its dependencies
+    default: 'true'
+  swap:
+    description: Allocate swap for the largest certificates
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: corun1024/4ct
+        ref: 3db71e0a786a1f19be04c5266fe3d06fed216885
+        path: .fourcolor
+        persist-credentials: false
+    - shell: bash
+      run: |
+        if [ "$(df -BG --output=avail . | tail -1 | tr -dc 0-9)" -lt 45 ]; then
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+        fi
+        df -h .
+    - if: inputs.kernel == 'true'
+      shell: bash
+      run: |
+        sudo apt-get -qq update
+        sudo apt-get -y -qq install elan
+        (cd .fourcolor && elan toolchain install "$(cat lean-toolchain)" && lean --version)
+        python3 integrations/fourcolor/check_closed.py cache .fourcolor
+    - if: inputs.swap == 'true'
+      shell: bash
+      run: |
+        sudo fallocate -l 16G /mnt/alon-4ct.swap
+        sudo chmod 600 /mnt/alon-4ct.swap
+        sudo mkswap /mnt/alon-4ct.swap
+        sudo swapon /mnt/alon-4ct.swap
+        free -h

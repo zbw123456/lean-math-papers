@@ -6,97 +6,145 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
-    name: ${{ matrix.check }}
+  bridge:
     runs-on: ubuntu-24.04
-    timeout-minutes: 345
-    strategy:
-      fail-fast: false
-      matrix:
-        check: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[joint]')) && '["bridge","complete"]' || '["bridge"]') }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Fetch fixed upstream source
-        uses: actions/checkout@v4
+      - uses: ./.github/actions/fourcolor-environment
+      - run: python3 integrations/fourcolor/check_closed.py bridge .fourcolor
+
+  certificates:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[joint]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
         with:
-          repository: corun1024/4ct
-          ref: 3db71e0a786a1f19be04c5266fe3d06fed216885
-          path: .fourcolor
           persist-credentials: false
-      - name: Prepare disposable Linux runner
-        run: |
-          # Reclaim space used by unrelated preinstalled SDKs on this hosted VM.
-          if [ "$(df -BG --output=avail . | tail -1 | tr -dc 0-9)" -lt 45 ]; then
-            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
-          fi
-          sudo apt-get -qq update
-          sudo apt-get -y -qq install elan
-          cd .fourcolor
-          elan toolchain install "$(cat lean-toolchain)"
-          lean --version
-          df -h .
-      - name: Fetch required mathlib modules
-        run: python3 integrations/fourcolor/check_closed.py cache .fourcolor
-      - name: Check the project reduction in the upstream kernel
-        if: matrix.check == 'bridge'
-        run: python3 integrations/fourcolor/check_closed.py bridge .fourcolor
-      - name: Restore previously checked upstream modules
-        if: matrix.check == 'complete'
-        id: proof-cache
-        uses: actions/cache/restore@v4
+      - uses: ./.github/actions/fourcolor-environment
         with:
-          path: .fourcolor/.lake/build/lib/lean/FourColor*
-          key: 4ct-3db71e0-linux-ubuntu24-lean4.34rc2-v1
-      - name: Provide swap for the largest kernel certificates
-        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
-        run: |
-          df -h .
-          sudo fallocate -l 14G /mnt/alon-4ct.swap
-          sudo chmod 600 /mnt/alon-4ct.swap
-          sudo mkswap /mnt/alon-4ct.swap
-          sudo swapon /mnt/alon-4ct.swap
-          free -h
-      - name: Generate the 633 upstream certificate sources
-        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
+          kernel: 'false'
+      - name: Generate the 633 certificate sources
         working-directory: .fourcolor
         run: |
+          sudo apt-get -qq update
           sudo apt-get -y -qq install python3-numpy
           mkdir -p "$RUNNER_TEMP/alon-tools"
           ln -s /usr/bin/python3 "$RUNNER_TEMP/alon-tools/python3"
           export PATH="$RUNNER_TEMP/alon-tools:$PATH"
-          python3 -c 'import numpy; print(numpy.__version__)'
           scripts/gen_certificates.sh certgen 3
-          test -s FourColor/Reduce/All.lean
-      - name: Kernel-check upstream modules
-        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
+          tar -czf ../certificates.tar.gz FourColor/Bulk/Cfg FourColor/Mask FourColor/Reduce/All.lean
+          test "$(du -m ../certificates.tar.gz | cut -f1)" -lt 850
+      - uses: actions/cache/save@v4
+        with:
+          path: certificates.tar.gz
+          key: 4ct-source-${{ github.run_id }}
+
+  parts:
+    needs: certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/fourcolor-environment
+        with:
+          swap: 'true'
+      - uses: actions/cache/restore@v4
+        with:
+          path: certificates.tar.gz
+          key: 4ct-source-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - name: Check this group in the Lean kernel
         working-directory: .fourcolor
-        run: scripts/build_pool.py --jobs 3 --memory 21
+        run: |
+          tar -xzf ../certificates.tar.gz
+          python3 ../integrations/fourcolor/partition_build.py part ../checked/part-${{ matrix.part }} --index ${{ matrix.part }}
+          git diff --exit-code HEAD
+          test "$(du -sm ../checked/part-${{ matrix.part }} | cut -f1)" -lt 850
+      - uses: actions/cache/save@v4
+        with:
+          path: checked/part-${{ matrix.part }}
+          key: 4ct-part-${{ github.run_id }}-${{ matrix.part }}
+
+  complete:
+    needs: parts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/fourcolor-environment
+        with:
+          swap: 'true'
+      - uses: actions/cache/restore@v4
+        with:
+          path: certificates.tar.gz
+          key: 4ct-source-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-0
+          key: 4ct-part-${{ github.run_id }}-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-1
+          key: 4ct-part-${{ github.run_id }}-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-2
+          key: 4ct-part-${{ github.run_id }}-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-3
+          key: 4ct-part-${{ github.run_id }}-3
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-4
+          key: 4ct-part-${{ github.run_id }}-4
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-5
+          key: 4ct-part-${{ github.run_id }}-5
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-6
+          key: 4ct-part-${{ github.run_id }}-6
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: checked/part-7
+          key: 4ct-part-${{ github.run_id }}-7
+          fail-on-cache-miss: true
+      - name: Check all fingerprints and build the complete original upstream root
+        working-directory: .fourcolor
+        run: |
+          tar -xzf ../certificates.tar.gz
+          git diff --exit-code HEAD
+          python3 ../integrations/fourcolor/partition_build.py combine ../checked
       - name: Audit the pinned upstream theorem and rejection controls
-        if: matrix.check == 'complete'
         working-directory: .fourcolor
         run: |
           scripts/check.sh > "$RUNNER_TEMP/upstream-audit.log"
           grep -E 'THEOREM PROVED|checked [0-9]+ FourColor declarations|anti-vacuity' "$RUNNER_TEMP/upstream-audit.log"
-      - name: Preserve checked proof for follow-up compatibility checks
-        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
-        run: |
-          # Keep the optional cache below 2 GiB even before compression.
-          if [ "$(du -sm .fourcolor/.lake/build/lib/lean | cut -f1)" -lt 2048 ]; then
-            echo 'CACHE_CHECKED_4CT=yes' >> "$GITHUB_ENV"
-          fi
-      - uses: actions/cache/save@v4
-        if: env.CACHE_CHECKED_4CT == 'yes'
-        with:
-          path: .fourcolor/.lake/build/lib/lean/FourColor*
-          key: 4ct-3db71e0-linux-ubuntu24-lean4.34rc2-v1
       - name: Compile and audit the closed Alon theorem
-        if: matrix.check == 'complete'
         run: python3 integrations/fourcolor/check_closed.py complete .fourcolor --report "$RUNNER_TEMP/alon-7-5-joint.json"
-      - name: Save kernel and dependency evidence
-        if: matrix.check == 'complete'
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: alon-7-5-joint
           path: ${{ runner.temp }}/alon-7-5-joint.json
