@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_ROOT"
+export MATHLIB_CACHE_DIR="$PROJECT_ROOT/.tools/mathlib-cache"
+bash scripts/lake.sh build Cache.Main
+# Run the Lean program directly: no native compiler/static libraries required.
+bash scripts/lake.sh env lean --run .lake/packages/mathlib/Cache/Main.lean get \
+  Mathlib.Algebra.Order.BigOperators.Group.Finset \
+  Mathlib.Algebra.BigOperators.Ring.Finset \
+  Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring \
+  Mathlib.Combinatorics.Nullstellensatz Mathlib.Combinatorics.SimpleGraph.Basic Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Data.Nat.Choose.Dvd Mathlib.Data.Nat.Choose.Lucas \
+  Mathlib.Algebra.Field.ZMod Mathlib.Algebra.Group.Pointwise.Finset.Basic \
+  Mathlib.Data.Fintype.Pi Mathlib.Data.Fin.Tuple.Sort Mathlib.LinearAlgebra.Vandermonde Mathlib.FieldTheory.Finite.GaloisField Mathlib.FieldTheory.Finite.Basic \
+  Mathlib.RingTheory.Polynomial.Pochhammer Mathlib.Data.Nat.Choose.Multinomial \
+  Mathlib.LinearAlgebra.Matrix.Permanent Mathlib.Data.Fintype.Units Mathlib.FieldTheory.IsAlgClosed.Basic \
+  Mathlib.Data.Int.Interval Mathlib.Combinatorics.Hall.Finite Mathlib.Combinatorics.SimpleGraph.DegreeSum \
+  Mathlib.Data.Set.Card Mathlib.Algebra.BigOperators.Fin Mathlib.LinearAlgebra.Matrix.Determinant.Basic \
+  Mathlib.Tactic.FinCases Mathlib.Logic.Equiv.Fin.Rotate Mathlib.LinearAlgebra.FiniteDimensional.Lemmas \
+  Mathlib.Data.Nat.Factorization.Induction Mathlib.Algebra.CharP.Two Mathlib.LinearAlgebra.Matrix.Basis \
+  Mathlib.GroupTheory.Perm.Cycle.Basic Mathlib.Combinatorics.SimpleGraph.Path \
+  Mathlib.Data.Fintype.Perm Mathlib.Data.Matrix.Rank Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure \
+  Mathlib.RingTheory.Localization.FractionRing Mathlib.LinearAlgebra.Dimension.Constructions \
+  Mathlib.Combinatorics.Additive.CauchyDavenport
+# The last module is only for the audit's deliberate forbidden-import negative control.
+# No accepted MathPapers proof imports it; the control must fail with the audit diagnostic.
+

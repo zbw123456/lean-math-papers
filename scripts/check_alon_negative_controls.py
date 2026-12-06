@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Confirm that the proof-route audit rejects deliberate violations.
+
+Only temporary copies of the audit are changed; accepted Lean sources are never
+modified. A failed Lean command alone is insufficient: the expected rejection
+message must also occur (missing imports or syntax errors do not count).
+"""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import hashlib
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main() -> None:
+    source = (ROOT / "scripts/CheckAlonDependencies.lean").read_text()
+    cases = [
+        ("additive_import",
+         "import Mathlib.Combinatorics.Additive.CauchyDavenport\n" + source,
+         "Unexpected additive-combinatorics import"),
+        ("earlier_local_bound", source.replace(
+            "`MathPapers.Combinatorics.AlonRestricted.restricted_sum_card_lower_bound,",
+            "`MathPapers.Combinatorics.Alon.cauchy_davenport_polynomial,", 1),
+         "Theorem 4.1 must not use the earlier Cauchy-Davenport proof"),
+        ("missing_vandermonde_application", source.replace(
+            "`MathPapers.Combinatorics.AlonDistinct.distinct_sum_card_lower_bound,",
+            "`MathPapers.Combinatorics.AlonRestricted.theorem_4_1,", 1),
+         "Proposition 4.2 does not reach its required helper"),
+        ("missing_coefficient_derivation", source.replace(
+            "`MathPapers.Combinatorics.AlonVandermonde.vandermonde_coeff_identity,",
+            "`MathPapers.Combinatorics.AlonVandermonde.linearSum_pow_coeff,", 1),
+         "Vandermonde coefficient proof does not reach its required helper"),
+        ("missing_binary_reduction", source.replace(
+            "let binaryRoots := #[`MathPapers.Combinatorics.AlonErdosHeilbronn.bound_of_small_card]",
+            "let binaryRoots := #[`MathPapers.Combinatorics.AlonDistinct.proposition_4_2]", 1),
+         "Theorem 4.3 does not reach its required binary reduction"),
+        ("missing_saturation", source.replace(
+            "`MathPapers.Combinatorics.AlonErdosHeilbronn.erdos_heilbronn,",
+            "`MathPapers.Combinatorics.AlonErdosHeilbronn.bound_of_small_card,", 1),
+         "Theorem 4.3 does not reach its saturation helper"),
+        ("missing_general_family_reduction", source.replace(
+            "let generalRoots := #[`MathPapers.Combinatorics.AlonGeneral.bound_of_small_profile]",
+            "let generalRoots := #[`MathPapers.Combinatorics.AlonDistinct.proposition_4_2]", 1),
+         "Theorem 4.5 does not reach its family reduction helper"),
+        ("missing_profile_shrinking", source.replace(
+            "`MathPapers.Combinatorics.AlonGeneral.saturated_eq_univ_of_profile,",
+            "`MathPapers.Combinatorics.AlonGeneral.bound_of_small_profile,", 1),
+         "Theorem 4.5 does not reach its profile shrinking helper"),
+        ("missing_greedy_profile", source.replace(
+            "`MathPapers.Combinatorics.AlonGeneral.greedy_sum_bound,",
+            "`MathPapers.Combinatorics.AlonGeneral.bound_of_profile,", 1),
+         "Theorem 4.5 does not reach its greedy profile helper"),
+        ("missing_constant_family_specialization", source.replace(
+            "let fixedRoots := #[`MathPapers.Combinatorics.AlonFixed.bound_of_le_card]",
+            "let fixedRoots := #[`MathPapers.Combinatorics.AlonGeneral.theorem_4_5]", 1),
+         "Theorem 4.6 does not reach its constant-family specialization"),
+        ("missing_selection_size_boundary", source.replace(
+            "`MathPapers.Combinatorics.AlonFixed.fixed_cardinality_bound,",
+            "`MathPapers.Combinatorics.AlonFixed.bound_of_le_card,", 1),
+         "Theorem 4.6 does not reach its selection-size boundary helper"),
+        ("missing_product_restriction", source.replace(
+            "let productRoots := #[`MathPapers.Combinatorics.AlonProduct.polynomial_bound,",
+            "let productRoots := #[`MathPapers.Combinatorics.AlonRestricted.theorem_4_1,", 1),
+         "Proposition 4.7 does not reach its restriction-polynomial helper"),
+        ("wrong_local_product_route", source.replace(
+            "let productRoots := #[`MathPapers.Combinatorics.AlonProduct.polynomial_bound,",
+            "let productRoots := #[`MathPapers.Combinatorics.AlonGeneral.theorem_4_5,", 1),
+         "Proposition 4.7 must use Theorem 4.1 directly, not another local sumset bound"),
+        ("missing_product_coefficient_extraction", source.replace(
+            "let productCoefficientRoots := #[`MathPapers.Combinatorics.AlonProduct.productRestriction_coeff]",
+            "let productCoefficientRoots := #[`MathPapers.Combinatorics.AlonVandermonde.linearSum_pow_coeff]", 1),
+         "Proposition 4.7 does not reach its coefficient extraction helper"),
+        ("missing_product_saturation", source.replace(
+            "let productSaturatedRoots := #[`MathPapers.Combinatorics.AlonProduct.saturated_eq_univ]",
+            "let productSaturatedRoots := #[`MathPapers.Combinatorics.AlonProduct.bound_of_small_cards]", 1),
+         "Proposition 4.7 does not reach its saturation helper"),
+        ("missing_product_small_side", source.replace(
+            "`MathPapers.Combinatorics.AlonProduct.product_restricted_sum_bound,",
+            "`MathPapers.Combinatorics.AlonProduct.saturated_eq_univ,", 1),
+         "Proposition 4.7 does not reach its small-side boundary helper"),
+        ("missing_sharp_interval", source.replace(
+            "let upperRoot := `MathPapers.Combinatorics.AlonSharp.initial_upper_bound",
+            "let upperRoot := `MathPapers.Combinatorics.AlonSharp.lift_sum_bounds", 1),
+         "Sharpness proof omits the integer interval"),
+        ("lower_bound_only_as_sharpness", source.replace(
+            "let sharpRoots := #[`MathPapers.Combinatorics.AlonSharp.initial_exact,",
+            "let sharpRoots := #[`MathPapers.Combinatorics.AlonGeneral.theorem_4_5,", 1),
+         "Sharpness proof omits descending rearrangement"),
+        ("missing_critical_complement", source.replace(
+            "let criticalProductRoot := `MathPapers.Combinatorics.AlonProductSharp.critical_pair",
+            "let criticalProductRoot := `MathPapers.Combinatorics.AlonProductSharp.progression_exact", 1),
+         "Product sharpness omits critical reflected complement"),
+        ("missing_product_size_ranges", source.replace(
+            "let allProductSizesRoot := `MathPapers.Combinatorics.AlonProductSharp.exists_extremal_pair",
+            "let allProductSizesRoot := `MathPapers.Combinatorics.AlonProductSharp.critical_pair", 1),
+         "Product sharpness omits all three size ranges"),
+        ("missing_product_exceptions", source.replace(
+            "let productRangeRoot := `MathPapers.Combinatorics.AlonProductSharp.proposition_4_7_sharp_iff",
+            "let productRangeRoot := `MathPapers.Combinatorics.AlonProductSharp.exists_extremal_pair", 1),
+         "Product sharpness omits necessity of size exceptions"),
+        ("missing_hopf_coefficient", source.replace(
+            "let hopfCoeffRoot := `MathPapers.Combinatorics.AlonHopfStiefel.grid_top_coeff_ne_zero",
+            "let hopfCoeffRoot := `MathPapers.Combinatorics.Alon.sumPolynomial_top_coeff", 1),
+         "Theorem 5.1 omits binomial coefficient in characteristic p"),
+        ("wrong_hopf_sumset_route", source.replace(
+            "let hopfFieldRoot := `MathPapers.Combinatorics.AlonHopfStiefel.field_sum_bound",
+            "let hopfFieldRoot := `MathPapers.Combinatorics.Alon.cauchy_davenport_polynomial", 1),
+         "Theorem 5.1 uses an earlier local sumset bound"),
+        ("missing_finite_field_model", source.replace(
+            "let finiteVectorRoot := `MathPapers.Combinatorics.AlonVector.finite_dimensional_bound",
+            "let finiteVectorRoot := `MathPapers.Combinatorics.AlonHopfStiefel.field_sum_bound", 1),
+         "Theorem 5.1 omits finite field identification"),
+        ("missing_finite_span", source.replace(
+            "let vectorPaperRoot := `MathPapers.Combinatorics.AlonVector.theorem_5_1",
+            "let vectorPaperRoot := `MathPapers.Combinatorics.AlonVector.finite_dimensional_bound", 1),
+         "Theorem 5.1 omits finite span reduction"),
+        ("missing_digit_upper_split", source.replace(
+            "let digitUpper := `MathPapers.Combinatorics.AlonDigit.sum_subset_initial",
+            "let digitUpper := `MathPapers.Combinatorics.AlonDigit.split_value_add", 1),
+         "Digit sharpness omits upper inclusion via a bounded no-carry split"),
+        ("missing_digit_lower_witness", source.replace(
+            "let digitLower := `MathPapers.Combinatorics.AlonDigit.initial_subset_sum",
+            "let digitLower := `MathPapers.Combinatorics.AlonDigit.digits_add_of_no_carry", 1),
+         "Digit sharpness omits summands for every target index"),
+        ("one_inclusion_as_equality", source.replace(
+            "let digitExact := `MathPapers.Combinatorics.AlonDigit.initial_add_initial",
+            "let digitExact := `MathPapers.Combinatorics.AlonDigit.sum_subset_initial", 1),
+         "Digit sharpness omits both set inclusions"),
+        ("lower_bound_as_ambient_minimum", source.replace(
+            "let digitMinimum := `MathPapers.Combinatorics.AlonDigit.minimum_for_inputs",
+            "let digitMinimum := `MathPapers.Combinatorics.AlonVector.vector_space_sum_bound", 1),
+         "Digit sharpness omits attainment in the original ambient space"),
+    ]
+    graph = (ROOT / "scripts/CheckAlonGraphDependencies.lean").read_text()
+    for label, root, old, replacement, reason in [
+        ("missing_graph_coefficient", "coeff", "graphPolynomial_coeff", "vertexProduct_degree_le", "squarefree coefficient"),
+        ("missing_graph_boolean_grid", "grid", "boolean_nonzero", "graphPolynomial_coeff", "Boolean Nullstellensatz"),
+        ("missing_graph_fermat_test", "modular", "graphPolynomial_eval_ne_zero_iff", "originProduct_eval", "modular degree test"),
+        ("divisibility_without_regular_subgraph", "paper", "theorem_6_1", "exists_divisible_selection",
+         "regular subgraph on the selected endpoints"),
+    ]:
+        old_line = f"let {root} := localName `{old}"
+        new_line = f"let {root} := localName `{replacement}"
+        cases.append((label, graph.replace(old_line, new_line, 1), f"Alon 6.1 omits {reason}"))
+    probe = graph.replace("open Lean in", "theorem AuditProbe.existsRegularSubgraph : True := True.intro\n"
+                          "theorem AuditProbe.wrapper : True := AuditProbe.existsRegularSubgraph\n\nopen Lean in", 1)
+    cases.append(("external_graph_dependency", probe.replace("let paper := localName `theorem_6_1",
+                  "let paper := `AuditProbe.wrapper", 1), "External regular-subgraph dependency in Alon 6.1"))
+    clique = (ROOT / "scripts/CheckAlonCliqueDependencies.lean").read_text()
+    clique_cases = []
+    for label, root, old, replacement, reason in [
+        ("missing_clique_regroup", "regroup", "inclusionPolynomial_regroup", "signed_powerset_sum",
+         "regrouping by containing cliques"),
+        ("missing_clique_degree", "degree", "power_degree_lt", "extensionCount_zero",
+         "zero extension counts above order d"),
+        ("missing_clique_coefficient", "coeff", "cliquePolynomial_coeff", "power_degree_lt", "full squarefree coefficient"),
+        ("missing_clique_grid", "grid", "boolean_nonzero", "cliquePolynomial_coeff", "Boolean Nullstellensatz"),
+        ("missing_clique_fermat", "modular", "cliquePolynomial_eval_ne_zero_iff", "inclusionPolynomial_eval",
+         "Fermat and the origin"),
+    ]:
+        code = clique.replace(f"let {root} := own `{old}", f"let {root} := own `{replacement}", 1)
+        clique_cases.append((label, code, f"Alon 6.2 omits {reason}"))
+    probe = clique.replace("open Lean in", "theorem SimpleGraph.AuditProbe.importedResult : True := True.intro\n"
+                           "theorem AuditProbe.wrapper : True := SimpleGraph.AuditProbe.importedResult\n\nopen Lean in", 1)
+    clique_cases.append(("external_clique_dependency", probe.replace("let paper := own `proposition_6_2",
+                         "let paper := `AuditProbe.wrapper", 1), "External graph result outside the clique interface in 6.2"))
+    cases = clique_cases + cases
+    print("Clique audit source SHA-256:", hashlib.sha256(clique.encode()).hexdigest(), flush=True)
+    print("Graph audit source SHA-256:", hashlib.sha256(graph.encode()).hexdigest(), flush=True)
+    print("Audit source SHA-256:", hashlib.sha256(source.encode()).hexdigest(), flush=True)
+    cube = (ROOT / "scripts/CheckAlonCubeDependencies.lean").read_text()
+    cube_cases = []
+    for label, root, old, replacement, reason in [
+        ("missing_cube_reflection", "reduction", "cover_at_origin", "flip_vertex", "coordinate reflection of the cover"),
+        ("missing_cube_origin", "atZero", "coverPolynomial_eval_zero", "factorProduct_at_origin", "cancellation at the origin"),
+        ("missing_cube_coefficient", "coeff", "coverPolynomial_coeff", "factorProduct_degree_le", "squarefree coefficient"),
+        ("missing_cube_grid", "grid", "boolean_nonzero", "coverPolynomial_coeff", "Boolean Nullstellensatz"),
+        ("missing_cube_vanishing", "vanish", "coverPolynomial_vanishes", "factorProduct_at_origin", "vanishing at every vertex"),
+        ("missing_cube_construction", "minimum", "least_cover_size", "theorem_6_3", "attained minimum"),
+    ]:
+        code = cube.replace(f"let {root} := own `{old}", f"let {root} := own `{replacement}", 1)
+        cube_cases.append((label, code, f"Alon 6.3 omits {reason}"))
+    probe = cube.replace("open Lean in", "theorem AuditProbe.existsHyperplaneCover : True := True.intro\n"
+                         "theorem AuditProbe.wrapper : True := AuditProbe.existsHyperplaneCover\n\nopen Lean in", 1)
+    cube_cases.append(("external_cube_dependency", probe.replace("let paper := own `theorem_6_3",
+                       "let paper := `AuditProbe.wrapper", 1), "External hyperplane covering dependency in Alon 6.3"))
+    cases = cube_cases + cases
+    print("Cube audit source SHA-256:", hashlib.sha256(cube.encode()).hexdigest(), flush=True)
+    tarsi = (ROOT / "scripts/CheckAlonTarsiDependencies.lean").read_text()
+    tarsi_cases = []
+    for label, root, old, replacement, reason in [
+        ("missing_tarsi_expansion", "expansion", "orientation_expansion", "product_variables", "signed expansion over edge subsets"),
+        ("missing_tarsi_balance", "balance", "flipped_exponent_eq_iff", "exponentVector_apply", "balanced flipped edges"),
+        ("missing_tarsi_coefficient", "coefficient", "orientation_coefficient", "eulerian_sign_sum", "Eulerian parity coefficient"),
+        ("missing_tarsi_order_sign", "ordered", "ordered_coefficient", "orientation_coefficient", "vertex-order sign"),
+        ("missing_tarsi_grid", "lists", "list_coloring", "orientation_coefficient", "list grid and proper coloring"),
+    ]:
+        code = tarsi.replace(f"let {root} := own `{old}", f"let {root} := own `{replacement}", 1)
+        tarsi_cases.append((label, code, f"Alon 7.2 omits {reason}"))
+    probe = tarsi.replace("open Lean in", "theorem AuditProbe.existsListColoring : True := True.intro\n"
+                          "theorem AuditProbe.wrapper : True := AuditProbe.existsListColoring\n\nopen Lean in", 1)
+    tarsi_cases.append(("external_tarsi_dependency", probe.replace("let paper := own `theorem_7_2",
+                        "let paper := `AuditProbe.wrapper", 1), "External list-coloring dependency in Alon 7.2"))
+    cases = tarsi_cases + cases
+    print("Alon–Tarsi audit source SHA-256:", hashlib.sha256(tarsi.encode()).hexdigest(), flush=True)
+    final = (ROOT / "scripts/CheckAlonFinalDependencies.lean").read_text()
+    # Replace the root, preserving the required transitive helper for that row.
+    for label, old, weaker, missing in [
+        ("subring_descent", "AlonFoundations.theorem_1_1", "AlonFoundations.finite_selection", "MonomialOrder.div"),
+        ("cycle_parity", "AlonCycleTriangle.theorem_7_3", "AlonTarsi.list_coloring", "AlonCycleTriangle.canonical_minima"),
+        ("plane_subgraphs", "PlanarDualColoring.theorem_7_4", "ColoringApplications.orientation_of_sparse",
+         "PlanarDualColoring.map_plane_dual"),
+        ("cubic_planar_sign", "PlanarColorSigns.corollary_7_5_of_four_faces", "CubicEdgeColoring.signed_grid_coefficient",
+         "PlanarColorSigns.tait_iff_four_faces"),
+        ("zero_sum_permanent", "AlonZeroSum.proposition_8_2", "AlonZeroSum.constant_block", "AlonPermanent.lemma_8_1"),
+        ("clique_ideal_converse", "AlonCliqueColor.theorem_9_2", "AlonCliqueColor.sorted_cliqueProduct",
+         "AlonCliqueColor.complete_finite"),
+        ("universal_four_color_bridge", "PlaneFourColorBridge.corollary_7_5_from_universal_4ct",
+         "PlanarColorSigns.corollary_7_5_of_four_faces", "PlaneFourColorBridge.no_primal_bridge_of_vertex_deletion"),
+        ("composite_zero_sum", "AlonCompositeZeroSum.f_one", "AlonCompositeZeroSum.prime_sequence",
+         "AlonCompositeZeroSum.mul_sequence"),
+        ("regular_search_witness", "AlonGraphSearch.findRegular_correct", "AlonGraph.theorem_6_1",
+         "AlonSearch.findWitness_complete"),
+        ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
+         "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
+    ]:
+        modified = final.replace(f"(`{old}, #[", f"(`{weaker}, #[", 1)
+        helper = missing if missing.startswith(("MonomialOrder.", "MvPolynomial.")) else "MathPapers.Combinatorics." + missing
+        expected = f"Alon route omits required helper: MathPapers.Combinatorics.{weaker}, {helper}"
+        cases.append((label, modified, expected))
+    cases.append(("conjecture_dependency", final.replace("(`AlonFoundations.theorem_1_1, #[",
+        "(`AlonQuestions.conjecture_8_4, #[", 1), "Alon route uses a conjecture:"))
+    print("Final sections audit source SHA-256:", hashlib.sha256(final.encode()).hexdigest(), flush=True)
+    with tempfile.TemporaryDirectory(prefix="alon-audit-controls-") as temp:
+        def reject(case):
+            label, code, expected = case
+            if code in (source, graph, clique, cube, tarsi, final):
+                raise RuntimeError(f"Control {label} did not change the audit")
+            path = Path(temp) / f"{label}.lean"
+            path.write_text(code)
+            proc = subprocess.run(
+                ["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true", str(path)],
+                cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            )
+            if proc.returncode == 0 or expected not in proc.stdout:
+                raise RuntimeError(f"Control {label} did not reject as expected:\n{proc.stdout}")
+            return f"ALON_NEGATIVE_CONTROL_OK {label}: {expected}"
+
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            for message in workers.map(reject, cases):
+                print(message, flush=True)
+    print(f"ALON_NEGATIVE_CONTROLS_OK {len(cases)}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

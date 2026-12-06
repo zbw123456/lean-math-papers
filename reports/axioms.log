@@ -1,0 +1,1337 @@
+'MathPapers.Combinatorics.AlonQuestions.ProperEdgeColoring' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonQuestions.conjecture_7_1' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonQuestions.augmentedMatrix' does not depend on any axioms
+'MathPapers.Combinatorics.AlonQuestions.conjecture_8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.Orientation' does not depend on any axioms
+'MathPapers.Combinatorics.AlonTarsi.underlying' does not depend on any axioms
+'MathPapers.Combinatorics.AlonTarsi.endpointCount' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.exponentVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.exponentVector_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.exponentVector_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.product_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.orientationPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.orientation_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.eulerianSubsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.evenCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.flipped_exponent_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.eulerian_sign_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.orientation_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.orderedPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.ordered_polynomial_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.ordered_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.eval_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.orientation_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.list_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonTarsi.theorem_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonBipartiteSharp.graph' does not depend on any axioms
+'MathPapers.Combinatorics.AlonBipartiteSharp.obstructingLists' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonBipartiteSharp.obstruction_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonBipartiteSharp.no_two_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonBipartiteSharp.choice_number_K24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.cauchy_davenport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.sumset_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.sumset_eq_univ_of_card_sum_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.exponent_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.sumPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.sumPolynomial_totalDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.sumPolynomial_coeff_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.exponent_sub_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.exponent_sub_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.sumPolynomial_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.binomial_cast_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.sumPolynomial_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.dense_sumset_eq_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.Alon.cauchy_davenport_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.cliqueProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.cliqueIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.rename_cliqueProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.cliqueProduct_duplicate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.rename_mem_cliqueIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.vanishes_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.vanishes_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.dvd_sub_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.star_clique_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.star_lift_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.Complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.diagonal_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.option_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.option_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.star_times_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.complete_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.complete_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.graph_vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.graph_mem_cliqueIdeal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.cliqueProduct_perm_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.cliqueOn' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.sorted_cliqueProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.cliqueIdeal_eq_graph_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCliqueColor.theorem_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.extensionCount' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.hitCount' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.extensionCount_zero' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.signedMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.signedMonomial_eq_neg_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonClique.signed_powerset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.inclusionPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.inclusionPolynomial_regroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonClique.originProduct_eval_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.inclusionPolynomial_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonClique.inclusionPolynomial_degree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonClique.cliquePolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.power_degree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.cliquePolynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.boolean_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonClique.cliquePolynomial_eval_ne_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonClique.proposition_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.bipartite_balance_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.bipartite_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.orientation_of_sparse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.sparse_bipartite_list_coloring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.SphereFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.HasSphereFaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.face_length_ge_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.sphere_edge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ColoringApplications.theorem_7_4_of_sphere_faces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.shiftedCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.shifted_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.shifted_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.zeroIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.indicator_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.indicator_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.indicator_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCommonZero.theorem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.SequenceLength' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.LatticeLength' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.prime_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.select_in_pool' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.disjoint_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.mul_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.all_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.cyclic_zero_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.sequence_to_lattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.witnessLabel' does not depend on any axioms
+'MathPapers.Combinatorics.AlonCompositeZeroSum.witnessLabel_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.no_divisible_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.zero_one_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.lattice_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.lattice_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.integral_centroid_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.fOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.f_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCompositeZeroSum.sequence_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.colorValue' does not depend on any axioms
+'MathPapers.Combinatorics.CubicEdgeColoring.differenceWeight' depends on axioms: [propext]
+'MathPapers.Combinatorics.CubicEdgeColoring.difference_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.centralExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.centralExponent_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.grid_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.signed_grid_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.lineOrientation' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.Good' does not depend on any axioms
+'MathPapers.Combinatorics.CubicEdgeColoring.eval_line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.middle_color_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.proper_weights_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CubicEdgeColoring.corollary_7_5_of_tait_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.Proper' does not depend on any axioms
+'MathPapers.Combinatorics.CycleTriangleColoring.WithPalette' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.FromLists' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.palette_of_lists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.triangle_palette_lower' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.three_minima_of_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.cyclicOrientation' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.cyclic_outdegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CycleTriangleColoring.cycle_triangle_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.coefficient_mod_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.cycle_loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.canonicalGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.canonical_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.canonical_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.palette_pullback' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.lists_pullback' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.theorem_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.arbitrary_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.theorem_7_3_lists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.digits' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.value' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonDigit.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.digits_apply' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.value_digits' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.digits_value' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.card_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.condition_succ' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.condition_of_beta_le' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.append_no_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.strip_no_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.no_carry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.digits_add_of_no_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.split_value_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.sum_subset_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.initial_subset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.initial_add_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.beta_le_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.initial_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.full_add_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.initial_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.sharp_for_all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.embedded_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.minimum_in_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.coordinates_for_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDigit.minimum_for_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.distinctSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.mem_distinctSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.distinctSums_eq_restrictedSums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.choose_card_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.choose_le_sum_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.factorial_cast_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.vandermonde_coeff_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.distinct_sum_card_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonDistinct.proposition_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.mem_restrictedPairSums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums_erase_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums_self_of_card_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.two_set_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.bound_of_small_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.exists_saturating_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.saturated_eq_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.erdos_heilbronn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonErdosHeilbronn.theorem_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.mem_distinctSumsOfCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.mem_distinctSumsOfCard_iff_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard_eq_empty_of_card_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.greedySizes_const' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.greedySizes_const_last_pos' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.sum_greedySizes_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.adjacent_choose_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.greedy_bound_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.bound_of_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.bound_nonpos_of_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.fixed_cardinality_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.theorem_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.fixed_cardinality_bound_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonFixed.saturated_eq_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes_zero' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes_succ' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes_le' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.le_greedySizes' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.greedySizes_last_pos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.staircase_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.sum_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.staircase_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.exists_decrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.exists_profile_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.distinctSums_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.distinctSums_of_empty_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.distinctSums_single_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.exists_subfamily_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.bound_of_small_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.saturated_eq_univ_of_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.bound_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.greedy_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.family_length_le_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGeneral.theorem_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.edgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.mem_edgePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.graphPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.eval_graph_ne_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.AdmitsColoring' does not depend on any axioms
+'MathPapers.Combinatorics.AlonGraphIdeals.unityGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.unityGrid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.unityGrid_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.theorem_9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.position' does not depend on any axioms
+'MathPapers.Combinatorics.AlonGraphIdeals.positionGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.position_injective' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.positionGrid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.position_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.forbiddenOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.bandwidthPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.eval_bandwidth_ne_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.HasBandwidthAtMost' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.exists_bandwidth_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.bandwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.bandwidth_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.bandwidth_grid_witness_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphIdeals.proposition_9_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.edgeSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.regularTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.findRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.findRegular_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.findColor' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonGraphSearch.findColor_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.find_cycle_triangle_coloring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.card_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.val_lt_of_mem_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.sorted_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.lift_sum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.sums_subset_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.initial_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.initial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.theorem_4_5_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.unsaturated_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.saturated_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSharp.infeasible_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.rankPeers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.rank_lt_earlier_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.rankPeers_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.later_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.rank_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.rankPeers_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.prefixMatches' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.tailValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.slicePolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.prefix_succ_iff' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.slice_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.slice_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.tailValue_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.slice_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.slice_at_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.maximal_nonroot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.update_rankPeers_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonDiagonal.exists_greedy_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGrid.gridIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGrid.mem_gridIdeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSearch.gridPoints' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonSearch.mem_gridPoints' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonSearch.gridPoints_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonSearch.findWitness' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonSearch.findWitness_sound' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonSearch.findWitness_complete' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonSearch.search_of_top_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonSearch.boolean_grid_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.hopfStiefelCondition' does not depend on any axioms
+'MathPapers.Combinatorics.AlonHopfStiefel.decidableCondition' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonHopfStiefel.condition_iff_eq_eight' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.condition_iff_integer_indices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.condition_at_sum_pred' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_spec' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_le_of_condition' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_eq_iff' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_le_sum_pred' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.witness_of_lt_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.max_le_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_isLeast_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_at_characteristic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_empty' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.beta_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.grid_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.grid_top_coeff_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonHopfStiefel.field_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.Hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.IsVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.LiesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.CoversExcept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.flip_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.flip_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.flip_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.pullbackPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.liesOn_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.cover_at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.affineFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.factorProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.originScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.coverPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.eval_affineFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.factorProduct_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.originScale_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.factorProduct_at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.coverPolynomial_eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.normalized_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.coverPolynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.boolean_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.coverPolynomial_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.origin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.theorem_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.oppositeFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.liesOn_oppositeFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.oppositeFaces_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCube.least_cover_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHypergraph.TwoColorable' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonHypergraph.signColor' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonHypergraph.hyperPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHypergraph.triple_factor_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonHypergraph.eval_hyperPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonHypergraph.sign_grid_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonHypergraph.proposition_9_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.map_span_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.map_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.grid_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.theorem_9_1_char_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.refine_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.theorem_9_1_nonempty_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.theorem_9_3_char_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.hyperPolynomialOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.map_hyperPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIdealRings.proposition_9_5_char_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.partitionGraph' does not depend on any axioms
+'MathPapers.Combinatorics.AlonIndependentIdeal.blockTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.partitionProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.partitionProduct_eq_graphPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.partitionIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.factor_lex_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.partition_monic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.partition_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.VanishesOnDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.partitionIdeal_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.rank_lt_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.diagonal_ideal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.NoLargeIndependentSet' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.independent_iff_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.noLargeIndependentSet_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonFoundations.finite_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFoundations.lemma_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFoundations.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonFoundations.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.block_index_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.repeatedMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.boolean_sum_as_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.lemma_8_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.HasOneRegularSubgraph' does not depend on any axioms
+'MathPapers.Combinatorics.AlonPermanentApplications.cycle_cover_iff' depends on axioms: [Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.adjacencyMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.adjacency_permanent_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentApplications.proposition_8_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentConsequences.boolean_column_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentConsequences.determinant_eq_permanent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentConsequences.jaeger_char_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentConsequences.additive_basis_of_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanentConsequences.conjecture_8_4_implies_additive_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.rowForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.affineProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.all_ones_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.squarefree_iff_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.product_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.linear_product_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.rowForm_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.row_subset_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.affine_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.affine_product_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonPermanent.lemma_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.next' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarColorSigns.TreeCotree' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.addColor' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarColorSigns.nonzeroColor' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.addColor_comm' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarColorSigns.addColor_cancel' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarColorSigns.vertex_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.triangle_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.pathValue' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarColorSigns.integrates_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.integrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.phase' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarColorSigns.reverse_phase' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarColorSigns.nonzero_difference' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.local_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.phases_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.planar_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.planar_equal_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.ProperFaces' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.tait_iff_four_faces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.two_darts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.corollary_7_5_of_plane_tait' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarColorSigns.corollary_7_5_of_four_faces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.PlaneDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.extend' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.imageEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.restrict_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.dual_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.other_flow_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.flow_support_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.facialEdges' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.activeFaces' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.active_face_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.face_incidence_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.potentialDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.dual_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.hereditary_dual_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.ends_disjSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.theorem_7_4_of_plane_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.SphericalMap' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.turns_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.pathIntegral' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlanarDualColoring.map_plane_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlanarDualColoring.theorem_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.DartMap' depends on axioms: [Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.linked' depends on axioms: [Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.dartGenus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.NoBridge' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.FiniteHypermapFourColor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.opposite' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.opposite_ends' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.opposite_twice' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.opposite_face' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.rotation' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.rotation_apply' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.asDartMap' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.faceStep' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.sameOrbit_sameFace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.noBridge_of_distinct_faces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.tait_of_dart_coloring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_of_hypermap_four_color' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.stepWithout' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.NoPrimalBridge' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.parity' depends on axioms: [propext]
+'MathPapers.Combinatorics.PlaneFourColorBridge.parity_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.parity_one_dart' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.parity_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.circulation_of_alternate_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.distinct_faces_of_no_primal_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.ends_ne' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.primalGraph' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.no_primal_bridge_of_vertex_deletion' depends on axioms: [propext,
+ Quot.sound]
+'MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_from_universal_4ct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonZeroSum.constant_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonZeroSum.pair_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonZeroSum.sorted_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonZeroSum.prescribed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonZeroSum.proposition_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestrictedSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestriction_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.mem_productRestrictedSums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestrictedSums_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestrictedSums_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestrictedSums_empty_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestrictedSums_zero_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.linearSum_power_degree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestriction_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestriction_totalDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.binomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.productRestriction_coeff_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.bound_of_small_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.right_card_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.bound_of_small_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.exists_saturating_right_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.saturated_eq_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.product_restricted_sum_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProduct.proposition_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.card_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.cast_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.endpoint_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.endpoint_step_degenerates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.progression_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.progression_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.reflectedRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.card_reflectedRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.missing_inverse_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.two_inverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.critical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.critical_two_all_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.critical_three_all_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.small_prime_critical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.singleton_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.singleton_minimum_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.exists_extremal_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonProductSharp.proposition_4_7_sharp_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.LooplessMultigraph' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.degree' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.averageDegree' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.IsRegularSubgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.sum_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.edge_count_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.edgeExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.edgeExponent_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.edgeExponent_univ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.originProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.originProduct_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.originProduct_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.incidenceForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.incidenceForm_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.vertexProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.graphPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.vertexProduct_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.graphPolynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.boolean_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.edgePoint' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.boolean_point_is_edgePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.incidenceForm_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.vertexFactor_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.originProduct_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.graphPolynomial_eval_ne_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.exists_divisible_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.regular_on_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraph.theorem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.linearSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.linearSum_totalDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.linearSum_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.restrictedSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.mem_restrictedSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.shiftedProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.shiftedProduct_totalDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.shiftedProduct_sub_pow_totalDegree_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.shiftedProduct_top_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.shiftedProduct_eval_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.exists_covering_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.restricted_product_eval_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.restricted_sum_card_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonRestricted.theorem_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.adjacent' does not depend on any axioms
+'MathPapers.Combinatorics.SphericalRotationColoring.components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.componentEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.gradient_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.incidence' depends on axioms: [propext]
+'MathPapers.Combinatorics.SphericalRotationColoring.transpose_gradient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.incidence_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.SphereRotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.sphere_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.theorem_7_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.transfer_palette' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.theorem_7_4_palette' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.theorem_7_4_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.components_no_edges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.edgelessMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.matching_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.SphericalRotationColoring.matchingMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.exponent_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.exponent_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.prod_X_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.linearSum_pow_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.scaled_monomial_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.sum_fin_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.vandermondePolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.vandermondePolynomial_eq_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.vandermondePolynomial_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.falling_factorial_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.vandermonde_coeff_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.vandermondePolynomial_totalDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.vandermondePolynomial_eval_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVandermonde.vandermonde_coeff_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVector.transport_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVector.finite_field_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVector.finite_dimensional_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonVector.lift_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVector.vector_space_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonVector.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonFinalSections.complete_triples_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.AlonFinalSections.single_triple_separates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.AlonFinalSections.edge_two_color_characteristic_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.AlonFinalSections.repeated_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonFinalSections.search_empty_grid' depends on axioms: [propext]
+'MathPapers.Examples.AlonFinalSections.search_boolean_corner' depends on axioms: [propext]
+'MathPapers.Examples.AlonFinalSections.three_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonFinalSections.search_returns_regular_edges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.AlonFinalSections.search_returns_triangle_colors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.AlonTarsi.cycle' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.AlonTarsi.cycle_balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.cycle_eulerianSubsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.cycle_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.even_cycle_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.odd_cycle_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.even_cycle_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.square_ordered_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.triangle_same_two_colors' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.AlonTarsi.edgeless_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonTarsi.twoTriangles' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.AlonTarsi.disconnected_balanced_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.singleton_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.empty_not_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.endpoints_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.zero_weight_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.sumset_bound_sharp_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.sumset_bound_fails_for_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.sumset_bound_fails_for_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.polynomial_bound_singletons_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.polynomial_dense_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.polynomial_empty_top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.zero_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.no_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.oversized_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.empty_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.inclusion_exclusion_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.characteristic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.odd_prime_first_admissible_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.blockGraph' does not depend on any axioms
+'MathPapers.Examples.CliqueDivisibility.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.block_cliques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CliqueDivisibility.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.empty_left_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.singleton_left_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.dimension_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.binary_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.ternary_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.binary_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.oversized_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.DigitInitialSegments.sequence_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.three_variable_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.reversed_coefficient_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.zero_exponent_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.single_set_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.two_sets_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.two_sets_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.characteristic_boundary_mod_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.Distinct.equal_sizes_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Distinct.total_size_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.empty_set_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.singleton_integer_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.prime_two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.sparse_bound_mod_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.sparse_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.critical_saturation_mod_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.strict_saturation_mod_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.proper_subset_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ErdosHeilbronn.composite_modulus_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.greedy_constant_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.empty_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.positive_selection_from_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.one_element_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.all_elements_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.oversized_integer_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.wrong_natural_subtraction_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.nonsaturated_three_sum_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.nonsaturated_three_sum_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.critical_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.strict_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.prime_two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.empty_set_integer_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.FixedCardinalitySums.composite_modulus_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.repeated_sizes_and_small_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.zero_tail_has_no_positive_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.zero_tail_can_still_have_a_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.empty_coordinate_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.one_set_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.empty_family_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.exact_total_shrinking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.nonsaturated_three_set_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.critical_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.strict_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.prime_two_full_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.too_many_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GeneralRestrictedSums.integer_three_set_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GraphIdeals.pentagon' depends on axioms: [propext]
+'MathPapers.Examples.GraphIdeals.pentagon_two_block_membership' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GraphIdeals.pentagon_has_no_two_clique_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.GraphIdeals.one_color_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GraphIdeals.empty_layout_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GreedySharpness.repeated_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GreedySharpness.wrapped_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GreedySharpness.threshold_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GreedySharpness.strictly_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GreedySharpness.full_length_prime_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GreedySharpness.single_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.GreedySharpness.zero_greedy_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HypercubeCover.printed_sign_at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HypercubeCover.dimension_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HypercubeCover.no_planes_in_positive_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.HypercubeCover.one_dimension_missing_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.HypercubeCover.obliqueLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HypercubeCover.oblique_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HypercubeCover.mixed_vertex_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HypercubeCover.full_cover_by_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonPermanent.empty_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonPermanent.binary_ones_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonPermanent.repeated_vectors_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.AlonPermanent.empty_digraph_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.PlanarColorSigns.tetraStar' depends on axioms: [propext]
+'MathPapers.Examples.PlanarColorSigns.tetraFace' depends on axioms: [propext]
+'MathPapers.Examples.PlanarColorSigns.tetraEnds' depends on axioms: [propext]
+'MathPapers.Examples.PlanarColorSigns.tetraDarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.PlanarColorSigns.tetraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.PlanarColorSigns.tetraStar_injective' depends on axioms: [propext]
+'MathPapers.Examples.PlanarColorSigns.tetra_list_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.PlanarColorSigns.tetra_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.mixed_coefficient_mod_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.exponent_zero_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.characteristic_coefficient_cancels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.zero_multiplier_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.inverse_singletons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.two_singletons_integer_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.singleton_left_large_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.singleton_right_large_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.prime_two_polynomial_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.positive_exponent_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.positive_exponent_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.unequal_sizes_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.critical_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.strict_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.proper_saturating_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.nonempty_hypothesis_needed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductRestrictedSums.prime_hypothesis_needed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductSharpness.progression_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductSharpness.critical_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductSharpness.no_endpoint_step_on_critical_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.ProductSharpness.exceptional_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductSharpness.exceptional_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductSharpness.saturation_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductSharpness.strict_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.ProductSharpness.two_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.parallelEdges' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.parallel_edge_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.prime_three_at_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.odd_characteristic_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.empty_selection_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.RegularSubgraph.degree_cap_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.doubledTriangle' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.strict_average_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.withIsolate' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.RegularSubgraph.omits_isolated_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Restricted.zero_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Restricted.degree_zero_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Restricted.repeated_padding_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.Restricted.nonconstant_restriction_mod_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.Restricted.nonconstant_restriction_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.Restricted.critical_coefficient_cancels_mod_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.Restricted.bound_fails_without_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Examples.HopfStiefel.signed_endpoint' depends on axioms: [propext]
+'MathPapers.Examples.HopfStiefel.characteristic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HopfStiefel.same_sizes_characteristic_three' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.HopfStiefel.degree_above_characteristic' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.HopfStiefel.empty_sizes' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.HopfStiefel.singleton_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HopfStiefel.dimension_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HopfStiefel.binary_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.HopfStiefel.sequence_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.variance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.variance_eq_second_moment_sub_mean_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Probability.bhatia_davis_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.bhatia_davis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.bhatia_davis_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.mean_bound_le_range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.variance_le_range_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Probability.uniform_bhatia_davis' depends on axioms: [propext, Classical.choice, Quot.sound]

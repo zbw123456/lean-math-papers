@@ -1,0 +1,73 @@
+{
+  "status": "uploaded_verified_and_cleaned",
+  "completed_at": "2026-11-22T16:48:32.931075+00:00",
+  "repository": "https://github.com/zbw123456/lean-math-papers-cache",
+  "release_url": "https://github.com/zbw123456/lean-math-papers-cache/releases/tag/cache-2026-11-22",
+  "cleaned_paths": [
+    ".lake/build",
+    ".lake/packages/LeanSearchClient/.lake",
+    ".lake/packages/Qq/.lake",
+    ".lake/packages/aesop/.lake",
+    ".lake/packages/batteries/.lake",
+    ".lake/packages/importGraph/.lake",
+    ".lake/packages/mathlib/.lake",
+    ".lake/packages/plausible/.lake",
+    ".lake/packages/proofwidgets/.lake",
+    ".tools/mathlib-cache"
+  ],
+  "removed_cache_files": 14928,
+  "removed_cache_file_disk_bytes": 1184923648,
+  "archive_logical_bytes": 1449409312,
+  "remote_verification": {
+    "repository": "zbw123456/lean-math-papers-cache",
+    "private": true,
+    "release_id": 454593722,
+    "release_tag": "cache-2026-11-22",
+    "server_sha256_matched": true,
+    "assets": [
+      {
+        "id": 779735463,
+        "name": "cache-manifest.json",
+        "size": 4382590,
+        "digest": "sha256:54aea9d0497a75d51cbdbc53b22517da9a6999d42e0a57a1139e1b839849ec5c",
+        "state": "uploaded"
+      },
+      {
+        "id": 779735460,
+        "name": "lean-cache-2026-11-22-darwin-arm64.tar.gz",
+        "size": 503501665,
+        "digest": "sha256:b0cb859c555b74b510f68bfa982c4467937990be8cee572c1f638f187b32f99f",
+        "state": "uploaded"
+      },
+      {
+        "id": 779735461,
+        "name": "SHA256SUMS",
+        "size": 194,
+        "digest": "sha256:cb176e332b6f314fba8206ade02c2d275864a0487727da1ea9e7df8a316108b3",
+        "state": "uploaded"
+      }
+    ],
+    "metadata_files_matched": true
+  },
+  "restore_test": {
+    "status": "passed",
+    "restored_files": 14928,
+    "all_file_sha256_match": true,
+    "lean_smoke_test": "MathPapers/Examples/CauchyDavenport.lean"
+  },
+  "source_hashes_unchanged": true,
+  "mathematical_verification_report_unchanged": true,
+  "mathematical_verification_report_sha256": "3fbabd61e6c44ebc6bc34cb195b92c5eec60f120a706c958b14cd3409ae228bc",
+  "preserved": [
+    "Lean 4.19.0 toolchain",
+    "project sources",
+    "dependency source checkouts",
+    ".tools/alon-parity-sources",
+    ".lake/alon-parity",
+    "papers and proof verification reports"
+  ],
+  "free_disk_bytes_before_cache_cleanup": 4566450176,
+  "free_disk_bytes_after_cache_cleanup": 5764730880,
+  "temporary_archive_and_test_copies_removed": true,
+  "final_free_disk_bytes": 6272921600
+}

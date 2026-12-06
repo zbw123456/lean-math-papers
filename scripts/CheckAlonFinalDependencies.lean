@@ -1,0 +1,127 @@
+import MathPapers.Combinatorics.NullstellensatzFoundations
+import MathPapers.Combinatorics.CommonZero
+import MathPapers.Combinatorics.CubicEdgeColoring
+import MathPapers.Combinatorics.ColoringApplications
+import MathPapers.Combinatorics.BipartiteSharpness
+import MathPapers.Combinatorics.PrimeZeroSum
+import MathPapers.Combinatorics.PermanentApplications
+import MathPapers.Combinatorics.CliqueColorIdeal
+import MathPapers.Combinatorics.IndependentSetIdeal
+import MathPapers.Combinatorics.HypergraphIdeal
+import MathPapers.Combinatorics.GridSearch
+import MathPapers.Combinatorics.CycleTriangleTheorem
+import MathPapers.Combinatorics.PlanarDualColoring
+import MathPapers.Combinatorics.PlanarColorSigns
+import MathPapers.Combinatorics.AlonConjectures
+import MathPapers.Combinatorics.SphericalRotationColoring
+import MathPapers.Combinatorics.IdealCoefficientRings
+import MathPapers.Combinatorics.PlaneFourColorBridge
+import MathPapers.Combinatorics.GraphWitnessSearch
+import MathPapers.Combinatorics.PermanentConsequences
+import MathPapers.Combinatorics.CompositeZeroSum
+import Lean.Util.CollectAxioms
+
+/-! Audit the elaborated proofs, including the cited ideal characterizations.
+A conjecture is never an input to an accepted theorem. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let localName := fun n : Name => `MathPapers.Combinatorics ++ n
+  let cn := `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
+  let grid := `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset
+  let per := localName `AlonPermanent.lemma_8_1
+  let euler := localName `AlonTarsi.orientation_coefficient
+  let lists := localName `AlonTarsi.list_coloring
+  let gi := localName `AlonGrid.mem_gridIdeal_iff
+  let routes : Array (Name × Array Name) := #[
+    (`AlonFoundations.theorem_1_1, #[`MonomialOrder.div, grid, `MvPolynomial.map_injective]),
+    (`AlonFoundations.theorem_1_2, #[localName `AlonFoundations.finite_selection, cn]),
+    (`AlonFoundations.lemma_2_1, #[localName `AlonFoundations.finite_selection, grid]),
+    (`AlonCommonZero.theorem_3_1, #[cn, localName `AlonCommonZero.shifted_top_coeff,
+      localName `AlonCommonZero.indicator_at_zero, localName `AlonCommonZero.indicator_nonzero]),
+    (`AlonCycleTriangle.coefficient_mod_four, #[`Erdos842.Coefficient.canonicalCoeff_modEq_two_of_goodChord_fibres,
+      `Erdos842.SurvivorFibres.canonicalChordKey_fibre_card_eq_two]),
+    (`AlonCycleTriangle.theorem_7_3, #[localName `AlonCycleTriangle.canonical_minima,
+      localName `CycleTriangleColoring.cycle_triangle_reduction, `Erdos842.SurvivorFibres.canonicalCoeff_ne_zero, lists]),
+    (`AlonCycleTriangle.theorem_7_3_lists, #[localName `AlonCycleTriangle.theorem_7_3,
+      localName `AlonCycleTriangle.arbitrary_lists]),
+    (`SphericalRotationColoring.theorem_7_4_graph, #[localName `SphericalRotationColoring.theorem_7_4,
+      localName `SphericalRotationColoring.transfer_palette]),
+    (`SphericalRotationColoring.theorem_7_4, #[localName `SphericalRotationColoring.sphere_dual,
+      localName `SphericalRotationColoring.gradient_rank, localName `SphericalRotationColoring.incidence_kernel,
+      localName `PlanarDualColoring.hereditary_dual_density, lists]),
+    (`AlonIdealRings.theorem_9_1_nonempty_blocks, #[localName `AlonIdealRings.theorem_9_1_char_zero,
+      localName `AlonIdealRings.refine_partition]),
+    (`AlonIdealRings.theorem_9_1_char_zero, #[localName `AlonIndependentIdeal.theorem_9_1_exact]),
+    (`AlonIdealRings.theorem_9_3_char_zero, #[localName `AlonIdealRings.grid_descent,
+      localName `AlonFoundations.theorem_1_1, localName `AlonGraphIdeals.theorem_9_3]),
+    (`AlonIdealRings.proposition_9_5_char_zero, #[localName `AlonHypergraph.triple_factor_ne_zero]),
+    (`PlanarDualColoring.theorem_7_4, #[localName `PlanarDualColoring.map_plane_dual,
+      localName `PlanarDualColoring.dual_restriction, localName `PlanarDualColoring.flow_support_four,
+      localName `ColoringApplications.orientation_of_sparse, lists]),
+    (`PlaneFourColorBridge.corollary_7_5_from_universal_4ct, #[localName `PlaneFourColorBridge.no_primal_bridge_of_vertex_deletion,
+      localName `PlaneFourColorBridge.distinct_faces_of_no_primal_bridge, localName `PlaneFourColorBridge.tait_of_dart_coloring,
+      localName `PlanarColorSigns.planar_evaluation, localName `CubicEdgeColoring.signed_grid_coefficient]),
+    (`PlanarColorSigns.corollary_7_5_of_four_faces, #[localName `PlanarColorSigns.tait_iff_four_faces,
+      localName `PlanarColorSigns.integrates, localName `PlanarColorSigns.local_phase,
+      localName `PlanarColorSigns.phases_cancel, localName `CubicEdgeColoring.corollary_7_5_of_tait_sign]),
+    (`ColoringApplications.theorem_7_4_of_sphere_faces, #[lists, localName `ColoringApplications.sphere_edge_bound,
+      localName `ColoringApplications.orientation_of_sparse, localName `ColoringApplications.bipartite_balance_even]),
+    (`AlonBipartiteSharp.choice_number_K24, #[localName `AlonBipartiteSharp.no_two_lists]),
+    (`CubicEdgeColoring.corollary_7_5_of_tait_sign, #[euler, lists, localName `CubicEdgeColoring.signed_grid_coefficient,
+      localName `CubicEdgeColoring.middle_color_count, localName `CycleTriangleColoring.three_minima_of_parity]),
+    (`AlonPermanent.lemma_8_1, #[cn, localName `AlonPermanent.affine_product_coefficient,
+      localName `AlonPermanent.squarefree_iff_bijective, localName `AlonPermanent.linear_product_coefficient]),
+    (`AlonZeroSum.proposition_8_2, #[per, localName `AlonZeroSum.constant_block, localName `AlonZeroSum.pair_selection,
+      localName `AlonZeroSum.prescribed_sum, `Tuple.monotone_sort]),
+    (`AlonPermanentApplications.lemma_8_3, #[per, localName `AlonPermanentApplications.boolean_sum_as_subset]),
+    (`AlonPermanentApplications.proposition_8_5, #[per, localName `AlonPermanentApplications.cycle_cover_iff,
+      localName `AlonPermanentApplications.adjacency_permanent_pos]),
+    (`AlonIndependentIdeal.theorem_9_1_exact, #[`MonomialOrder.div, localName `AlonIndependentIdeal.partition_degree,
+      localName `AlonIndependentIdeal.independent_iff_vanishes, localName `AlonDiagonal.exists_greedy_evaluation]),
+    (`AlonCliqueColor.theorem_9_2, #[localName `AlonCliqueColor.complete_finite, localName `AlonCliqueColor.diagonal_remainder,
+      localName `AlonCliqueColor.star_times_quotient, localName `AlonCliqueColor.sorted_cliqueProduct,
+      localName `AlonCliqueColor.graph_vanishes_iff]),
+    (`AlonGraphIdeals.theorem_9_3, #[gi, localName `AlonGraphIdeals.unityGrid_factor,
+      localName `AlonGraphIdeals.unityGrid_card, localName `AlonGraphIdeals.eval_graph_ne_zero_iff]),
+    (`AlonGraphIdeals.proposition_9_4, #[gi, localName `AlonGraphIdeals.bandwidth_le_iff,
+      localName `AlonGraphIdeals.bandwidth_grid_witness_iff, localName `AlonGraphIdeals.eval_bandwidth_ne_zero_iff]),
+    (`AlonHypergraph.proposition_9_5, #[gi, localName `AlonHypergraph.sign_grid_ideal, localName `AlonHypergraph.triple_factor_ne_zero]),
+    (`AlonCompositeZeroSum.f_one, #[localName `AlonZeroSum.proposition_8_2, localName `AlonCompositeZeroSum.mul_sequence,
+      localName `AlonCompositeZeroSum.disjoint_blocks, localName `AlonCompositeZeroSum.zero_one_obstruction,
+      localName `AlonCompositeZeroSum.integral_centroid_iff]),
+    (`AlonCompositeZeroSum.sequence_threshold, #[localName `AlonCompositeZeroSum.all_moduli, localName `AlonCompositeZeroSum.lattice_lower]),
+    (`AlonCompositeZeroSum.zero_one_obstruction, #[localName `AlonCompositeZeroSum.witnessLabel_injective,
+      localName `AlonCompositeZeroSum.no_divisible_witness]),
+    (`AlonCompositeZeroSum.cyclic_zero_sum, #[localName `AlonCompositeZeroSum.all_moduli]),
+    (`AlonPermanentConsequences.boolean_column_avoidance, #[per, localName `AlonPermanentApplications.boolean_sum_as_subset]),
+    (`AlonPermanentConsequences.jaeger_char_two, #[per, localName `AlonPermanentConsequences.determinant_eq_permanent]),
+    (`AlonPermanentConsequences.additive_basis_of_completion, #[per, localName `AlonPermanentApplications.boolean_sum_as_subset]),
+    (`AlonPermanentConsequences.conjecture_8_4_implies_additive_basis, #[localName `AlonQuestions.conjecture_8_4,
+      localName `AlonPermanentConsequences.additive_basis_of_completion]),
+    (`AlonGraphSearch.findRegular_correct, #[localName `AlonGraph.theorem_6_1, localName `AlonSearch.findWitness_complete,
+      localName `AlonSearch.findWitness_sound]),
+    (`AlonGraphSearch.find_cycle_triangle_coloring, #[localName `AlonCycleTriangle.theorem_7_3,
+      localName `AlonGraphSearch.findColor_correct]),
+    (`AlonGraphSearch.find_plane_edge_coloring, #[localName `PlaneFourColorBridge.corollary_7_5_from_universal_4ct,
+      localName `AlonGraphSearch.findColor_correct]),
+    (`AlonSearch.search_of_top_coefficient, #[cn, localName `AlonSearch.findWitness_sound,
+      localName `AlonSearch.findWitness_complete, localName `AlonSearch.mem_gridPoints]),
+    (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
+  for (name, required) in routes do
+    let root := localName name
+    let (_, st) := ((CollectAxioms.collect root).run env).run {}
+    for dep in st.visited.toList do
+      if dep == localName `AlonQuestions.conjecture_7_1 ||
+          (dep == localName `AlonQuestions.conjecture_8_4 &&
+           name != `AlonPermanentConsequences.conjecture_8_4_implies_additive_basis) then
+        throwError "Alon route uses a conjecture: {root}, {dep}"
+      let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
+      if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Additive.") then
+        throwError "Alon route reaches external additive combinatorics: {root}, {dep}"
+    if name == `AlonCompositeZeroSum.zero_one_obstruction && st.visited.contains (localName `AlonZeroSum.proposition_8_2) then
+      throwError "The sharpness construction in section 8 should be independent of the prime upper bound"
+    for helper in required do
+      unless st.visited.contains helper do
+        throwError "Alon route omits required helper: {root}, {helper}"
+    logInfo m!"ALON_DEPENDENCY_OK {root}: {st.visited.toList.length} declarations; required proof steps reached."

@@ -1,0 +1,8 @@
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.signed_powerset_sum: 5652 declarations; signed nonempty subset expansion checked; no existing clique-divisibility theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.inclusionPolynomial_regroup: 5677 declarations; regrouping by containing cliques checked; no existing clique-divisibility theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.inclusionPolynomial_eval: 5779 declarations; counting intersected cliques once checked; no existing clique-divisibility theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.power_degree_lt: 5721 declarations; zero extension counts above order d checked; no existing clique-divisibility theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.cliquePolynomial_coeff: 6351 declarations; full squarefree coefficient checked; no existing clique-divisibility theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.boolean_nonzero: 11118 declarations; Boolean Nullstellensatz checked; no existing clique-divisibility theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.cliquePolynomial_eval_ne_zero_iff: 9082 declarations; Fermat and the origin checked; no existing clique-divisibility theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonClique.proposition_6_2: 12439 declarations; nonempty divisible clique count checked; no existing clique-divisibility theorem.

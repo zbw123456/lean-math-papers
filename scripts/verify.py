@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""Build the project and audit every local named theorem/definition.
+
+Source scanning is a guardrail for this repository's deliberately simple
+namespace/declaration style; the Lean kernel and #print axioms are the proof
+checks. This script does not prove that a paper was translated faithfully.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from prepare_alon_parity import prepare
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = ROOT / "reports"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ALON_ROOTS = [
+    "MathPapers.Combinatorics.Alon.cauchy_davenport_polynomial",
+    "MathPapers.Combinatorics.cauchy_davenport",
+    "MathPapers.Combinatorics.AlonRestricted.restricted_sum_card_lower_bound",
+    "MathPapers.Combinatorics.AlonRestricted.theorem_4_1",
+    "MathPapers.Combinatorics.AlonDistinct.distinct_sum_card_lower_bound",
+    "MathPapers.Combinatorics.AlonDistinct.proposition_4_2",
+    "MathPapers.Combinatorics.AlonVandermonde.vandermonde_coeff_identity",
+    "MathPapers.Combinatorics.AlonVandermonde.vandermonde_coeff_formula",
+    "MathPapers.Combinatorics.AlonErdosHeilbronn.bound_of_small_card",
+    "MathPapers.Combinatorics.AlonErdosHeilbronn.saturated_eq_univ",
+    "MathPapers.Combinatorics.AlonErdosHeilbronn.erdos_heilbronn",
+    "MathPapers.Combinatorics.AlonErdosHeilbronn.theorem_4_3",
+    "MathPapers.Combinatorics.AlonGeneral.bound_of_small_profile",
+    "MathPapers.Combinatorics.AlonGeneral.saturated_eq_univ_of_profile",
+    "MathPapers.Combinatorics.AlonGeneral.bound_of_profile",
+    "MathPapers.Combinatorics.AlonGeneral.greedy_sum_bound",
+    "MathPapers.Combinatorics.AlonGeneral.theorem_4_5",
+    "MathPapers.Combinatorics.AlonFixed.bound_of_le_card",
+    "MathPapers.Combinatorics.AlonFixed.fixed_cardinality_bound",
+    "MathPapers.Combinatorics.AlonFixed.theorem_4_6",
+    "MathPapers.Combinatorics.AlonFixed.fixed_cardinality_bound_nat",
+    "MathPapers.Combinatorics.AlonFixed.saturated_eq_univ",
+    "MathPapers.Combinatorics.AlonProduct.productRestriction_coeff",
+    "MathPapers.Combinatorics.AlonProduct.polynomial_bound",
+    "MathPapers.Combinatorics.AlonProduct.bound_of_small_cards",
+    "MathPapers.Combinatorics.AlonProduct.saturated_eq_univ",
+    "MathPapers.Combinatorics.AlonProduct.product_restricted_sum_bound",
+    "MathPapers.Combinatorics.AlonProduct.proposition_4_7",
+    "MathPapers.Combinatorics.AlonSharp.initial_upper_bound",
+    "MathPapers.Combinatorics.AlonSharp.infeasible_empty",
+    "MathPapers.Combinatorics.AlonSharp.initial_exact",
+    "MathPapers.Combinatorics.AlonSharp.theorem_4_5_sharp",
+    "MathPapers.Combinatorics.AlonSharp.unsaturated_interval",
+    "MathPapers.Combinatorics.AlonSharp.saturated_univ",
+    "MathPapers.Combinatorics.AlonProductSharp.progression_exact",
+    "MathPapers.Combinatorics.AlonProductSharp.critical_pair",
+    "MathPapers.Combinatorics.AlonProductSharp.exists_extremal_pair",
+    "MathPapers.Combinatorics.AlonProductSharp.proposition_4_7_sharp_iff",
+    "MathPapers.Combinatorics.AlonProductSharp.endpoint_step_degenerates",
+    "MathPapers.Combinatorics.AlonProductSharp.missing_inverse_sum",
+    "MathPapers.Combinatorics.AlonProductSharp.small_prime_critical",
+    "MathPapers.Combinatorics.AlonProductSharp.singleton_minimum",
+    "MathPapers.Combinatorics.AlonHopfStiefel.condition_iff_integer_indices",
+    "MathPapers.Combinatorics.AlonHopfStiefel.beta_isLeast_positive",
+    "MathPapers.Combinatorics.AlonHopfStiefel.grid_top_coeff_ne_zero",
+    "MathPapers.Combinatorics.AlonHopfStiefel.field_sum_bound",
+    "MathPapers.Combinatorics.AlonVector.finite_field_model",
+    "MathPapers.Combinatorics.AlonVector.finite_dimensional_bound",
+    "MathPapers.Combinatorics.AlonVector.vector_space_sum_bound",
+    "MathPapers.Combinatorics.AlonVector.theorem_5_1",
+    "MathPapers.Combinatorics.AlonDigit.no_carry_iff",
+    "MathPapers.Combinatorics.AlonDigit.sum_subset_initial",
+    "MathPapers.Combinatorics.AlonDigit.initial_subset_sum",
+    "MathPapers.Combinatorics.AlonDigit.initial_add_initial",
+    "MathPapers.Combinatorics.AlonDigit.beta_le_capacity",
+    "MathPapers.Combinatorics.AlonDigit.initial_attainment",
+    "MathPapers.Combinatorics.AlonDigit.feasible_iff",
+    "MathPapers.Combinatorics.AlonDigit.sharp_for_all_sizes",
+    "MathPapers.Combinatorics.AlonDigit.embedded_attainment",
+    "MathPapers.Combinatorics.AlonDigit.minimum_for_inputs",
+]
+GRAPH_ROOTS = [
+    "MathPapers.Combinatorics.AlonGraph.edge_count_of_average",
+    "MathPapers.Combinatorics.AlonGraph.graphPolynomial_coeff",
+    "MathPapers.Combinatorics.AlonGraph.boolean_nonzero",
+    "MathPapers.Combinatorics.AlonGraph.graphPolynomial_eval_ne_zero_iff",
+    "MathPapers.Combinatorics.AlonGraph.exists_divisible_selection",
+    "MathPapers.Combinatorics.AlonGraph.regular_on_endpoints",
+    "MathPapers.Combinatorics.AlonGraph.theorem_6_1",
+]
+CLIQUE_ROOTS = [
+    "MathPapers.Combinatorics.AlonClique.signed_powerset_sum",
+    "MathPapers.Combinatorics.AlonClique.inclusionPolynomial_regroup",
+    "MathPapers.Combinatorics.AlonClique.inclusionPolynomial_eval",
+    "MathPapers.Combinatorics.AlonClique.power_degree_lt",
+    "MathPapers.Combinatorics.AlonClique.cliquePolynomial_coeff",
+    "MathPapers.Combinatorics.AlonClique.boolean_nonzero",
+    "MathPapers.Combinatorics.AlonClique.cliquePolynomial_eval_ne_zero_iff",
+    "MathPapers.Combinatorics.AlonClique.proposition_6_2",
+]
+CUBE_ROOTS = [f"MathPapers.Combinatorics.AlonCube.{name}" for name in (
+    "cover_at_origin", "coverPolynomial_eval_zero", "normalized_indicator", "coverPolynomial_coeff",
+    "boolean_nonzero", "coverPolynomial_vanishes", "theorem_6_3", "oppositeFaces_cover", "least_cover_size",
+)]
+TARSI_ROOTS = [f"MathPapers.Combinatorics.AlonTarsi.{name}" for name in (
+    "orientation_expansion", "flipped_exponent_eq_iff", "orientation_coefficient", "ordered_coefficient",
+    "eval_ne_zero_iff", "list_coloring", "theorem_7_2",
+)]
+
+
+COVERAGE = ROOT / "papers/alon-1999-coverage.json"
+FINAL_AUDIT = ROOT / "scripts/CheckAlonFinalDependencies.lean"
+
+
+def check_coverage(declarations, reachable):
+    coverage = json.loads(COVERAGE.read_text())
+    entries = coverage["entries"]
+    numbers = [f"{section}.{i}" for section, last in enumerate([2, 1, 2, 7, 1, 3, 5, 5, 5], 1)
+               for i in range(1, last + 1)]
+    if [e["number"] for e in entries] != numbers:
+        raise RuntimeError("Missing, duplicated, or misordered paper result")
+    names = {d["name"]: d["kind"] for d in declarations}
+    for entry in entries:
+        number, status, name = (entry[k] for k in ("number", "status", "declaration"))
+        if number in ("7.1", "8.4"):
+            if status != "stated_conjecture" or names.get(name) != "def":
+                raise RuntimeError(f"Conjecture status/declaration mismatch: {number}")
+        elif (status != ("external_premise" if number == "7.5" else "kernel_checked")
+              or names.get(name) not in ("lemma", "theorem") or name not in reachable):
+            raise RuntimeError(f"Missing audited theorem or inaccurate scope for {number}: {name}")
+    if coverage["section_10"]["polynomial_time_result"] or coverage["section_10"]["numbered_results"]:
+        raise RuntimeError("Section 10 is a discussion of algorithmic questions")
+    extra_roots = [entry["declaration"] for entry in coverage["section_8_followups"]]
+    search = coverage["section_10"]
+    extra_roots += [search["local_exhaustive_search"], search["boolean_candidate_count"],
+                    *search["graph_witness_searches"]]
+    for name in extra_roots:
+        if name not in reachable or names.get(name) not in ("lemma", "theorem"):
+            raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
+    return {entry["number"]: entry["status"] for entry in entries}
+
+
+def strip_comments_and_strings(text: str) -> str:
+    """Remove nested Lean block comments, line comments, and string literals."""
+    out, i, depth = [], 0, 0
+    while i < len(text):
+        if depth:
+            if text.startswith("/-", i):
+                depth += 1
+                i += 2
+            elif text.startswith("-/", i):
+                depth -= 1
+                i += 2
+            else:
+                out.append("\n" if text[i] == "\n" else " ")
+                i += 1
+        elif text.startswith("/-", i):
+            depth = 1
+            out.append(" ")
+            i += 2
+        elif text.startswith("--", i):
+            end = text.find("\n", i)
+            i = len(text) if end < 0 else end
+        elif text[i] == '"':
+            i += 1
+            while i < len(text):
+                if text[i] == "\\":
+                    i += 2
+                elif text[i] == '"':
+                    i += 1
+                    break
+                else:
+                    i += 1
+            out.append(" ")
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+def run(args: list[str], log_name: str) -> str:
+    proc = subprocess.run(args, cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT)
+    (REPORTS / log_name).write_text(proc.stdout)
+    print(proc.stdout, end="", flush=True)
+    if proc.returncode:
+        raise RuntimeError(f"Command failed ({proc.returncode}); see reports/{log_name}")
+    return proc.stdout
+
+
+def main() -> None:
+    REPORTS.mkdir(exist_ok=True)
+    report_path = REPORTS / "verification.json"
+    report = {"status": "in_progress", "started_at_utc": datetime.now(timezone.utc).isoformat()}
+    # An unsuccessful new run must never leave an old success report in place.
+    report_path.write_text(json.dumps(report, indent=2) + "\n")
+    try:
+        sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
+        parity_sources = prepare()
+        for path in parity_sources:
+            code = strip_comments_and_strings(path.read_text())
+            if re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|implemented_by|extern)\b", code):
+                raise RuntimeError(f"Forbidden construct in pinned parity dependency {path.name}")
+        imports = set(re.findall(r"^import (MathPapers\.[\w.]+)$", sources[0].read_text(), re.M))
+        expected_imports = {str(p.relative_to(ROOT).with_suffix("")).replace("/", ".") for p in sources[1:]}
+        if imports != expected_imports:
+            raise RuntimeError(f"Default project imports differ from audited sources: {imports ^ expected_imports}")
+        config_files = [ROOT / s for s in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                                          "scripts/verify.py", "scripts/CheckAlonDependencies.lean",
+                                          "scripts/check_alon_negative_controls.py", "scripts/CheckAlonGraphDependencies.lean",
+                                          "scripts/CheckAlonCliqueDependencies.lean", "scripts/CheckAlonCubeDependencies.lean",
+                                          "scripts/CheckAlonTarsiDependencies.lean", "scripts/lake.sh", "scripts/cache.sh")]
+        config_files.extend([COVERAGE, FINAL_AUDIT, ROOT / "papers/alon-1999-parity-port.json",
+                             ROOT / "scripts/prepare_alon_parity.py"])
+        def hashes():
+            return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in [*sources, *config_files, *parity_sources]}
+
+        reviewed_hashes = hashes()
+        declarations = []
+        for path in sources:
+            code = strip_comments_and_strings(path.read_text())
+            forbidden = re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|implemented_by|extern)\b", code)
+            if forbidden:
+                raise RuntimeError(f"Forbidden token {forbidden[0]} in {path.relative_to(ROOT)}")
+            namespaces = re.findall(r"^namespace\s+([A-Za-z0-9_.]+)\s*$", code, re.M)
+            decls = re.findall(r"^(?:noncomputable\s+)?(theorem|lemma|def|structure)\s+([A-Za-z0-9_]+)\b", code, re.M)
+            if decls and (len(namespaces) != 1 or not namespaces[0].startswith("MathPapers.")):
+                raise RuntimeError(f"Use one explicit MathPapers namespace per source: {path}")
+            for kind, name in decls:
+                declarations.append({"name": f"{namespaces[0]}.{name}", "kind": kind,
+                                     "source": str(path.relative_to(ROOT))})
+        if not declarations:
+            raise RuntimeError("No declarations found")
+        run(["bash", "scripts/lake.sh", "build"], "build.log")
+        audit = REPORTS / "AxiomAudit.lean"
+        # Import each source explicitly, so an omitted root import cannot evade the audit.
+        modules = [str(p.relative_to(ROOT).with_suffix("")).replace("/", ".") for p in sources]
+        audit.write_text("\n".join(f"import {m}" for m in modules) + "\n\n" +
+                         "\n".join(f"#print axioms {d['name']}" for d in declarations) + "\n")
+        output = run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                      "reports/AxiomAudit.lean"], "axioms.log")
+        for decl in declarations:
+            name = re.escape(decl["name"])
+            match = re.search(r"'" + name + r"' depends on axioms:\s*\[([^\]]*)\]", output, re.S)
+            if match:
+                axioms = [s.strip() for s in match[1].split(",") if s.strip()]
+            elif re.search(r"'" + name + r"' does not depend on any axioms", output):
+                axioms = []
+            else:
+                raise RuntimeError(f"Missing axiom output: {decl['name']}")
+            if set(axioms) - ALLOWED_AXIOMS:
+                raise RuntimeError(f"Unexpected axioms in {decl['name']}: {axioms}")
+            decl["axioms"] = axioms
+        route_output = run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                            "scripts/CheckAlonDependencies.lean"], "alon-dependencies.log")
+        route_output += run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                             "scripts/CheckAlonGraphDependencies.lean"], "alon-graph-dependencies.log")
+        route_output += run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                             "scripts/CheckAlonCliqueDependencies.lean"], "alon-clique-dependencies.log")
+        route_output += run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                             "scripts/CheckAlonCubeDependencies.lean"], "alon-cube-dependencies.log")
+        route_output += run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                             "scripts/CheckAlonTarsiDependencies.lean"], "alon-tarsi-dependencies.log")
+        route_output += run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                             str(FINAL_AUDIT)], "alon-final-dependencies.log")
+        final_roots = ["MathPapers.Combinatorics." + name for name in
+                       re.findall(r"^    \(`([\w.]+), #\[", FINAL_AUDIT.read_text(), re.M)]
+        if not final_roots or len(set(final_roots)) != len(final_roots):
+            raise RuntimeError("Empty or duplicated final-section audit root")
+        reachable_counts = {}
+        for root in ALON_ROOTS + GRAPH_ROOTS + CLIQUE_ROOTS + CUBE_ROOTS + TARSI_ROOTS + final_roots:
+            match = re.search(r"ALON_DEPENDENCY_OK " + re.escape(root) + r": (\d+) declarations;", route_output)
+            if not match:
+                raise RuntimeError(f"Missing Alon proof-route audit: {root}")
+            reachable_counts[root] = int(match[1])
+        coverage_status = check_coverage(declarations, reachable_counts)
+        negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
+                              "alon-negative-controls.log")
+        if "ALON_NEGATIVE_CONTROLS_OK 64" not in negative_output:
+            raise RuntimeError("Missing Alon negative-control audit")
+        final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
+        if final_sources != sources or hashes() != reviewed_hashes:
+            raise RuntimeError("Verification inputs changed during this run; rerun to audit a single snapshot")
+        report.update(numbered_paper_results=coverage_status, parity_source_hashes={
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in parity_sources})
+        report.update(status="kernel_checked", declarations=declarations,
+                      theorem_count=sum(d["kind"] in {"theorem", "lemma"} for d in declarations),
+                      definition_count=sum(d["kind"] == "def" for d in declarations),
+                      structure_count=sum(d["kind"] == "structure" for d in declarations),
+                      allowed_axioms=sorted(ALLOWED_AXIOMS),
+                      alon_proof_route={
+                          "status": "passed",
+                          "negative_control_count": 64,
+                          "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
+                          "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
+                          "forbidden_nonlocal_dependency_substrings": [
+                              "cauchy_davenport", "restricted_sum", "sumset", "erdos_heilbronn"],
+                          "restricted_sum_required_helpers": [
+                              "MathPapers.Combinatorics.AlonRestricted.exists_covering_list",
+                              "MathPapers.Combinatorics.AlonRestricted.shiftedProduct_top_coeff",
+                              "MathPapers.Combinatorics.AlonRestricted.restricted_product_eval_zero"],
+                          "restricted_sum_independent_of_cauchy_davenport": True,
+                          "distinct_sum_required_helpers": [
+                              "MathPapers.Combinatorics.AlonRestricted.theorem_4_1",
+                              "MathPapers.Combinatorics.AlonVandermonde.vandermonde_coeff_formula",
+                              "MathPapers.Combinatorics.AlonVandermonde.vandermondePolynomial_eval_ne_zero"],
+                          "vandermonde_coefficient_required_helpers": [
+                              "MathPapers.Combinatorics.AlonVandermonde.scaled_monomial_coeff",
+                              "MathPapers.Combinatorics.AlonVandermonde.falling_factorial_det"],
+                          "erdos_heilbronn_required_helpers": [
+                              "MathPapers.Combinatorics.AlonDistinct.proposition_4_2",
+                              "MathPapers.Combinatorics.AlonErdosHeilbronn.two_set_bound",
+                              "MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums_erase_right",
+                              "MathPapers.Combinatorics.AlonErdosHeilbronn.exists_saturating_subset",
+                              "MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums_mono",
+                              "MathPapers.Combinatorics.AlonErdosHeilbronn.saturated_eq_univ",
+                              "MathPapers.Combinatorics.AlonErdosHeilbronn.restrictedPairSums_self_of_card_le_one"],
+                          "general_family_required_helpers": [
+                              "MathPapers.Combinatorics.AlonDistinct.proposition_4_2",
+                              "MathPapers.Combinatorics.AlonGeneral.exists_subfamily_card",
+                              "MathPapers.Combinatorics.AlonGeneral.distinctSums_mono"],
+                          "general_saturation_required_helpers": [
+                              "MathPapers.Combinatorics.AlonGeneral.exists_decrement",
+                              "MathPapers.Combinatorics.AlonGeneral.exists_profile_sum",
+                              "MathPapers.Combinatorics.AlonGeneral.staircase_sum_le",
+                              "MathPapers.Combinatorics.AlonGeneral.bound_of_small_profile"],
+                          "greedy_profile_required_helpers": [
+                              "MathPapers.Combinatorics.AlonGeneral.greedySizes_succ",
+                              "MathPapers.Combinatorics.AlonGeneral.greedySizes_strictAnti",
+                              "MathPapers.Combinatorics.AlonGeneral.greedySizes_pos",
+                              "MathPapers.Combinatorics.AlonGeneral.greedySizes_le"],
+                          "fixed_cardinality_required_helpers": [
+                              "MathPapers.Combinatorics.AlonGeneral.theorem_4_5",
+                              "MathPapers.Combinatorics.AlonFixed.greedySizes_const",
+                              "MathPapers.Combinatorics.AlonFixed.greedySizes_const_last_pos",
+                              "MathPapers.Combinatorics.AlonFixed.sum_greedySizes_const",
+                              "MathPapers.Combinatorics.AlonFixed.adjacent_choose_sum",
+                              "MathPapers.Combinatorics.AlonFixed.greedy_bound_identity",
+                              "MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard_zero"],
+                          "selection_size_boundary_required_helpers": [
+                              "MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard_eq_empty_of_card_lt",
+                              "MathPapers.Combinatorics.AlonFixed.mem_distinctSumsOfCard_iff_subset",
+                              "MathPapers.Combinatorics.AlonFixed.bound_nonpos_of_card_lt"],
+                          "product_restriction_required_helpers": [
+                              "MathPapers.Combinatorics.AlonRestricted.theorem_4_1",
+                              "MathPapers.Combinatorics.AlonProduct.productRestriction_totalDegree",
+                              "MathPapers.Combinatorics.AlonProduct.productRestriction_coeff_ne_zero",
+                              "MathPapers.Combinatorics.AlonProduct.binomial_ne_zero"],
+                          "product_coefficient_required_helpers": [
+                              "MathPapers.Combinatorics.AlonProduct.productRestriction_coeff",
+                              "MathPapers.Combinatorics.AlonProduct.linearSum_power_degree_le",
+                              "MathPapers.Combinatorics.AlonVandermonde.linearSum_pow_coeff",
+                              "MvPolynomial.coeff_mul_X", "MvPolynomial.coeff_eq_zero_of_totalDegree_lt"],
+                          "product_saturation_required_helpers": [
+                              "MathPapers.Combinatorics.AlonProduct.exists_saturating_right_subset",
+                              "MathPapers.Combinatorics.AlonProduct.productRestrictedSums_mono",
+                              "MathPapers.Combinatorics.AlonProduct.bound_of_small_cards"],
+                          "product_small_side_required_helpers": [
+                              "MathPapers.Combinatorics.AlonProduct.bound_of_small_side",
+                              "MathPapers.Combinatorics.AlonProduct.right_card_sub_one_le",
+                              "MathPapers.Combinatorics.AlonProduct.saturated_eq_univ"],
+                          "product_restriction_independent_of_other_local_sumset_bounds": True,
+                          "sharpness_required_helpers": [
+                              "MathPapers.Combinatorics.AlonGeneral.theorem_4_5",
+                              "MathPapers.Combinatorics.AlonSharp.card_initial",
+                              "MathPapers.Combinatorics.AlonSharp.initial_upper_bound",
+                              "MathPapers.Combinatorics.AlonSharp.sums_subset_interval",
+                              "MathPapers.Combinatorics.AlonSharp.lift_sum_bounds",
+                              "MathPapers.Combinatorics.AlonSharp.sorted_profile",
+                              "MathPapers.Combinatorics.AlonGeneral.le_greedySizes"],
+                          "product_attainment_iff": "k,l >= 2 and (k+l != p+2 or p >= 5), for nonempty feasible sizes",
+                          "product_attainment_construction_roots": [
+                              "MathPapers.Combinatorics.AlonProductSharp.progression_exact",
+                              "MathPapers.Combinatorics.AlonProductSharp.critical_pair",
+                              "MathPapers.Combinatorics.AlonProduct.saturated_eq_univ"],
+                          "theorem_5_1_required_helpers": [
+                              "MathPapers.Combinatorics.AlonHopfStiefel.witness_of_lt_beta",
+                              "MathPapers.Combinatorics.AlonHopfStiefel.grid_top_coeff_ne_zero",
+                              "MathPapers.Combinatorics.Alon.sumPolynomial_eval_zero",
+                              "MathPapers.Combinatorics.AlonVector.transport_bound",
+                              "MathPapers.Combinatorics.AlonVector.lift_finset",
+                              "FiniteDimensional.span_finset", "GaloisField.finrank",
+                              "LinearEquiv.ofFinrankEq", "Module.finrank_zero_iff"],
+                          "digit_sharpness": {
+                              "equality": "initial r + initial s = initial (beta p r s)",
+                              "dimension_condition": "r <= p^d and s <= p^d, including zero sizes",
+                              "construction_independent_of_polynomial_bound": True,
+                              "no_carry": "Lucas congruence with low digit removal and extension",
+                              "inclusions": ["split_value_add and condition_of_beta_le",
+                                             "witness_of_lt_beta and digits_add_of_no_carry"],
+                              "ambient_minimum": "coordinates_for_inputs, embedded_attainment and vector_space_sum_bound",
+                          },
+                          "theorem_6_1": {
+                              "graph": "finite edge labels with two distinct endpoints each",
+                              "coefficient": "(-1)^(card E + 1) at the all-ones exponent",
+                              "grid": "Combinatorial Nullstellensatz on {0,1}^E",
+                              "nonzero_iff": "nonempty selection and every selected degree divisible by p",
+                              "conclusion": "degree p on exactly the endpoints of the selected edges",
+                              "forbidden_nonlocal_dependencies": "regular-subgraph names and declarations from mathlib graph modules",
+                              "audit_roots": GRAPH_ROOTS,
+                          },
+                          "proposition_6_2": {
+                              "cliques": "unordered vertex sets in SimpleGraph.cliqueFinset",
+                              "coefficient": "(-1)^(card V) at the all-ones exponent",
+                              "count": "signed nonempty-subset expansion with extension multiplicities",
+                              "grid": "nonzero iff U is nonempty and p divides its hit count",
+                              "dimension": "d*(p-1) < card V",
+                              "threshold_counterexample": "p-1 disjoint copies of K_d for every positive d",
+                              "audit_roots": CLIQUE_ROOTS,
+                          },
+                          "theorem_6_3": {
+                              "field": "real numbers, arbitrary nonnegative dimension",
+                              "reduction": "reflect exactly the unit coordinates of the omitted vertex",
+                              "polynomial": "Q(0) * product (1-X_i) - Q; Q is the product of the affine factors",
+                              "coefficient_when_m_lt_n": "(-1)^(n+m) * product b_j",
+                              "author_manuscript_p12": "with the printed subtraction the exponent is n+m, not n+m+1",
+                              "minimum": "n opposite coordinate hyperplanes for every prescribed omitted vertex",
+                              "audit_roots": CUBE_ROOTS,
+                          },
+                          "theorem_7_2": {
+                              "graph": "finite edge labels with distinct tail and head, adjacency in the underlying graph",
+                              "coefficient": "EE(D)-EO(D) with oriented factors; multiply by (-1)^backward for ordered factors",
+                              "parity": "edge subsets with equal indegree and outdegree at every vertex, including the empty set",
+                              "grid": "integer lists of size greater than outdegree; paper interface uses equality with outdegree+1",
+                              "audit_roots": TARSI_ROOTS,
+                          },
+                          "reachable_declaration_counts": reachable_counts,
+                      },
+                      lean_toolchain=(ROOT / "lean-toolchain").read_text().strip(),
+                      sha256=reviewed_hashes,
+                      scope="Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The local 7.5 proof uses the Four Color Theorem as an explicit external input. Numbered conjectures 7.1 and 8.4 are definitions. The finite search in section 10 has an exponential Boolean grid. Paper-to-Lean correspondence is manually reviewed.")
+    except Exception as exc:
+        report.update(status="failed", error=str(exc))
+        raise
+    finally:
+        report["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    print(f"Verified {report['theorem_count']} theorems and {report['definition_count']} definitions and {report['structure_count']} structures.")
+
+
+if __name__ == "__main__":
+    main()

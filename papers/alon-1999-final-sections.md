@@ -1,0 +1,69 @@
+# Alon（1999）全篇编号对照与末三节证明
+
+作者稿共有 31 个编号条目。第 7.1 和 8.4 项是猜想。其余 29 项中，28 项在本项目固定的 Lean 环境中有独立于未证前提的证明，7.5 的本地证明仍以四色定理为外部输入。第 10 节在第 22 页结束，第 23–26 页是参考文献。页码均据作者公开稿。[作者稿](https://www.tau.ac.il/~nogaa/PDFS/null2.pdf) · [逐编号索引、源码入口与假设](alon-1999-coverage.json)
+
+## 第 1–3 节的基础
+
+| 作者稿 | Lean 中核对的内容 |
+| --- | --- |
+| 1.1，第 1 页 | 原系数环嵌入域后，每个坐标多项式在域上分裂。直接在原环上做首一多项式除法，用网格消失证明余式为零。因此即使某个根不在原环中，各乘子也仍在原环中。对非零乘子证明 `deg hᵢ + card Sᵢ ≤ deg f`，这也避免了自然数减法截断。 |
+| 1.2 和 2.1，第 2 页 | 坐标集允许无限。逐坐标取恰有足够多元素的有限子集，调用 Antoine Chambert-Loir 在 mathlib 中证明的组合零点定理或逐变量网格消失引理。零个变量也在接口范围内。 |
+| 3.1，第 4 页 | 给定素域上的一个公共零点和严格的次数和上界，构造整个素域网格上的零点指示多项式，再减去只在指定点可能非零的坐标乘积。最高次系数为 −1；定理 1.2 给出另一个公共零点。 |
+
+[系数下降与任意网格](../MathPapers/Combinatorics/NullstellensatzFoundations.lean) · [公共零点证明](../MathPapers/Combinatorics/CommonZero.lean) · [固定版 mathlib 基础证明](https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Combinatorics/Nullstellensatz.lean)
+
+第 3.2 至 7.2 的既有编号结果和取等条目可由全篇索引定位。7.1 将有限无环多重图的列表边着色问题写成 `Prop`。每条边有独立编号，平行边必须异色。编号定理的证明依赖审计会拒绝任何对 7.1 或 8.4 的引用。[3.2 及前期对照目录](CATALOG.md) · [两项猜想的声明](../MathPapers/Combinatorics/AlonConjectures.lean)
+
+## 第 7 节的三个应用
+
+**7.3，作者稿第 15 页。** Hamilton 圈与覆盖全部顶点的三角形族分别给出循环编号，选圈边和选三角形边保留各自的编号。对正数个三角形，证明中心系数模 4 余 2。符号消去后，每个合格的弦选择恰有两个存留项，合格选择的数目为奇数。再用本地 Alon–Tarsi 定理得到任意三元素列表的合法着色。一个三角形排除了两色，从而普通色数和选择数都恰为 3。原文要求两族边不交，Lean 证明也允许圈边与三角形边有相同端点。空图不享有“恰为 3”的结论。[7.3 的模 4 结论、任意颜色类型和任意顶点编号](../MathPapers/Combinatorics/CycleTriangleTheorem.lean)
+
+奇偶计数复用固定提交的 Erdős 842 源码，其中给出 Fleischner–Stiebitz 定理的 Petrov 型证明。12 个模块从上游的 Lean 4.33 移植到本项目的 4.19。首次构建会取回所列源文件并核对每份的 SHA-256，应用版本适配后再次校验，随后在本地编译。项目工具链和 mathlib 的固定版本保留原值。上游署名见其来源清单，项目统计单列这 12 个依赖模块。[上游计数定理](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos842/SurvivorFibres.lean) · [上游出处](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/data/sources.yaml) · [版本适配与哈希](alon-1999-parity-port.json)
+
+**7.4，作者稿第 15 页。** 平面二部图以有限组合嵌入表示。输入有左右顶点、边、端点旋转、相邻面和全图欧拉等式，连通分量包括孤立点。由欧拉等式和关联矩阵的秩，证明原图的环流恰为对偶图上面势之差。删边后收缩相应的对偶边，得出每个子图的边数至多为其顶点数的两倍。Hall 定理给出最大出度至多 2 的定向，二部图的平衡边集基数均为偶数，最后调用 7.2。对普通有限简单图的公开接口接受球面组合嵌入和任意类型的调色板。实平面连续弧画法到旋转系统的拓扑转换在本项目范围之外。[旋转系统与欧拉公式](../MathPapers/Combinatorics/SphericalRotationColoring.lean) · [对偶和子图密度](../MathPapers/Combinatorics/PlanarDualColoring.lean) · [定向和列表着色](../MathPapers/Combinatorics/ColoringApplications.lean)
+
+原文随后给出紧性例子。对完全二部图 K₂,₄，给左边两点不相交的二元素列表，四个右点的列表逐一封锁左边四种选择。列表大小为 3 时，任取两个左侧颜色，每个右点总能避开它们。因此选择数恰为 3。[K₂,₄ 的下界和上界](../MathPapers/Combinatorics/BipartiteSharpness.lean)
+
+**7.5，作者稿第 15 页。** 对平面三次图，先在三点网格上证明线图多项式的中心系数公式。一个正确三边着色在每个顶点恰用一次中间颜色，因此所有着色的插值权重相同。给定一个与着色无关的球面树–余树证书，可以把三边着色积分为 Klein 四元群上的面颜色。沿边配对消去两端符号，得到每个正确三边着色的相同取值 `(−2)^|V| (−1)^|E|`。于是只要存在一个正确面四色着色，中心系数就非零，7.2 给出列表边色数恰为 3。四面体已给出具体证书和无条件结论。[插值和边着色归约](../MathPapers/Combinatorics/CubicEdgeColoring.lean) · [平面同号与 Tait 着色](../MathPapers/Combinatorics/PlanarColorSigns.lean) · [四面体实例](../MathPapers/Examples/PlanarColorSigns.lean)
+
+7.5 的通用接口接受有限超地图形式的四色定理。它从删去任何一个顶点后的连通性推出无桥，利用替代路径证明两侧面相异，再把面四色着色变成一组三边着色。[通用前提到 7.5 的推导](../MathPapers/Combinatorics/PlaneFourColorBridge.lean)。
+
+外部 Lean 工程有完整的四色证明和自己的检查流程，本项目 4.19 的公理清单不把它直接计入已验证依赖。固定上游提交的五份原始接口源码已核对 SHA-256，并在本机对其中的定义和 7.5 类型转换做了单独检查。该检查把通用四色结论作为参数。上游 633 个可约构型与七项放电证明未在本机联合构建。其工具链是 4.34.0-rc2，单个证书模块记录的峰值约 20.5 GB，本机有 16 GB 内存，核查时系统卷可用空间不足 2 GiB。7.5 的一般结论登记为 `external_premise`。[接口检查的复现步骤与限制](../integrations/fourcolor/README.md) · [四色定理的外部 Lean 工程](https://github.com/corun1024/4ct/tree/3db71e0a786a1f19be04c5266fe3d06fed216885) · [原始 Rocq 形式化](https://github.com/rocq-community/fourcolor)
+
+## 第 8 节的永久式引理
+
+| 作者稿 | Lean 证明与边界 |
+| --- | --- |
+| 引理 8.1，第 16 页 | 展开仿射行乘积，平方自由最高次单项式恰对应指标置换，系数为永久式。该系数非零时对任意两点网格应用 1.2，所得向量在每一行都避开指定值。 |
+| 命题 8.2，第 17 页 | 将序列按剩余类代表元排序。若有连续 p 个相同值，直接取该块。否则构造 p−1 个不相交的不同值对，用全一矩阵的永久式 (p−1)! 和 8.1 指定所选元素之和，再加入最后一个位置。 |
+| 引理 8.3，第 18 页 | 用非零域元素编号 p−1 个重复行块，布尔网格给出指标子集。对每个坐标排除目标外的全部 p−1 个数值，同时得到指定目标向量。重复向量仍对应不同位置。 |
+| 猜想 8.4，第 18 页 | p 个非奇异方阵组成重复行块，最后 n 行可以自由补全。非零永久式的存在写成独立猜想声明。 |
+| 命题 8.5，第 18 页 | 由逐顶点入出度均为 1 的生成子图得到顶点置换；实邻接矩阵的永久式至少有一个正项。8.1 给出每个出邻域所选颜色之和非零。 |
+
+[永久式系数与 8.1](../MathPapers/Combinatorics/PermanentLemma.lean) · [零和子序列](../MathPapers/Combinatorics/PrimeZeroSum.lean) · [加性基与圈覆盖](../MathPapers/Combinatorics/PermanentApplications.lean) · [小素数、空矩阵与重复向量实例](../MathPapers/Examples/PermanentLemma.lean)
+
+第 17 页的一维格点结论也已补齐。对每个正整数 n，先由素数情形作乘法归纳，得到 2n−1 个位置中恰有 n 个的和被 n 整除。为了证明长度最优，用互不相同的格点实现 n−1 个余 0 和 n−1 个余 1 的反例。Lean 中的 `fOne` 直接使用有理质心属于整数的定义，证明 `fOne n = 2*n−1`，包括 n=1 和合数 n。[精确阈值与乘法归纳](../MathPapers/Combinatorics/CompositeZeroSum.lean)
+
+8.1 后的布尔列子集推论，以及在多于三个元素的特征二域上 Jaeger 断言的特例，也已验证。后一证明用行列式等于永久式，再给各坐标两个非零可选值。8.4 后的蕴含则单独形式化为条件命题：若这样的矩阵补全存在，p 组线性基的列向量就能按位置选子集表示任意目标。这条蕴含保留 8.4 为假设。[正文的三个推论](../MathPapers/Combinatorics/PermanentConsequences.lean)
+
+## 第 9 节的五个理想判据
+
+| 作者稿 | 判据与实现 |
+| --- | --- |
+| 9.1，第 19 页 | 无 k+1 元独立集，当且仅当图多项式属于由 k 个不相交团的图多项式生成的理想。逐变量作贪心赋值并控制首单项式，证明分块 Vandermonde 多项式足以生成对角消失理想。按 Li–Li 的原始约定可有空块。当 k≤n 时，另证所有 k 块均非空也生成同一个理想。其生成元也不要求是 G 的子图。 |
+| 9.2，第 19 页 | 不可 k-着色，当且仅当图多项式属于所有 k+1 顶点完全图的图多项式生成的理想。将变量两两识别，除去所有相应线性因子，再对余下变量和系数归纳；对角消失条件和理想成员资格双向成立。任意系数域以及 k=0 均适用。 |
+| 9.3，第 19 页 | 对 k>0，在含 k 个相异 k 次单位根的扩域上，以根作颜色。1.1 将理想成员证书下降到原环，覆盖整数、有理数、实数、复数等特征零整环。 |
+| 9.4，第 20 页 | 全体变量间的 Vandermonde 乘积排除重复位置，每条边的有符号偏移因子排除距离超过 k 的标号。整数网格上的置换恰是顶点布局；取所有布局的最小值，得到带宽至少 k+1 的充要条件，包括空图。 |
+| 9.5，第 20 页 | 三元边的三个符号之和只可能为 ±1 或 ±3。边因子为零恰对应单色边；在所有点的 ±1 网格上应用消失理想判据。结论推到任意特征零交换环。 |
+
+[Li–Li 原文](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/LiandLi2.pdf) · [Lovász 关于对角理想的证明](https://lovasz.web.elte.hu//morepapers/malta) · [9.1](../MathPapers/Combinatorics/IndependentSetIdeal.lean) · [9.2](../MathPapers/Combinatorics/CliqueColorIdeal.lean) · [9.3 和 9.4](../MathPapers/Combinatorics/GraphIdeals.lean) · [9.5](../MathPapers/Combinatorics/HypergraphIdeal.lean) · [系数环与下降](../MathPapers/Combinatorics/IdealCoefficientRings.lean)
+
+五边形验证了 9.1 中“属于理想”和“图自身能分成团”的差别。三元超图一边可二着色，五点全体三元边构成不可二着色的反例。这两个方向分别测试了 9.5 的理想判据。[图理想实例](../MathPapers/Examples/GraphIdeals.lean) · [超图、零和与搜索实例](../MathPapers/Examples/AlonFinalSections.lean)
+
+## 第 10 节与文末
+
+第 21–22 页讨论如何有效地找出存在性证明给出的见证。原文以 6.1 的三正则子图、7.3 的顶点列表着色、7.5 的边列表着色为例，还讨论 9.5 的理想成员证书大小。该节没有新的编号定理。这里记录的是 1999 年文本提出的问题。
+
+项目补充了可执行的有限网格穷举器 `findWitness`。Lean 证明它返回的点满足给定布尔判据，并证明在 1.2 的系数条件下，若测试函数正确计算“求值非零”，搜索一定返回一个见证。候选列表的长度恰为各坐标列表长度的乘积，布尔网格为 2ⁿ；零维有一个候选。项目还把原文的三个搜索例子接到可执行入口。正则子图搜索枚举边的布尔选择，着色搜索枚举各顶点或线图顶点的列表。前两项的完备性分别用 6.1 和 7.3，平面列表边着色保留与 7.5 相同的四色前提。这些数值给出了穷举规模，多项式时间算法问题保持独立。[三种图见证搜索](../MathPapers/Combinatorics/GraphWitnessSearch.lean) · [已验证的搜索与候选数](../MathPapers/Combinatorics/GridSearch.lean) · [作者稿结语](https://www.tau.ac.il/~nogaa/PDFS/null2.pdf#page=21)
+
+验证命令为 `python3 scripts/verify.py`。机器报告记录项目声明、公理、递归依赖检查、负例和源码哈希；编号覆盖清单另行区分已证条目、条件推论、猜想。[全篇编号清单](alon-1999-coverage.json) · [验证报告](../reports/verification.json)

@@ -1,0 +1,369 @@
+{
+  "repository": "https://github.com/plby/lean-proofs",
+  "commit": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+  "upstream_lean": "4.33.0",
+  "local_lean": "4.19.0",
+  "upstream_path": "src/latest/ErdosProblems/Erdos842",
+  "files": [
+    {
+      "module": "CanonicalArcs",
+      "upstream_sha256": "925342c6404c34eea8cf7932483dcddc3113016d2c73e683bbd5bb2f0cf45a1b",
+      "ported_sha256": "9538fd36fd94613f3e976b0913e4c939553c406d5e14a518a86a4716da86ff23",
+      "line_edits": [
+        [
+          6,
+          8,
+          ""
+        ],
+        [
+          71,
+          195,
+          ""
+        ],
+        [
+          236,
+          237,
+          "  | succ m => simp [finCyclicSucc, finRotate_succ_apply]\n"
+        ],
+        [
+          250,
+          251,
+          "      rw [finRotate_succ_apply]\n"
+        ],
+        [
+          289,
+          303,
+          ""
+        ]
+      ]
+    },
+    {
+      "module": "ChordCrossing",
+      "upstream_sha256": "428044fe8386d7c0aabdaaedf24393785ca8a4558d6d323ca0fa563154cf1203",
+      "ported_sha256": "428044fe8386d7c0aabdaaedf24393785ca8a4558d6d323ca0fa563154cf1203",
+      "line_edits": []
+    },
+    {
+      "module": "Coefficient",
+      "upstream_sha256": "bac429944aaba56d0a1ab2d6f79d5b65b2ece1ad47bd312973ccfb76e1db5c82",
+      "ported_sha256": "70bf875417926e93db12540f7dbb390fb8b3b1da9066046bba4952c4b802ce35",
+      "line_edits": [
+        [
+          589,
+          590,
+          "    Finset.card_sdiff hin, Finset.card_sdiff hout,\n"
+        ],
+        [
+          614,
+          615,
+          "    rw [toggle, hd.symmDiff_eq_sup]\n"
+        ],
+        [
+          639,
+          640,
+          "    rw [toggle, hd.symmDiff_eq_sup, Finset.sup_eq_union,\n"
+        ],
+        [
+          1079,
+          1089,
+          "    simp only [hind]\n    rfl\n"
+        ],
+        [
+          1252,
+          1254,
+          "  push_neg at hnone\n  exact triangleBoundary_nondegenerate _ hnone.1 hnone.2\n"
+        ],
+        [
+          1373,
+          1374,
+          "  letI : Fintype ι := Fintype.ofFinite ι\n"
+        ]
+      ]
+    },
+    {
+      "module": "CycleBoundary",
+      "upstream_sha256": "180dcc3d10255d647ea56982b98646a144af0b4957a6a8c3bde3da2eff8ab6ea",
+      "ported_sha256": "0724bfa841110461a1419436f1000e67cd2052dcd8f2d09cdff30e3ef6354a62",
+      "line_edits": [
+        [
+          28,
+          29,
+          "  letI : NeZero m := ⟨hm.ne'⟩\n"
+        ],
+        [
+          94,
+          95,
+          "    rw [prefixCount, prefixCount, heq, Finset.card_insert_of_not_mem]\n"
+        ],
+        [
+          97,
+          98,
+          "      push_neg\n"
+        ],
+        [
+          151,
+          152,
+          "      · simp only [hz, ↓reduceIte, Finset.mem_filter, Finset.not_mem_empty, iff_false]\n"
+        ],
+        [
+          164,
+          165,
+          "      letI : NeZero (k + 1) := ⟨by omega⟩\n"
+        ],
+        [
+          286,
+          287,
+          "  letI : NeZero m := ⟨hm.ne'⟩\n"
+        ],
+        [
+          288,
+          289,
+          "  have hpow : ∀ k : ℕ, (finCyclePred hm ^ k) u = u - Fin.ofNat' m k := by\n"
+        ],
+        [
+          295,
+          296,
+          "        rw [show Fin.ofNat' m (k + 1) = Fin.ofNat' m k + 1 by\n"
+        ],
+        [
+          301,
+          302,
+          "  have hcoe : Fin.ofNat' m (u - v).val = u - v := by\n"
+        ],
+        [
+          303,
+          304,
+          "    simp [Fin.ofNat', Nat.mod_eq_of_lt (u - v).isLt]\n"
+        ]
+      ]
+    },
+    {
+      "module": "GoodChords",
+      "upstream_sha256": "4cc1e7762af92d06a0edcb8402674f2df3e250d3461832962829db0bcb237e4a",
+      "ported_sha256": "4cc1e7762af92d06a0edcb8402674f2df3e250d3461832962829db0bcb237e4a",
+      "line_edits": []
+    },
+    {
+      "module": "OddTransversal",
+      "upstream_sha256": "2ffc494b4a96c4c9597849a264fd6fb87b487260aaa8cd875dee9641eea9c804",
+      "ported_sha256": "d841b48df6f07ea12e1f26cdb541a2f82574cafa5d69bc5f917b60397f186e27",
+      "line_edits": [
+        [
+          0,
+          1,
+          "import MathPapers.Combinatorics.AlonTarsi\nimport Mathlib.Combinatorics.SimpleGraph.DegreeSum\nimport Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.FinCases\nimport Mathlib.Tactic.Ring\n"
+        ],
+        [
+          141,
+          142,
+          "  letI : Fintype (∀ i, X i) := Pi.instFintype\n"
+        ],
+        [
+          151,
+          152,
+          "  letI : Fintype (∀ i, X i) := Pi.instFintype\n"
+        ],
+        [
+          195,
+          196,
+          "  exact ⟨g i, (functionGraph_adj g i (g i)).mpr ⟨hne.symm, Or.inl rfl⟩⟩\n"
+        ],
+        [
+          246,
+          247,
+          "      push_neg at hpre\n"
+        ],
+        [
+          274,
+          275,
+          "  have hecoe : (e : I → I) = g := rfl\n"
+        ],
+        [
+          279,
+          280,
+          "    push_neg at hall\n"
+        ],
+        [
+          320,
+          321,
+          "    push_neg at hleaf\n"
+        ],
+        [
+          323,
+          324,
+          "    exact ⟨e, rfl, inverse_ne_of_no_degree_one_of_ne_id g hid hleaf⟩\n"
+        ],
+        [
+          357,
+          358,
+          "    push_neg at hn\n"
+        ],
+        [
+          399,
+          401,
+          "  letI : Fintype (I → I) := Pi.instFintype\n  letI : Fintype (∀ i, X i) := Pi.instFintype\n"
+        ],
+        [
+          509,
+          510,
+          "  letI : Fintype (∀ i, X i) := Pi.instFintype\n"
+        ],
+        [
+          524,
+          525,
+          "  have hcoe : (e : I → I) = g := rfl\n"
+        ],
+        [
+          540,
+          541,
+          "  letI : Fintype (∀ i, X i) := Pi.instFintype\n"
+        ],
+        [
+          570,
+          571,
+          "  letI : Fintype (I → I) := Pi.instFintype\n"
+        ],
+        [
+          616,
+          618,
+          "  rw [← SimpleGraph.card_neighborFinset_eq_degree] at hdegree\n  obtain ⟨q, hq⟩ := Finset.card_eq_one.mp hdegree\n  have hn (i : I) : (functionGraph g).Adj p i ↔ i = q := by\n    rw [← SimpleGraph.mem_neighborFinset, hq, Finset.mem_singleton]\n  have hpq := (hn q).2 rfl\n  have huniq (i : I) := (hn i).1\n"
+        ],
+        [
+          785,
+          786,
+          "  letI : Fintype (∀ i, X i) := Pi.instFintype\n"
+        ],
+        [
+          804,
+          805,
+          "  letI : Fintype (I → I) := Pi.instFintype\n"
+        ],
+        [
+          821,
+          822,
+          "    push_neg at hnotleafless\n"
+        ]
+      ]
+    },
+    {
+      "module": "OrientedRestriction",
+      "upstream_sha256": "440a1dbad06f23e3cab70831ef3c645663f76d2f0c40775ab914bb31069e4a2b",
+      "ported_sha256": "440a1dbad06f23e3cab70831ef3c645663f76d2f0c40775ab914bb31069e4a2b",
+      "line_edits": []
+    },
+    {
+      "module": "Parity",
+      "upstream_sha256": "3746b8d1ee8fe103c9e43afb855be037895ae84a30770c522601ab52b79b3961",
+      "ported_sha256": "f964f76aa1c612ccaf7a00afef4251d1adb706187c3d9f2fa7319163eb823e0b",
+      "line_edits": [
+        [
+          0,
+          1,
+          "import MathPapers.Combinatorics.AlonTarsi\nimport Mathlib.Combinatorics.SimpleGraph.DegreeSum\nimport Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Tactic.FinCases\nimport Mathlib.Tactic.Ring\n"
+        ],
+        [
+          39,
+          41,
+          "    rcases hf x hx with h | h\n    · rw [h]\n    · rw [h]\n      decide\n  have hsum {t : Finset ι} (ht : ∀ x ∈ t, f x ≡ (2 : ℤ) [ZMOD 4]) :\n      (∑ x ∈ t, f x) ≡ ∑ _x ∈ t, (2 : ℤ) [ZMOD 4] := by\n    classical\n    induction t using Finset.induction_on with\n    | empty => simp [Int.ModEq]\n    | @insert a t ha ih =>\n      simp only [Finset.sum_insert ha]\n      exact (ht a (Finset.mem_insert_self ..)).add (ih fun x hx => ht x (Finset.mem_insert_of_mem hx))\n"
+        ],
+        [
+          42,
+          43,
+          "    (∑ x ∈ s, f x) ≡ ∑ _x ∈ s, (2 : ℤ) [ZMOD 4] := hsum hterm\n"
+        ],
+        [
+          216,
+          217,
+          "  exact (by decide : ¬ (0 : ℤ) ≡ 2 [ZMOD 4]) h\n"
+        ]
+      ]
+    },
+    {
+      "module": "SignedCancellation",
+      "upstream_sha256": "b90efb186359eb5b01ad196132e04c2a801d5399d4a855afd3e999cf454314eb",
+      "ported_sha256": "72b8fc6cc36f98b70c893201792fd5bc5d891a5e56af11eba6b5a190d0aa899a",
+      "line_edits": [
+        [
+          144,
+          145,
+          "  exact (by decide : ¬ (0 : ℤ) ≡ 2 [ZMOD 4]) hmod\n"
+        ]
+      ]
+    },
+    {
+      "module": "SurvivorChords",
+      "upstream_sha256": "7fe944c1ffc063d5d9168eac09dcd4d83a2f4ba0d260aa137ef404c0222c0122",
+      "ported_sha256": "7fe944c1ffc063d5d9168eac09dcd4d83a2f4ba0d260aa137ef404c0222c0122",
+      "line_edits": []
+    },
+    {
+      "module": "SurvivorFibres",
+      "upstream_sha256": "580adae1bc7e1e127fa7715c16b337e6de4df0960b020ca3465d865ffcd78c9e",
+      "ported_sha256": "ad94a46ef8ff40ba10738e5b6a1455caaf0972840111c5d1c3d2c82b1df9d986",
+      "line_edits": [
+        [
+          35,
+          37,
+          "  cases m with\n  | zero => omega\n  | succ m =>\n    simp only [finCyclicSucc_eq_finRotate, finRotate_succ_apply,\n"
+        ],
+        [
+          38,
+          43,
+          "    constructor <;> intro h\n    · rw [← h]\n      abel\n    · rw [h]\n      abel\n"
+        ],
+        [
+          44,
+          44,
+          "set_option maxHeartbeats 1600000 in\n"
+        ],
+        [
+          209,
+          210,
+          "    have hadj {x y : Fin 3} (h : x ≠ y) : x + 1 = y ∨ y + 1 = x := by\n      revert x y\n      decide\n    rcases hadj hne.symm with h | h\n"
+        ],
+        [
+          257,
+          259,
+          "    push_neg at hi\n    exact ⟨hi.1, hi.2⟩\n"
+        ],
+        [
+          392,
+          394,
+          "    push_neg at hi\n    exact ⟨hi.1, hi.2⟩\n"
+        ],
+        [
+          549,
+          550,
+          "  letI : NeZero (3 * n) := ⟨by omega⟩\n"
+        ],
+        [
+          657,
+          658,
+          "    apply Finset.eq_empty_iff_forall_not_mem.mpr\n"
+        ],
+        [
+          660,
+          663,
+          "    push_neg\n    exact ⟨OrientedRestriction.orientedRestriction_ne_empty _ _,\n"
+        ],
+        [
+          705,
+          707,
+          "    push_neg at hi\n    exact ⟨hi.1, hi.2⟩\n"
+        ]
+      ]
+    },
+    {
+      "module": "TriangleToggle",
+      "upstream_sha256": "0a9d1b632db5224e7130d6c9f411c6ae2233cbbd771a3bc85556f4d9ed3c8d44",
+      "ported_sha256": "0e08f5ceef8b32805fc35c4a8e79051f72abacf4aab3483d1508dcded9c98258",
+      "line_edits": [
+        [
+          64,
+          65,
+          "  simp [IsSurvivor, Finset.eq_empty_iff_forall_not_mem]\n"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraph.edge_count_of_average: 5313 declarations; average degree and endpoint count checked; no external regular-subgraph theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraph.graphPolynomial_coeff: 6001 declarations; squarefree coefficient checked; no external regular-subgraph theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraph.boolean_nonzero: 11085 declarations; Boolean Nullstellensatz checked; no external regular-subgraph theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraph.graphPolynomial_eval_ne_zero_iff: 8692 declarations; modular degree test checked; no external regular-subgraph theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraph.exists_divisible_selection: 12203 declarations; nonempty divisible selection checked; no external regular-subgraph theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraph.regular_on_endpoints: 2194 declarations; positive degrees below twice the prime checked; no external regular-subgraph theorem.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraph.theorem_6_1: 12928 declarations; regular subgraph on the selected endpoints checked; no external regular-subgraph theorem.

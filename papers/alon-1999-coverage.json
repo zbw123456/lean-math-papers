@@ -1,0 +1,298 @@
+{
+  "source": "https://www.tau.ac.il/~nogaa/PDFS/null2.pdf",
+  "source_sha256": "5933068242b0ecc6bba6944bf6d396492bb31c630d4cd7616e477b0a3e1646b7",
+  "entries": [
+    {
+      "number": "1.1",
+      "page": 1,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonFoundations.theorem_1_1",
+      "scope": "子环上的带次数界分解；各坐标的根可以在扩域中"
+    },
+    {
+      "number": "1.2",
+      "page": 2,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonFoundations.theorem_1_2",
+      "scope": "任意大小的坐标集合，先取有限子网格，再用 mathlib 的组合零点定理"
+    },
+    {
+      "number": "2.1",
+      "page": 2,
+      "kind": "lemma",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonFoundations.lemma_2_1",
+      "scope": "逐变量次数界与网格消失，复用 mathlib 的有限网格消失引理"
+    },
+    {
+      "number": "3.1",
+      "page": 4,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonCommonZero.theorem_3_1",
+      "scope": "素域上严格次数和界；指定一个公共零点，给出另一个"
+    },
+    {
+      "number": "3.2",
+      "page": 4,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.Alon.cauchy_davenport_polynomial",
+      "scope": "Cauchy–Davenport 的多项式证明"
+    },
+    {
+      "number": "4.1",
+      "page": 5,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonRestricted.theorem_4_1",
+      "scope": "限制多项式与受限和的下界"
+    },
+    {
+      "number": "4.2",
+      "page": 6,
+      "kind": "proposition",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonDistinct.proposition_4_2",
+      "scope": "不等基数、两两不同元素的受限和"
+    },
+    {
+      "number": "4.3",
+      "page": 6,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonErdosHeilbronn.theorem_4_3",
+      "scope": "二元 Erdős–Heilbronn 下界"
+    },
+    {
+      "number": "4.4",
+      "page": 7,
+      "kind": "lemma",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonVandermonde.vandermonde_coeff_formula",
+      "scope": "Vandermonde 型限制多项式的系数"
+    },
+    {
+      "number": "4.5",
+      "page": 8,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonGeneral.theorem_4_5",
+      "scope": "一般集合族的下界；另有普遍取等定理"
+    },
+    {
+      "number": "4.6",
+      "page": 8,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonFixed.theorem_4_6",
+      "scope": "同一集合的定长受限和"
+    },
+    {
+      "number": "4.7",
+      "page": 8,
+      "kind": "proposition",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonProduct.proposition_4_7",
+      "scope": "乘积限制的和集下界；取等分类另列"
+    },
+    {
+      "number": "5.1",
+      "page": 9,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonVector.theorem_5_1",
+      "scope": "素域向量空间下界；坐标初始段达到下界"
+    },
+    {
+      "number": "6.1",
+      "page": 10,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonGraph.theorem_6_1",
+      "scope": "允许平行边而无自环；p 为素数，平均度 > 2p−2，最大度 ≤ 2p−1，则有非空 p-正则子图"
+    },
+    {
+      "number": "6.2",
+      "page": 11,
+      "kind": "proposition",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonClique.proposition_6_2",
+      "scope": "素数 p、有限简单图；|V|>d(p−1) 时，与某个非空顶点集相交的 d 元团数被 p 整除"
+    },
+    {
+      "number": "6.3",
+      "page": 12,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonCube.theorem_6_3",
+      "scope": "实数单位立方体的仿射超平面覆盖恰漏掉一个指定顶点时 n≤m；另有取等构造"
+    },
+    {
+      "number": "7.1",
+      "page": 13,
+      "kind": "conjecture",
+      "status": "stated_conjecture",
+      "declaration": "MathPapers.Combinatorics.AlonQuestions.conjecture_7_1",
+      "scope": "列表边着色猜想，按 1999 年作者稿分类"
+    },
+    {
+      "number": "7.2",
+      "page": 14,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonTarsi.theorem_7_2",
+      "scope": "整数图多项式上的欧拉奇偶差与列表着色"
+    },
+    {
+      "number": "7.3",
+      "page": 15,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonCycleTriangle.theorem_7_3",
+      "scope": "正数个三角形与 Hamilton 圈；色数和选择数恰为 3"
+    },
+    {
+      "number": "7.4",
+      "page": 15,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.SphericalRotationColoring.theorem_7_4_graph",
+      "scope": "有限简单二部图的球面组合嵌入，允许非连通；任意调色板上每个列表至少有三色便可正常着色"
+    },
+    {
+      "number": "7.5",
+      "page": 15,
+      "kind": "corollary",
+      "status": "external_premise",
+      "declaration": "MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_from_universal_4ct",
+      "scope": "从有限超地图（hypermap）的四色定理推出球面二连通三次图的列表边色数；本地已证去顶点连通到无桥、平面同号和列表着色，通用四色存在性是外部前提"
+    },
+    {
+      "number": "8.1",
+      "page": 16,
+      "kind": "lemma",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonPermanent.lemma_8_1",
+      "scope": "永久式非零时的两点网格避值"
+    },
+    {
+      "number": "8.2",
+      "page": 17,
+      "kind": "proposition",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonZeroSum.proposition_8_2",
+      "scope": "2p−1 个剩余类中恰 p 个不同位置的零和子序列"
+    },
+    {
+      "number": "8.3",
+      "page": 18,
+      "kind": "lemma",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonPermanentApplications.lemma_8_3",
+      "scope": "重复行块矩阵非零永久式给出加性基"
+    },
+    {
+      "number": "8.4",
+      "page": 18,
+      "kind": "conjecture",
+      "status": "stated_conjecture",
+      "declaration": "MathPapers.Combinatorics.AlonQuestions.conjecture_8_4",
+      "scope": "p 个可逆矩阵的块补全猜想，按作者稿分类"
+    },
+    {
+      "number": "8.5",
+      "page": 18,
+      "kind": "proposition",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonPermanentApplications.proposition_8_5",
+      "scope": "有圈覆盖的有向图及出邻居加权和"
+    },
+    {
+      "number": "9.1",
+      "page": 19,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonIdealRings.theorem_9_1_char_zero",
+      "scope": "特征零交换环；无 k+1 元独立集的图多项式判据，允许空块；k≤n 时另证恰 k 个非空团的版本"
+    },
+    {
+      "number": "9.2",
+      "page": 19,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonCliqueColor.theorem_9_2",
+      "scope": "任意域，k-不可着色与所有 k+1 团生成的理想"
+    },
+    {
+      "number": "9.3",
+      "page": 19,
+      "kind": "theorem",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonIdealRings.theorem_9_3_char_zero",
+      "scope": "正整数 k；特征零整环；从含 k 个单位根的扩域下降"
+    },
+    {
+      "number": "9.4",
+      "page": 20,
+      "kind": "proposition",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonGraphIdeals.proposition_9_4",
+      "scope": "带宽的整数标号、正负禁差与网格理想"
+    },
+    {
+      "number": "9.5",
+      "page": 20,
+      "kind": "proposition",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonIdealRings.proposition_9_5_char_zero",
+      "scope": "三元超图的二着色与平方减一理想，特征零交换环"
+    }
+  ],
+  "section_10": {
+    "pages": [
+      21,
+      22
+    ],
+    "numbered_results": [],
+    "local_exhaustive_search": "MathPapers.Combinatorics.AlonSearch.search_of_top_coefficient",
+    "boolean_candidate_count": "MathPapers.Combinatorics.AlonSearch.boolean_grid_length",
+    "polynomial_time_result": false,
+    "graph_witness_searches": [
+      "MathPapers.Combinatorics.AlonGraphSearch.findRegular_correct",
+      "MathPapers.Combinatorics.AlonGraphSearch.find_cycle_triangle_coloring",
+      "MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring"
+    ],
+    "planar_search_completeness_requires": "FiniteHypermapFourColor"
+  },
+  "references_pages": [
+    23,
+    24,
+    25,
+    26
+  ],
+  "section_8_followups": [
+    {
+      "result": "布尔列子集",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonPermanentConsequences.boolean_column_avoidance"
+    },
+    {
+      "result": "Jaeger 的特征二特例",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonPermanentConsequences.jaeger_char_two"
+    },
+    {
+      "result": "f(n,1)=2n−1，n>0",
+      "status": "kernel_checked",
+      "declaration": "MathPapers.Combinatorics.AlonCompositeZeroSum.f_one"
+    },
+    {
+      "result": "8.4 蕴含 p 组线性基构成加性基",
+      "status": "implication_only",
+      "declaration": "MathPapers.Combinatorics.AlonPermanentConsequences.conjecture_8_4_implies_additive_basis"
+    }
+  ]
+}

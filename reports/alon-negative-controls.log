@@ -1,0 +1,71 @@
+Clique audit source SHA-256: 8788d95716e1b16865f25b1dc76468d4e4a23997681151cf9b5236b19dcda065
+Graph audit source SHA-256: 1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc7814ef3d2bcf
+Audit source SHA-256: c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea
+Cube audit source SHA-256: 68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988
+Alon–Tarsi audit source SHA-256: 2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5
+Final sections audit source SHA-256: 2b496879902462afafa4f8c688922833f21b97c610b6d98b9e0d3338620afe2a
+ALON_NEGATIVE_CONTROL_OK missing_tarsi_expansion: Alon 7.2 omits signed expansion over edge subsets
+ALON_NEGATIVE_CONTROL_OK missing_tarsi_balance: Alon 7.2 omits balanced flipped edges
+ALON_NEGATIVE_CONTROL_OK missing_tarsi_coefficient: Alon 7.2 omits Eulerian parity coefficient
+ALON_NEGATIVE_CONTROL_OK missing_tarsi_order_sign: Alon 7.2 omits vertex-order sign
+ALON_NEGATIVE_CONTROL_OK missing_tarsi_grid: Alon 7.2 omits list grid and proper coloring
+ALON_NEGATIVE_CONTROL_OK external_tarsi_dependency: External list-coloring dependency in Alon 7.2
+ALON_NEGATIVE_CONTROL_OK missing_cube_reflection: Alon 6.3 omits coordinate reflection of the cover
+ALON_NEGATIVE_CONTROL_OK missing_cube_origin: Alon 6.3 omits cancellation at the origin
+ALON_NEGATIVE_CONTROL_OK missing_cube_coefficient: Alon 6.3 omits squarefree coefficient
+ALON_NEGATIVE_CONTROL_OK missing_cube_grid: Alon 6.3 omits Boolean Nullstellensatz
+ALON_NEGATIVE_CONTROL_OK missing_cube_vanishing: Alon 6.3 omits vanishing at every vertex
+ALON_NEGATIVE_CONTROL_OK missing_cube_construction: Alon 6.3 omits attained minimum
+ALON_NEGATIVE_CONTROL_OK external_cube_dependency: External hyperplane covering dependency in Alon 6.3
+ALON_NEGATIVE_CONTROL_OK missing_clique_regroup: Alon 6.2 omits regrouping by containing cliques
+ALON_NEGATIVE_CONTROL_OK missing_clique_degree: Alon 6.2 omits zero extension counts above order d
+ALON_NEGATIVE_CONTROL_OK missing_clique_coefficient: Alon 6.2 omits full squarefree coefficient
+ALON_NEGATIVE_CONTROL_OK missing_clique_grid: Alon 6.2 omits Boolean Nullstellensatz
+ALON_NEGATIVE_CONTROL_OK missing_clique_fermat: Alon 6.2 omits Fermat and the origin
+ALON_NEGATIVE_CONTROL_OK external_clique_dependency: External graph result outside the clique interface in 6.2
+ALON_NEGATIVE_CONTROL_OK additive_import: Unexpected additive-combinatorics import
+ALON_NEGATIVE_CONTROL_OK earlier_local_bound: Theorem 4.1 must not use the earlier Cauchy-Davenport proof
+ALON_NEGATIVE_CONTROL_OK missing_vandermonde_application: Proposition 4.2 does not reach its required helper
+ALON_NEGATIVE_CONTROL_OK missing_coefficient_derivation: Vandermonde coefficient proof does not reach its required helper
+ALON_NEGATIVE_CONTROL_OK missing_binary_reduction: Theorem 4.3 does not reach its required binary reduction
+ALON_NEGATIVE_CONTROL_OK missing_saturation: Theorem 4.3 does not reach its saturation helper
+ALON_NEGATIVE_CONTROL_OK missing_general_family_reduction: Theorem 4.5 does not reach its family reduction helper
+ALON_NEGATIVE_CONTROL_OK missing_profile_shrinking: Theorem 4.5 does not reach its profile shrinking helper
+ALON_NEGATIVE_CONTROL_OK missing_greedy_profile: Theorem 4.5 does not reach its greedy profile helper
+ALON_NEGATIVE_CONTROL_OK missing_constant_family_specialization: Theorem 4.6 does not reach its constant-family specialization
+ALON_NEGATIVE_CONTROL_OK missing_selection_size_boundary: Theorem 4.6 does not reach its selection-size boundary helper
+ALON_NEGATIVE_CONTROL_OK missing_product_restriction: Proposition 4.7 does not reach its restriction-polynomial helper
+ALON_NEGATIVE_CONTROL_OK wrong_local_product_route: Proposition 4.7 must use Theorem 4.1 directly, not another local sumset bound
+ALON_NEGATIVE_CONTROL_OK missing_product_coefficient_extraction: Proposition 4.7 does not reach its coefficient extraction helper
+ALON_NEGATIVE_CONTROL_OK missing_product_saturation: Proposition 4.7 does not reach its saturation helper
+ALON_NEGATIVE_CONTROL_OK missing_product_small_side: Proposition 4.7 does not reach its small-side boundary helper
+ALON_NEGATIVE_CONTROL_OK missing_sharp_interval: Sharpness proof omits the integer interval
+ALON_NEGATIVE_CONTROL_OK lower_bound_only_as_sharpness: Sharpness proof omits descending rearrangement
+ALON_NEGATIVE_CONTROL_OK missing_critical_complement: Product sharpness omits critical reflected complement
+ALON_NEGATIVE_CONTROL_OK missing_product_size_ranges: Product sharpness omits all three size ranges
+ALON_NEGATIVE_CONTROL_OK missing_product_exceptions: Product sharpness omits necessity of size exceptions
+ALON_NEGATIVE_CONTROL_OK missing_hopf_coefficient: Theorem 5.1 omits binomial coefficient in characteristic p
+ALON_NEGATIVE_CONTROL_OK wrong_hopf_sumset_route: Theorem 5.1 uses an earlier local sumset bound
+ALON_NEGATIVE_CONTROL_OK missing_finite_field_model: Theorem 5.1 omits finite field identification
+ALON_NEGATIVE_CONTROL_OK missing_finite_span: Theorem 5.1 omits finite span reduction
+ALON_NEGATIVE_CONTROL_OK missing_digit_upper_split: Digit sharpness omits upper inclusion via a bounded no-carry split
+ALON_NEGATIVE_CONTROL_OK missing_digit_lower_witness: Digit sharpness omits summands for every target index
+ALON_NEGATIVE_CONTROL_OK one_inclusion_as_equality: Digit sharpness omits both set inclusions
+ALON_NEGATIVE_CONTROL_OK lower_bound_as_ambient_minimum: Digit sharpness omits attainment in the original ambient space
+ALON_NEGATIVE_CONTROL_OK missing_graph_coefficient: Alon 6.1 omits squarefree coefficient
+ALON_NEGATIVE_CONTROL_OK missing_graph_boolean_grid: Alon 6.1 omits Boolean Nullstellensatz
+ALON_NEGATIVE_CONTROL_OK missing_graph_fermat_test: Alon 6.1 omits modular degree test
+ALON_NEGATIVE_CONTROL_OK divisibility_without_regular_subgraph: Alon 6.1 omits regular subgraph on the selected endpoints
+ALON_NEGATIVE_CONTROL_OK external_graph_dependency: External regular-subgraph dependency in Alon 6.1
+ALON_NEGATIVE_CONTROL_OK subring_descent: Alon route omits required helper: MathPapers.Combinatorics.AlonFoundations.finite_selection, MonomialOrder.div
+ALON_NEGATIVE_CONTROL_OK cycle_parity: Alon route omits required helper: MathPapers.Combinatorics.AlonTarsi.list_coloring, MathPapers.Combinatorics.AlonCycleTriangle.canonical_minima
+ALON_NEGATIVE_CONTROL_OK plane_subgraphs: Alon route omits required helper: MathPapers.Combinatorics.ColoringApplications.orientation_of_sparse, MathPapers.Combinatorics.PlanarDualColoring.map_plane_dual
+ALON_NEGATIVE_CONTROL_OK cubic_planar_sign: Alon route omits required helper: MathPapers.Combinatorics.CubicEdgeColoring.signed_grid_coefficient, MathPapers.Combinatorics.PlanarColorSigns.tait_iff_four_faces
+ALON_NEGATIVE_CONTROL_OK zero_sum_permanent: Alon route omits required helper: MathPapers.Combinatorics.AlonZeroSum.constant_block, MathPapers.Combinatorics.AlonPermanent.lemma_8_1
+ALON_NEGATIVE_CONTROL_OK clique_ideal_converse: Alon route omits required helper: MathPapers.Combinatorics.AlonCliqueColor.sorted_cliqueProduct, MathPapers.Combinatorics.AlonCliqueColor.complete_finite
+ALON_NEGATIVE_CONTROL_OK universal_four_color_bridge: Alon route omits required helper: MathPapers.Combinatorics.PlanarColorSigns.corollary_7_5_of_four_faces, MathPapers.Combinatorics.PlaneFourColorBridge.no_primal_bridge_of_vertex_deletion
+ALON_NEGATIVE_CONTROL_OK composite_zero_sum: Alon route omits required helper: MathPapers.Combinatorics.AlonCompositeZeroSum.prime_sequence, MathPapers.Combinatorics.AlonCompositeZeroSum.mul_sequence
+ALON_NEGATIVE_CONTROL_OK regular_search_witness: Alon route omits required helper: MathPapers.Combinatorics.AlonGraph.theorem_6_1, MathPapers.Combinatorics.AlonSearch.findWitness_complete
+ALON_NEGATIVE_CONTROL_OK search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.mem_gridPoints, MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
+ALON_NEGATIVE_CONTROL_OK conjecture_dependency: Alon route uses a conjecture:
+ALON_NEGATIVE_CONTROLS_OK 64

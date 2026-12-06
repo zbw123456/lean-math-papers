@@ -1,0 +1,3 @@
+Build completed successfully.
+'MathPapers.Integrations.FourColor.corollary_7_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 5 upstream files at 3db71e0a786a1f19be04c5266fe3d06fed216885. External finite 4CT supplied as a parameter.

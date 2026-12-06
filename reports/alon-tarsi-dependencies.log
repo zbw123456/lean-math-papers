@@ -1,0 +1,7 @@
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonTarsi.orientation_expansion: 5658 declarations; signed expansion over edge subsets checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonTarsi.flipped_exponent_eq_iff: 3938 declarations; balanced flipped edges checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonTarsi.orientation_coefficient: 5880 declarations; Eulerian parity coefficient checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonTarsi.ordered_coefficient: 5943 declarations; vertex-order sign checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonTarsi.eval_ne_zero_iff: 5214 declarations; proper coloring from nonzero evaluation checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonTarsi.list_coloring: 10942 declarations; list grid and proper coloring checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonTarsi.theorem_7_2: 10943 declarations; prescribed integer lists checked.

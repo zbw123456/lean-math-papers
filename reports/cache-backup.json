@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "repository": "zbw123456/lean-math-papers-cache",
+  "release_tag": "cache-2026-11-22",
+  "release_url": "https://github.com/zbw123456/lean-math-papers-cache/releases/tag/cache-2026-11-22",
+  "assets": [
+    {
+      "name": "lean-cache-2026-11-22-darwin-arm64.tar.gz",
+      "size": 503501665,
+      "sha256": "b0cb859c555b74b510f68bfa982c4467937990be8cee572c1f638f187b32f99f"
+    },
+    {
+      "name": "cache-manifest.json",
+      "size": 4382590,
+      "sha256": "54aea9d0497a75d51cbdbc53b22517da9a6999d42e0a57a1139e1b839849ec5c"
+    }
+  ],
+  "file_count": 14928,
+  "original_disk_bytes": 1184923648,
+  "logical_bytes": 1449409312,
+  "created_at": "2026-11-22T16:44:25.761588+00:00"
+}

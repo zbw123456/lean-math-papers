@@ -1,0 +1,9 @@
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.cover_at_origin: 5298 declarations; coordinate reflection of the cover checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.coverPolynomial_eval_zero: 7986 declarations; cancellation at the origin checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.normalized_indicator: 7279 declarations; sign in the printed factors checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.coverPolynomial_coeff: 7663 declarations; squarefree coefficient checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.boolean_nonzero: 12425 declarations; Boolean Nullstellensatz checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.coverPolynomial_vanishes: 8216 declarations; vanishing at every vertex checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.theorem_6_3: 12467 declarations; punctured cube lower bound checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.oppositeFaces_cover: 5903 declarations; opposite coordinate faces checked.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonCube.least_cover_size: 12474 declarations; attained minimum checked.

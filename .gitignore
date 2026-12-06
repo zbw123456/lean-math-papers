@@ -1,0 +1,7 @@
+.lake/
+.tools/
+reports/*.log
+papers/sources/
+__pycache__/
+.DS_Store
+

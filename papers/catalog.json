@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-20",
+  "search_scope_years": [
+    1990,
+    2026
+  ],
+  "coverage_note": "首批人工筛选，不是完整检索；实际候选年份1999—2024。重复证明论文不重复计算数学主结果。",
+  "papers": [
+    {
+      "id": "alon-1999",
+      "title": "Combinatorial Nullstellensatz",
+      "authors": [
+        "Noga Alon"
+      ],
+      "year": 1999,
+      "preprint_year": null,
+      "publication_year": 1999,
+      "url": "https://doi.org/10.1017/S0963548398003411",
+      "area": "组合代数",
+      "priority": "P1",
+      "status": "partially_kernel_checked",
+      "source_review": "作者公开稿第4–8页，定理3.2、4.1、4.3、命题4.2及说明、引理4.4、定理4.5/式(7)及普遍取等断言、定理4.6及证明和命题4.7及证明说明已渲染目视核对；本地补齐系数推导、缩减、饱和与边界；未逐页审核整篇；另目视比对[10]期刊第254页定理4与作者稿第6页定理3后的取等段落；另核对作者稿第9页第5节式(8)、定理5.1及多项式证明；核对第9–10页的初始段等式、[23]期刊摘要及书目，并与两位作者2001年第2节式(3)及引理(7.2)的复述交叉核对。[23]出版全文馆藏需要登录。已核对作者稿第10页定理6.1的平均度、最大度、布尔多项式、系数符号及取出子图的论证。已核对第11页命题6.2的容斥系数、次数严格界、网格和费马计数解释。已核对作者稿第12页定理6.3、展示式、网格矛盾和取等说明，并与文献[7]第79页的下界和坐标面构造交叉核对。保留展示式中的减号时，指数校正为 n+m，Lean 另验原式在原点等于 −2Q(0)。已核对作者稿第13–15页的图多项式、定理7.2、保出度翻转与奇偶符号，并与文献[13]期刊第125页定理1.1的逐点列表大小交叉核对。 本轮核对作者稿第1–4页基础陈述，第15–20页着色应用、永久式及理想判据和第21–22页结语，逐项盘点编号至文末参考文献。9.1、9.2另核对Li–Li和Lovász；7.3登记外部计数源码；7.5单列四色定理的工具链差异。",
+      "target": "组合零点定理 1.1（含子环下降）、1.2、引理 2.1；第 3–6 节编号结论与已登记取等；第 7 节 7.2–7.4 与以四色定理为前提的 7.5；第 8 节四个带证明结论、第 9 节五个理想判据和第 10 节的有限搜索",
+      "existing_lean": "基础零点定理复用 mathlib 的 Antoine Chambert-Loir 实现；7.3 复用固定提交、逐文件移植并编译的 Erdős 842 奇偶计数；7.5 的上游四色证明采用独立工具链",
+      "next_step": "全篇编号已映射至第 10 节；7.5 在 Lean 4.19 中仍缺通用四色定理的无条件依赖",
+      "source_url": "https://www.tau.ac.il/~nogaa/PDFS/null2.pdf",
+      "verification": "reports/verification.json",
+      "result_scope": "31 个编号条目逐项登记。28 个结果在相应模型中核验，7.5 给出以通用四色定理为显式输入的推导；7.1 和 8.4 按原文登记为猜想。第 10 节没有编号定理，补充已验证的有限枚举搜索。前期各取等结果与边界见分项对照。",
+      "theorem_mapping": [
+        "papers/alon-1999.md",
+        "papers/alon-1999-restricted-sums.md",
+        "papers/alon-1999-distinct-sums.md",
+        "papers/alon-1999-erdos-heilbronn.md",
+        "papers/alon-1999-general-restricted-sums.md",
+        "papers/alon-1999-fixed-cardinality-sums.md",
+        "papers/alon-1999-product-restricted-sums.md",
+        "papers/alon-1999-vector-space-sums.md",
+        "papers/alon-1999-regular-subgraph.md",
+        "papers/alon-1999-clique-divisibility.md",
+        "papers/alon-1999-hypercube-cover.md",
+        "papers/alon-1999-list-coloring.md",
+        "papers/alon-1999-final-sections.md",
+        "papers/alon-1999-planar-bipartite.md"
+      ],
+      "proof_route": "polynomial_method",
+      "proof_dependency_audit": "scripts/CheckAlonDependencies.lean",
+      "sharpness_reference": {
+        "title": "Adding Distinct Congruence Classes Modulo a Prime",
+        "publication_year": 1995,
+        "preprint_year": null,
+        "published_page": 254,
+        "published_url": "https://www.theoryofnumbers.com/melnathanson/pdfs/nath1995-85.pdf#page=6",
+        "author_manuscript_url": "https://www.tau.ac.il/~nogaa/PDFS/annr3.pdf#page=6"
+      },
+      "digit_sharpness_reference": {
+        "title": "Sumsets in Vector Spaces over Finite Fields",
+        "authors": [
+          "Shalom Eliahou",
+          "Michel Kervaire"
+        ],
+        "publication_year": 1998,
+        "journal": "Journal of Number Theory 71(1), 12–39",
+        "doi": "10.1006/jnth.1998.2235",
+        "access_review": "publisher abstract and bibliographic record; full text requires login at UNIGE",
+        "repository_url": "https://archive-ouverte.unige.ch/unige:12716",
+        "author_restatement_url": "https://emis.de/ft/19437#page=4",
+        "alon_pages": "9–10"
+      },
+      "regular_subgraph_dependency_audit": "scripts/CheckAlonGraphDependencies.lean",
+      "source_reviewed_on": "2026-11-20",
+      "clique_divisibility_dependency_audit": "scripts/CheckAlonCliqueDependencies.lean",
+      "hypercube_cover_dependency_audit": "scripts/CheckAlonCubeDependencies.lean",
+      "hypercube_cover_reference": {
+        "title": "Covering the Cube by Affine Hyperplanes",
+        "authors": [
+          "Noga Alon",
+          "Zoltán Füredi"
+        ],
+        "publication_year": 1993,
+        "journal": "European Journal of Combinatorics 14, 79–83",
+        "published_page": 79,
+        "url": "https://web.math.princeton.edu/~nalon/PDFS/Publications/Covering%20the%20cube%20by%20affine%20hyperplanes.pdf#page=1",
+        "alon_manuscript_page": 12,
+        "reviewed_pages": "Alon manuscript p. 12 and Alon–Füredi journal p. 79 (Theorem 1 and the coordinate-face construction)",
+        "alon_manuscript_sha256": "5933068242b0ecc6bba6944bf6d396492bb31c630d4cd7616e477b0a3e1646b7",
+        "sha256": "5fd29fb28d3699539e6b39283d8ec190bfb9700c27df74f6c5937e623a2f36d2"
+      },
+      "list_coloring_dependency_audit": "scripts/CheckAlonTarsiDependencies.lean",
+      "list_coloring_reference": {
+        "title": "Colorings and orientations of graphs",
+        "authors": [
+          "Noga Alon",
+          "Michael Tarsi"
+        ],
+        "publication_year": 1992,
+        "preprint_year": null,
+        "journal": "Combinatorica 12(2), 125–134",
+        "doi": "10.1007/BF01204715",
+        "reviewed_result": "Theorem 1.1, p. 125",
+        "url": "https://kostochk.web.illinois.edu/math581/Alon-Tarsi92.pdf#page=1",
+        "alon_manuscript_pages": "13–15"
+      },
+      "numbered_result_map": "papers/alon-1999-coverage.json",
+      "final_dependency_audit": "scripts/CheckAlonFinalDependencies.lean"
+    },
+    {
+      "id": "bhatia-davis-2000",
+      "title": "A Better Bound on the Variance",
+      "authors": [
+        "Rajendra Bhatia",
+        "Chandler Davis"
+      ],
+      "year": 2000,
+      "preprint_year": null,
+      "publication_year": 2000,
+      "url": "https://doi.org/10.1080/00029890.2000.12005203",
+      "area": "概率不等式",
+      "priority": "P0",
+      "status": "kernel_checked",
+      "source_review": "出版方书目已核对；2000 全文未取得；标量公式以 Murty 2003 全文交叉核对",
+      "target": "有限实值非负归一加权版本；不包括算子结果",
+      "existing_lean": "mathlib: ProbabilityTheory.variance_le_sub_mul_sub；本项目另写有限和证明",
+      "next_step": "对接 mathlib 一般概率空间 API；当前有限标量试点已通过验证",
+      "verification": "reports/verification.json",
+      "result_scope": "同一试点：有限标量加权/等权方差上界及等号条件；不是整篇论文完成"
+    },
+    {
+      "id": "murty-2003",
+      "title": "An Elementary Proof of the Inequality: variance ≤ (M − x̄)(x̄ − m)",
+      "authors": [
+        "Vedula N. Murty"
+      ],
+      "year": 2003,
+      "preprint_year": null,
+      "publication_year": 2003,
+      "url": "https://cms.math.ca/wp-content/uploads/crux-pdfs/CRUXv29n5.pdf",
+      "area": "不等式初等证明",
+      "priority": "P0",
+      "status": "kernel_checked",
+      "source_review": "全文 p.309–310（PDF 第53–54页）已渲染并目视核对",
+      "target": "差值恒等式、方差上界、等号条件、与极差平方界的比较",
+      "existing_lean": "共用 Bhatia–Davis 试点；不重复计算为两项独立主定理",
+      "next_step": "对接 mathlib 一般概率空间 API；当前有限标量试点已通过验证",
+      "verification": "reports/verification.json",
+      "result_scope": "同一试点：有限标量加权/等权方差上界及等号条件；不是整篇论文完成"
+    },
+    {
+      "id": "michalek-2009",
+      "title": "A short proof of Combinatorial Nullstellensatz",
+      "authors": [
+        "Mateusz Michałek"
+      ],
+      "year": 2009,
+      "preprint_year": 2009,
+      "publication_year": 2010,
+      "url": "https://arxiv.org/abs/0904.4573",
+      "area": "组合代数",
+      "priority": "P1",
+      "status": "candidate",
+      "source_review": "arXiv 摘要、发表年与期刊信息已核对",
+      "target": "比较短证明与已有 Alon 形式化的依赖",
+      "existing_lean": "结论已在 mathlib 中；此证明路线的覆盖情况待调查",
+      "next_step": "阅读全文、拆分归纳步骤"
+    },
+    {
+      "id": "lason-2010",
+      "title": "A generalization of Combinatorial Nullstellensatz",
+      "authors": [
+        "Michał Lasoń"
+      ],
+      "year": 2010,
+      "preprint_year": 2013,
+      "publication_year": 2010,
+      "url": "https://arxiv.org/abs/1302.4647",
+      "area": "组合代数",
+      "priority": "P1",
+      "status": "candidate",
+      "source_review": "期刊为 2010，arXiv 后补上传为 2013；摘要与期刊页已核对",
+      "target": "极大支撑单项式版本及系数公式",
+      "existing_lean": "待调查；不能由 Alon 定理存在推断推广已形式化",
+      "next_step": "核对定理2、3的准确假设，再检查库接口"
+    },
+    {
+      "id": "clp-2016",
+      "title": "Progression-free sets in Z_4^n are exponentially small",
+      "authors": [
+        "Ernie Croot",
+        "Vsevolod F. Lev",
+        "Péter Pál Pach"
+      ],
+      "year": 2016,
+      "preprint_year": 2016,
+      "publication_year": 2017,
+      "url": "https://arxiv.org/abs/1605.01506",
+      "area": "组合数论",
+      "priority": "P2",
+      "status": "candidate",
+      "source_review": "arXiv 和 Annals 摘要核对",
+      "target": "先分析多项式方法核心引理，再考虑指数界",
+      "existing_lean": "现有项目及其版本兼容性待调查",
+      "next_step": "全文依赖图与现有代码检索"
+    },
+    {
+      "id": "ellenberg-gijswijt-2016",
+      "title": "On large subsets of F_q^n with no three-term arithmetic progression",
+      "authors": [
+        "Jordan S. Ellenberg",
+        "Dion Gijswijt"
+      ],
+      "year": 2016,
+      "preprint_year": 2016,
+      "publication_year": 2017,
+      "url": "https://arxiv.org/abs/1605.09223",
+      "area": "组合数论",
+      "priority": "P2",
+      "status": "candidate",
+      "source_review": "arXiv 和 Annals 摘要核对",
+      "target": "cap set 的指数上界；先做有限域和多项式维数依赖",
+      "existing_lean": "外部形式化的具体仓库、覆盖范围和版本待调查",
+      "next_step": "审计已有形式化后选择复用或补全任务"
+    },
+    {
+      "id": "huang-2019",
+      "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+      "authors": [
+        "Hao Huang"
+      ],
+      "year": 2019,
+      "preprint_year": 2019,
+      "publication_year": 2019,
+      "url": "https://arxiv.org/abs/1907.00847",
+      "area": "组合与谱理论",
+      "priority": "P2",
+      "status": "candidate",
+      "source_review": "arXiv 摘要和论文引言已核对",
+      "target": "超立方体诱导子图最大度下界；先评估符号矩阵递归",
+      "existing_lean": "已有项目及线性代数依赖待调查",
+      "next_step": "读取完整证明、核对整数维数边界与谱引理"
+    },
+    {
+      "id": "lim-mccann-2020",
+      "title": "Geometrical bounds for the variance and recentered moments",
+      "authors": [
+        "Tongseok Lim",
+        "Robert J. McCann"
+      ],
+      "year": 2020,
+      "preprint_year": 2020,
+      "publication_year": null,
+      "url": "https://arxiv.org/abs/2001.11851",
+      "area": "概率与凸几何",
+      "priority": "P2",
+      "status": "candidate",
+      "source_review": "arXiv v1 摘要已核对；不猜期刊发表信息",
+      "target": "从一维方差界推进到高维有界支持的特殊情形",
+      "existing_lean": "待调查",
+      "next_step": "先形式化一个明确的有限维、有限支持特例"
+    },
+    {
+      "id": "kelley-meka-2023",
+      "title": "Strong Bounds for 3-Progressions",
+      "authors": [
+        "Zander Kelley",
+        "Raghu Meka"
+      ],
+      "year": 2023,
+      "preprint_year": 2023,
+      "publication_year": null,
+      "url": "https://arxiv.org/abs/2302.05537",
+      "area": "加性组合",
+      "priority": "P3",
+      "status": "candidate",
+      "source_review": "arXiv 摘要已核对；候选以预印本版本登记",
+      "target": "长期研究候选；当前不承诺主定理完整形式化",
+      "existing_lean": "待调查",
+      "next_step": "依赖与工作量评估，选独立可核对的引理"
+    },
+    {
+      "id": "gordeev-2024",
+      "title": "Combinatorial Nullstellensatz and Turán numbers of complete r-partite r-uniform hypergraphs",
+      "authors": [
+        "Alexey Gordeev"
+      ],
+      "year": 2024,
+      "preprint_year": null,
+      "publication_year": 2024,
+      "url": "https://doi.org/10.1016/j.disc.2024.114037",
+      "area": "极值组合",
+      "priority": "P3",
+      "status": "candidate",
+      "source_review": "出版方标题、作者、年份、摘要已核对；全文尚未核对",
+      "target": "推广零点定理在极值超图中的应用",
+      "existing_lean": "待调查",
+      "next_step": "取得公开全文后决定是否进入证明阶段"
+    }
+  ],
+  "user_confirmed_priorities": [
+    "不等式",
+    "组合数学",
+    "代数"
+  ]
+}
