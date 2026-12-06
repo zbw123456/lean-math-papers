@@ -26,7 +26,7 @@
    | insert e S he ih =>
      rw [show exponentVector f (insert e S) = Finsupp.single (f e) 1 + exponentVector f S by
 -      simp [exponentVector, he], Finsupp.degree_add, Finsupp.degree_single, ih, Finset.card_insert_of_not_mem he,
-+      simp [exponentVector, he], map_add, Finsupp.degree_single, ih, Finset.card_insert_of_not_mem he,
++      simp [exponentVector, he], map_add, Finsupp.degree_single, ih, Finset.card_insert_of_notMem he,
        add_comm]
  
  theorem product_variables (f : E → V) (S : Finset E) :
@@ -86,6 +86,15 @@
    have hd : (orientationPolynomial D).totalDegree = (exponentVector D.tail Finset.univ).degree := by
 --- a/MathPapers/Combinatorics/CubicEdgeColoring.lean
 +++ b/MathPapers/Combinatorics/CubicEdgeColoring.lean
+@@ -27,7 +27,7 @@
+ 
+ theorem centralExponent_apply [Fintype E] (e : E) : centralExponent e = 2 := by
+   classical
+-  simp [centralExponent, Finsupp.finset_sum_apply, Finsupp.single_apply]
++  simp [centralExponent, Finsupp.finsetSum_apply, Finsupp.single_apply]
+ 
+ variable [Fintype E] [DecidableEq E]
+ 
 @@ -71,7 +71,7 @@
    · intro s _ hs
      simp [hs]
@@ -95,6 +104,26 @@
  
  /-- At a cubic vertex, orient the triangle on the three incident edge labels cyclically. -/
  def lineOrientation (star : V → Fin 3 → E) (hinj : ∀ v, Function.Injective (star v)) :
+--- a/MathPapers/Combinatorics/CycleTriangleColoring.lean
++++ b/MathPapers/Combinatorics/CycleTriangleColoring.lean
+@@ -64,7 +64,7 @@
+     (T : V ≃ Fin n × Fin 3) (next : V → V) (hn : ∀ v, v ≠ next v) (v : V) :
+     endpointCount (cyclicOrientation T next hn).tail Finset.univ v = 2 := by
+   rw [← exponentVector_apply]
+-  simp only [exponentVector, Fintype.sum_sum_type, Finsupp.add_apply, Finsupp.finset_sum_apply,
++  simp only [exponentVector, Fintype.sum_sum_type, Finsupp.add_apply, Finsupp.finsetSum_apply,
+     cyclicOrientation, Sum.elim_inl, Sum.elim_inr, id_eq, Finsupp.single_apply]
+   have h := T.symm.sum_comp (fun x : V => if x = v then 1 else 0)
+   simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at h ⊢
+@@ -82,7 +82,7 @@
+   let D := cyclicOrientation T next hn
+   have hexp : exponentVector D.tail Finset.univ = ∑ v : V, Finsupp.single v 2 := by
+     ext v
+-    simp [exponentVector_apply, D, cyclic_outdegree, Finsupp.finset_sum_apply, Finsupp.single_apply]
++    simp [exponentVector_apply, D, cyclic_outdegree, Finsupp.finsetSum_apply, Finsupp.single_apply]
+   have hne : evenCount D ≠ oddCount D := by
+     intro h
+     apply hcoeff
 --- a/MathPapers/Combinatorics/PlaneFourColorBridge.lean
 +++ b/MathPapers/Combinatorics/PlaneFourColorBridge.lean
 @@ -1,6 +1,6 @@

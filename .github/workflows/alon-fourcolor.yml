@@ -80,4 +80,12 @@ jobs:
           key: 4ct-3db71e0-linux-ubuntu24-lean4.34rc2-v1
       - name: Compile and audit the closed Alon theorem
         if: matrix.check == 'complete'
-        run: python3 integrations/fourcolor/check_closed.py complete .fourcolor
+        run: python3 integrations/fourcolor/check_closed.py complete .fourcolor --report "$RUNNER_TEMP/alon-7-5-joint.json"
+      - name: Save kernel and dependency evidence
+        if: matrix.check == 'complete'
+        uses: actions/upload-artifact@v4
+        with:
+          name: alon-7-5-joint
+          path: ${{ runner.temp }}/alon-7-5-joint.json
+          if-no-files-found: error
+          retention-days: 7
