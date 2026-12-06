@@ -12,6 +12,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,6 +20,16 @@ from prepare_alon_parity import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
+sys.path.insert(0, str(ROOT / "integrations/fourcolor"))
+from check_closed import (
+    COMPILED as FOUR_COLOR_COMPILED, ENDPOINT as FOUR_COLOR_ENDPOINT, INPUTS as FOUR_COLOR_INPUTS,
+    materialize as materialize_four_color, read_joint_evidence,
+)
+
+FOUR_COLOR_RECORD = REPORTS / "alon-7-5-joint.json"
+FORBIDDEN_PROOF = re.compile(
+    r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide|implemented_by|extern|debug\.skipKernelTC)\b"
+)
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 ALON_ROOTS = [
     "MathPapers.Combinatorics.Alon.cauchy_davenport_polynomial",
@@ -128,7 +139,12 @@ def check_coverage(declarations, reachable):
         if number in ("7.1", "8.4"):
             if status != "stated_conjecture" or names.get(name) != "def":
                 raise RuntimeError(f"Conjecture status/declaration mismatch: {number}")
-        elif (status != ("external_premise" if number == "7.5" else "kernel_checked")
+        elif number == "7.5":
+            reduction = entry.get("lean_4_19_reduction")
+            if (status != "kernel_checked_joint" or name != FOUR_COLOR_ENDPOINT
+                    or names.get(reduction) != "theorem" or reduction not in reachable):
+                raise RuntimeError("Missing local reduction or incorrect closed theorem for Alon 7.5")
+        elif (status != "kernel_checked"
               or names.get(name) not in ("lemma", "theorem") or name not in reachable):
             raise RuntimeError(f"Missing audited theorem or inaccurate scope for {number}: {name}")
     if coverage["section_10"]["polynomial_time_result"] or coverage["section_10"]["numbered_results"]:
@@ -202,7 +218,7 @@ def main() -> None:
         parity_sources = prepare()
         for path in parity_sources:
             code = strip_comments_and_strings(path.read_text())
-            if re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|implemented_by|extern)\b", code):
+            if FORBIDDEN_PROOF.search(code):
                 raise RuntimeError(f"Forbidden construct in pinned parity dependency {path.name}")
         imports = set(re.findall(r"^import (MathPapers\.[\w.]+)$", sources[0].read_text(), re.M))
         expected_imports = {str(p.relative_to(ROOT).with_suffix("")).replace("/", ".") for p in sources[1:]}
@@ -215,6 +231,18 @@ def main() -> None:
                                           "scripts/CheckAlonTarsiDependencies.lean", "scripts/lake.sh", "scripts/cache.sh")]
         config_files.extend([COVERAGE, FINAL_AUDIT, ROOT / "papers/alon-1999-parity-port.json",
                              ROOT / "scripts/prepare_alon_parity.py"])
+        joint_evidence = read_joint_evidence(FOUR_COLOR_RECORD)
+        with tempfile.TemporaryDirectory(prefix="alon-joint-source-audit-") as directory:
+            port = Path(directory)
+            materialize_four_color(port)
+            for path in FOUR_COLOR_COMPILED:
+                code = strip_comments_and_strings((port / path).read_text())
+                if forbidden := FORBIDDEN_PROOF.search(code):
+                    raise RuntimeError(f"Forbidden token {forbidden[0]} in the joint source {path}")
+        config_files.extend([FOUR_COLOR_RECORD, *(ROOT / path for path in FOUR_COLOR_INPUTS),
+                             ROOT / ".github/workflows/alon-fourcolor.yml",
+                             ROOT / ".github/actions/fourcolor-environment/action.yml",
+                             ROOT / "integrations/fourcolor/partition_build.py"])
         def hashes():
             return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in [*sources, *config_files, *parity_sources]}
@@ -223,7 +251,7 @@ def main() -> None:
         declarations = []
         for path in sources:
             code = strip_comments_and_strings(path.read_text())
-            forbidden = re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|implemented_by|extern)\b", code)
+            forbidden = FORBIDDEN_PROOF.search(code)
             if forbidden:
                 raise RuntimeError(f"Forbidden token {forbidden[0]} in {path.relative_to(ROOT)}")
             namespaces = re.findall(r"^namespace\s+([A-Za-z0-9_.]+)\s*$", code, re.M)
@@ -267,6 +295,8 @@ def main() -> None:
                              "scripts/CheckAlonTarsiDependencies.lean"], "alon-tarsi-dependencies.log")
         route_output += run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
                              str(FINAL_AUDIT)], "alon-final-dependencies.log")
+        run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+             "integrations/fourcolor/CheckReduction.lean"], "alon-7-5-reduction.log")
         final_roots = ["MathPapers.Combinatorics." + name for name in
                        re.findall(r"^    \(`([\w.]+), #\[", FINAL_AUDIT.read_text(), re.M)]
         if not final_roots or len(set(final_roots)) != len(final_roots):
@@ -285,6 +315,14 @@ def main() -> None:
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
             raise RuntimeError("Verification inputs changed during this run; rerun to audit a single snapshot")
+        report["joint_kernel_checks"] = {"7.5": {
+            "declaration": joint_evidence["declaration"], "toolchain": joint_evidence["toolchain"],
+            "axioms": joint_evidence["axioms"], "actions_run": joint_evidence["actions_run"],
+            "evidence": str(FOUR_COLOR_RECORD.relative_to(ROOT)),
+            "lean_4_19_reduction_audit": "reports/alon-7-5-reduction.log",
+            "ported_sources_scanned": len(FOUR_COLOR_COMPILED),
+            "local_check": "original and ported source hashes matched the separate joint kernel run",
+        }}
         report.update(numbered_paper_results=coverage_status, parity_source_hashes={
             p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in parity_sources})
         report.update(status="kernel_checked", declarations=declarations,
@@ -432,7 +470,7 @@ def main() -> None:
                       },
                       lean_toolchain=(ROOT / "lean-toolchain").read_text().strip(),
                       sha256=reviewed_hashes,
-                      scope="Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The local 7.5 proof uses the Four Color Theorem as an explicit external input. Numbered conjectures 7.1 and 8.4 are definitions. The finite search in section 10 has an exponential Boolean grid. Paper-to-Lean correspondence is manually reviewed.")
+                      scope="Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The finite search in section 10 has an exponential Boolean grid. Paper-to-Lean correspondence is manually reviewed.")
     except Exception as exc:
         report.update(status="failed", error=str(exc))
         raise

@@ -1,10 +1,10 @@
 # 首批论文目录
 
-核对日期：2026-11-20。初始候选 11 篇，实际覆盖 1999—2024 年；优先级为项目判断，不是论文质量排名。
+首批筛选于 2026-11-20，收录 1999—2024 年的 11 篇候选。优先级反映项目的研究方向。Alon 条目的验证状态更新于 2026-12-06。
 
 | 年份 | 论文 | 方向 | 优先级 | 下一步 |
 | --- | --- | --- | --- | --- |
-| 1999 | [Combinatorial Nullstellensatz](https://doi.org/10.1017/S0963548398003411) | 组合代数 | P1 | 全篇 31 个编号已登记。28 个结果通过，7.5 保留通用四色定理前提，2 项为原文猜想。[编号、来源与代码](alon-1999-final-sections.md) |
+| 1999 | [Combinatorial Nullstellensatz](https://doi.org/10.1017/S0963548398003411) | 组合代数 | P1 | 31 个编号中，29 个结果已核验，另有两项原文猜想。[编号、来源与代码](alon-1999-final-sections.md) · [7.5 联合验证](../reports/alon-7-5-joint.json) |
 | 2000 | [A Better Bound on the Variance](https://doi.org/10.1080/00029890.2000.12005203) | 概率不等式 | P0 | 有限标量试点已验证；下一步对接概率 API |
 | 2003 | [An Elementary Proof of the Inequality: variance ≤ (M − x̄)(x̄ − m)](https://cms.math.ca/wp-content/uploads/crux-pdfs/CRUXv29n5.pdf) | 不等式初等证明 | P0 | 加权、等权与等号条件已验证 |
 | 2009预印本 / 2010发表 | [A short proof of Combinatorial Nullstellensatz](https://arxiv.org/abs/0904.4573) | 组合代数 | P1 | 阅读全文、拆分归纳步骤 |
@@ -18,4 +18,4 @@
 
 机器可读条目见 [catalog.json](catalog.json)，其中分别记录来源阅读程度、已有 Lean 证据和未完成工作。
 
-Bhatia–Davis / Murty 共用的有限标量方差试点已验证。Alon 一篇的范围按编号登记，含已核对的取等构造、猜想和以四色定理为前提的 7.5。其余论文仍列为候选。[Alon 的范围及证据](alon-1999-final-sections.md)
+Bhatia–Davis / Murty 共用的有限标量方差试点已验证。Alon 一篇的范围按编号登记，含已核对的取等构造、猜想和使用完整四色证明的 7.5。其余论文仍列为候选。[Alon 的范围及证据](alon-1999-final-sections.md)

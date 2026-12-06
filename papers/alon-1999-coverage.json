@@ -166,9 +166,11 @@
       "number": "7.5",
       "page": 15,
       "kind": "corollary",
-      "status": "external_premise",
-      "declaration": "MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_from_universal_4ct",
-      "scope": "从有限超地图（hypermap）的四色定理推出球面二连通三次图的列表边色数；本地已证去顶点连通到无桥、平面同号和列表着色，通用四色存在性是外部前提"
+      "status": "kernel_checked_joint",
+      "declaration": "MathPapers.Integrations.FourColor.corollary_7_5",
+      "scope": "在同一个 Lean 4.34.0-rc2 环境调用完整的有限超地图四色证明与本地多项式归约。给定球面树–余树嵌入、三价关联的单射性、零亏格和逐顶点删除后的连通性，普通与列表边色数都为 3。",
+      "lean_4_19_reduction": "MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_from_universal_4ct",
+      "evidence": "reports/alon-7-5-joint.json"
     },
     {
       "number": "8.1",

@@ -58,6 +58,7 @@ import MathPapers.Examples.GreedySharpness
 import MathPapers.Examples.HypercubeCover
 import MathPapers.Examples.PermanentLemma
 import MathPapers.Examples.PlanarColorSigns
+import MathPapers.Examples.PlaneFourColorDomain
 import MathPapers.Examples.ProductRestrictedSums
 import MathPapers.Examples.ProductSharpness
 import MathPapers.Examples.RegularSubgraph
@@ -830,6 +831,8 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Examples.PlanarColorSigns.tetraStar_injective
 #print axioms MathPapers.Examples.PlanarColorSigns.tetra_list_chromatic
 #print axioms MathPapers.Examples.PlanarColorSigns.tetra_evaluation
+#print axioms MathPapers.Examples.PlaneFourColorDomain.tetra_spherical
+#print axioms MathPapers.Examples.PlaneFourColorDomain.tetra_vertex_deletion
 #print axioms MathPapers.Examples.ProductRestrictedSums.mixed_coefficient_mod_seven
 #print axioms MathPapers.Examples.ProductRestrictedSums.exponent_zero_coefficient
 #print axioms MathPapers.Examples.ProductRestrictedSums.characteristic_coefficient_cancels

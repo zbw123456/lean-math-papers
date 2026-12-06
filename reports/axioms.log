@@ -1228,6 +1228,10 @@
 'MathPapers.Examples.PlanarColorSigns.tetraStar_injective' depends on axioms: [propext]
 'MathPapers.Examples.PlanarColorSigns.tetra_list_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.PlanarColorSigns.tetra_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.PlaneFourColorDomain.tetra_spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.PlaneFourColorDomain.tetra_vertex_deletion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MathPapers.Examples.ProductRestrictedSums.mixed_coefficient_mod_seven' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

@@ -1,6 +1,6 @@
 # Alon（1999）全篇编号对照与末三节证明
 
-作者稿共有 31 个编号条目。第 7.1 和 8.4 项是猜想。其余 29 项中，28 项在本项目固定的 Lean 环境中有独立于未证前提的证明，7.5 的本地证明仍以四色定理为外部输入。第 10 节在第 22 页结束，第 23–26 页是参考文献。页码均据作者公开稿。[作者稿](https://www.tau.ac.il/~nogaa/PDFS/null2.pdf) · [逐编号索引、源码入口与假设](alon-1999-coverage.json)
+作者稿共有 31 个编号条目，其中 29 个结果已在记录的模型下通过 Lean 内核验证。7.1 和 8.4 是原文猜想。7.5 使用 Lean 4.34.0-rc2 联合构建，其余 28 个结果使用项目主工具链。第 10 节在作者稿第 22 页结束，第 23–26 页是参考文献。[作者稿](https://web.math.princeton.edu/~nalon/PDFS/null2.pdf) · [逐编号索引](alon-1999-coverage.json)
 
 ## 第 1–3 节的基础
 
@@ -24,11 +24,11 @@
 
 原文随后给出紧性例子。对完全二部图 K₂,₄，给左边两点不相交的二元素列表，四个右点的列表逐一封锁左边四种选择。列表大小为 3 时，任取两个左侧颜色，每个右点总能避开它们。因此选择数恰为 3。[K₂,₄ 的下界和上界](../MathPapers/Combinatorics/BipartiteSharpness.lean)
 
-**7.5，作者稿第 15 页。** 对平面三次图，先在三点网格上证明线图多项式的中心系数公式。一个正确三边着色在每个顶点恰用一次中间颜色，因此所有着色的插值权重相同。给定一个与着色无关的球面树–余树证书，可以把三边着色积分为 Klein 四元群上的面颜色。沿边配对消去两端符号，得到每个正确三边着色的相同取值 `(−2)^|V| (−1)^|E|`。于是只要存在一个正确面四色着色，中心系数就非零，7.2 给出列表边色数恰为 3。四面体已给出具体证书和无条件结论。[插值和边着色归约](../MathPapers/Combinatorics/CubicEdgeColoring.lean) · [平面同号与 Tait 着色](../MathPapers/Combinatorics/PlanarColorSigns.lean) · [四面体实例](../MathPapers/Examples/PlanarColorSigns.lean)
+**7.5，作者稿第 15 页。** 对平面三次图，先在三点网格上证明线图多项式的中心系数公式。一个正确三边着色在每个顶点恰用一次中间颜色，因此所有着色的插值权重相同。给定一个与着色无关的球面树–余树证书，可以把三边着色积分为 Klein 四元群上的面颜色。沿边配对消去两端符号，得到每个正确三边着色的相同取值 `(−2)^|V| (−1)^|E|`。于是只要存在一个正确面四色着色，中心系数就非零，7.2 给出列表边色数恰为 3。Lean 的列表用整数标记颜色。对有限图，所有边列表的并集有限，可以用项目中的一般引理把颜色重新编号。四面体给出具体嵌入证书。[有限列表的颜色重编号](../MathPapers/Combinatorics/CycleTriangleTheorem.lean) · [插值和边着色归约](../MathPapers/Combinatorics/CubicEdgeColoring.lean) · [平面同号与 Tait 着色](../MathPapers/Combinatorics/PlanarColorSigns.lean) · [四面体实例](../MathPapers/Examples/PlanarColorSigns.lean)
 
-7.5 的通用接口接受有限超地图形式的四色定理。它从删去任何一个顶点后的连通性推出无桥，利用替代路径证明两侧面相异，再把面四色着色变成一组三边着色。[通用前提到 7.5 的推导](../MathPapers/Combinatorics/PlaneFourColorBridge.lean)。
+在 Lean 4.19 的中间引理中，删去任何顶点后仍连通可推出无桥。利用替代路径证明每条边的两侧面相异，再把面四色着色变成三边着色。[图论归约](../MathPapers/Combinatorics/PlaneFourColorBridge.lean)
 
-外部 Lean 工程有完整的四色证明和自己的检查流程，本项目 4.19 的公理清单不把它直接计入已验证依赖。固定上游提交的五份原始接口源码已核对 SHA-256，并在本机对其中的定义和 7.5 类型转换做了单独检查。该检查把通用四色结论作为参数。上游 633 个可约构型与七项放电证明未在本机联合构建。其工具链是 4.34.0-rc2，单个证书模块记录的峰值约 20.5 GB，本机有 16 GB 内存，核查时系统卷可用空间不足 2 GiB。7.5 的一般结论登记为 `external_premise`。[接口检查的复现步骤与限制](../integrations/fourcolor/README.md) · [四色定理的外部 Lean 工程](https://github.com/corun1024/4ct/tree/3db71e0a786a1f19be04c5266fe3d06fed216885) · [原始 Rocq 形式化](https://github.com/rocq-community/fourcolor)
+固定上游的 633 个可约构型与度数 5–11 的七项放电结论共同给出有限平面无桥超地图的四色赋值。联合环境用此证明实例化本地归约，得出无四色参数的结论。输入仍包括三价旋转系统的树–余树证书、亏格为零和逐顶点删除后的连通性。四面体实例明确给出后两项证明。审计还逐层核对从中心系数到列表着色的依赖。[无条件源码](../integrations/fourcolor/FromUpstream.lean) · [固定四色证明](https://github.com/corun1024/4ct/tree/3db71e0a786a1f19be04c5266fe3d06fed216885) · [联合验证证据](../reports/alon-7-5-joint.json)
 
 ## 第 8 节的永久式引理
 
@@ -64,6 +64,6 @@
 
 第 21–22 页讨论如何有效地找出存在性证明给出的见证。原文以 6.1 的三正则子图、7.3 的顶点列表着色、7.5 的边列表着色为例，还讨论 9.5 的理想成员证书大小。该节没有新的编号定理。这里记录的是 1999 年文本提出的问题。
 
-项目补充了可执行的有限网格穷举器 `findWitness`。Lean 证明它返回的点满足给定布尔判据，并证明在 1.2 的系数条件下，若测试函数正确计算“求值非零”，搜索一定返回一个见证。候选列表的长度恰为各坐标列表长度的乘积，布尔网格为 2ⁿ；零维有一个候选。项目还把原文的三个搜索例子接到可执行入口。正则子图搜索枚举边的布尔选择，着色搜索枚举各顶点或线图顶点的列表。前两项的完备性分别用 6.1 和 7.3，平面列表边着色保留与 7.5 相同的四色前提。这些数值给出了穷举规模，多项式时间算法问题保持独立。[三种图见证搜索](../MathPapers/Combinatorics/GraphWitnessSearch.lean) · [已验证的搜索与候选数](../MathPapers/Combinatorics/GridSearch.lean) · [作者稿结语](https://www.tau.ac.il/~nogaa/PDFS/null2.pdf#page=21)
+项目补充了可执行的有限网格穷举器 `findWitness`。Lean 证明它返回的点满足给定布尔判据，并证明在 1.2 的系数条件下，若测试函数正确计算“求值非零”，搜索一定返回一个见证。候选列表的长度恰为各坐标列表长度的乘积，布尔网格为 2ⁿ；零维有一个候选。项目还把原文的三个搜索例子接到可执行入口。正则子图搜索枚举边的布尔选择，着色搜索枚举各顶点或线图顶点的列表。前两项的完备性分别用 6.1 和 7.3，Lean 4.19 下的平面列表边着色搜索接口仍取四色定理为参数。上述联合构建给出了 7.5 本身的无条件证明。这些数值给出了穷举规模，多项式时间算法问题保持独立。[三种图见证搜索](../MathPapers/Combinatorics/GraphWitnessSearch.lean) · [已验证的搜索与候选数](../MathPapers/Combinatorics/GridSearch.lean) · [作者稿结语](https://www.tau.ac.il/~nogaa/PDFS/null2.pdf#page=21)
 
 验证命令为 `python3 scripts/verify.py`。机器报告记录项目声明、公理、递归依赖检查、负例和源码哈希；编号覆盖清单另行区分已证条目、条件推论、猜想。[全篇编号清单](alon-1999-coverage.json) · [验证报告](../reports/verification.json)

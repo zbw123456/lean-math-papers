@@ -1,6 +1,22 @@
 {
   "status": "kernel_checked",
-  "started_at_utc": "2026-11-20T09:26:37.613256+00:00",
+  "started_at_utc": "2026-12-06T16:23:02.636393+00:00",
+  "joint_kernel_checks": {
+    "7.5": {
+      "declaration": "MathPapers.Integrations.FourColor.corollary_7_5",
+      "toolchain": "leanprover/lean4:v4.34.0-rc2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actions_run": "https://github.com/zbw123456/lean-math-papers/actions/runs/47668773425/attempts/2",
+      "evidence": "reports/alon-7-5-joint.json",
+      "lean_4_19_reduction_audit": "reports/alon-7-5-reduction.log",
+      "ported_sources_scanned": 10,
+      "local_check": "original and ported source hashes matched the separate joint kernel run"
+    }
+  },
   "numbered_paper_results": {
     "1.1": "kernel_checked",
     "1.2": "kernel_checked",
@@ -22,7 +38,7 @@
     "7.2": "kernel_checked",
     "7.3": "kernel_checked",
     "7.4": "kernel_checked",
-    "7.5": "external_premise",
+    "7.5": "kernel_checked_joint",
     "8.1": "kernel_checked",
     "8.2": "kernel_checked",
     "8.3": "kernel_checked",
@@ -7506,6 +7522,26 @@
       ]
     },
     {
+      "name": "MathPapers.Examples.PlaneFourColorDomain.tetra_spherical",
+      "kind": "theorem",
+      "source": "MathPapers/Examples/PlaneFourColorDomain.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.PlaneFourColorDomain.tetra_vertex_deletion",
+      "kind": "theorem",
+      "source": "MathPapers/Examples/PlaneFourColorDomain.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Examples.ProductRestrictedSums.mixed_coefficient_mod_seven",
       "kind": "theorem",
       "source": "MathPapers/Examples/ProductRestrictedSums.lean",
@@ -8108,7 +8144,7 @@
       ]
     }
   ],
-  "theorem_count": 643,
+  "theorem_count": 645,
   "definition_count": 175,
   "structure_count": 8,
   "allowed_axioms": [
@@ -8449,7 +8485,7 @@
   },
   "lean_toolchain": "leanprover/lean4:v4.19.0",
   "sha256": {
-    "MathPapers.lean": "8ca237c89f0a3687e44fac3f4e2aef45c6412e47aeced9c592156f080758d7a4",
+    "MathPapers.lean": "f1197caa2fc97e0067d04bb4fc22e79024e7becbda2adeff1cdab7a415d5479a",
     "MathPapers/Combinatorics/AlonConjectures.lean": "78a3c7c5448c15f1adf2f335f074f65047690b6688fe4774382f27ef25c0668f",
     "MathPapers/Combinatorics/AlonTarsi.lean": "b779ab2fbfb9cc94a01206fe030bfda7106271ed5f7f5ea73048b3125b955c2e",
     "MathPapers/Combinatorics/BipartiteSharpness.lean": "1368c15e957ec465393904ef387c1544bbffbdfb8f504cb0694abfdef7c4fa68",
@@ -8509,6 +8545,7 @@
     "MathPapers/Examples/HypercubeCover.lean": "964c5b7a337e0ab004d3b807830be5da62d6384b5d2c64b21236bd3c793e7b97",
     "MathPapers/Examples/PermanentLemma.lean": "fab12aba8ce4298a999e895d918fd1ef355c28e338d538b1f3ae0d2821120d13",
     "MathPapers/Examples/PlanarColorSigns.lean": "38f4d645e12a7ae37dcab48ee55479e5a3a26b5d1103f15405a14f1fd765610b",
+    "MathPapers/Examples/PlaneFourColorDomain.lean": "f283639c8444a314bbafcad80e66d87645469e9f8eebe48e5081c6cf8f3dc388",
     "MathPapers/Examples/ProductRestrictedSums.lean": "aa63704b7b3bf4b546d21112d6915e9b5bacee4e8ee62fe1aa7dd6dc33c462e9",
     "MathPapers/Examples/ProductSharpness.lean": "c2fe8ea77d61fa44b11e8bb8619e0f29c205b8265bce9801d8fddf7c8acdffe7",
     "MathPapers/Examples/RegularSubgraph.lean": "8ec2c76f961dcc6e569654499615e46e0cf23d556296fa65eece0ad57bd79359",
@@ -8518,7 +8555,7 @@
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "lakefile.toml": "83b6a8189ac6ae7a3aab104b70a6f696dde2a9db48f869d8757d1e7e8b067fc4",
     "lake-manifest.json": "e4e4a6dc4a6d25a6fe0c3c64018e3d8c9d582280eb5d00b0441cb4cc7e27e1fa",
-    "scripts/verify.py": "5717900b0f6c6bcd2f0e4637dc9d4380aa60eed9e676334ed0f6a35648df17f4",
+    "scripts/verify.py": "3c28002b6b0105f477b372d120b41c01a96c9ad494830bfde1526a43f6239542",
     "scripts/CheckAlonDependencies.lean": "c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea",
     "scripts/check_alon_negative_controls.py": "03d572b4eb98303f4c6faf2e56d38ac80cd1ff807b8cdb721874e00c4a905f20",
     "scripts/CheckAlonGraphDependencies.lean": "1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc7814ef3d2bcf",
@@ -8527,10 +8564,21 @@
     "scripts/CheckAlonTarsiDependencies.lean": "2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5",
     "scripts/lake.sh": "ea98ca49de3d9013a8f9fa9f0504f9cf6c07e5af52510c2d45b44d7a6482ddfb",
     "scripts/cache.sh": "8ca1cc982df512472c550ba9e6d6953476da0b164387937feca92f0f10213559",
-    "papers/alon-1999-coverage.json": "aa581dedbb2d9810dcf59558f942da5730bd54d9221bfef8ed8d4a793f252f0a",
+    "papers/alon-1999-coverage.json": "65d14cf5cae7889a63d8f4ffd45a333e936ac0892bc7bae57427937cd4349dab",
     "scripts/CheckAlonFinalDependencies.lean": "2b496879902462afafa4f8c688922833f21b97c610b6d98b9e0d3338620afe2a",
     "papers/alon-1999-parity-port.json": "4abe01ab3287df68dca98fc8ecbc94109a532a1e59e27d7eddf632233e6dffa3",
     "scripts/prepare_alon_parity.py": "b011174bc97f42b1759588c4cc653c18771523d893857e77ace75a63eb846c78",
+    "reports/alon-7-5-joint.json": "c3b221c4a9383a361b8e4143be2078fd9b2f6c42ecb55ed52e8389dc183356db",
+    "integrations/fourcolor/Translate.lean": "53bd173edd1214f4dd384f5aed856d573c3f42e64c9a446f8bde61c3bf63d326",
+    "integrations/fourcolor/Assemble.lean": "8d14f3cd521240f5266af0ddcb1f354848bc5dd67b23e7dc95660a3c80f19ec2",
+    "integrations/fourcolor/FromUpstream.lean": "9862b896ed94f0043d1a5e329efbf7d14dd3f0a0bfe6ce608a624717c86381d9",
+    "integrations/fourcolor/CheckClosed.lean": "8b09e41a890d4eb6f8cfe8d6fdf6e3a0a08b6a53077647c519ba26f05cf0b989",
+    "integrations/fourcolor/CheckReduction.lean": "e12d58a3c663e1c559912bf9db27da53283f217d7827496f76e05b944305e7c8",
+    "integrations/fourcolor/lean-4.34.patch": "f39288980757b535b80503a01c649e03412e768691a3dd576d40ef15f0d8a93e",
+    "integrations/fourcolor/check_closed.py": "90260a6e2bfecfde36d174782fe1b4180022d12a418e65912a28c5a04b4cba2a",
+    ".github/workflows/alon-fourcolor.yml": "8b2258c1a9a48865e5e5c75358cb16d1050f9b98d985709fa8d5d41f138bbaa3",
+    ".github/actions/fourcolor-environment/action.yml": "66695e37c78ffd20858b098df1fe80f4659e1c0906d0e48c22005236a0b12f82",
+    "integrations/fourcolor/partition_build.py": "8557fb87841968dce34b68f00bee6589e540b774c8a1565f1f05ce534989e34e",
     ".lake/alon-parity/ErdosProblems/Erdos842/CanonicalArcs.lean": "9538fd36fd94613f3e976b0913e4c939553c406d5e14a518a86a4716da86ff23",
     ".lake/alon-parity/ErdosProblems/Erdos842/ChordCrossing.lean": "428044fe8386d7c0aabdaaedf24393785ca8a4558d6d323ca0fa563154cf1203",
     ".lake/alon-parity/ErdosProblems/Erdos842/Coefficient.lean": "70bf875417926e93db12540f7dbb390fb8b3b1da9066046bba4952c4b802ce35",
@@ -8544,6 +8592,6 @@
     ".lake/alon-parity/ErdosProblems/Erdos842/SurvivorFibres.lean": "ad94a46ef8ff40ba10738e5b6a1455caaf0972840111c5d1c3d2c82b1df9d986",
     ".lake/alon-parity/ErdosProblems/Erdos842/TriangleToggle.lean": "0e08f5ceef8b32805fc35c4a8e79051f72abacf4aab3483d1508dcded9c98258"
   },
-  "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The local 7.5 proof uses the Four Color Theorem as an explicit external input. Numbered conjectures 7.1 and 8.4 are definitions. The finite search in section 10 has an exponential Boolean grid. Paper-to-Lean correspondence is manually reviewed.",
-  "finished_at_utc": "2026-11-20T09:34:06.171146+00:00"
+  "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The finite search in section 10 has an exponential Boolean grid. Paper-to-Lean correspondence is manually reviewed.",
+  "finished_at_utc": "2026-12-06T16:32:23.882562+00:00"
 }
