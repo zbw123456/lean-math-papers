@@ -35,7 +35,6 @@ def digests(directory, paths):
     return {str(p): hashlib.sha256((directory / p).read_bytes()).hexdigest() for p in paths}
 
 
-
 def materialize(directory):
     destinations = {ADAPTER: MODULE, TRANSLATION: TRANSLATION_MODULE, ASSEMBLY: ASSEMBLY_MODULE}
     for path in [*PROJECT_MODULES, TRANSLATION, ASSEMBLY, ADAPTER]:
@@ -49,11 +48,20 @@ def materialize(directory):
 def read_joint_evidence(path):
     """Match a previously checked joint run against the current source bytes, offline."""
     record = json.loads(path.read_text())
-    if (record["status"] != "kernel_checked" or record["declaration"] != ENDPOINT
-            or record["upstream_commit"] != REVISION or record["toolchain"] != "leanprover/lean4:v4.34.0-rc2"
-            or record["mathlib_commit"] != "141f6b6455959bfeb0b2a6b04118031191d62683"
-            or set(record["axioms"]) != ALLOWED_AXIOMS or record["source_sha256"] != digests(ROOT, INPUTS)):
-        raise ValueError(f"Joint verification record differs from the accepted proof or source inputs: {path}")
+    expected = {
+        "status": "kernel_checked", "declaration": ENDPOINT, "upstream_commit": REVISION,
+        "toolchain": "leanprover/lean4:v4.34.0-rc2", "mathlib_commit": "141f6b6455959bfeb0b2a6b04118031191d62683",
+        "source_sha256": digests(ROOT, INPUTS),
+    }
+    for key, value in expected.items():
+        if record.get(key) != value:
+            raise ValueError(f"Joint verification record has different {key}: {path}")
+    log = record["audit_output"]
+    logged_axioms = sorted(line.split()[-1] for line in log if line.startswith("ALON75_AXIOM "))
+    if (record["axioms"] != logged_axioms or not set(logged_axioms) <= ALLOWED_AXIOMS
+            or "ALON75_CONFIGURATIONS 633" not in log
+            or not any(line.startswith(f"{ENDPOINT} depends on ") for line in log)):
+        raise ValueError(f"Invalid joint axiom or configuration audit: {path}")
     with tempfile.TemporaryDirectory(prefix="alon-source-check-") as temp:
         compiled = Path(temp)
         materialize(compiled)
@@ -64,7 +72,7 @@ def read_joint_evidence(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["cache-bridge", "cache-complete", "bridge", "complete"])
+    parser.add_argument("stage", choices=["cache", "bridge", "complete"])
     parser.add_argument("upstream", type=Path)
     parser.add_argument("--report", type=Path, help="write evidence from a successful complete check")
     parser.add_argument("--client", type=Path, help="check a client importing MathPapers.Integrations.FourColor")
@@ -79,7 +87,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="alon-joint-") as temp:
         compiled = Path(temp)
         materialize(compiled)
-        if args.stage.startswith("cache-"):
+        if args.stage == "cache":
             sources = [compiled / p for p in PROJECT_MODULES]
             sources.extend((upstream / "FourColor").rglob("*.lean"))
             imports = {word for path in sources for line in path.read_text().splitlines()
@@ -87,6 +95,16 @@ def main():
                        if word == "Mathlib" or word.startswith("Mathlib.")}
             subprocess.run(["lake", "exe", "cache", "get", *sorted(imports)], cwd=upstream, check=True)
             return
+        lean_version = subprocess.check_output(["lean", "--version"], cwd=upstream, text=True).strip()
+        if "version 4.34.0-rc2," not in lean_version:
+            raise SystemExit(f"Incorrect joint Lean compiler: {lean_version}")
+        manifest = json.loads((upstream / "lake-manifest.json").read_text())
+        pinned_mathlib = next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib")
+        mathlib = upstream / ".lake/packages/mathlib"
+        actual_mathlib = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=mathlib, text=True).strip()
+        if actual_mathlib != pinned_mathlib:
+            raise SystemExit(f"Expected mathlib {pinned_mathlib}, found {actual_mathlib}")
+        subprocess.run(["git", "diff", "--exit-code", "HEAD", "--"], cwd=mathlib, check=True)
         search = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cwd=upstream, text=True)
         env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(compiled), search.strip()]))
         if args.stage == "bridge":
@@ -115,15 +133,14 @@ def main():
             if args.client:
                 subprocess.run(["lean", str(args.client.resolve())], cwd=upstream, env=env, check=True)
             if args.report:
-                manifest = json.loads((upstream / "lake-manifest.json").read_text())
                 report = {
                     "status": "kernel_checked", "declaration": ENDPOINT,
                     "project_commit": subprocess.check_output(
                         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     "upstream_commit": REVISION,
                     "toolchain": (upstream / "lean-toolchain").read_text().strip(),
-                    "lean_version": subprocess.check_output(["lean", "--version"], cwd=upstream, text=True).strip(),
-                    "mathlib_commit": next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib"),
+                    "lean_version": lean_version,
+                    "mathlib_commit": actual_mathlib,
                     "source_sha256": digests(ROOT, INPUTS),
                     "compiled_source_sha256": digests(compiled, sources),
                     "audit_output": audit_log.splitlines(),

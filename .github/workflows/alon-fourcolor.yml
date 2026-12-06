@@ -38,7 +38,7 @@ jobs:
           lean --version
           df -h .
       - name: Fetch required mathlib modules
-        run: python3 integrations/fourcolor/check_closed.py cache-${{ matrix.check }} .fourcolor
+        run: python3 integrations/fourcolor/check_closed.py cache .fourcolor
       - name: Check the project reduction in the upstream kernel
         if: matrix.check == 'bridge'
         run: python3 integrations/fourcolor/check_closed.py bridge .fourcolor
@@ -58,14 +58,27 @@ jobs:
           sudo mkswap /mnt/alon-4ct.swap
           sudo swapon /mnt/alon-4ct.swap
           free -h
-      - name: Build and audit the pinned four-color proof
+      - name: Generate the 633 upstream certificate sources
         if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
         working-directory: .fourcolor
         run: |
+          sudo apt-get -y -qq install python3-numpy
+          mkdir -p "$RUNNER_TEMP/alon-tools"
+          ln -s /usr/bin/python3 "$RUNNER_TEMP/alon-tools/python3"
+          export PATH="$RUNNER_TEMP/alon-tools:$PATH"
+          python3 -c 'import numpy; print(numpy.__version__)'
           scripts/gen_certificates.sh certgen 3
-          scripts/build_pool.py --jobs 3 --memory 21
+          test -s FourColor/Reduce/All.lean
+      - name: Kernel-check upstream modules
+        if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
+        working-directory: .fourcolor
+        run: scripts/build_pool.py --jobs 3 --memory 21
+      - name: Audit the pinned upstream theorem and rejection controls
+        if: matrix.check == 'complete'
+        working-directory: .fourcolor
+        run: |
           scripts/check.sh > "$RUNNER_TEMP/upstream-audit.log"
-          tail -10 "$RUNNER_TEMP/upstream-audit.log"
+          grep -E 'THEOREM PROVED|checked [0-9]+ FourColor declarations|anti-vacuity' "$RUNNER_TEMP/upstream-audit.log"
       - name: Preserve checked proof for follow-up compatibility checks
         if: matrix.check == 'complete' && steps.proof-cache.outputs.cache-hit != 'true'
         run: |

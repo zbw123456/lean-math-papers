@@ -24,6 +24,8 @@ example : let G := AlonTarsi.underlying (CubicEdgeColoring.lineOrientation tetra
       IsLeast {k | CycleTriangleColoring.FromLists G k} 3 :=
   MathPapers.Integrations.FourColor.corollary_7_5 tetraMap tetraStar_injective tetra_spherical tetra_vertex_deletion
 
+example : FourColor.ReducibleInRange 0 633 FourColor.theConfigs := FourColor.reducible_all
+
 open Lean in
 run_cmd do
   let env ← getEnv
@@ -44,6 +46,21 @@ run_cmd do
     for dep in deps do
       unless used.contains dep do throwError "Missing proof dependency: {root} -> {dep}"
       logInfo m!"{root} -> {dep}"
+  let some (.thmInfo allConfigs) := env.find? `FourColor.reducible_all
+    | throwError "Missing reducibility range proof"
+  let blocks := allConfigs.value.getUsedConstants
+  for b in [:16] do
+    let block := Name.str `FourColor ("reducible_block_" ++ toString b)
+    unless blocks.contains block do throwError "Missing reducibility block: {block}"
+    let some (.thmInfo proof) := env.find? block | throwError "Missing proof body: {block}"
+    let used := proof.value.getUsedConstants
+    for i in [40 * b : min (40 * (b + 1)) 633] do
+      let suffix := (if i < 10 then "00" else if i < 100 then "0" else "") ++ toString i
+      let names := ["Cfg", "Hyb"].map fun tag =>
+        Name.str (Name.str `FourColor.Bulk (tag ++ suffix)) "reducible"
+      unless (names.filter used.contains).length == 1 do
+        throwError "Expected one checked configuration proof for {i} in {block}"
+  logInfo "ALON75_CONFIGURATIONS 633"
   let axioms ← Lean.Elab.Command.liftCoreM <| collectAxioms endpoint
   for ax in axioms do
     unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
