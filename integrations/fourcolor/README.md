@@ -22,7 +22,7 @@ python3 integrations/fourcolor/check_closed.py complete .tools/4ct --report /tmp
 
 联合审计检查无四色参数的完整类型、四面体的实际应用、旧条件声明的拒绝对照、放电七项、16 个可约性分块与编号 0 至 632 的构型证明。另一项审计沿图论和多项式证明检查由删点连通推出无桥、面色转三边着色、平面同号、中心系数、Alon–Tarsi 列表着色以及组合零点定理。[闭合声明与上游审计](CheckClosed.lean) · [多项式路线审计](CheckReduction.lean) · [四面体几何条件](../../MathPapers/Examples/PlaneFourColorDomain.lean)
 
-GitHub Actions 的完整构建在标准 Ubuntu runner 上分组检查放电证明与可约构型。汇总任务恢复上游原始模块入口，按源码、工具链与传递依赖的摘要核对各组编译结果，构建完整的四色定理，再执行上游及本项目的审计。在仓库的 Actions 页面手动运行该工作流即可复现。[工作流](../../.github/workflows/alon-fourcolor.yml) · [分组构建脚本](partition_build.py)
+GitHub Actions 的完整构建在标准 Ubuntu runner 上分组检查放电证明与可约构型。汇总任务恢复上游原始模块入口，按源码、工具链与传递依赖的摘要核对各组编译结果，构建完整的四色定理，再执行上游及本项目的审计。在仓库的 Actions 页面手动运行工作流时，留空 `checkpoint` 会从头构建。重试同一上游版本时可填入上一次生成缓存的运行编号，GitHub 仍可读取的已完成分组会被复用。[工作流](../../.github/workflows/alon-fourcolor.yml) · [分组构建脚本](partition_build.py)
 
 ## Lean 4.19 接口复查
 

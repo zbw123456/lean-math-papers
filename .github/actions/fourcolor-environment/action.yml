@@ -35,14 +35,18 @@ runs:
         sudo fallocate -l 16G /mnt/alon-4ct.swap
         sudo chmod 600 /mnt/alon-4ct.swap
         sudo mkswap /mnt/alon-4ct.swap
-        sudo swapon /mnt/alon-4ct.swap
+        sudo swapon --priority 10 /mnt/alon-4ct.swap
         # Reserve RAM for the Actions agent. The Lean subprocess, including all its
         # children, enters this group in the build step rather than moving the agent.
         group=/sys/fs/cgroup/alon-lean
         sudo mkdir "$group"
         echo +memory | sudo tee /sys/fs/cgroup/cgroup.subtree_control
-        echo 9663676416 | sudo tee "$group/memory.high"
-        echo 10737418240 | sudo tee "$group/memory.max"
+        # A large single proof can use the compiler's share of the VM on its own.
+        # Keep 3 GiB outside that share for the runner agent, OS and compression.
+        total_kib=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+        limit=$((total_kib * 1024 - 3 * 1024 * 1024 * 1024))
+        echo "$((limit - 512 * 1024 * 1024))" | sudo tee "$group/memory.high"
+        echo "$limit" | sudo tee "$group/memory.max"
         echo 34359738368 | sudo tee "$group/memory.swap.max"
         echo 1 | sudo tee "$group/memory.oom.group"
         if [ -e /sys/module/zswap/parameters/enabled ]; then
