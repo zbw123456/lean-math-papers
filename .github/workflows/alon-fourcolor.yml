@@ -3,6 +3,11 @@ on:
   push:
     branches: [codex/alon-7-5-four-color]
   workflow_dispatch:
+    inputs:
+      checkpoint:
+        description: Optional run ID with previously checked groups for this upstream commit
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -20,14 +25,39 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[joint]')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      checkpoint: ${{ steps.checkpoint.outputs.id }}
     steps:
+      - name: Choose an existing checkpoint or start a clean build
+        id: checkpoint
+        env:
+          REQUESTED: ${{ inputs.checkpoint }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - <<'PYTHON'
+          import os, re
+          match = re.search(r'\[4ct-cache=(\d+)\]', os.environ["MESSAGE"])
+          key = os.environ["REQUESTED"] or (match[1] if match else os.environ["GITHUB_RUN_ID"])
+          if not key.isascii() or not key.isdecimal():
+              raise SystemExit("Expected a numeric checkpoint run ID")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"id={key}", file=out)
+          PYTHON
+      - uses: actions/cache/restore@v4
+        id: previous
+        with:
+          path: certificates.tar.gz
+          key: 4ct-source-${{ steps.checkpoint.outputs.id }}
+          lookup-only: true
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: ./.github/actions/fourcolor-environment
+        if: steps.previous.outputs.cache-hit != 'true'
         with:
           kernel: 'false'
       - name: Generate the 633 certificate sources
+        if: steps.previous.outputs.cache-hit != 'true'
         working-directory: .fourcolor
         run: |
           sudo apt-get -qq update
@@ -39,9 +69,10 @@ jobs:
           tar -czf ../certificates.tar.gz FourColor/Bulk/Cfg FourColor/Mask FourColor/Reduce/All.lean
           test "$(du -m ../certificates.tar.gz | cut -f1)" -lt 850
       - uses: actions/cache/save@v4
+        if: steps.previous.outputs.cache-hit != 'true'
         with:
           path: certificates.tar.gz
-          key: 4ct-source-${{ github.run_id }}
+          key: 4ct-source-${{ steps.checkpoint.outputs.id }}
 
   parts:
     needs: certificates
@@ -52,31 +83,42 @@ jobs:
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
+      - uses: actions/cache/restore@v4
+        id: previous
+        with:
+          path: checked/part-${{ matrix.part }}
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-${{ matrix.part }}
+          lookup-only: true
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: ./.github/actions/fourcolor-environment
+        if: steps.previous.outputs.cache-hit != 'true'
         with:
           swap: 'true'
       - uses: actions/cache/restore@v4
+        if: steps.previous.outputs.cache-hit != 'true'
         with:
           path: certificates.tar.gz
-          key: 4ct-source-${{ github.run_id }}
+          key: 4ct-source-${{ needs.certificates.outputs.checkpoint }}
           fail-on-cache-miss: true
       - name: Check this group in the Lean kernel
+        if: steps.previous.outputs.cache-hit != 'true'
         working-directory: .fourcolor
         run: |
           tar -xzf ../certificates.tar.gz
+          echo "$$" | sudo tee "$ALON_CGROUP/cgroup.procs"
           python3 ../integrations/fourcolor/partition_build.py part ../checked/part-${{ matrix.part }} --index ${{ matrix.part }}
           git diff --exit-code HEAD
           test "$(du -sm ../checked/part-${{ matrix.part }} | cut -f1)" -lt 850
       - uses: actions/cache/save@v4
+        if: steps.previous.outputs.cache-hit != 'true'
         with:
           path: checked/part-${{ matrix.part }}
-          key: 4ct-part-${{ github.run_id }}-${{ matrix.part }}
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-${{ matrix.part }}
 
   complete:
-    needs: parts
+    needs: [certificates, parts]
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -89,53 +131,54 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: certificates.tar.gz
-          key: 4ct-source-${{ github.run_id }}
+          key: 4ct-source-${{ needs.certificates.outputs.checkpoint }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-0
-          key: 4ct-part-${{ github.run_id }}-0
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-0
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-1
-          key: 4ct-part-${{ github.run_id }}-1
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-1
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-2
-          key: 4ct-part-${{ github.run_id }}-2
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-2
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-3
-          key: 4ct-part-${{ github.run_id }}-3
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-3
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-4
-          key: 4ct-part-${{ github.run_id }}-4
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-4
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-5
-          key: 4ct-part-${{ github.run_id }}-5
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-5
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-6
-          key: 4ct-part-${{ github.run_id }}-6
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-6
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: checked/part-7
-          key: 4ct-part-${{ github.run_id }}-7
+          key: 4ct-part-${{ needs.certificates.outputs.checkpoint }}-7
           fail-on-cache-miss: true
       - name: Check all fingerprints and build the complete original upstream root
         working-directory: .fourcolor
         run: |
           tar -xzf ../certificates.tar.gz
           git diff --exit-code HEAD
+          echo "$$" | sudo tee "$ALON_CGROUP/cgroup.procs"
           python3 ../integrations/fourcolor/partition_build.py combine ../checked
       - name: Audit the pinned upstream theorem and rejection controls
         working-directory: .fourcolor

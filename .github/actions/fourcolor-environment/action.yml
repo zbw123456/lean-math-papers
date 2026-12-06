@@ -36,4 +36,24 @@ runs:
         sudo chmod 600 /mnt/alon-4ct.swap
         sudo mkswap /mnt/alon-4ct.swap
         sudo swapon /mnt/alon-4ct.swap
+        # Reserve RAM for the Actions agent. The Lean subprocess, including all its
+        # children, enters this group in the build step rather than moving the agent.
+        group=/sys/fs/cgroup/alon-lean
+        sudo mkdir "$group"
+        echo +memory | sudo tee /sys/fs/cgroup/cgroup.subtree_control
+        echo 9663676416 | sudo tee "$group/memory.high"
+        echo 10737418240 | sudo tee "$group/memory.max"
+        echo 34359738368 | sudo tee "$group/memory.swap.max"
+        echo 1 | sudo tee "$group/memory.oom.group"
+        if [ -e /sys/module/zswap/parameters/enabled ]; then
+          echo 35 | sudo tee /sys/module/zswap/parameters/max_pool_percent
+          echo Y | sudo tee /sys/module/zswap/parameters/enabled
+        elif sudo modprobe zram; then
+          device=$(sudo zramctl --find --size 12G --algorithm lz4)
+          sudo mkswap "$device"
+          sudo swapon --priority 100 "$device"
+        fi
+        sudo sysctl -w vm.swappiness=130 vm.page-cluster=0
+        echo "ALON_CGROUP=$group" >> "$GITHUB_ENV"
+        swapon --show
         free -h

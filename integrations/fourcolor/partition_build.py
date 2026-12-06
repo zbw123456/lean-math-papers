@@ -46,7 +46,9 @@ def compile_part(part, out):
     original = ROOT.read_bytes()
     try:
         ROOT.write_text(''.join(f'import {name}\n' for name in subset))
-        subprocess.run(['scripts/build_pool.py', '--jobs', '3', '--memory', '21'], check=True)
+        # The scheduler runs modules larger than the budget alone. Parallel work
+        # stays below the physical memory reserved for the compiler on a hosted VM.
+        subprocess.run(['scripts/build_pool.py', '--jobs', '3', '--memory', '9'], check=True)
     finally:
         ROOT.write_bytes(original)
     fingerprints = json.loads(FINGERPRINTS.read_text())
@@ -90,7 +92,7 @@ def combine(snapshots):
     FINGERPRINTS.write_text(json.dumps(fingerprints))
     # The original upstream scheduler recomputes all content IDs and compiles every
     # missing module as well as the genuine Reduce.All, Complete, and umbrella modules.
-    subprocess.run(['scripts/build_pool.py', '--jobs', '3', '--memory', '21'], check=True)
+    subprocess.run(['scripts/build_pool.py', '--jobs', '3', '--memory', '9'], check=True)
 
 
 def main():
