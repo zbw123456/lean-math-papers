@@ -16,12 +16,19 @@ PROJECT_MODULES += [Path("MathPapers/Examples", name + ".lean")
                     for name in ("PlanarColorSigns", "PlaneFourColorDomain")]
 INTEGRATION = Path("integrations/fourcolor")
 ADAPTER = INTEGRATION / "FromUpstream.lean"
+ASSEMBLY = INTEGRATION / "Assemble.lean"
+ASSEMBLY_MODULE = Path("MathPapers/Integrations/FourColor/Assemble.lean")
+TRANSLATION = INTEGRATION / "Translate.lean"
+TRANSLATION_MODULE = Path("MathPapers/Integrations/FourColor/Translate.lean")
 MODULE = Path("MathPapers/Integrations/FourColor.lean")
 AUDIT = INTEGRATION / "CheckClosed.lean"
 REDUCTION_AUDIT = INTEGRATION / "CheckReduction.lean"
 PATCH = INTEGRATION / "lean-4.34.patch"
 TOOL = INTEGRATION / "check_closed.py"
 ENDPOINT = "MathPapers.Integrations.FourColor.corollary_7_5"
+INPUTS = [*PROJECT_MODULES, TRANSLATION, ASSEMBLY, ADAPTER, AUDIT, REDUCTION_AUDIT, PATCH, TOOL]
+COMPILED = [*PROJECT_MODULES, TRANSLATION_MODULE, ASSEMBLY_MODULE, MODULE]
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def digests(directory, paths):
@@ -30,12 +37,29 @@ def digests(directory, paths):
 
 
 def materialize(directory):
-    for path in [*PROJECT_MODULES, ADAPTER]:
-        target = directory / (MODULE if path == ADAPTER else path)
+    destinations = {ADAPTER: MODULE, TRANSLATION: TRANSLATION_MODULE, ASSEMBLY: ASSEMBLY_MODULE}
+    for path in [*PROJECT_MODULES, TRANSLATION, ASSEMBLY, ADAPTER]:
+        target = directory / destinations.get(path, path)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / path).read_bytes())
     subprocess.run(["git", "apply", "--no-index", str(ROOT / PATCH)],
                    cwd=directory, check=True)
+
+
+def read_joint_evidence(path):
+    """Match a previously checked joint run against the current source bytes, offline."""
+    record = json.loads(path.read_text())
+    if (record["status"] != "kernel_checked" or record["declaration"] != ENDPOINT
+            or record["upstream_commit"] != REVISION or record["toolchain"] != "leanprover/lean4:v4.34.0-rc2"
+            or record["mathlib_commit"] != "141f6b6455959bfeb0b2a6b04118031191d62683"
+            or set(record["axioms"]) != ALLOWED_AXIOMS or record["source_sha256"] != digests(ROOT, INPUTS)):
+        raise ValueError(f"Joint verification record differs from the accepted proof or source inputs: {path}")
+    with tempfile.TemporaryDirectory(prefix="alon-source-check-") as temp:
+        compiled = Path(temp)
+        materialize(compiled)
+        if record["compiled_source_sha256"] != digests(compiled, COMPILED):
+            raise ValueError("Joint verification record does not match the compiled source files")
+    return record
 
 
 def main():
@@ -57,8 +81,7 @@ def main():
         materialize(compiled)
         if args.stage.startswith("cache-"):
             sources = [compiled / p for p in PROJECT_MODULES]
-            if args.stage == "cache-complete":
-                sources.extend((upstream / "FourColor").rglob("*.lean"))
+            sources.extend((upstream / "FourColor").rglob("*.lean"))
             imports = {word for path in sources for line in path.read_text().splitlines()
                        if line.startswith("import ") for word in line.split()[1:]
                        if word == "Mathlib" or word.startswith("Mathlib.")}
@@ -66,7 +89,10 @@ def main():
             return
         search = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], cwd=upstream, text=True)
         env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(compiled), search.strip()]))
-        sources = list(PROJECT_MODULES)
+        if args.stage == "bridge":
+            subprocess.run(["lake", "build", "+FourColor.Combinatorial:olean", "+FourColor.Unavoidability:olean"],
+                           cwd=upstream, check=True)
+        sources = [*PROJECT_MODULES, TRANSLATION_MODULE, ASSEMBLY_MODULE]
         if args.stage == "complete":
             sources.append(MODULE)
         for path in sources:
@@ -98,9 +124,10 @@ def main():
                     "toolchain": (upstream / "lean-toolchain").read_text().strip(),
                     "lean_version": subprocess.check_output(["lean", "--version"], cwd=upstream, text=True).strip(),
                     "mathlib_commit": next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib"),
-                    "source_sha256": digests(ROOT, [*PROJECT_MODULES, ADAPTER, AUDIT, REDUCTION_AUDIT, PATCH, TOOL]),
+                    "source_sha256": digests(ROOT, INPUTS),
                     "compiled_source_sha256": digests(compiled, sources),
                     "audit_output": audit_log.splitlines(),
+                    "axioms": sorted(line.split()[-1] for line in audit_log.splitlines() if "ALON75_AXIOM " in line),
                 }
                 if run_id := os.environ.get("GITHUB_RUN_ID"):
                     report["actions_run"] = (f"https://github.com/{os.environ['GITHUB_REPOSITORY']}"

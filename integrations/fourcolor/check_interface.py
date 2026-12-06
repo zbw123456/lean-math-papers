@@ -20,9 +20,6 @@ SOURCES = {
     "Geometry": ("a375bf0d5b3ac21298c4cc55224770007f0a5ee45219fb7e5844a0eff8868bab", [(204, 204), (1311, 1315)]),
     "Coloring": ("e5f7cc6351fb6380fc15e51f84c4efe16af31e221ac84f453892bfa21b48512d", [(72, 76), (79, 79)]),
 }
-PARAMETER = "(h : ∀ {D : Type} [Finite D] (G : FourColor.Hypermap D), G.PlanarBridgeless → G.FourColorable)"
-
-
 def upstream_excerpts(directory, offline):
     excerpts = []
     for name, (digest, ranges) in SOURCES.items():
@@ -44,12 +41,6 @@ def upstream_excerpts(directory, offline):
     return excerpts
 
 
-def replace_once(source, before, after):
-    if source.count(before) != 1:
-        raise SystemExit(f"Adapter structure changed, review the substitution for {before!r}")
-    return source.replace(before, after)
-
-
 def check_source(excerpts):
     # Install the original namespace and variable binders surrounding the quoted declarations.
     prefix = ("import MathPapers.Combinatorics.PlaneFourColorBridge\n"
@@ -57,17 +48,10 @@ def check_source(excerpts):
     prefix += "".join(excerpts[:3]) + "namespace Hypermap\nvariable (G : Hypermap D)\n"
     prefix += "".join(excerpts[3:]) + "end Hypermap\nend FourColor\n"
 
-    adapter = (HERE / "FromUpstream.lean").read_text()
-    adapter = adapter[adapter.index("namespace MathPapers.Integrations.FourColor"):]
-    # The adapter and its endpoint are checked together. Only the external proof
-    # of the finite four-color theorem is replaced by an explicit argument.
-    adapter = replace_once(adapter, "theorem fromUpstream :", f"theorem fromUpstream {PARAMETER} :")
-    first = adapter.index("  obtain ⟨c,hc⟩ := FourColor.Hypermap.fourColorable_of_no_minimalCounterExample")
-    last = adapter.index(" U hs\n", first) + len(" U hs\n")
-    adapter = adapter[:first] + "  obtain ⟨c,hc⟩ := h U hs\n" + adapter[last:]
-    adapter = replace_once(adapter, "theorem corollary_7_5 {", f"theorem corollary_7_5 {PARAMETER} {{")
-    adapter = replace_once(adapter, "M hinj hsphere hconn fromUpstream", "M hinj hsphere hconn (fromUpstream h)")
-    return prefix + adapter + "#print axioms MathPapers.Integrations.FourColor.corollary_7_5\n"
+    # Compile the same translation used by the closed theorem, without rewriting its proof.
+    translation = (HERE / "Translate.lean").read_text()
+    translation = translation[translation.index("namespace MathPapers.Integrations.FourColor"):]
+    return prefix + translation + "\n#print axioms MathPapers.Integrations.FourColor.translate\n"
 
 
 def main():

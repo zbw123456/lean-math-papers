@@ -32,10 +32,11 @@ run_cmd do
   let localReduction := `MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_from_universal_4ct
   let required : List (Name × List Name) := [
     (endpoint, [closed, localReduction]),
-    (closed, [`FourColor.Hypermap.fourColorable_of_no_minimalCounterExample,
-      `FourColor.Hypermap.not_minimalCounterExample, `FourColor.redpartSound_theRedpart,
+    (closed, [`MathPapers.Integrations.FourColor.translate, `MathPapers.Integrations.FourColor.finite_of_checks,
       `FourColor.reducibility, `FourColor.exclude5, `FourColor.exclude6, `FourColor.exclude7,
       `FourColor.exclude8, `FourColor.exclude9, `FourColor.exclude10, `FourColor.exclude11]),
+    (`MathPapers.Integrations.FourColor.finite_of_checks, [`FourColor.Hypermap.fourColorable_of_no_minimalCounterExample,
+      `FourColor.Hypermap.not_minimalCounterExample, `FourColor.redpartSound_theRedpart]),
     (`FourColor.reducibility, [`FourColor.reducible_all, `FourColor.theConfigs_length])]
   for (root, deps) in required do
     let some (.thmInfo info) := env.find? root | throwError "Missing theorem body: {root}"
@@ -47,4 +48,5 @@ run_cmd do
   for ax in axioms do
     unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
       throwError "Unexpected axiom: {ax}"
+    logInfo m!"ALON75_AXIOM {ax}"
   logInfo m!"{endpoint} depends on {axioms}"
