@@ -12,8 +12,6 @@ theorem answer_correct (n : ℕ) (rows : List (MathPapers.Combinatorics.BKWMatch
   rw [answer,read_line]
   exact MathPapers.BKWMatchingAdapter.wire_decides n rows
 
-#print axioms answer_correct
-
 end MathPapers.BKWMatchingService
 
 def main : IO Unit := do
@@ -23,5 +21,6 @@ def main : IO Unit := do
     let row ← input.getLine
     if row.isEmpty then break
     let s := row.trimAscii.toString
+    if s == "." then break
     output.putStrLn (if MathPapers.BKWMatchingService.answer s.toList then "1" else "0")
     output.flush

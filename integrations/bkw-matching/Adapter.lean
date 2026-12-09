@@ -69,8 +69,13 @@ theorem decision_correct : BKWMatchingInterface.correct decideMatching := by
 
 theorem encoded (n : ℕ) (rows : List (BKWMatchingInterface.Pair n)) :
     encodeInput (input n rows) = BKWMatchingWire.encode n rows := by
-  simp [encodeInput,input,BKWMatchingWire.encode,List.flatMap_map,Function.comp_def,record,
-    encodeRecord,encodeNat,BKWMatchingWire.numeral,BKWMatchingWire.edge]
+  have flat : (rows.dedup.map record).flatMap encodeRecord = rows.dedup.flatMap BKWMatchingWire.edge := by
+    rw [List.flatMap_map]
+    rfl
+  change encodeNat n ++ encodeNat (rows.dedup.map record).length ++
+    (rows.dedup.map record).flatMap encodeRecord = _
+  rw [List.length_map,flat]
+  rfl
 
 theorem wire_decides (n : ℕ) (rows : List (BKWMatchingInterface.Pair n)) :
     (!(Raw.InputData.runInput (BKWMatchingWire.encode n rows)).isEmpty) = true ↔ BKWMatchingInterface.feasible rows := by
