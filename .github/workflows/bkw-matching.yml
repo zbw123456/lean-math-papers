@@ -57,7 +57,8 @@ jobs:
           lake env lean -o .lake/build/lib/lean/Oracle.olean Oracle.lean
           printf '%s\n' 'import Oracle' '#print axioms MathPapers.BKWMatchingService.answer_correct' > ServiceAudit.lean
           lake env lean ServiceAudit.lean | tee -a decision.log
-          python3 "$GITHUB_WORKSPACE/integrations/bkw-matching/check_wire.py"
+          python3 "$GITHUB_WORKSPACE/integrations/bkw-matching/check_wire.py" | tee -a decision.log
+          python3 -B "$GITHUB_WORKSPACE/integrations/bkw-matching/audit.py" "$GITHUB_WORKSPACE" "$PWD"
           if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' decision.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
@@ -65,3 +66,4 @@ jobs:
           path: |
             ${{ runner.temp }}/bkw-matching/source-hashes.json
             ${{ runner.temp }}/bkw-matching/decision.log
+            ${{ runner.temp }}/bkw-matching/kernel-inputs.json

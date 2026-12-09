@@ -88,6 +88,16 @@ theorem call_bound (n : ℕ) (rows : List (BKWMatchingInterface.Pair n)) :
   rw [encoded]
   exact OAI.BinaryMatching.StackCode.polynomial_eval_mono _ (BKWMatchingWire.encoded_size n rows)
 
+theorem actual_steps (n : ℕ) (rows : List (BKWMatchingInterface.Pair n)) :
+    ∃ t ≤ Raw.InputData.countingRoutine.time.eval (16*(n+rows.length+2)^2),
+      Raw.InputData.countingRoutine.block.Runs (Function.update (fun _ => []) 0 (BKWMatchingWire.encode n rows))
+        (Function.update (fun _ => []) 0 (Raw.InputData.runInput (BKWMatchingWire.encode n rows))) t := by
+  obtain ⟨t,ht,run⟩ := Raw.InputData.countingRoutine.correct (input n rows)
+  refine ⟨t,ht.trans (call_bound n rows),?_⟩
+  rw [← encoded,Raw.InputData.runInput_encoded]
+  exact run
+
+#print axioms actual_steps
 #print axioms wire_decides
 #print axioms call_bound
 #print axioms OAI.BinaryMatching.Raw.InputData.countingRoutine
