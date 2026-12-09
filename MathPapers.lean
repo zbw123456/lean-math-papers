@@ -75,3 +75,12 @@ import MathPapers.Combinatorics.BKWMachine
 import MathPapers.Combinatorics.BKWReference
 import MathPapers.Combinatorics.BKWReferenceTime
 import MathPapers.Examples.BKWListColoring
+import MathPapers.Combinatorics.BKWTightMatching
+import MathPapers.Combinatorics.BKWHallBlock
+import MathPapers.Combinatorics.BKWLocalRank
+import MathPapers.Combinatorics.BKWMatchingTime
+import MathPapers.Combinatorics.BKWHallTime
+import MathPapers.Combinatorics.BKWRankTime
+import MathPapers.Combinatorics.BKWVariableLists
+import MathPapers.Combinatorics.BKWTheoremThree
+import MathPapers.Examples.BKWTheoremThree

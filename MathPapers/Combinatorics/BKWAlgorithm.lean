@@ -26,7 +26,7 @@ def chooseRows (G : Graph m) (r : Table m) (L : Lists m C) (S : Rows (Edge m) m)
 theorem seq_value (x : Work k α) (f : α → Work j β) :
     (seq x f).value = (f x.value).value := rfl
 
-theorem matchRows_on (G : Graph m) (r : Table m) (input : Work k (Rows (Edge m) m))
+theorem matchRows_on {α : Type*} [LinearOrder α] (G : Graph m) (r : Vector α m) (input : Work k (Rows (Edge m) m))
     (U : Finset (Edge m)) (h : input.value.items.toFinset = U) :
     (seq input (matchRows G r m)).value.items.toFinset = BKWKernel.kernel G r m U := by
   rw [seq_value, matchRows_value, h]

@@ -20,6 +20,7 @@ import MathPapers.Combinatorics.GraphWitnessSearch
 import MathPapers.Combinatorics.PermanentConsequences
 import MathPapers.Combinatorics.CompositeZeroSum
 import MathPapers.Combinatorics.BKWAlgorithm
+import MathPapers.Combinatorics.BKWTheoremThree
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -127,6 +128,26 @@ run_cmd do
     (`BKWAlgorithm.time_bound, #[localName `BKWAlgorithm.execute, localName `BKWMachine.Work.bounded,
       localName `BKWMachine.anyClock_le, localName `BKWMachine.visits_le, localName `BKWMachine.dedupClock_le,
       localName `BKWReferenceTime.rankPrefix, localName `BKWKernelTime.matchRows, localName `BKWAlgorithm.paint]),
+    (`BKWTightMatching.lemma_3_1, #[localName `BKWTightMatching.auction_spec,
+      localName `BKWTightMatching.bid_valid, localName `BKWTightMatching.bid_progress,
+      localName `BKWTightMatching.above_closed, localName `BKWTightMatching.all_closed]),
+    (`BKWHallBlock.lemma_3_1_minimal, #[localName `BKWHallBlock.block_spec,
+      localName `BKWTightMatching.lemma_3_1, localName `BKWHallBlock.block_subset,
+      localName `BKWHallBlock.restricted_shore, localName `BKWTightMatching.leastEdge_spec]),
+    (`BKWLocalRank.ranks_good, #[localName `BKWHallBlock.lemma_3_1_minimal,
+      localName `BKWLocalRank.highest_good, localName `BKWLocalRank.fibre_reduces,
+      localName `BKWLocalRank.untranspose]),
+    (`BKWTheoremThree.solve, #[localName `BKWRankTime.rankRows, localName `BKWHallTime.hallRows,
+      localName `BKWMatchingTime.auctionRows, localName `BKWHallTime.selectBlock,
+      localName `BKWVariableLists.paint, localName `BKWKernelTime.matchRows, localName `BKWVariableLists.decode]),
+    (`BKWTheoremThree.theorem_3, #[localName `BKWVariableLists.paint_correct,
+      localName `BKWLocalRank.ranks_good, localName `BKWRankTime.rankRows_value,
+      localName `BKWHallTime.hallRows_value, localName `BKWListColoring.rounds_spec,
+      localName `BKWKernel.kernel_spec, localName `BKWListColoring.budget_after]),
+    (`BKWTheoremThree.time_bound, #[localName `BKWTheoremThree.execute,
+      localName `BKWVariableLists.gatherCost_eq, localName `BKWMatchingTime.charges_le,
+      localName `BKWMachine.dedupClock_le, localName `BKWHallTime.selectBlock,
+      localName `BKWReferenceTime.reach, localName `BKWKernelTime.matchRows, localName `BKWRankTime.layer]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -141,6 +162,12 @@ run_cmd do
             (fun ns => dep.toString.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
         throwError "BKW uses an unrelated existence or exhaustive search: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
+      if name.toString.startsWith "BKWTheoremThree." &&
+          (#[localName `BKWReference.reference_proper, localName `BKWKernel.outgoing_card,
+             localName `BKWListColoring.color_correct, localName `BKWAlgorithm.solve].contains dep ||
+           modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Hall" ||
+                                 m.startsWith "Mathlib.Combinatorics.SimpleGraph.")) then
+        throwError "BKW Theorem 3 uses a specialised colouring or external graph dependency: {root}, {dep}"
       if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Additive.") then
         throwError "Alon route reaches external additive combinatorics: {root}, {dep}"
     if name == `AlonCompositeZeroSum.zero_one_obstruction && st.visited.contains (localName `AlonZeroSum.proposition_8_2) then

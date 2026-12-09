@@ -163,6 +163,11 @@ def check_coverage(declarations, reachable):
             names.get(bipartite["implementation"]) != "def" or bipartite["implementation"] not in reachable):
         raise RuntimeError("Missing executable BKW algorithm or dependency audit")
     extra_roots.extend([bipartite["correctness"], bipartite["time_bound"]])
+    general = search["bkw_theorem_3"]
+    if (general["status"] != "kernel_checked" or names.get(general["implementation"]) != "def"
+            or general["implementation"] not in reachable):
+        raise RuntimeError("Missing general BKW list-colouring algorithm or dependency audit")
+    extra_roots.extend(general[key] for key in ("matching", "minimal_block", "local_ranks", "correctness", "time_bound"))
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -320,7 +325,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 70" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 76" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -338,6 +343,7 @@ def main() -> None:
             "actions_run": joint_evidence["actions_run"], "evidence": str(FOUR_COLOR_RECORD.relative_to(ROOT)),
         }
         report["bipartite_list_algorithm"] = json.loads(COVERAGE.read_text())["section_10"]["bipartite_list_algorithm"]
+        report["bkw_theorem_3"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_3"]
         report.update(numbered_paper_results=coverage_status, parity_source_hashes={
             p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in parity_sources})
         report.update(status="kernel_checked", declarations=declarations,
@@ -347,7 +353,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 70,
+                          "negative_control_count": 76,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

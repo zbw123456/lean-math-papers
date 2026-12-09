@@ -283,6 +283,20 @@
       "cost_model": "顺序列表扫描及向量随机访问，端点和标签的比较计一个基本操作。包括初始普通边着色、去重、匹配、删边及输出。",
       "upper_bound": "2000 * (m + 1)^4, m = number of edges",
       "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4"
+    },
+    "bkw_theorem_3": {
+      "status": "kernel_checked",
+      "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=5",
+      "notes": "papers/borodin-kostochka-woodall-1997.md",
+      "implementation": "MathPapers.Combinatorics.BKWTheoremThree.solve",
+      "correctness": "MathPapers.Combinatorics.BKWTheoremThree.theorem_3",
+      "time_bound": "MathPapers.Combinatorics.BKWTheoremThree.time_bound",
+      "matching": "MathPapers.Combinatorics.BKWTightMatching.lemma_3_1",
+      "minimal_block": "MathPapers.Combinatorics.BKWHallBlock.lemma_3_1_minimal",
+      "local_ranks": "MathPapers.Combinatorics.BKWLocalRank.ranks_good",
+      "scope": "有限二部多重图，已给定二部端点表。每边取一种颜色，其列表的不同标签数至少为两端度数的最大值。",
+      "upper_bound": "10000*(m+L+1)^5; m counts edges and L counts all raw list entries, including repeats.",
+      "cost_model": "顺序表扫描和向量访问，端点和标签的比较、索引字算术按单位成本计算。"
     }
   },
   "references_pages": [

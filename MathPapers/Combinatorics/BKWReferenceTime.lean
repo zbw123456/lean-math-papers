@@ -36,21 +36,21 @@ theorem freeRank_value (side : Vector ℕ m) (S : Rows (Edge m) m) (r : Table m)
   · have hh : F = [] := by simpa using hn
     simp [hh,firstOr]
 
-def nextVertices (A : Rows (Edge m) m) (s d : Edge m → Vertex) (x : Vertex)
-    (X : Rows Vertex (m+1)) :=
+def nextVertices {V : Type*} [DecidableEq V] (A : Rows (Edge m) m) (s d : Edge m → V) (x : V)
+    (X : Rows V (m+1)) :=
   seq (select A fun f => seq (pay 5 (s f)) (member X)) fun live =>
   seq (transform live fun f => pay 5 (d f)) fun ends =>
-    pay 2 (⟨x :: ends.items,by simpa using ends.size_le⟩ : Rows Vertex (m+1))
+    pay 2 (⟨x :: ends.items,by simpa using ends.size_le⟩ : Rows V (m+1))
 
 def stepCap (m : ℕ) := scanBound m (5+scanBound (m+1) 1+1) + (scanBound m 5+2+1)+1
 
-def reach (A : Rows (Edge m) m) (s d : Edge m → Vertex) (x : Vertex) :
-    (n : ℕ) → Work (2+n*(stepCap m+1)) (Rows Vertex (m+1))
-  | 0 => widen (pay 2 (⟨[x],by simp⟩ : Rows Vertex (m+1))) (by simp)
+def reach {V : Type*} [DecidableEq V] (A : Rows (Edge m) m) (s d : Edge m → V) (x : V) :
+    (n : ℕ) → Work (2+n*(stepCap m+1)) (Rows V (m+1))
+  | 0 => widen (pay 2 (⟨[x],by simp⟩ : Rows V (m+1))) (by simp)
   | n+1 => widen (seq (reach A s d x n) (nextVertices A s d x))
       (by unfold stepCap; rw [Nat.succ_mul]; omega)
 
-theorem reach_value (A : Rows (Edge m) m) (s d : Edge m → Vertex) (x : Vertex) (n) :
+theorem reach_value {V : Type*} [DecidableEq V] (A : Rows (Edge m) m) (s d : Edge m → V) (x : V) (n) :
     (reach A s d x n).value.items.toFinset = closure A.items.toFinset s d x n := by
   induction n with
   | zero => simp [reach,widen,pay,closure]

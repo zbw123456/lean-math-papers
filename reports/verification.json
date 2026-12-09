@@ -1,6 +1,6 @@
 {
   "status": "kernel_checked",
-  "started_at_utc": "2026-12-09T15:34:57.077209+00:00",
+  "started_at_utc": "2026-12-09T17:15:40.878029+00:00",
   "joint_kernel_checks": {
     "7.5": {
       "declaration": "MathPapers.Integrations.FourColor.corollary_7_5",
@@ -37,6 +37,20 @@
     "cost_model": "顺序列表扫描及向量随机访问，端点和标签的比较计一个基本操作。包括初始普通边着色、去重、匹配、删边及输出。",
     "upper_bound": "2000 * (m + 1)^4, m = number of edges",
     "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4"
+  },
+  "bkw_theorem_3": {
+    "status": "kernel_checked",
+    "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=5",
+    "notes": "papers/borodin-kostochka-woodall-1997.md",
+    "implementation": "MathPapers.Combinatorics.BKWTheoremThree.solve",
+    "correctness": "MathPapers.Combinatorics.BKWTheoremThree.theorem_3",
+    "time_bound": "MathPapers.Combinatorics.BKWTheoremThree.time_bound",
+    "matching": "MathPapers.Combinatorics.BKWTightMatching.lemma_3_1",
+    "minimal_block": "MathPapers.Combinatorics.BKWHallBlock.lemma_3_1_minimal",
+    "local_ranks": "MathPapers.Combinatorics.BKWLocalRank.ranks_good",
+    "scope": "有限二部多重图，已给定二部端点表。每边取一种颜色，其列表的不同标签数至少为两端度数的最大值。",
+    "upper_bound": "10000*(m+L+1)^5; m counts edges and L counts all raw list entries, including repeats.",
+    "cost_model": "顺序表扫描和向量访问，端点和标签的比较、索引字算术按单位成本计算。"
   },
   "numbered_paper_results": {
     "1.1": "kernel_checked",
@@ -611,6 +625,323 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.neighbours",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.toRight",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.toRight_eq",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.destinations",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.dest_get",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.block",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.block_closed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.block_subset",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.restrictRight",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.restricted_shore",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.matched_neighbours",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.minimalHall",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.block_spec",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.reduceBlock",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.reduceBlock_spec",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.hallMatching",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallBlock.lemma_3_1_minimal",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallBlock.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.arcRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.arcRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.destinationsRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.destinationsRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.reachRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.reachRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.distinctSize",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.distinctSize_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.scoreRow",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.afterRoot",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.afterRoot_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.selectBlock",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.selectBlock_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.hallRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWHallTime.hallRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWHallTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Combinatorics.BKWKernel.sees",
       "kind": "def",
       "source": "MathPapers/Combinatorics/BKWKernel.lean",
@@ -845,6 +1176,18 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.BKWListColoring.vector_entries",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWListColoring.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWListColoring.list_entries",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWListColoring.lean",
+      "axioms": []
+    },
+    {
       "name": "MathPapers.Combinatorics.BKWListColoring.palette",
       "kind": "def",
       "source": "MathPapers/Combinatorics/BKWListColoring.lean",
@@ -965,6 +1308,184 @@
       "name": "MathPapers.Combinatorics.BKWListColoring.color_correct",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/BKWListColoring.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.demand",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.good",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.transpose",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.negate",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.negate_get",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.untranspose",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.highest",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.highest_get",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.fibre_reduces",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.demand_mono",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.highest_good",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.balanced",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.orient",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.orient_balance",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.restore",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.restore_good",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.ranks",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.good_empty",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWLocalRank.ranks_good",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWLocalRank.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -1143,6 +1664,423 @@
       "source": "MathPapers/Combinatorics/BKWMachine.lean",
       "axioms": [
         "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.charges_le",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.filterScan",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.imageScan",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.minimumKey",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.decode",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.keyMember",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.freeRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.freeRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.minEdge",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.minEdge_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.candidateRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.candidateRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.bidRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.bidRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.highRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.highRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.bidCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.advance",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.advance_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.auctionRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.auctionRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.gapCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.gapRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.gapRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.extractRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.extractRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.tightRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMatchingTime.tightRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMatchingTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.balanceRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.balanceRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.edgeMember",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.remove",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.remove_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.setRank",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.setRank_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.restoreRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.restoreRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.layerCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.layer",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.layer_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.rankRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWRankTime.rankRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWRankTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
         "Quot.sound"
       ]
     },
@@ -1569,6 +2507,573 @@
       "source": "MathPapers/Combinatorics/BKWReferenceTime.lean",
       "axioms": [
         "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.outputRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.outputRows_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.finish",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.finish_correct",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.prepared",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.result",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.execute",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.solve",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.theorem_3",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremThree.time_bound",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.shore",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.covers",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.cover_iff",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.closed",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.shore_card",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.State",
+      "kind": "structure",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.valid",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.initial",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.initial_valid",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.free",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.leastEdge",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.key_remainder",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.leastEdge_spec",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.candidate",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.candidate_spec",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.bid",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.price_bid",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.bid_valid",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.potential",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.bid_progress",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.gap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.gap_exists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.above",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.above_closed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.all_closed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.auction",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.extract",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.auction_spec",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.tightMatching",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTightMatching.lemma_3_1",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTightMatching.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.entryCount",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.row_le_flat",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.row_le",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.gatherCost",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.gatherCost_eq",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.gather",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.labels",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.labels_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.eligible",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.eligible_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.chosen",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.chosen_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.roundCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.paint",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.paint_value",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.sufficient",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.finished",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.decode",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.decode_some",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWVariableLists.paint_correct",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWVariableLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
       ]
     },
     {
@@ -7812,6 +9317,64 @@
       ]
     },
     {
+      "name": "MathPapers.Examples.BKWTheoremThree.mixed",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremThree.mixedLists",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremThree.mixed_colored",
+      "kind": "theorem",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremThree.unbalancedComponents",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremThree.tight_block_computed",
+      "kind": "theorem",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremThree.check",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremThree.square",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremThree.parallel",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremThree.lean",
+      "axioms": []
+    },
+    {
       "name": "MathPapers.Examples.singleton_variance",
       "kind": "theorem",
       "source": "MathPapers/Examples/BhatiaDavis.lean",
@@ -9508,9 +11071,9 @@
       ]
     }
   ],
-  "theorem_count": 704,
-  "definition_count": 261,
-  "structure_count": 11,
+  "theorem_count": 780,
+  "definition_count": 348,
+  "structure_count": 12,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -9518,7 +11081,7 @@
   ],
   "alon_proof_route": {
     "status": "passed",
-    "negative_control_count": 70,
+    "negative_control_count": 76,
     "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
     "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
     "forbidden_nonlocal_dependency_substrings": [
@@ -9847,25 +11410,39 @@
       "MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring": 12086,
       "MathPapers.Combinatorics.AlonSearch.search_of_top_coefficient": 10424,
       "MathPapers.Combinatorics.BKWReference.reference_proper": 3450,
-      "MathPapers.Combinatorics.BKWKernel.kernel_spec": 2936,
+      "MathPapers.Combinatorics.BKWKernel.kernel_spec": 2929,
       "MathPapers.Combinatorics.BKWAlgorithm.solve": 3921,
       "MathPapers.Combinatorics.BKWAlgorithm.solve_correct": 4342,
       "MathPapers.Combinatorics.BKWAlgorithm.time_bound": 3922,
+      "MathPapers.Combinatorics.BKWTightMatching.lemma_3_1": 3441,
+      "MathPapers.Combinatorics.BKWHallBlock.lemma_3_1_minimal": 3594,
+      "MathPapers.Combinatorics.BKWLocalRank.ranks_good": 4038,
+      "MathPapers.Combinatorics.BKWTheoremThree.solve": 4865,
+      "MathPapers.Combinatorics.BKWTheoremThree.theorem_3": 4866,
+      "MathPapers.Combinatorics.BKWTheoremThree.time_bound": 4866,
       "MathPapers.Combinatorics.AlonSearch.boolean_grid_length": 3292
     }
   },
   "lean_toolchain": "leanprover/lean4:v4.19.0",
   "sha256": {
-    "MathPapers.lean": "bf7c315621c58e06d03f1498d36eabe50e402f19d1480b1b04fe56b782101133",
+    "MathPapers.lean": "efb381f12b59e2e80a67b718b179b16ad1978fc73836e9a096baec0f9edf0715",
     "MathPapers/Combinatorics/AlonConjectures.lean": "78a3c7c5448c15f1adf2f335f074f65047690b6688fe4774382f27ef25c0668f",
     "MathPapers/Combinatorics/AlonTarsi.lean": "b779ab2fbfb9cc94a01206fe030bfda7106271ed5f7f5ea73048b3125b955c2e",
-    "MathPapers/Combinatorics/BKWAlgorithm.lean": "a19fbb63a688be2e95a4c913c9d406254d99401802fc864f4947ef3e8fad23bd",
-    "MathPapers/Combinatorics/BKWKernel.lean": "4f0580f0aca90124f5f15f6d74af685708a06998f4c8bb715e4a082ea788fd74",
-    "MathPapers/Combinatorics/BKWKernelTime.lean": "99a956aa3ab10b49708ed227ce0d0934d29a4d4bf2aeadddc213da7c9c54eb29",
-    "MathPapers/Combinatorics/BKWListColoring.lean": "938f793068e2c51a4bd5df6e3d2285f9569cfdf632c8c92b6be38f1fdbd627c9",
+    "MathPapers/Combinatorics/BKWAlgorithm.lean": "2e9858a92945d8631138984786db3d1fbd106247afecfae62b5970d8a13bf8e3",
+    "MathPapers/Combinatorics/BKWHallBlock.lean": "53fea0988d83deb3217afa4cc9970d5b4a348a8dbed016b3e93bb8e3186ddcb5",
+    "MathPapers/Combinatorics/BKWHallTime.lean": "10390fcfe6380b59dea0abe9a5a7986298adcd3ec8d5a2b687924db886d846b3",
+    "MathPapers/Combinatorics/BKWKernel.lean": "97f0c828e8ddd44d4f7d473e3e2582f6f160a9943cdc74958dc8d19ce5c0e595",
+    "MathPapers/Combinatorics/BKWKernelTime.lean": "43252f35fb7269f02ae99634fadf7cadf37115091fbb175823247bdfb0ff35ad",
+    "MathPapers/Combinatorics/BKWListColoring.lean": "9c1bac6fe2d4399af9715c8bf1a47d246110647ad000a0145a0fc0b7cbc017c3",
+    "MathPapers/Combinatorics/BKWLocalRank.lean": "d6aac1fb0dcb5b6dd0c31a6ff1b611e178b63b2d8dc36af37603b894c379ec87",
     "MathPapers/Combinatorics/BKWMachine.lean": "335c0c8c70f0869355bb4c358b223357f6a7054ef9a8b8a911c654291aa58b72",
+    "MathPapers/Combinatorics/BKWMatchingTime.lean": "bf042f62e1741a21458ecbc1939fe66d344de91f5d21240bb2d1f9d2f4224943",
+    "MathPapers/Combinatorics/BKWRankTime.lean": "c46db9efe1efd65946a00d88367245f6b4d8867adc91aff3d47f44b895d7e17e",
     "MathPapers/Combinatorics/BKWReference.lean": "462f5ceeb03407a927031ddaa35326c98eac3b8553f861b898e2117478e4c857",
-    "MathPapers/Combinatorics/BKWReferenceTime.lean": "3160e0e5d072ce704be48a21fdac16d7937b20148af0f637f1525eb830cf768e",
+    "MathPapers/Combinatorics/BKWReferenceTime.lean": "ffff68749051d458057951a32dcce090bb4437535d4678fe4e74adcb2b75d1c9",
+    "MathPapers/Combinatorics/BKWTheoremThree.lean": "d66b4500434614614ecf76f2b5a34f6aa449bf9ce905ffd9f6077692f409330e",
+    "MathPapers/Combinatorics/BKWTightMatching.lean": "c64d8345fed9501fc0b2052db27028899d52ef56771ca0137f7b2a529a5fe1ea",
+    "MathPapers/Combinatorics/BKWVariableLists.lean": "a93c904999431e667e17ec0959cd937d06f74938382910b58df11600e9590869",
     "MathPapers/Combinatorics/BipartiteSharpness.lean": "1368c15e957ec465393904ef387c1544bbffbdfb8f504cb0694abfdef7c4fa68",
     "MathPapers/Combinatorics/CauchyDavenport.lean": "93c9b6c9856d3bdefa895513ca5e7eae6a1efff15b862fb53d470e74319f7c1f",
     "MathPapers/Combinatorics/CauchyDavenportPolynomial.lean": "23d7f97d066a4bba2522326a858ed6f7a69337c9c8ed9547467f006ce9268a8f",
@@ -9913,6 +11490,7 @@
     "MathPapers/Examples/AlonFinalSections.lean": "c25fe747f23a26c89edf775d4ba73ea2ac78dba094e7adbcad4068b1b5dd8813",
     "MathPapers/Examples/AlonTarsi.lean": "b16bfd7756ffba3a5f4ddbe2d2eab96ab6e098ce33bf688b875298eb8866c57f",
     "MathPapers/Examples/BKWListColoring.lean": "1f1fe76867c7f7d4a3abf257326243b0142087595496e179bead980da52aefa3",
+    "MathPapers/Examples/BKWTheoremThree.lean": "586503c1cbb25eb512c96bd756c7e5dfaa15d5ba0c9a72e9152c70c7c3f69ed6",
     "MathPapers/Examples/BhatiaDavis.lean": "513ee21a6a6602ecfe6ff40af898c057f411ca6aa4b0f61221437d8cf598397d",
     "MathPapers/Examples/CauchyDavenport.lean": "ee80d1cd5c9ee1b67605d5b65371d092a278bdf824a390cc2abd6d15b2fb1d1b",
     "MathPapers/Examples/CliqueDivisibility.lean": "ba2f24fb78dc4e5db954b17d4ce9e4a2ab4c865e25c50b938a20633ed50bc218",
@@ -9937,17 +11515,17 @@
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "lakefile.toml": "83b6a8189ac6ae7a3aab104b70a6f696dde2a9db48f869d8757d1e7e8b067fc4",
     "lake-manifest.json": "e4e4a6dc4a6d25a6fe0c3c64018e3d8c9d582280eb5d00b0441cb4cc7e27e1fa",
-    "scripts/verify.py": "6cc1d3db8feb127643b3d3a0c3c7ccd0394d1b5a12443d73b74dd65af1d2ea80",
+    "scripts/verify.py": "f89b331753d4aa1a9614a9f2291ded628093d341332a13f4b711a7b2149a2a23",
     "scripts/CheckAlonDependencies.lean": "c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea",
-    "scripts/check_alon_negative_controls.py": "0c6eead00779c090489a8f21ef8fbb63433fec88f6228cd9e0152c044f5437d1",
+    "scripts/check_alon_negative_controls.py": "25e6ba34e74f745792e00c8f27d0709fe2dad2b3a8d6cf2646729666b9a0800f",
     "scripts/CheckAlonGraphDependencies.lean": "1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc7814ef3d2bcf",
     "scripts/CheckAlonCliqueDependencies.lean": "8788d95716e1b16865f25b1dc76468d4e4a23997681151cf9b5236b19dcda065",
     "scripts/CheckAlonCubeDependencies.lean": "68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988",
     "scripts/CheckAlonTarsiDependencies.lean": "2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5",
     "scripts/lake.sh": "ea98ca49de3d9013a8f9fa9f0504f9cf6c07e5af52510c2d45b44d7a6482ddfb",
     "scripts/cache.sh": "080f2c8bbcb06b5a700a9fd6e9822c874cd631389ecc66e30952c945943ec0ba",
-    "papers/alon-1999-coverage.json": "81b91af378fd81c1c77b1d729c6c3a6e409df6bc39dbd13e7c17365b4d24ca56",
-    "scripts/CheckAlonFinalDependencies.lean": "61f10ee258ec910d16d1417a3491205698bf03f8023cedfb37821f230ff93670",
+    "papers/alon-1999-coverage.json": "fda8c7be01983509c65b1afa4949d0e085c710fa26b4aae738a54d992fc2d687",
+    "scripts/CheckAlonFinalDependencies.lean": "644ee96694f2e91d09153f8b0ac153db509a1cf0f86d8aa9425ae13dca5a4fc8",
     "papers/alon-1999-parity-port.json": "4abe01ab3287df68dca98fc8ecbc94109a532a1e59e27d7eddf632233e6dffa3",
     "scripts/prepare_alon_parity.py": "b011174bc97f42b1759588c4cc653c18771523d893857e77ace75a63eb846c78",
     "reports/alon-7-5-joint.json": "8403d38258719f82bfef1e7c72563bccc4b4da04dc925b0b52780f56f045cb7f",
@@ -9975,5 +11553,5 @@
     ".lake/alon-parity/ErdosProblems/Erdos842/TriangleToggle.lean": "0e08f5ceef8b32805fc35c4a8e79051f72abacf4aab3483d1508dcded9c98258"
   },
   "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. Paper-to-Lean correspondence is manually reviewed.",
-  "finished_at_utc": "2026-12-09T15:47:05.488964+00:00"
+  "finished_at_utc": "2026-12-09T17:31:48.840352+00:00"
 }

@@ -106,3 +106,5 @@ def L : Lists 3 ℕ := #v[#v[0, 1, 2], #v[1, 2, 3], #v[0, 2, 3]]
 #eval (solve G L).toList       -- [2, 1, 0]
 #eval (execute G L).clock ()   -- 1583
 ```
+
+一般二部多重图允许每条边按自己的两个端点度数确定列表大小。项目另行验证了 Borodin–Kostochka–Woodall 定理 3 的这一单色需求结论，包括引理 3.1 的极小邻集和匹配构造。[定理 3 的文献笔记和程序](borodin-kostochka-woodall-1997.md)

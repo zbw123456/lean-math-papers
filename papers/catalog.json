@@ -5,8 +5,30 @@
     1990,
     2026
   ],
-  "coverage_note": "首批人工筛选，不是完整检索；实际候选年份1999—2024。重复证明论文不重复计算数学主结果。",
+  "coverage_note": "首批人工筛选的候选年份为1999—2024，后续增列1997年的 Borodin–Kostochka–Woodall 论文。重复证明论文不重复计算数学主结果。",
   "papers": [
+    {
+      "id": "borodin-kostochka-woodall-1997",
+      "title": "List Edge and List Total Colourings of Multigraphs",
+      "authors": [
+        "O. V. Borodin",
+        "A. V. Kostochka",
+        "D. R. Woodall"
+      ],
+      "year": 1997,
+      "preprint_year": null,
+      "publication_year": 1997,
+      "journal": "Journal of Combinatorial Theory, Series B 71, 184–204",
+      "url": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=5",
+      "area": "组合数学",
+      "priority": "P1",
+      "status": "kernel_checked",
+      "source_review": "期刊正文第187–190页，引理1.1、定理1、引理3.1、定理3及算法说明。",
+      "target": "定理3的单色需求版本与引理3.1的可执行匹配构造",
+      "mapping": "papers/borodin-kostochka-woodall-1997.md",
+      "declaration": "MathPapers.Combinatorics.BKWTheoremThree.theorem_3",
+      "complexity": "MathPapers.Combinatorics.BKWTheoremThree.time_bound"
+    },
     {
       "id": "alon-1999",
       "title": "Combinatorial Nullstellensatz",

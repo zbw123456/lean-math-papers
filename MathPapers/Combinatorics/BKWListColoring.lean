@@ -7,28 +7,45 @@ namespace MathPapers.Combinatorics.BKWListColoring
 
 open BKWReference BKWKernel
 
-variable {m : ℕ} {C : Type*} [DecidableEq C]
+variable {m : ℕ} {C : Type*}
 
 abbrev Lists (m : ℕ) (C : Type*) := Vector (Vector C 3) m
 abbrev Phases (m : ℕ) (C : Type*) := List (C × Finset (Edge m))
 
-def palette (L : Lists m C) (e : Edge m) : Finset C := (L.get e).toList.toFinset
+/-- The same colour rounds accept fixed-width vectors and variable-length input lists. -/
+class RowEntries (Row : Type*) (C : outParam (Type*)) where
+  entries : Row → List C
 
-def schedule (L : Lists m C) : List C :=
-  ((List.finRange m).flatMap (fun e => (L.get e).toList)).dedup
+export RowEntries (entries)
 
-theorem schedule_mem (L : Lists m C) (e : Edge m) {c : C} (h : c ∈ palette L e) :
+instance {k : ℕ} : RowEntries (Vector C k) C := ⟨fun v => v.toList⟩
+instance : RowEntries (List C) C := ⟨id⟩
+
+@[simp]
+theorem vector_entries {k : ℕ} (v : Vector C k) : entries v = v.toList := rfl
+
+@[simp]
+theorem list_entries (xs : List C) : entries xs = xs := rfl
+
+variable [DecidableEq C] {Row α : Type*} [RowEntries Row C] [LinearOrder α]
+
+def palette (L : Vector Row m) (e : Edge m) : Finset C := (entries (L.get e)).toFinset
+
+def schedule (L : Vector Row m) : List C :=
+  ((List.finRange m).flatMap (fun e => (entries (L.get e)))).dedup
+
+theorem schedule_mem (L : Vector Row m) (e : Edge m) {c : C} (h : c ∈ palette L e) :
     c ∈ schedule L := by
   simp only [schedule,List.mem_dedup,List.mem_flatMap]
   exact ⟨e,by simp,List.mem_toFinset.mp h⟩
 
-def offered (L : Lists m C) (S : Finset (Edge m)) (c : C) := S.filter fun e => c ∈ palette L e
+def offered (L : Vector Row m) (S : Finset (Edge m)) (c : C) := S.filter fun e => c ∈ palette L e
 
-def choose (G : Graph m) (r : Table m) (L : Lists m C) (S : Finset (Edge m)) (c : C) :=
+def choose (G : Graph m) (r : Vector α m) (L : Vector Row m) (S : Finset (Edge m)) (c : C) :=
   let T := offered L S c
   kernel G r m T
 
-def rounds (G : Graph m) (r : Table m) (L : Lists m C) :
+def rounds (G : Graph m) (r : Vector α m) (L : Vector Row m) :
     List C → Finset (Edge m) → Phases m C
   | [], _ => []
   | c :: cs, S =>
@@ -39,12 +56,12 @@ def lookup (e : Edge m) : Phases m C → Option C
   | [] => none
   | (c,M) :: ps => if e ∈ M then some c else lookup e ps
 
-def available (L : Lists m C) (e : Edge m) (cs : List C) := (palette L e) ∩ cs.toFinset
+def available (L : Vector Row m) (e : Edge m) (cs : List C) := (palette L e) ∩ cs.toFinset
 
-def budget (G : Graph m) (r : Table m) (L : Lists m C) (S : Finset (Edge m)) (cs : List C) :=
+def budget (G : Graph m) (r : Vector α m) (L : Vector Row m) (S : Finset (Edge m)) (cs : List C) :=
   ∀ e ∈ S, (outgoing G r S e).card < (available L e cs).card
 
-theorem budget_after (G : Graph m) (r : Table m) (L : Lists m C)
+theorem budget_after (G : Graph m) (r : Vector α m) (L : Vector Row m)
     (S M : Finset (Edge m)) (c : C) (cs : List C)
     (subM : M ⊆ S) (ha : absorbs G r (offered L S c) M) (h : budget G r L S (c :: cs)) :
     budget G r L (S \ M) cs := by
@@ -78,8 +95,8 @@ theorem budget_after (G : Graph m) (r : Table m) (L : Lists m C)
     rw [eq] at hold
     exact lt_of_le_of_lt (Finset.card_le_card sub) hold
 
-theorem rounds_spec (G : Graph m) (r : Table m) (hp : proper G Finset.univ r.get)
-    (L : Lists m C) (cs : List C) (S : Finset (Edge m)) (hn : cs.Nodup)
+theorem rounds_spec (G : Graph m) (r : Vector α m) (hp : proper G Finset.univ r.get)
+    (L : Vector Row m) (cs : List C) (S : Finset (Edge m)) (hn : cs.Nodup)
     (h : budget G r L S cs) :
     (∀ e ∈ S, ∃ c ∈ palette L e, c ∈ cs ∧ lookup e (rounds G r L cs S) = some c) ∧
       proper G S (fun e => lookup e (rounds G r L cs S)) := by

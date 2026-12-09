@@ -76,7 +76,7 @@ S_2(A)=\{a+b:\ a,b\in A,\ a\ne b\}.
 
 ## 验证与依赖审计
 
-`python3 scripts/verify.py` 构建全部模块、逐声明运行 `#print axioms`、审计传递依赖并运行 70 个拒绝负例（包括后续 4.5、4.6、4.7 的检查）。
+`python3 scripts/verify.py` 构建全部模块、逐声明运行 `#print axioms`、审计传递依赖并运行 76 个拒绝负例（包括后续 4.5、4.6、4.7 的检查）。
 全部声明仅使用 `propext`、`Classical.choice`、`Quot.sound`，没有占位证明、自定义公理或原生求值证明绕过。
 
 [依赖审计](../scripts/CheckAlonDependencies.lean) 对本条目新增四个入口：

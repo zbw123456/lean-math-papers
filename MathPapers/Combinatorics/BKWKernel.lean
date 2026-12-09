@@ -6,35 +6,35 @@ namespace MathPapers.Combinatorics.BKWKernel
 
 open BKWReference
 
-variable {m : ℕ}
+variable {m : ℕ} {α : Type*} [LinearOrder α]
 
-def sees (G : Graph m) (r : Table m) (e f : Edge m) : Prop :=
+def sees (G : Graph m) (r : Vector α m) (e f : Edge m) : Prop :=
   (G.left.get e = G.left.get f ∧ r.get f < r.get e) ∨
   (G.right.get e = G.right.get f ∧ r.get e < r.get f)
 
-instance (G : Graph m) (r : Table m) (e f : Edge m) : Decidable (sees G r e f) :=
+instance (G : Graph m) (r : Vector α m) (e f : Edge m) : Decidable (sees G r e f) :=
   inferInstanceAs (Decidable ((_ ∧ _) ∨ (_ ∧ _)))
 
 def matching (G : Graph m) (M : Finset (Edge m)) : Prop :=
   ∀ e ∈ M, ∀ f ∈ M, adjacent G e f → e = f
 
-def proposals (G : Graph m) (r : Table m) (S : Finset (Edge m)) := S.filter fun e =>
+def proposals (G : Graph m) (r : Vector α m) (S : Finset (Edge m)) := S.filter fun e =>
   ∀ f ∈ S, G.left.get f = G.left.get e → r.get e ≤ r.get f
 
-def losers (G : Graph m) (r : Table m) (P : Finset (Edge m)) := P.filter fun e =>
+def losers (G : Graph m) (r : Vector α m) (P : Finset (Edge m)) := P.filter fun e =>
   ∃ f ∈ P, G.right.get e = G.right.get f ∧ r.get e < r.get f
 
-def kernel (G : Graph m) (r : Table m) : ℕ → Finset (Edge m) → Finset (Edge m)
+def kernel (G : Graph m) (r : Vector α m) : ℕ → Finset (Edge m) → Finset (Edge m)
   | 0, _ => ∅
   | n+1, S =>
     let P := proposals G r S
     let D := losers G r P
     if h : D.Nonempty then kernel G r n (S.erase (D.min' h)) else P
 
-def absorbs (G : Graph m) (r : Table m) (S M : Finset (Edge m)) : Prop :=
+def absorbs (G : Graph m) (r : Vector α m) (S M : Finset (Edge m)) : Prop :=
   ∀ e ∈ S, e ∈ M ∨ ∃ f ∈ M, sees G r e f
 
-theorem proposals_absorb (G : Graph m) (r : Table m) (S : Finset (Edge m))
+theorem proposals_absorb (G : Graph m) (r : Vector α m) (S : Finset (Edge m))
     (hp : proper G Finset.univ r.get) : absorbs G r S (proposals G r S) := by
   intro e he
   let F := fibre G.left S e
@@ -47,7 +47,7 @@ theorem proposals_absorb (G : Graph m) (r : Table m) (S : Finset (Edge m))
   · exact Or.inr ⟨q,qp,Or.inl ⟨ql.symm,lt⟩⟩
   · exact Or.inl (hp q (by simp) e (by simp) (Or.inl ql) eq ▸ qp)
 
-theorem proposals_matching (G : Graph m) (r : Table m) (S : Finset (Edge m))
+theorem proposals_matching (G : Graph m) (r : Vector α m) (S : Finset (Edge m))
     (hp : proper G Finset.univ r.get) (h : ¬ (losers G r (proposals G r S)).Nonempty) :
     matching G (proposals G r S) := by
   intro e he f hf ha
@@ -61,7 +61,7 @@ theorem proposals_matching (G : Graph m) (r : Table m) (S : Finset (Edge m))
     · exact eq
     · exact False.elim (h ⟨f,Finset.mem_filter.mpr ⟨hf,e,he,hr.symm,gt⟩⟩)
 
-theorem restore_loser (G : Graph m) (r : Table m) {S M : Finset (Edge m)} {q : Edge m}
+theorem restore_loser (G : Graph m) (r : Vector α m) {S M : Finset (Edge m)} {q : Edge m}
     (hq : q ∈ losers G r (proposals G r S)) (hm : M ⊆ S.erase q)
     (h : absorbs G r (S.erase q) M) : absorbs G r S M := by
   obtain ⟨_,p,hp,hr,hlt⟩ := Finset.mem_filter.mp hq
@@ -77,7 +77,7 @@ theorem restore_loser (G : Graph m) (r : Table m) {S M : Finset (Edge m)} {q : E
     · exact ⟨f,hf,Or.inr ⟨hr.trans hw.1,hlt.trans hw.2⟩⟩
   · exact h e (Finset.mem_erase.mpr ⟨eq,he⟩)
 
-theorem kernel_spec (G : Graph m) (r : Table m) (hp : proper G Finset.univ r.get)
+theorem kernel_spec (G : Graph m) (r : Vector α m) (hp : proper G Finset.univ r.get)
     (n : ℕ) (S : Finset (Edge m)) (hn : S.card ≤ n) :
     let M := kernel G r n S
     M ⊆ S ∧ matching G M ∧ absorbs G r S M := by
@@ -98,7 +98,7 @@ theorem kernel_spec (G : Graph m) (r : Table m) (hp : proper G Finset.univ r.get
       exact ⟨sub.trans (Finset.erase_subset _ _),hm,restore_loser G r hq sub ha⟩
     next hd => exact ⟨Finset.filter_subset _ _,proposals_matching G r S hp hd,proposals_absorb G r S hp⟩
 
-def outgoing (G : Graph m) (r : Table m) (S : Finset (Edge m)) (e : Edge m) :=
+def outgoing (G : Graph m) (r : Vector α m) (S : Finset (Edge m)) (e : Edge m) :=
   S.filter (sees G r e)
 
 theorem outgoing_card (G : Graph m) (r : Table m) (hp : proper G Finset.univ r.get)

@@ -1,9 +1,10 @@
 # 首批论文目录
 
-首批筛选于 2026-11-20，收录 1999—2024 年的 11 篇候选。优先级反映项目的研究方向。Alon 条目的验证状态更新于 2026-12-09。
+首批筛选于 2026-11-20，收录 1999—2024 年的 11 篇候选。优先级反映项目的研究方向。2026-12-09 增列 Borodin–Kostochka–Woodall，现共 12 篇。
 
 | 年份 | 论文 | 方向 | 优先级 | 下一步 |
 | --- | --- | --- | --- | --- |
+| 1997 | [List Edge and List Total Colourings of Multigraphs](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf) | 组合数学 | P1 | 已验证任意有限二部多重图的引理 3.1、定理 3 单色需求算法及其五次时间界。[文献与 Lean 对照](borodin-kostochka-woodall-1997.md) |
 | 1999 | [Combinatorial Nullstellensatz](https://doi.org/10.1017/S0963548398003411) | 组合代数 | P1 | 31 个编号中，29 个结果已核验，另有两项原文猜想。第 10 节的三正则二部图特例有可执行的四次时间列表边着色算法。[编号、来源与代码](alon-1999-final-sections.md) · [7.5 与第 10 节平面搜索联合验证](../reports/alon-7-5-joint.json) |
 | 2000 | [A Better Bound on the Variance](https://doi.org/10.1080/00029890.2000.12005203) | 概率不等式 | P0 | 有限标量试点已验证；下一步对接概率 API |
 | 2003 | [An Elementary Proof of the Inequality: variance ≤ (M − x̄)(x̄ − m)](https://cms.math.ca/wp-content/uploads/crux-pdfs/CRUXv29n5.pdf) | 不等式初等证明 | P0 | 加权、等权与等号条件已验证 |
