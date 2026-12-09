@@ -79,7 +79,7 @@ theorem call_bound (n : ℕ) (rows : List (BKWMatchingInterface.Pair n)) :
     Raw.InputData.countingRoutine.time.eval (encodeInput (input n rows)).length ≤
     Raw.InputData.countingRoutine.time.eval (16*(n+rows.length+2)^2) := by
   rw [encoded]
-  exact OAI.StackCode.polynomial_eval_mono _ (BKWMatchingWire.encoded_size n rows)
+  exact OAI.BinaryMatching.StackCode.polynomial_eval_mono _ (BKWMatchingWire.encoded_size n rows)
 
 #print axioms wire_decides
 #print axioms call_bound
