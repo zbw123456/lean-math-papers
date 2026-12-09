@@ -24,6 +24,10 @@ import MathPapers.Combinatorics.BKWTheoremThree
 import MathPapers.Combinatorics.BKWMultiple
 import MathPapers.Combinatorics.BKWShannon
 import MathPapers.Combinatorics.BKWTotalTime
+import MathPapers.Combinatorics.BKWProtocolTime
+import MathPapers.Combinatorics.BKWTheoremSix
+import MathPapers.Combinatorics.BKWSixBoundary
+import MathPapers.Combinatorics.BKWSixEvenTime
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -206,6 +210,40 @@ run_cmd do
       localName `BKWVertexTime.seeds_bound, localName `BKWVertexTime.colors_bound,
       localName `BKWTotalColoring.trim_entries, localName `BKWTheoremThree.time_bound,
       localName `BKWShannon.time_bound, localName `BKWMachine.visits_le]),
+    (`BKWRegularize.regular, #[localName `BKWRegularize.left_degree, localName `BKWRegularize.right_degree]),
+    (`BKWRegularize.single_cut, #[localName `BKWRegularize.cut_size]),
+    (`BKWSixCompletion.complete_regular, #[localName `BKWSixCompletion.complete_degree, localName `BKWSixCompletion.join_count]),
+    (`BKWTuttePorts.extract_correct, #[localName `BKWTuttePorts.ports_together, localName `BKWTuttePorts.port_unique, localName `BKWTuttePorts.port_owner]),
+    (`BKWSixSubgraph.subgraph_correct, #[localName `BKWSixSubgraph.maximal_on_factor, localName `BKWSixSubgraph.grow_spec, localName `BKWSixSubgraph.reorient, localName `BKWSixSubgraph.test_spec]),
+    (`BKWSixLeaves.leaf_separation, #[localName `BKWSixLeaves.separate_sources, localName `BKWSixLeaves.missing_diff, localName `BKWSixSubgraph.reorient]),
+    (`BKWSixRemainder.finish_correct, #[localName `BKWShannon.theorem_4, localName `BKWSixRemainder.lists_suffice, localName `BKWSixRemainder.list_loss, localName `BKWSixRemainder.remainder_degree]),
+    (`BKWSixEvenColor.colorPorts_correct, #[localName `BKWTuttePorts.extract_correct, localName `BKWSixEvenColor.high_correct, localName `BKWSixFactorColor.fromFactor_correct, localName `BKWShannon.theorem_4]),
+    (`BKWEvenOrientation.shore_degree, #[localName `BKWEvenOrientation.shore_bound, localName `BKWEvenOrientation.shore_sum, localName `BKWEvenOrientation.port_data]),
+    (`BKWEvenFactor.twoFactor_correct, #[localName `BKWEvenFactor.select_factor, localName `BKWEvenFactor.one_per_shore, localName `BKWEvenOrientation.orientation_correct, localName `BKWTheoremThree.theorem_3]),
+    (`BKWSixFactorColor.degree_two, #[localName `BKWSixFactorColor.degree_two_factor, localName `BKWSixSubgraph.subgraph_correct, localName `BKWSixLeaves.leaf_separation, localName `BKWShannon.theorem_4, localName `BKWSixCompletion.restrict_correct]),
+    (`BKWSixEvenColor.even_correct, #[localName `BKWEvenFactor.twoFactor_correct, localName `BKWSixEvenColor.high_correct, localName `BKWSixCompletion.restrict_correct, localName `BKWSixRemainder.finish_correct]),
+    (`BKWSixBoundary.bip_correct, #[localName `BKWTotalColoring.bipartite_uniform, localName `BKWSixBoundary.ordinary_of_total]),
+    (`BKWSixEvenTime.two_time, #[localName `BKWSixEvenTime.twoRun, localName `BKWSixClock.growM, localName `BKWSixEvenTime.sideM, localName `BKWSixClock.residualM, localName `BKWSixEvenTime.full_polynomial, localName `BKWShannon.time_bound]),
+    (`BKWSixEvenTime.even_time, #[localName `BKWSixEvenTime.evenRun, localName `BKWSixEvenTime.factorRun, localName `BKWSixEvenTime.greedyM, localName `BKWSixClock.factorM, localName `BKWSixEvenTime.full_polynomial, localName `BKWShannon.time_bound, localName `BKWTheoremThree.time_bound]),
+    (`BKWTutteMatching.tutte, #[localName `BKWTutteMatching.exists_isTutteViolator, localName `BKWTutteMatching.tutte_exists_isPerfectMatching_of_near_matchings]),
+    (`BKWTutteCuts.no_violator, #[localName `BKWTutteCuts.budget_labels, localName `BKWTutteCuts.crossingLabel]),
+    (`BKWTutteGadget.has_matching, #[localName `BKWTutteCuts.no_violator, localName `BKWTutteGadget.aligned, localName `BKWTutteGadget.weighted_degree, localName `BKWTutteMatching.tutte]),
+    (`BKWTutteGadget.regular_factor, #[localName `BKWTutteGadget.has_matching, localName `BKWTuttePorts.extract_correct]),
+    (`BKWRegularBridge.two_factor_completion, #[localName `BKWRegularBridge.complete_oneBridge, localName `BKWSixCompletion.complete_regular, localName `BKWTutteGadget.regular_factor]),
+    (`BKWBridgeGlue.glue, #[localName `BKWBridgeGlue.paste_correct, localName `BKWBridgeGlue.free_at, localName `BKWBridgeGlue.sync, localName `BKWBridgeGlue.rename_correct]),
+    (`BKWSixCutsInduction.reduce, #[localName `BKWInducedTotal.lift_correct, localName `BKWInducedTotal.fewer, localName `BKWBridgeGlue.glue, localName `BKWSixCutsInduction.anchors, localName `BKWSixCutsInduction.core]),
+    (`BKWTheoremSix.degree_three, #[localName `BKWTheoremSix.cubic_core, localName `BKWCubicBlock.robust_of_bridgeless, localName `BKWTheoremSix.cyclic_correct, localName `BKWVertexTheorem.theorem_5, localName `BKWTheoremSix.duplicate_proper, localName `BKWSixCutsInduction.reduce]),
+    (`BKWTheoremSix.theorem_6, #[localName `BKWTheoremSix.degree_three, localName `BKWSixFactorColor.degree_two, localName `BKWSixCutsInduction.at_least_four, localName `BKWTutteMatching.tutte, localName `BKWSixSubgraph.subgraph_correct, localName `BKWShannon.theorem_4]),
+    (`BKWMatchingSearch.solve_correct, #[localName `BKWMatchingSearch.prune_correct, localName `BKWMatchingSearch.prune]),
+    (`BKWFactorSearch.factor_correct, #[localName `BKWTutteGadget.has_matching, localName `BKWMatchingSearch.solve_correct, localName `BKWMatchingSearch.partner_correct, localName `BKWTuttePorts.extract_correct, localName `BKWFactorSearch.feasible_of_mate]),
+    (`BKWCutSearch.exhaustive, #[localName `BKWVertexGraph.component_connected, localName `BKWVertexGraph.connected_subset, localName `BKWCutSearch.cuts]),
+    (`BKWCoreAlgorithm.solve_correct, #[localName `BKWCoreAlgorithm.cubic_correct, localName `BKWFactorSearch.factor_correct, localName `BKWTheoremSix.cyclic_correct, localName `BKWSixEvenColor.colorFactor_correct]),
+    (`BKWFullAlgorithm.algorithm_correct, #[localName `BKWCutSearch.exhaustive, localName `BKWCoreAlgorithm.solve_correct, localName `BKWPaletteJoin.join_correct, localName `BKWInducedTotal.lift_correct]),
+    (`BKWQueryProgram.program_correct, #[localName `BKWQueryProgram.eval_tree, localName `BKWFullAlgorithm.algorithm_correct, localName `BKWQueryProgram.eval_factor, localName `BKWQueryProgram.eval_delete]),
+    (`BKWQueryBudget.fits_tree, #[localName `BKWQueryBudget.fits_factor, localName `BKWMatchingWire.encoded_size, localName `BKWQueryClock.rows_bound]),
+    (`BKWFullTime.end_to_end, #[localName `BKWFullTime.time_bound, localName `BKWTreeClock.mass_split, localName `BKWTreeClock.combineM, localName `BKWCoreClock.cubicM, localName `BKWQueryClock.pruningM, localName `BKWPieceClock.cutM, localName `BKWQueryBudget.fits_tree, localName `BKWQueryProgram.program_correct]),
+    (`BKWProtocolTime.drive_correct, #[localName `BKWProtocolTime.drive_id, localName `BKWQueryProgram.program_correct]),
+    (`BKWProtocolTime.program_time, #[localName `BKWProtocolTime.tree_visits, localName `BKWFullTime.time_bound, localName `BKWProtocolTime.seq_calls, localName `BKWProtocolTime.factor_calls]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -220,6 +258,11 @@ run_cmd do
             (fun ns => dep.toString.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
         throwError "BKW uses an unrelated existence or exhaustive search: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
+      if name.toString.startsWith "BKW" && modName.any (fun m =>
+          m.startsWith "Mathlib.Combinatorics.SimpleGraph.Coloring" ||
+          m.startsWith "Mathlib.Combinatorics.SimpleGraph.EdgeColoring" ||
+          m.startsWith "Mathlib.Combinatorics.SimpleGraph.TotalColoring") then
+        throwError "BKW route reaches an external colouring result: {root}, {dep}"
       if name.toString.startsWith "BKWMultiple" &&
           (#[localName `BKWTheoremThree.solve, localName `BKWTheoremThree.theorem_3,
              localName `BKWVariableLists.paint, localName `BKWListColoring.rounds_spec].contains dep) then
@@ -230,7 +273,9 @@ run_cmd do
            modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Hall" ||
                                  m.startsWith "Mathlib.Combinatorics.SimpleGraph.")) then
         throwError "BKW Theorem 3 uses a specialised colouring or external graph dependency: {root}, {dep}"
-      if ["BKWCut.", "BKWDecomposition.", "BKWShannon.", "BKWBlock", "BKWVertex", "BKWTotal"].any (fun ns => name.toString.startsWith ns) &&
+      if ["BKWCut.", "BKWDecomposition.", "BKWShannon.", "BKWBlock", "BKWVertex", "BKWTotal",
+          "BKWSixSubgraph", "BKWSixCompletion", "BKWSixRemainder", "BKWSixBoundary",
+          "BKWSixFactorColor", "BKWSixEven", "BKWEven", "BKWTuttePorts", "BKWRegularize"].any (fun ns => name.toString.startsWith ns) &&
           modName.any (fun m => m.startsWith "Mathlib.Combinatorics.SimpleGraph." ||
                                 m.startsWith "Mathlib.Combinatorics.Graph." ||
                                 m.startsWith "Mathlib.Combinatorics.Hall") then

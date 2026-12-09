@@ -1,0 +1,12 @@
+'MathPapers.BKWMatchingDecision.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.BinaryMatching.Raw.InputData.runInput_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.BinaryMatching.Raw.InputData.deterministic_approximate_counting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.BKWMatchingAdapter.actual_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.BKWMatchingAdapter.wire_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.BKWMatchingAdapter.call_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.BinaryMatching.Raw.InputData.countingRoutine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.BKWMatchingAdapter.decision_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.BKWMatchingService.answer_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+BKW_MATCHING_WIRE_OK 4

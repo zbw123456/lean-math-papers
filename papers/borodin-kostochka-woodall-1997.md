@@ -6,7 +6,7 @@
 
 ## 原文与 Lean 的对应
 
-O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Colourings of Multigraphs* 发表于 1997 年的 *Journal of Combinatorial Theory, Series B* 71 卷，第 184–204 页。期刊首页记载 1996 年 6 月 5 日收稿，预印本年份未核实。查阅范围包括期刊正文第 187–191 页。第 187 页给出逐边需求定理及其统一需求推论，第 188–189 页用局部度数秩证明定理 3 的两种结论。[期刊正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4)
+O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Colourings of Multigraphs* 发表于 1997 年的 *Journal of Combinatorial Theory, Series B* 71 卷，第 184–204 页。期刊首页记载 1996 年 6 月 5 日收稿，预印本年份未核实。查阅范围包括期刊正文第 187–192 页。第 187 页给出逐边需求定理及其统一需求推论，第 188–189 页用局部度数秩证明定理 3 的两种结论。[期刊正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4)
 
 | 原文位置 | Lean 声明 | 验证内容 |
 | --- | --- | --- |
@@ -127,3 +127,50 @@ Lean 把块表示为按包含关系极大的诱导顶点集，要求它连通且
 令 $N=n+m+L_V+L_E$，$L_V,L_E$ 为含重复项的原始总长度。Lean 证明两条入口的模型时钟都不超过 $10^6(N+1)^{12}$。该保守界对应这份逐分量重复求解的顺序实现。模型按单位成本处理索引字、颜色比较和向量访问，对底层有限集操作采用显式扫描预算。行预算为 $R=64(N+1)^3$，包含关联边查找、颜色去重或成员测试。整表预算为 $16(N+1)^2(R+4)$。顶点列表和边约束检查按索引扫描，递归只计实际进入的分支。每次块试探至多使用 $n^2$ 对锚点，每个块至多试 $n^2 N$ 个同色种子及 $N^2$ 对交替颜色。末阶段计入删色、输出和相应边求解器的五次界。核验对象是上述模型时钟，机器运行秒数及底层 Lean 容器的逐指令成本未作建模。[循环与时钟](../MathPapers/Combinatorics/BKWVertexClock.lean) · [候选数与顶点阶段](../MathPapers/Combinatorics/BKWVertexTime.lean) · [全程序时间定理](../MathPapers/Combinatorics/BKWTotalTime.lean)
 
 四圈各顶点只获得两种不同颜色时，程序输出顶点颜色 `[0,1,0,1]`、边颜色 `[3,2,3,2]`。在一个含一条加倍边的三角形和一个孤立点上，输出顶点颜色 `[2,1,0,9]`、边颜色 `[0,3,2,1]`。测试还覆盖带悬挂边的四圈、列表恰好等于度数的 $K_{3,3}$、三角形相同两色表的失败边界、空图及孤立点空列表。[可执行实例](../MathPapers/Examples/BKWTotalColoring.lean)
+
+## 定理 6 的普通全着色
+
+期刊第 191–192 页以同一个调色板给顶点和边着色。相邻顶点、共享端点的两条不同边，以及一条边与它的任一端点均须异色。定理的调色板大小为 $K=\lfloor 3\Delta/2\rfloor+1$。原文先取极小反例，使图无桥且至多一个点缺度，再在必要时用两份图补到正则。引用 [27] 是 Tutte 的《The factors of graphs》，发表于 1952 年，期刊页码 314–328。原文使用因子存在判据，算法及计时属于本项目的形式化工作。[BKW 定理 6 正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=8) · [Tutte 原文](https://doi.org/10.4153/CJM-1952-028-2)
+
+| 已验证的输入 | Lean 结论 |
+| --- | --- |
+| 任意有限无自环多重图，实际最大度 $D\ge2$ | 存在同时满足顶点相邻、边相邻和点边关联约束的 $\lfloor3D/2\rfloor+1$ 色普通全着色。输入可以不连通，可以有平行边及孤立顶点。 |
+| 任意无自环多重图，各点度数至多 3 | 五色结论覆盖有桥图与非二部图；四点完全图的公式对任意顶点编号和边行顺序成立。 |
+| 任意无自环多重图，各点度数至多 2 | 程序从端点表构造四色全着色，包括奇圈、平行边和孤立点。 |
+| 任意无自环多重图，各点度数至多偶数 $D=2k\ge4$ | 程序从端点表构造 $3k+1$ 色全着色。有完整构造和顺序计时证明。 |
+| 任意二部多重图，度数上界 $D\ge2$ | 由推论 5.1 的统一界构造 $\lfloor3D/2\rfloor+1$ 色全着色。特别地，最大度至多 3 的二部多重图有五色全着色。 |
+| 度数至多 $D\ge4$，另给一个二因子或 Tutte 辅助图的完美匹配 | 从给定数据构造 $\lfloor3D/2\rfloor+1$ 色全着色。 |
+| $K_4$，以及由两顶点和 $m$ 条平行边组成的图 | $K_4$ 有显式五色全着色。平行边图在 $m>0$ 时至少需要 $m+2$ 色，所以 $D=2,3$ 的上界分别达到 4、5。 |
+
+**构造。** 每条平行边始终有独立的行号。两份图的对应点之间补入所缺的边数，补全图有 $2n$ 个顶点，边数至多 $2m+nD$。在原文只有一个可能缺度点的条件下，Lean 另外证明了每个单边割都来自唯一的连接边。对偶数正则图，先将一个点的关联边按输入次序两两配对。在辅助二部图上给每个端口选一位，使同一原边的两端异色，同一对中的两项也异色。所得定向在每点有 $k$ 条入边、$k$ 条出边。在以头、尾为两侧的 $k$ 正则二部图上调用定理 3，选定一个边颜色，每点便恰好得到一条入边、一条出边。这个构造在偶数情形替代原文引用的存在判据。[正则补全](../MathPapers/Combinatorics/BKWSixCompletion.lean) · [均衡定向](../MathPapers/Combinatorics/BKWEvenOrientation.lean) · [偶数度二因子](../MathPapers/Combinatorics/BKWEvenFactor.lean)
+
+**从二因子到着色。** 第一遍只扫描因子的边，在保持二部性和最大度二的条件下尽量加入。第二遍扫描全部边。Lean 证明所得生成子图 $F$ 没有孤点或单边分量，且不能再添加任何边。这给出原文删除每个奇圈一条边所需的性质。用两个低位颜色交替给 $F$ 的边着色，度一顶点取它唯一关联边所缺的颜色。若原图相邻的两个度一顶点缺同色，沿交替定向可将它们分离，翻转一侧后可再加入一条边，与极大性矛盾。$D\ge4$ 时，高位颜色数严格超过 $D$，其余顶点可贪心着色。$D=2$ 时两端均为高位顶点的边必在 $F$ 中，沿 $F$ 的二部划分用两个高位颜色即可。[极大子图](../MathPapers/Combinatorics/BKWSixSubgraph.lean) · [相邻叶点的缺色引理](../MathPapers/Combinatorics/BKWSixLeaves.lean) · [四色边界](../MathPapers/Combinatorics/BKWSixFactorColor.lean)
+
+对剩余边排除两个低位颜色和两个端点已经使用的高位颜色。按零个、一个、两个高位端点分别至多排除 2、3、4 色。补图的关联边基数由原始行号上的删除掩码精确计算，因此每个列表满足定理 4 的局部门槛。用定理 4 实际返回的边着色填回剩余行，再把结果限制回原图。[剩余边调用定理 4](../MathPapers/Combinatorics/BKWSixRemainder.lean) · [偶数度正确性](../MathPapers/Combinatorics/BKWSixEvenColor.lean)
+
+**桥和 Tutte 二因子。** 搜索逐一删除零条或一条边，从各顶点求连通分量。非平凡分量给出大小至多一的割。两岸按紧凑编号递归，回来时通过至多两次颜色交换，让桥的两端异色并留出同一个桥色。每次分裂严格减少顶点数，两个非空子问题的顶点数之和等于原来的顶点数。无桥连通块的正则补全至多有一条桥。辅助图为每条边建两个端口、每个顶点建两个槽。端口对边权为 $D-2$，端口到槽的边权为 1，各点的加权度恰为 $D$。小于 $D$ 的奇割对应原图的一条桥。合计奇分量的不等式与奇偶性排除了 Tutte 障碍，完美匹配中与槽相配的原边构成二因子。[桥分解](../MathPapers/Combinatorics/BKWSixCutsInduction.lean) · [加权奇割](../MathPapers/Combinatorics/BKWTutteGadget.lean) · [二因子](../MathPapers/Combinatorics/BKWTuttePorts.lean)
+
+存在性证明回移了 Pim Otte 的 mathlib 完美匹配判据充分性，固定上游提交为 `358193a686dedec6d9d4d69374d1bdd6ecad9b25`。移植保留作者标注和 Apache 2.0 许可。加权奇割计数、辅助图和端口提取在本项目验证。算法对辅助图执行逐边删减，删除后仍有完美匹配就丢弃该行。最终保留的每条边都不可删除，保留行本身就是完美匹配。[上游源码](https://github.com/leanprover-community/mathlib4/blob/358193a686dedec6d9d4d69374d1bdd6ecad9b25/Mathlib/Combinatorics/SimpleGraph/Tutte.lean) · [本地移植](../MathPapers/Combinatorics/BKWTutteMatching.lean) · [删减正确性](../MathPapers/Combinatorics/BKWMatchingSearch.lean)
+
+**三次边界。** 在无桥的次三次连通图中，若删去一个点会产生两个不连通的部分，每部分至少有两条边通向所删点，和度数至多三矛盾。对允许三色顶点着色的块调用定理 5，在第二份图上轮换这三个颜色。剩下的例外是简单四点完全图。给顶点 $i$ 用 $2i\bmod 5$，边 $ij$ 用 $(i+j)\bmod 5$，直接核对三种冲突即可。两个顶点间的两条、三条平行边分别需要四、五色，两个边界上界都可达到。[三次块](../MathPapers/Combinatorics/BKWCubicBlock.lean) · [定理 6](../MathPapers/Combinatorics/BKWTheoremSix.lean) · [边界检查](../MathPapers/Examples/BKWTheoremSix.lean)
+
+**匹配判定的出处和计时。** 确定性判定使用 OpenAI 公开 Lean 库的 `OAI.BinaryMatching.Raw.InputData.runInput`，上游提交为 `231fff3d84657fd4e36282e32c099d048bbe6b68`。其有限字母表图灵机输出一个计数估计，估计为零当且仅当完美匹配数为零，所以每个删边决策都是精确判定。适配器使用重数均为一的简单边记录，并证明本地二进制包与上游输入编码相同。主程序、归约及全着色在 Lean 4.19 核验；匹配程序、精确零判定、通信入口和机器时钟在其固定的 Lean 4.34.1 核验。两个版本共享同一份图接口与位编码源码。[上游算法与机器证明](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Computability/MatchingCount/BinarySolve.lean) · [适配器](../integrations/bkw-matching/Adapter.lean) · [输入编码](../MathPapers/Combinatorics/BKWMatchingWire.lean)
+
+记 $p$ 为上游固定的机器时间多项式。一般算法的上界是 `BKWProtocolTime.polynomial p` 在 $n+m$ 的取值。计时包含连通分量搜索、两个递归分支、匹配判定的全部查询、调色板置换、顶点与剩余边着色以及查询分派。每个端口图的查询次数等于辅助图最初的边行数，每个查询的位数都有统一上界。图表处理沿用前文的顺序字操作模型。构表、过滤和校验中的若干矩形扫描按声明的整趟成本计费，`BKWSixClock.scan` 将该成本统一放大至 $10^5(q+1)^8$；$q$ 是由输入大小算出的表尺寸上界。Lean 对这套计费规则下的各阶段、循环和递归求和。匹配判定另按编码后的实际位机器步数计费。偶数度独立程序给出显式上界 $10^{23}(n+m+D+2)^{27}$。这些是最坏情形上界，未以机器耗时测量替代证明。[整体多项式](../MathPapers/Combinatorics/BKWFullTime.lean) · [查询计时](../MathPapers/Combinatorics/BKWProtocolTime.lean) · [偶数度程序](../MathPapers/Combinatorics/BKWSixEvenTime.lean)
+
+### 从端点表运行
+
+输入是一个 JSON 对象，顶点从 0 开始编号。每条边占一行；相同的端点对可以重复。返回的 `vertices` 和 `edges` 数组分别按输入顶点和原始边行排序，两个数组共用编号从 0 开始的调色板。下面的图用一条桥连接两个三角形。
+
+```json
+{"vertices":6,"edges":[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,3]]}
+```
+
+在仓库根目录运行以下命令。第一行构建固定版本的匹配服务，需要可用的 Elan 和 Lake。可把服务目录放在有足够空间的另一块磁盘；主项目仍使用自己的版本锁。上述例图也可直接用 `bash scripts/bkw-total-six.sh graph.json` 运行。程序遇到真正的匹配查询时才启动服务。
+
+```sh
+bash integrations/bkw-matching/build-service.sh "$PWD/.tools/bkw-matching"
+BKW_MATCHING_DIR="$PWD/.tools/bkw-matching" bash scripts/bkw-total-six.sh graph.json
+```
+
+在上述例图上，程序返回顶点颜色 `[3,2,4,0,2,4]` 和边颜色 `[1,0,2,3,1,3,2]`。输出前会再次检查三种冲突。默认 Lean 构建还在三条平行边的例子上用独立的小图匹配检验器走完整查询路径。通过命令行管道连接独立小图检验器时，三条平行边触发 30 次判定，返回顶点颜色 `[3,2]` 和边颜色 `[1,0,4]`。正式匹配服务的四组线路测试及其步数证明见独立内核运行。[运行入口](../scripts/BKWTotalSix.lean) · [匹配内核运行](https://github.com/zbw123456/lean-math-papers/actions/runs/48395992815) · [本地公理与路线审计](../reports/verification.json)

@@ -16,6 +16,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from bkw_matching_evidence import audit as matching_audit, checked as checked_matching
 from prepare_alon_parity import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -184,6 +185,10 @@ def check_coverage(declarations, reachable):
         raise RuntimeError("Missing executable total-colouring algorithm or dependency audit")
     extra_roots.extend(fifth[key] for key in ("block", "pair", "vertex", "partition", "bipartite", "general",
                                             "uniform_bip", "uniform_general", "agreement", "time"))
+    sixth = search["bkw_theorem_6"]
+    if sixth["status"] != "verified" or sixth["odd_polytime"] != "checked_via_matching_wire":
+        raise RuntimeError("Unreviewed change to the scope of BKW Theorem 6")
+    extra_roots.extend(sixth["audited"].values())
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -262,6 +267,9 @@ def main() -> None:
                                           "scripts/CheckAlonTarsiDependencies.lean", "scripts/lake.sh", "scripts/cache.sh")]
         config_files.extend([COVERAGE, FINAL_AUDIT, ROOT / "papers/alon-1999-parity-port.json",
                              ROOT / "scripts/prepare_alon_parity.py"])
+        config_files.extend(ROOT / path for path in matching_audit.INPUTS)
+        config_files.extend(ROOT / path for path in ("scripts/bkw_matching_evidence.py", "scripts/BKWTotalSix.lean",
+            "scripts/bkw-total-six.sh", "integrations/bkw-matching/serve.sh", "integrations/bkw-matching/build-service.sh"))
         joint_evidence = read_joint_evidence(FOUR_COLOR_RECORD)
         with tempfile.TemporaryDirectory(prefix="alon-joint-source-audit-") as directory:
             port = Path(directory)
@@ -295,6 +303,8 @@ def main() -> None:
         if not declarations:
             raise RuntimeError("No declarations found")
         run(["bash", "scripts/lake.sh", "build"], "build.log")
+        run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+             "scripts/BKWTotalSix.lean"], "bkw-total-six-cli.log")
         audit = REPORTS / "AxiomAudit.lean"
         # Import each source explicitly, so an omitted root import cannot evade the audit.
         modules = [str(p.relative_to(ROOT).with_suffix("")).replace("/", ".") for p in sources]
@@ -341,7 +351,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 99" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 133" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -359,6 +369,8 @@ def main() -> None:
             "actions_run": joint_evidence["actions_run"], "evidence": str(FOUR_COLOR_RECORD.relative_to(ROOT)),
         }
         report["bipartite_list_algorithm"] = json.loads(COVERAGE.read_text())["section_10"]["bipartite_list_algorithm"]
+        report["bkw_theorem_6"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_6"]
+        report["bkw_theorem_6"]["matching_kernel_check"] = checked_matching()
         report["bkw_theorem_5"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_5"]
         report["bkw_theorem_4"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_4"]
         report["bkw_theorem_3"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_3"]
@@ -371,7 +383,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 99,
+                          "negative_control_count": 133,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

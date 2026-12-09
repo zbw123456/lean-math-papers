@@ -23,8 +23,8 @@
       "area": "组合数学",
       "priority": "P1",
       "status": "kernel_checked",
-      "source_review": "期刊正文第187–190页，引理1.1、逐边需求定理1、统一需求推论1.1、引理3.1、定理3两项结论及算法说明。另核对第189页引理4.1及第190页定理4、Shannon列表界和贪心割说明。 核对期刊第190–191页定理5及推论5.1、5.2和引用[10]正文的块判据。[3,4]仅核对书目。",
-      "target": "任意有限二部多重图的单色及 t 重列表边着色、引理3.1的可执行匹配构造和顺序时间界。 一般无自环多重图的引理4.1、定理4逐边界、Shannon列表界和全程序多项式时间界。 顶点列表的块条件、两条先顶点后边的全着色推论及其局部、统一和时间上界。",
+      "source_review": "期刊正文第187–190页，引理1.1、逐边需求定理1、统一需求推论1.1、引理3.1、定理3两项结论及算法说明。另核对第189页引理4.1及第190页定理4、Shannon列表界和贪心割说明。 核对期刊第190–191页定理5及推论5.1、5.2和引用[10]正文的块判据。[3,4]仅核对书目。 核对第191–192页定理6及其引用的Tutte二因子判据。",
+      "target": "任意有限二部多重图的单色及 t 重列表边着色、引理3.1的可执行匹配构造和顺序时间界。 一般无自环多重图的引理4.1、定理4逐边界、Shannon列表界和全程序多项式时间界。 顶点列表的块条件、两条先顶点后边的全着色推论及其局部、统一和时间上界。 定理6的普通全着色、全部最大度边界与多项式时间构造。",
       "mapping": "papers/borodin-kostochka-woodall-1997.md",
       "declaration": "MathPapers.Combinatorics.BKWTheoremThree.theorem_3",
       "complexity": "MathPapers.Combinatorics.BKWTheoremThree.time_bound",
@@ -38,7 +38,19 @@
       "corollary_5_2": "MathPapers.Combinatorics.BKWTotalColoring.corollary_5_2",
       "bipartite_total_bound": "MathPapers.Combinatorics.BKWTotalColoring.bipartite_uniform",
       "shannon_total_bound": "MathPapers.Combinatorics.BKWTotalColoring.shannon_uniform",
-      "total_coloring_complexity": "MathPapers.Combinatorics.BKWTotalTime.time_bound"
+      "total_coloring_complexity": "MathPapers.Combinatorics.BKWTotalTime.time_bound",
+      "theorem_6": {
+        "status": "verified",
+        "even": "MathPapers.Combinatorics.BKWSixEvenColor.even_correct",
+        "degree_two": "MathPapers.Combinatorics.BKWSixFactorColor.degree_two",
+        "conditional_on_perfect_matching_for_D_ge_4": "MathPapers.Combinatorics.BKWSixEvenColor.colorPorts_correct",
+        "even_time": "MathPapers.Combinatorics.BKWSixEvenTime.even_time",
+        "ordinary": "MathPapers.Combinatorics.BKWTheoremSix.theorem_6",
+        "degree_three": "MathPapers.Combinatorics.BKWTheoremSix.degree_three",
+        "odd_polytime": "checked_via_matching_wire",
+        "program": "MathPapers.Combinatorics.BKWQueryProgram.program_correct",
+        "time": "MathPapers.Combinatorics.BKWProtocolTime.program_time"
+      }
     },
     {
       "id": "alon-1999",

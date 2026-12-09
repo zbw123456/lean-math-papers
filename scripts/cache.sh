@@ -16,10 +16,10 @@ bash scripts/lake.sh env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.RingTheory.Polynomial.Pochhammer Mathlib.Data.Nat.Choose.Multinomial \
   Mathlib.LinearAlgebra.Matrix.Permanent Mathlib.Data.Fintype.Units Mathlib.FieldTheory.IsAlgClosed.Basic \
   Mathlib.Data.Int.Interval Mathlib.Combinatorics.Hall.Finite Mathlib.Combinatorics.SimpleGraph.DegreeSum \
-  Mathlib.Data.Set.Card Mathlib.Algebra.BigOperators.Fin Mathlib.LinearAlgebra.Matrix.Determinant.Basic \
+  Mathlib.Data.Set.Card Mathlib.Data.Nat.Pairing Mathlib.Data.Nat.Size Mathlib.Algebra.Polynomial.Eval.Defs Mathlib.Algebra.BigOperators.Fin Mathlib.LinearAlgebra.Matrix.Determinant.Basic \
   Mathlib.Tactic.FinCases Mathlib.Logic.Equiv.Fin.Rotate Mathlib.LinearAlgebra.FiniteDimensional.Lemmas \
   Mathlib.Data.Nat.Factorization.Induction Mathlib.Algebra.CharP.Two Mathlib.LinearAlgebra.Matrix.Basis \
-  Mathlib.GroupTheory.Perm.Cycle.Basic Mathlib.Combinatorics.SimpleGraph.Path \
+  Mathlib.GroupTheory.Perm.Cycle.Basic Mathlib.Combinatorics.SimpleGraph.Path Mathlib.Combinatorics.SimpleGraph.Tutte Mathlib.Combinatorics.SimpleGraph.Metric \
   Mathlib.Data.Fintype.Perm Mathlib.Data.Matrix.Rank Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure \
   Mathlib.RingTheory.Localization.FractionRing Mathlib.LinearAlgebra.Dimension.Constructions \
   Mathlib.Combinatorics.Additive.CauchyDavenport

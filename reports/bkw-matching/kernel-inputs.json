@@ -1,0 +1,62 @@
+{
+  "axioms": {
+    "MathPapers.BKWMatchingAdapter.actual_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MathPapers.BKWMatchingAdapter.call_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MathPapers.BKWMatchingAdapter.decision_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MathPapers.BKWMatchingAdapter.wire_decides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MathPapers.BKWMatchingDecision.feasible_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MathPapers.BKWMatchingService.answer_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OAI.BinaryMatching.Raw.InputData.countingRoutine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OAI.BinaryMatching.Raw.InputData.deterministic_approximate_counting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OAI.BinaryMatching.Raw.InputData.runInput_poly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "input_sha256": {
+    ".github/workflows/bkw-matching.yml": "3b18d95d45d35509b548222b2cdd44a857cf3904b352ae599edbda6d2c578073",
+    "MathPapers/Combinatorics/BKWMatchingInterface.lean": "00c65071150a14d64c2637ae865573963b8d37fb5884d9e86247967f97e1dca0",
+    "MathPapers/Combinatorics/BKWMatchingWire.lean": "a4e4d1b174125d7d13078e7d22d2309d656e3002493bde95c7eba1ec6a742e86",
+    "integrations/bkw-matching/Adapter.lean": "635a3de1f300eeafd9f5662b023855ef08fd5b14e32648032770f24b8cfbbfd5",
+    "integrations/bkw-matching/Decision.lean": "8ba588b79d5fc6e5f96048b4e51b417cf0e966e77bdf25c31a600e1b0578b151",
+    "integrations/bkw-matching/Oracle.lean": "9279d46c7ad3d2317d838ec9df54b71ae877887f544234c4a8aec7ad055d0752",
+    "integrations/bkw-matching/audit.py": "f26fc489e1ea7e6e3bb842c4779f44198cbdfade103545880f6ce79f55446492",
+    "integrations/bkw-matching/check_wire.py": "f6256918fc6aae73835b6f40d185e9e19c17a12ed9c196012ff42cc3528a611b",
+    "integrations/bkw-matching/fetch.py": "090ce5370fd59105b058bef9fd06b2a28a993640577b08fe70376031c0f5af73"
+  },
+  "upstream_manifest_sha256": "8a1ae8994ddcdaaded3771fdfd4f7a62227a0c8778b79978e2d86cb3e572baba",
+  "upstream_module_count": 112
+}
