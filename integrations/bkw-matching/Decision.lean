@@ -8,7 +8,8 @@ open OAI.BinaryMatching OAI.BinaryMatching.Raw.InputData
 def feasible (G : Input) := runInput (encodeInput G) ≠ []
 
 theorem feasible_iff (G : Input) : feasible G ↔ count G ≠ 0 := by
-  simp only [feasible,runInput_encoded,Parse.bits_nil_iff,(sparseEstimate_correct G).2.2]
+  rw [feasible,runInput_encoded]
+  exact not_congr ((Parse.bits_nil_iff _).trans (sparseEstimate_correct G).2.2)
 
 #print axioms feasible_iff
 #print axioms OAI.BinaryMatching.Raw.InputData.runInput_poly

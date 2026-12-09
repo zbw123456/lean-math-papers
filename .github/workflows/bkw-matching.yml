@@ -46,13 +46,14 @@ jobs:
           dst="$RUNNER_TEMP/bkw-matching"
           mkdir -p "$dst/MathPapers/Combinatorics"
           cp MathPapers/Combinatorics/{BKWMatchingInterface,BKWMatchingWire}.lean "$dst/MathPapers/Combinatorics/"
-          cp integrations/bkw-matching/{Decision,Adapter}.lean "$dst/"
+          cp integrations/bkw-matching/{Decision,Adapter,Oracle}.lean "$dst/"
           echo '[[lean_lib]]' >> "$dst/lakefile.toml"
           echo 'name = "MathPapers"' >> "$dst/lakefile.toml"
           cd "$RUNNER_TEMP/bkw-matching"
           lake build MathPapers.Combinatorics.BKWMatchingWire
           lake env lean -o .lake/build/lib/lean/Decision.olean Decision.lean | tee decision.log
           lake env lean -o .lake/build/lib/lean/Adapter.olean Adapter.lean | tee -a decision.log
+          lake env lean Oracle.lean | tee -a decision.log
           if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' decision.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:

@@ -63,7 +63,9 @@ theorem decision_correct : BKWMatchingInterface.correct decideMatching := by
   change (!(Raw.InputData.runInput (encodeInput (input n rows))).isEmpty) = true ↔ _
   have h := (MathPapers.BKWMatchingDecision.feasible_iff (input n rows)).trans (count_iff rows)
   unfold MathPapers.BKWMatchingDecision.feasible at h
-  cases eq : Raw.InputData.runInput (encodeInput (input n rows)) <;> simpa only [eq,List.isEmpty_nil,List.isEmpty_cons,Bool.not_true,Bool.not_false,Bool.false_eq_true,not_true_eq_false,List.cons_ne_nil,not_false_eq_true] using h
+  have bit (r : List Bool) : (!r.isEmpty) = true ↔ r ≠ [] := by cases r <;> simp
+  exact (bit _).trans h
+
 
 theorem encoded (n : ℕ) (rows : List (BKWMatchingInterface.Pair n)) :
     encodeInput (input n rows) = BKWMatchingWire.encode n rows := by
