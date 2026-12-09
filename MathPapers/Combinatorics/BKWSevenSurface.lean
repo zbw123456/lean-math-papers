@@ -52,8 +52,9 @@ theorem pull_cycle {G : Multi n m} {χ} (d : Drawing G χ) (B : Finset (Fin m))
   rw [flag_sum,Finset.sum_map] at hh
   simpa [flag_sum,inc,d.first,d.second] using hh
 
-theorem drawing_faces {G : Multi n m} {χ} (d : Drawing G χ) (A : Finset (Fin m)) {g}
-    (dense : (support G A).card < A.card) (gr : girthAtLeast G g) :
+theorem drawing_faces_on {G : Multi n m} {χ} (d : Drawing G χ) (A : Finset (Fin m)) {g}
+    (dense : (support G A).card < A.card)
+    (gr : ∀ B ⊆ A, B.Nonempty → (inc G.first.get G.second.get).mulVec (flag B)=0 → g≤B.card) :
     ∃ f : ℕ, χ+A.card ≤ ((support G A).card : ℤ)+f ∧ g*f ≤ 2*A.card := by
   classical
   let T := A.map d.e
@@ -77,7 +78,12 @@ theorem drawing_faces {G : Multi n m} {χ} (d : Drawing G χ) (A : Finset (Fin m
       exact mem_map.mpr ⟨i,mem_filter.mpr ⟨hi,hj⟩,rfl⟩
   rw [←same] at nonempty cycle ⊢
   rw [card_map]
-  exact gr H (by simpa using nonempty) (pull_cycle d H cycle)
+  exact gr H (filter_subset ..) (by simpa using nonempty) (pull_cycle d H cycle)
+
+theorem drawing_faces {G : Multi n m} {χ} (d : Drawing G χ) (A : Finset (Fin m)) {g}
+    (dense : (support G A).card < A.card) (gr : girthAtLeast G g) :
+    ∃ f : ℕ, χ+A.card ≤ ((support G A).card : ℤ)+f ∧ g*f ≤ 2*A.card :=
+  drawing_faces_on d A dense (fun B _ => gr B)
 
 theorem nonnegative_mad {G : Multi n m} {χ} (d : Drawing G χ) (nonneg : 0 ≤ χ) {g}
     (three : 3 ≤ g) (gr : girthAtLeast G g) : madLE G (2*g) (g-2) := by

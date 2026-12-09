@@ -211,3 +211,36 @@ BKW_MATCHING_DIR="$PWD/.tools/bkw-matching" bash scripts/bkw-total-six.sh graph.
 设 $N$ 为顶点数加边数和所用列表原始长度之和，含重复项。两入口均有 $10^{18}(N+7)^{25}$ 的保守上界。成本模型按单位字操作计算端点、参数和颜色比较，有限表构造与检查按项目的矩形扫描额度计费。每次递归最多选一个子问题，深度至多 $n+m$。每轮最多试 $m+1$ 个度数截点，每个截点至多有 $n$ 轮删点。四列表边界最多试 $nm^2$ 个顶点与边行三元组。定理 3、一般图求解器和四点子程序均复用已有时钟。Lean 检查计时版本的输出等于正确性定理中的程序输出。这个显式指数对应本项目的计费规则。[搜索计时](../MathPapers/Combinatorics/BKWSevenSearchTime.lean) · [子程序计时](../MathPapers/Combinatorics/BKWSevenSolverTime.lean) · [全程序时间界](../MathPapers/Combinatorics/BKWSevenTime.lean)
 
 构建中的 $K_{2,3}$ 例使用不同的三色边列表，第一行还含重复颜色。单项删除失败后，程序在 $d=2$ 找到交替子图，按输入边序输出 `[1,3,2,3,1,0]`。例程还独立核对三角形和双平行边的四列表全着色，并对球面上的四叶星构造封闭面行走、证明任意有限围长下界和两个列表色数 $4,5$。[可执行实例与独立检查器](../MathPapers/Examples/BKWTheoremSeven.lean)
+
+## 第 6 节定理 8
+
+1997 年期刊版第 198 页定义两种交替构形。第 199 页的定理 8 断言，非空简单图嵌入欧拉特征非负的曲面且最小度至少为 2 时，若不含这两种构形，就有一条端点度和至多 13 的边。证明止于第 201 页。作者称 13 最佳，文中没有给出该构造，本项目验证的是上界。[原文第 198–201 页](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=15) · [直接使用原文两岸条件的 Lean 定理](../MathPapers/Combinatorics/BKWTheoremEight.lean)
+
+| 构形 | 搜索返回值 | 已证明的性质 |
+| --- | --- | --- |
+| 轻边 | 一条输入边的编号 | 两端在原图内的度数之和至多 13。 |
+| 2-交替圈 | 一组输入边 | 存在一条普通偶简单圈，经过的边恰好是这组边。每隔一个顶点在原图的度数为 2。定义允许另一侧也有二度点。 |
+| 3-交替子图 | 低度侧顶点集 $U$ | 取 $U$ 的全部关联边和另一侧 $N(U)$。对每个 $u\in U$ 有 $2\le d_F(u)=d_G(u)\le3$。另一侧每个 $w$ 满足 $d_F(w)\ge3$，或恰有两个邻点且**两个**邻点在原图的度数都等于 $14-d_G(w)$。后一情形只可能是 $d_G(w)=11,12$。 |
+
+`paper_iff` 证明用低度侧表示的构形与显式给定两岸及边集的原文定义等价。`ordinary_cycle` 给出圈的简单性、偶长度、边集等式和交替条件。[3-交替子图的等价表示](../MathPapers/Combinatorics/BKWEightConfigurations.lean) · [普通偶圈接口](../MathPapers/Combinatorics/BKWEightAlternating.lean)
+
+### 放电证明
+
+原文先扩大到受限制的嵌入多重图，取极小反例，证明删去二度点后得到三角剖分，再对顶点和面使用式 (13) 及放电规则。Lean 在定理所述的简单图上直接对两个子图汇总电荷，沿用原文对主点及其从属点的度数限制。曲面数据复用定理 7 的有限胞腔嵌入证书，只在存在性证明中使用。[原文证明](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=16) · [子图欧拉估计](../MathPapers/Combinatorics/BKWEightEuler.lean)
+
+令 $n,m$ 为顶点数和边数。反设每条边的端点度和至少为 14。用 $T,L,M,Y$ 分别表示度数为 2、为 2 至 3、为 3 至 5、至少为 9 的顶点。删去 $T$ 连带删去恰好 $2|T|$ 条边。对剩余简单图应用欧拉界，得 $2m+2|T|\le6n$。以 $M$ 与其邻点构成第二个子图。$M$ 独立，另一岸在 $Y$ 内，每个非空模二圈支撑至少有四条边，所以 $\sum_{u\in M}d(u)\le2|M|+2|Y|$。[计数与模二证明](../MathPapers/Combinatorics/BKWEightEuler.lean)
+
+从 $L$ 开始，找一个不满足高端条件的邻点 $w$，让它担任当前所有低端邻点的主点，同时移去这些低端邻点。度 11 的主点至多接收一个，度至少 12 的主点至多接收两个。若仍有低端顶点却找不到这样的主点，剩余两岸就是一个 3-交替子图。若剥离到空且 $L$ 非空，最后一批中任取一个低端顶点。它在简单图中有另一个不同的邻点，贡献严格剩余的主点容量。[主点容量、严格余量与剥离](../MathPapers/Combinatorics/BKWEightMasters.lean)
+
+具体地，令 $c(d)$ 在 $d<11,d=11,d\ge12$ 时分别取 $0,1,2$。逐点核对
+$$
+6+2c(d)+2\mathbf1_M+2\mathbf1_Y
+\;\le\;d+2\mathbf1_T+2\mathbf1_L+d\mathbf1_M .
+$$
+对顶点求和，结合上述两个欧拉界，得到 $\sum_v c(d(v))\le |L|$。若 $L$ 非空而被全部剥离，则严格剩余给出相反的严格不等式。若 $L$ 为空，则所有顶点的容量均为零，故度数小于 11。非空和最小度条件保证有边，端点度和又至少为 14，故有一个顶点度在 7 至 10 之间。在该点逐点估计严格，再次矛盾。这里显式用到图非空，空图上“每个顶点的度数至少为 2”可空真。[逐点估计与总电荷](../MathPapers/Combinatorics/BKWEightDischarge.lean)
+
+### 搜索与时间
+
+程序先扫描轻边。若扫描失败，二度点独立，所有候选 2-交替圈都穿过它们确定的割。在割中逐条暂时删除边，检查其端点是否仍可达。再剔除删除后仍有圈的冗余边。若没有交替圈，就运行主点剥离。正确性定理还证明，在任意简单图上，只要三类见证中有其一，搜索就能找到一个。最小度和嵌入条件用于保证这种见证一定存在。[可达性](../MathPapers/Combinatorics/BKWEightReach.lean) · [精确圈边集的提取](../MathPapers/Combinatorics/BKWEightCycles.lean) · [总入口](../MathPapers/Combinatorics/BKWTheoremEight.lean)
+
+设 $N=n+m$。在项目的顺序字操作模型中，有限表的局部运算按矩形扫描额度计费。每次可达性搜索至多扩张 $n$ 轮，每次判圈至多试 $m$ 条边，缩圈至多尝试删除 $m$ 次，主点剥离至多 $n$ 轮。Lean 验证逐层组合的时钟与可执行搜索返回相同结果，并给出保守上界 $10^7(N+1)^{11}$。该界针对本项目的实现与计费模型。构建示例涵盖空图、三角形、四边形和 $K_{2,12}$ 的四圈。用 $K_{3,11}$ 单独检验无需嵌入的搜索分支，得到一个 3-交替子图。两个完全二部图的例子还分别检查 12、11 度高端恰有两个邻点的分支。[计时实现](../MathPapers/Combinatorics/BKWEightTime.lean) · [可执行实例](../MathPapers/Examples/BKWTheoremEight.lean)

@@ -437,6 +437,35 @@
         "total_agrees": "MathPapers.Combinatorics.BKWSevenTime.total_agrees"
       },
       "time_bound": "10^18*(N+7)^25"
+    },
+    "bkw_theorem_8": {
+      "status": "kernel_checked",
+      "source": "BKW (1997), section 6, printed pp. 198–201, Theorem 8 and equation (13)",
+      "graph": "Nonempty finite simple loopless graph of minimum degree at least 2, supplied as labelled edge rows. Drawing into a closed cellular surface of Euler characteristic at least zero.",
+      "configurations": "Even ordinary simple cycle with one degree-two shore; or a nonempty bipartite edge subgraph with full degree 2–3 at each low vertex and at least three, or exactly two degree-complementary neighbours at each high vertex.",
+      "proof": "Original master capacities with pooled discharging on the induced deletion of the 2-vertices and the bipartite incidence subgraph at degrees 3–5; finite cellular Euler bound on both. Direct variant for simple inputs.",
+      "search": "First light edge, otherwise search across the degree-two cut by edge deletion and finite reachability, then peel for a 3-alternator. Search uses only the endpoints and returns a row, an exact cycle edge mask, or the low shore. Drawing used only in the existence proof.",
+      "cost_model": "Sequential word operations and finite-table scan allowances. Explicit loops for flood, row tests, cycle minimisation and master peeling; N=n+m.",
+      "time_bound": "10^7*(N+1)^11",
+      "audited": {
+        "paper_iff": "MathPapers.Combinatorics.BKWEightConfigurations.paper_iff",
+        "deleted_two_charge": "MathPapers.Combinatorics.BKWEightEuler.deleted_two_charge",
+        "bipartite_charge": "MathPapers.Combinatorics.BKWEightEuler.bipartite_charge",
+        "peel_result": "MathPapers.Combinatorics.BKWEightMasters.peel_result",
+        "peel_preserves": "MathPapers.Combinatorics.BKWEightMasters.peel_preserves",
+        "discharge": "MathPapers.Combinatorics.BKWEightDischarge.discharge",
+        "reach_iff": "MathPapers.Combinatorics.BKWEightReach.reach_iff",
+        "test_spec": "MathPapers.Combinatorics.BKWEightCycles.test_spec",
+        "find_sound": "MathPapers.Combinatorics.BKWEightAlternating.find_sound",
+        "ordinary_cycle": "MathPapers.Combinatorics.BKWEightAlternating.ordinary_cycle",
+        "complete_without_light": "MathPapers.Combinatorics.BKWEightAlternating.complete_without_light",
+        "search_sound": "MathPapers.Combinatorics.BKWTheoremEight.search_sound",
+        "search_finds": "MathPapers.Combinatorics.BKWTheoremEight.search_finds",
+        "search_complete": "MathPapers.Combinatorics.BKWTheoremEight.search_complete",
+        "paper_theorem_8": "MathPapers.Combinatorics.BKWTheoremEight.paper_theorem_8",
+        "agrees": "MathPapers.Combinatorics.BKWEightTime.agrees",
+        "time_bound": "MathPapers.Combinatorics.BKWEightTime.time_bound"
+      }
     }
   },
   "references_pages": [

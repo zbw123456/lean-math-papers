@@ -14,6 +14,14 @@ import MathPapers.Combinatorics.BKWCut
 import MathPapers.Combinatorics.BKWCutSearch
 import MathPapers.Combinatorics.BKWDecomposition
 import MathPapers.Combinatorics.BKWDemand
+import MathPapers.Combinatorics.BKWEightAlternating
+import MathPapers.Combinatorics.BKWEightConfigurations
+import MathPapers.Combinatorics.BKWEightCycles
+import MathPapers.Combinatorics.BKWEightDischarge
+import MathPapers.Combinatorics.BKWEightEuler
+import MathPapers.Combinatorics.BKWEightMasters
+import MathPapers.Combinatorics.BKWEightReach
+import MathPapers.Combinatorics.BKWEightTime
 import MathPapers.Combinatorics.BKWEvenFactor
 import MathPapers.Combinatorics.BKWEvenOrientation
 import MathPapers.Combinatorics.BKWFactorSearch
@@ -84,6 +92,7 @@ import MathPapers.Combinatorics.BKWSixFactorColor
 import MathPapers.Combinatorics.BKWSixLeaves
 import MathPapers.Combinatorics.BKWSixRemainder
 import MathPapers.Combinatorics.BKWSixSubgraph
+import MathPapers.Combinatorics.BKWTheoremEight
 import MathPapers.Combinatorics.BKWTheoremSeven
 import MathPapers.Combinatorics.BKWTheoremSix
 import MathPapers.Combinatorics.BKWTheoremThree
@@ -150,6 +159,7 @@ import MathPapers.Examples.AlonTarsi
 import MathPapers.Examples.BKWListColoring
 import MathPapers.Examples.BKWMultiple
 import MathPapers.Examples.BKWShannon
+import MathPapers.Examples.BKWTheoremEight
 import MathPapers.Examples.BKWTheoremSeven
 import MathPapers.Examples.BKWTheoremSix
 import MathPapers.Examples.BKWTheoremThree
@@ -359,6 +369,102 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWDemand.prepend_mem
 #print axioms MathPapers.Combinatorics.BKWDemand.prepend_valid
 #print axioms MathPapers.Combinatorics.BKWDemand.valid_sets
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.cut
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.twoAlternating
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.crossing_adj
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.parity
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.ordinary_cycle
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.findCycle
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.find_sound
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.find_complete
+#print axioms MathPapers.Combinatorics.BKWEightAlternating.complete_without_light
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.deg
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.light
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.heavy
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.heavy_adj
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.pair_adj
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.neighbors_eq
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.neighbor_count
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.low
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.shore
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.rows
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.independent
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.low_independent
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.accepts
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.threeAlternator
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.in_shore
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.shore_mono
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.disjoint_shores
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.all_low_rows
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.high_rows
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.three_alternator_subgraph
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.paperAlternator
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.paper_iff
+#print axioms MathPapers.Combinatorics.BKWEightConfigurations.exceptional_degrees
+#print axioms MathPapers.Combinatorics.BKWEightCycles.broken
+#print axioms MathPapers.Combinatorics.BKWEightCycles.loopAt
+#print axioms MathPapers.Combinatorics.BKWEightCycles.test
+#print axioms MathPapers.Combinatorics.BKWEightCycles.cyclic
+#print axioms MathPapers.Combinatorics.BKWEightCycles.test_spec
+#print axioms MathPapers.Combinatorics.BKWEightCycles.cyclic_mono
+#print axioms MathPapers.Combinatorics.BKWEightCycles.shrink
+#print axioms MathPapers.Combinatorics.BKWEightCycles.shrink_spec
+#print axioms MathPapers.Combinatorics.BKWEightCycles.exactCycle
+#print axioms MathPapers.Combinatorics.BKWEightCycles.exact_of_minimal
+#print axioms MathPapers.Combinatorics.BKWEightDischarge.quota
+#print axioms MathPapers.Combinatorics.BKWEightDischarge.paid
+#print axioms MathPapers.Combinatorics.BKWEightDischarge.vertex_charge
+#print axioms MathPapers.Combinatorics.BKWEightDischarge.strict_vertex
+#print axioms MathPapers.Combinatorics.BKWEightDischarge.collected
+#print axioms MathPapers.Combinatorics.BKWEightDischarge.distributed
+#print axioms MathPapers.Combinatorics.BKWEightDischarge.discharge
+#print axioms MathPapers.Combinatorics.BKWEightEuler.twos
+#print axioms MathPapers.Combinatorics.BKWEightEuler.middle
+#print axioms MathPapers.Combinatorics.BKWEightEuler.upper
+#print axioms MathPapers.Combinatorics.BKWEightEuler.independent_of_five
+#print axioms MathPapers.Combinatorics.BKWEightEuler.incidence_count
+#print axioms MathPapers.Combinatorics.BKWEightEuler.all_degrees
+#print axioms MathPapers.Combinatorics.BKWEightEuler.deleted_two_charge
+#print axioms MathPapers.Combinatorics.BKWEightEuler.bipartite_girth
+#print axioms MathPapers.Combinatorics.BKWEightEuler.bipartite_charge
+#print axioms MathPapers.Combinatorics.BKWEightMasters.reject
+#print axioms MathPapers.Combinatorics.BKWEightMasters.peel
+#print axioms MathPapers.Combinatorics.BKWEightMasters.capacity
+#print axioms MathPapers.Combinatorics.BKWEightMasters.budget
+#print axioms MathPapers.Combinatorics.BKWEightMasters.rejected
+#print axioms MathPapers.Combinatorics.BKWEightMasters.stable
+#print axioms MathPapers.Combinatorics.BKWEightMasters.positive_capacity
+#print axioms MathPapers.Combinatorics.BKWEightMasters.batch_capacity
+#print axioms MathPapers.Combinatorics.BKWEightMasters.smaller
+#print axioms MathPapers.Combinatorics.BKWEightMasters.remove_master
+#print axioms MathPapers.Combinatorics.BKWEightMasters.last_spare
+#print axioms MathPapers.Combinatorics.BKWEightMasters.peel_result
+#print axioms MathPapers.Combinatorics.BKWEightMasters.accepts_mono
+#print axioms MathPapers.Combinatorics.BKWEightMasters.peel_preserves
+#print axioms MathPapers.Combinatorics.BKWEightReach.grow
+#print axioms MathPapers.Combinatorics.BKWEightReach.fill
+#print axioms MathPapers.Combinatorics.BKWEightReach.fill_includes
+#print axioms MathPapers.Combinatorics.BKWEightReach.fill_closed
+#print axioms MathPapers.Combinatorics.BKWEightReach.fill_sound
+#print axioms MathPapers.Combinatorics.BKWEightReach.reach_iff
+#print axioms MathPapers.Combinatorics.BKWEightTime.fillM
+#print axioms MathPapers.Combinatorics.BKWEightTime.bridgeCap
+#print axioms MathPapers.Combinatorics.BKWEightTime.loopM
+#print axioms MathPapers.Combinatorics.BKWEightTime.anyM
+#print axioms MathPapers.Combinatorics.BKWEightTime.testCap
+#print axioms MathPapers.Combinatorics.BKWEightTime.testM
+#print axioms MathPapers.Combinatorics.BKWEightTime.shrinkStep
+#print axioms MathPapers.Combinatorics.BKWEightTime.shrinkM
+#print axioms MathPapers.Combinatorics.BKWEightTime.cycleCap
+#print axioms MathPapers.Combinatorics.BKWEightTime.cycleM
+#print axioms MathPapers.Combinatorics.BKWEightTime.masterStep
+#print axioms MathPapers.Combinatorics.BKWEightTime.peelM
+#print axioms MathPapers.Combinatorics.BKWEightTime.coreCap
+#print axioms MathPapers.Combinatorics.BKWEightTime.fullCap
+#print axioms MathPapers.Combinatorics.BKWEightTime.run
+#print axioms MathPapers.Combinatorics.BKWEightTime.agrees
+#print axioms MathPapers.Combinatorics.BKWEightTime.polynomial
+#print axioms MathPapers.Combinatorics.BKWEightTime.time_bound
 #print axioms MathPapers.Combinatorics.BKWEvenFactor.directed
 #print axioms MathPapers.Combinatorics.BKWEvenFactor.paint
 #print axioms MathPapers.Combinatorics.BKWEvenFactor.paint_correct
@@ -987,6 +1093,7 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWSevenSurface.mapped_support
 #print axioms MathPapers.Combinatorics.BKWSevenSurface.flag_sum
 #print axioms MathPapers.Combinatorics.BKWSevenSurface.pull_cycle
+#print axioms MathPapers.Combinatorics.BKWSevenSurface.drawing_faces_on
 #print axioms MathPapers.Combinatorics.BKWSevenSurface.drawing_faces
 #print axioms MathPapers.Combinatorics.BKWSevenSurface.nonnegative_mad
 #print axioms MathPapers.Combinatorics.BKWSevenSurface.simple
@@ -1177,6 +1284,16 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWSixSubgraph.maximal_on_factor
 #print axioms MathPapers.Combinatorics.BKWSixSubgraph.subgraph
 #print axioms MathPapers.Combinatorics.BKWSixSubgraph.subgraph_correct
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.valid
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.firstLight
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.core
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.search
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.no_light
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.search_sound
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.search_finds
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.search_complete
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.theorem_8
+#print axioms MathPapers.Combinatorics.BKWTheoremEight.paper_theorem_8
 #print axioms MathPapers.Combinatorics.BKWTheoremSeven.start
 #print axioms MathPapers.Combinatorics.BKWTheoremSeven.initial_mode
 #print axioms MathPapers.Combinatorics.BKWTheoremSeven.initial_held
@@ -2109,6 +2226,12 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Examples.BKWShannon.check
 #print axioms MathPapers.Examples.BKWShannon.local_lists_work
 #print axioms MathPapers.Examples.BKWShannon.overlapping_cover
+#print axioms MathPapers.Examples.BKWTheoremEight.square
+#print axioms MathPapers.Examples.BKWTheoremEight.triangle
+#print axioms MathPapers.Examples.BKWTheoremEight.empty
+#print axioms MathPapers.Examples.BKWTheoremEight.completeBipartite
+#print axioms MathPapers.Examples.BKWTheoremEight.k212
+#print axioms MathPapers.Examples.BKWTheoremEight.k311
 #print axioms MathPapers.Examples.BKWTheoremSeven.checkEdges
 #print axioms MathPapers.Examples.BKWTheoremSeven.checkTotal
 #print axioms MathPapers.Examples.BKWTheoremSeven.k23

@@ -32,6 +32,7 @@ import MathPapers.Combinatorics.BKWSevenCorollaries
 import MathPapers.Combinatorics.BKWSevenFaceWalks
 import MathPapers.Combinatorics.BKWSevenTime
 import MathPapers.Combinatorics.BKWSevenCycles
+import MathPapers.Combinatorics.BKWEightTime
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -272,6 +273,23 @@ run_cmd do
     (`BKWSevenCycles.corollary_7_1_walks, #[localName `BKWSevenCycles.support_cycle, localName `BKWSevenCycles.gradient_sum, localName `BKWSevenCorollaries.corollary_7_1]),
     (`BKWSevenTime.edge_agrees, #[localName `BKWSevenTime.edgeRun, localName `BKWTheoremSeven.edgeAlgorithm]),
     (`BKWSevenTime.total_agrees, #[localName `BKWSevenTime.totalRun, localName `BKWTheoremSeven.totalAlgorithm]),
+    (`BKWEightConfigurations.paper_iff, #[localName `BKWEightConfigurations.three_alternator_subgraph, localName `BKWEightConfigurations.all_low_rows, localName `BKWEightConfigurations.high_rows]),
+    (`BKWEightEuler.deleted_two_charge, #[localName `BKWSevenSurface.nonnegative_mad, localName `BKWEightEuler.incidence_count]),
+    (`BKWEightEuler.bipartite_charge, #[localName `BKWEightEuler.bipartite_girth, localName `BKWSevenSurface.drawing_faces_on, localName `BKWSevenCycles.gradient_sum]),
+    (`BKWEightMasters.peel_result, #[localName `BKWEightMasters.batch_capacity, localName `BKWEightMasters.last_spare, localName `BKWEightMasters.remove_master, localName `BKWEightMasters.smaller]),
+    (`BKWEightMasters.peel_preserves, #[localName `BKWEightMasters.accepts_mono, localName `BKWEightMasters.rejected]),
+    (`BKWEightDischarge.discharge, #[localName `BKWEightEuler.deleted_two_charge, localName `BKWEightEuler.bipartite_charge, localName `BKWEightMasters.peel_result, localName `BKWEightDischarge.vertex_charge, localName `BKWEightDischarge.strict_vertex, localName `BKWEightDischarge.distributed]),
+    (`BKWEightReach.reach_iff, #[localName `BKWEightReach.fill_closed, localName `BKWEightReach.fill_sound]),
+    (`BKWEightCycles.test_spec, #[localName `BKWEightReach.reach_iff, localName `BKWSevenCycles.row_adj]),
+    (`BKWEightAlternating.find_sound, #[localName `BKWEightCycles.exact_of_minimal, localName `BKWEightCycles.shrink_spec, localName `BKWEightCycles.test_spec]),
+    (`BKWEightAlternating.ordinary_cycle, #[localName `BKWEightAlternating.parity, localName `BKWEightAlternating.crossing_adj]),
+    (`BKWEightAlternating.complete_without_light, #[localName `BKWEightAlternating.find_complete, localName `BKWEightCycles.cyclic_mono]),
+    (`BKWTheoremEight.search_sound, #[localName `BKWEightAlternating.find_sound, localName `BKWEightMasters.peel_result, localName `BKWTheoremEight.no_light]),
+    (`BKWTheoremEight.search_finds, #[localName `BKWEightMasters.peel_preserves, localName `BKWEightAlternating.complete_without_light]),
+    (`BKWTheoremEight.search_complete, #[localName `BKWEightDischarge.discharge, localName `BKWTheoremEight.search_finds, localName `BKWTheoremEight.search_sound]),
+    (`BKWTheoremEight.paper_theorem_8, #[localName `BKWTheoremEight.theorem_8, localName `BKWEightConfigurations.paper_iff, localName `BKWTheoremEight.search_complete]),
+    (`BKWEightTime.agrees, #[localName `BKWEightTime.run, localName `BKWVertexClock.Meter.agrees]),
+    (`BKWEightTime.time_bound, #[localName `BKWEightTime.polynomial, localName `BKWEightTime.fillM, localName `BKWEightTime.loopM, localName `BKWEightTime.anyM, localName `BKWEightTime.shrinkM, localName `BKWEightTime.peelM, localName `BKWEightTime.cycleM]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name

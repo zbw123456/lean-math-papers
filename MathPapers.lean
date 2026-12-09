@@ -174,3 +174,13 @@ import MathPapers.Combinatorics.BKWSevenWeights
 import MathPapers.Combinatorics.BKWTheoremSeven
 import MathPapers.Examples.BKWTheoremSeven
 import MathPapers.Combinatorics.BKWSevenCycles
+import MathPapers.Combinatorics.BKWEightAlternating
+import MathPapers.Combinatorics.BKWEightConfigurations
+import MathPapers.Combinatorics.BKWEightCycles
+import MathPapers.Combinatorics.BKWEightDischarge
+import MathPapers.Combinatorics.BKWEightEuler
+import MathPapers.Combinatorics.BKWEightMasters
+import MathPapers.Combinatorics.BKWEightReach
+import MathPapers.Combinatorics.BKWEightTime
+import MathPapers.Combinatorics.BKWTheoremEight
+import MathPapers.Examples.BKWTheoremEight
