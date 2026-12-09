@@ -88,3 +88,9 @@ import MathPapers.Combinatorics.BKWDemand
 import MathPapers.Combinatorics.BKWMultipleRounds
 import MathPapers.Combinatorics.BKWMultiple
 import MathPapers.Examples.BKWMultiple
+import MathPapers.Combinatorics.BKWCut
+import MathPapers.Combinatorics.BKWGreedyEdges
+import MathPapers.Combinatorics.BKWBipartitePart
+import MathPapers.Combinatorics.BKWDecomposition
+import MathPapers.Combinatorics.BKWShannon
+import MathPapers.Examples.BKWShannon

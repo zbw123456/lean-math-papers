@@ -56,4 +56,11 @@ ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWMultipleRounds.corollary_1_1: 387
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWMultiple.solve: 4790 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWMultiple.theorem_3_multiple: 4793 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWMultiple.time_bound: 4791 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWCut.greedyCut_correct: 3410 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWDecomposition.lemma_4_1: 5368 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWDecomposition.lemma_4_1_cover: 5369 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWShannon.solve: 4998 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWShannon.theorem_4: 5430 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWShannon.shannon_list_bound: 5435 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWShannon.time_bound: 4999 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonSearch.boolean_grid_length: 3292 declarations; required proof steps reached.

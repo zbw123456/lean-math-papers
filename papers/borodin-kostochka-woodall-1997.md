@@ -1,6 +1,8 @@
-# Borodin–Kostochka–Woodall 定理 3 的二部多重图列表边着色算法
+# Borodin–Kostochka–Woodall 定理 3 与定理 4 的列表边着色算法
 
 对于有限二部多重图，令 $D(e)=\max(d(u),d(v))$，其中 $e=uv$。给定 $t\geq 0$，只要每条边的列表含至少 $tD(e)$ 个不同颜色，`BKWMultiple.solve G L t` 就为每条边返回恰好 $t$ 个互异的表内颜色。共享端点的不同边所得颜色集不交。端点由左右两张向量表给出，平行边分别计入度数，孤立顶点可以省略。[多重着色源码](../MathPapers/Combinatorics/BKWMultiple.lean) · [单色需求接口](../MathPapers/Combinatorics/BKWTheoremThree.lean)
+
+一般无自环多重图可用定理 4 的逐边界。对于边 $uv$，只要提供至少 $\max(d(u),d(v))+\lfloor\min(d(u),d(v))/2\rfloor$ 个不同颜色，程序便能给整张图作列表边着色。[定理 4 及 Shannon 界](../MathPapers/Combinatorics/BKWShannon.lean)
 
 ## 原文与 Lean 的对应
 
@@ -16,6 +18,8 @@ O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Co
 | 第 187 页，定理 1 | `BKWMultipleRounds.theorem_1` | 在给定正常整数边着色下，处理可随边而异的需求 $g(e)$，构造等量的互异颜色。 |
 | 第 187 页，推论 1.1 | `BKWMultipleRounds.corollary_1_1` | 取 $g(e)=t$，由可见边数严格小于 $f(e)$ 推出每边有 $tf(e)$ 种可选色即足够。 |
 | 第 188–189 页，定理 3 的多重结论 | `BKWMultiple.theorem_3_multiple`、`BKWMultiple.time_bound` | 自动构造秩，输出每边的颜色集并验证基数、包含、不交及同一程序的计时界。 |
+| 第 189 页，引理 4.1 | `BKWDecomposition.lemma_4_1`、`lemma_4_1_cover` | 给定二部子图及其两侧，在补图着色后用定理 3 完成列表着色，允许输入的两个子图有公共边。 |
+| 第 190 页，定理 4 与算法说明 | `BKWCut.greedyCut_correct`、`BKWShannon.theorem_4`、`shannon_list_bound`、`time_bound` | 计算满足逐顶点度数条件的割，验证逐边与统一列表界及完整程序的顺序时间。 |
 
 ## 每种颜色如何减少需求
 
@@ -68,3 +72,25 @@ def L : Input 5 ℕ := #v[[0,1,2,3], [2,4,0,1,2], [5,4,3,0], [1,5,4,2], [9,9]]
 | 独立边 | `[1,1,4]` | `[1,4]` |
 
 这里 $m=3$、$L=12$，模型计数为 6,272 步。多重着色仍满足 $10000(m+L+1)^5$ 的顺序操作界。构造秩和去重后，每个不同颜色触发一轮，分别计入筛选正需求边、求吸收匹配、更新剩余需求和写出颜色列表。所有循环的次数都由边数或输入列表长度控制。需求字的比较、减一，端点和标签的比较，以及向量访问均按单位成本计算。测试还覆盖不同边的需求分别为 1、3、0 的情形。[计时定理](../MathPapers/Combinatorics/BKWMultiple.lean) · [依赖审计](../scripts/CheckAlonFinalDependencies.lean)
+
+
+## 引理 4.1 与一般多重图
+
+期刊第 189 页设 $G=F\cup H$ 且 $F$ 二部。对每条边 $e=uv$，需要的不同列表颜色数为
+$$
+b(e)=\max\{d_G(u)+d_H(v),\ d_H(u)+d_G(v)\}.
+$$
+输入给出有限顶点表、逐边的两个不同端点、两张子图成员表及 $F$ 的二部划分。两张成员表可以有重叠。程序把重叠边交给 $F$，这只会降低补图度数。以下用 $H$ 表示这样得到的补图。[引理 4.1 原文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=6) · [Lean 引理](../MathPapers/Combinatorics/BKWDecomposition.lean)
+
+1. 依次给 $H$ 的边上色。对 $e=uv\in H$，可能封锁颜色的是与 $u$ 或 $v$ 关联的其他 $H$ 边。这个并集删去 $e$ 后，基数严格小于 $d_H(u)+d_H(v)$。因此其列表中总能找到一个尚可用的颜色。平行边保有各自的边号，同一颜色多次出现只算一个禁色。[贪心着色与禁色计数](../MathPapers/Combinatorics/BKWGreedyEdges.lean)
+2. 从 $F$ 的边列表中去掉相邻 $H$ 边用过的颜色。每条边至多损失 $d_H(u)+d_H(v)$ 个不同颜色，而 $b(e)$ 正好是这两项加上 $\max(d_F(u),d_F(v))$。剩余列表满足已验证的定理 3。实现沿用原边号，把 $F$ 边按给定两侧排列，把已着色的 $H$ 边在二部输入里接到各自私有的端点，并把它们的列表限制为已选颜色。Lean 分别验证两类边的度数及原图相邻边的颜色相异。[构造剩余列表](../MathPapers/Combinatorics/BKWBipartitePart.lean) · [调用定理 3 并转回原图](../MathPapers/Combinatorics/BKWDecomposition.lean)
+
+## 定理 4、Shannon 界与时间
+
+程序从所有顶点同侧开始。如果某个顶点的同侧边数大于跨割边数，就将其翻到另一侧。每次翻转使跨割边数严格增加，故 $m$ 条边至多发生 $m$ 次翻转，再扫描一次即可确认结束。终止时每个顶点满足 $d_H(v)\leq\lfloor d_G(v)/2\rfloor$。原文先取最大割，再指出具备这一度数性质的割可由贪心算法构造。[第 190 页的证明与算法说明](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=7) · [贪心割与终止证明](../MathPapers/Combinatorics/BKWCut.lean)
+
+将两个端点的度数界代入引理 4.1，即得每条边的门槛 $\max(d(u),d(v))+\lfloor\min(d(u),d(v))/2\rfloor$。令 $\Delta$ 为图中最大度数，统一提供 $\lfloor3\Delta/2\rfloor$ 个不同列表颜色就足够。这给出列表边色数的 Shannon 型上界。对于三正则图，定理 4 的门槛为四种可选颜色。[逐边定理及统一推论](../MathPapers/Combinatorics/BKWShannon.lean)
+
+同一程序包含求割、补图着色、构造二部端点表、过滤列表、运行定理 3 及输出着色向量。$n$ 为显式顶点数（含孤立点），$m$ 为边数，$L$ 为全部输入列表的原始总长度（含重复项）。顺序字操作模型中，Lean 证明总操作数至多为 $21000(n+m+L+1)^5$。计数按单位成本处理索引字算术、颜色比较和向量访问。过滤后原始列表总长度至多为 $L$，据此把同一个二部程序的计时界计入总界。[列表长度证明](../MathPapers/Combinatorics/BKWBipartitePart.lean) · [整段计时定理](../MathPapers/Combinatorics/BKWShannon.lean)
+
+运行实例包含一个有一对平行边的三角形、一条独立边及一个孤立顶点。平行边的两个端点按相反次序输入。五条边的局部门槛依次为 `[4,4,4,4,1]`，独立边的输入列表 `[8,8]` 只有一种颜色。程序返回 `[3,1,2,0,8]`，模型计 27,049 步。可执行检查遍历所有邻边对，也覆盖零顶点和仅有孤立顶点的图。同一示例模块还用引理 4.1 验证了 $F$ 和 $H$ 有公共边的分解。[运行实例](../MathPapers/Examples/BKWShannon.lean)

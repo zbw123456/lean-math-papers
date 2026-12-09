@@ -8,7 +8,7 @@ bash scripts/lake.sh build Cache.Main
 bash scripts/lake.sh env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.Algebra.Order.BigOperators.Group.Finset \
   Mathlib.Algebra.BigOperators.Ring.Finset \
-  Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Prod Mathlib.Data.List.Dedup \
+  Mathlib.Data.Finset.Card Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Prod Mathlib.Data.List.Dedup \
   Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring \
   Mathlib.Combinatorics.Nullstellensatz Mathlib.Combinatorics.SimpleGraph.Basic Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Data.Nat.Choose.Dvd Mathlib.Data.Nat.Choose.Lucas \
   Mathlib.Algebra.Field.ZMod Mathlib.Algebra.Group.Pointwise.Finset.Basic \

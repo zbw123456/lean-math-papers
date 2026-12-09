@@ -22,6 +22,7 @@ import MathPapers.Combinatorics.CompositeZeroSum
 import MathPapers.Combinatorics.BKWAlgorithm
 import MathPapers.Combinatorics.BKWTheoremThree
 import MathPapers.Combinatorics.BKWMultiple
+import MathPapers.Combinatorics.BKWShannon
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -163,6 +164,21 @@ run_cmd do
       localName `BKWMachine.visits_le, localName `BKWMachine.dedupClock_le, localName `BKWRankTime.layer,
       localName `BKWMultipleRounds.candidates, localName `BKWKernelTime.matchRows,
       localName `BKWMultipleRounds.lowerRows, localName `BKWMultipleRounds.addRows]),
+    (`BKWCut.greedyCut_correct, #[localName `BKWCut.flip_gain, localName `BKWCut.crosses_flip,
+      localName `BKWCut.improve_correct, localName `BKWCut.badRows_mem, localName `BKWCut.countAt_value]),
+    (`BKWDecomposition.lemma_4_1, #[localName `BKWTheoremThree.theorem_3, localName `BKWGreedyEdges.has_free,
+      localName `BKWGreedyEdges.paintH_correct, localName `BKWBipartitePart.remaining_demand,
+      localName `BKWBipartitePart.fibre_private, localName `BKWBipartitePart.fibre_part,
+      localName `BKWGreedyEdges.bound_split, localName `BKWDecomposition.transfer]),
+    (`BKWDecomposition.lemma_4_1_cover, #[localName `BKWDecomposition.lemma_4_1, localName `BKWCut.part]),
+    (`BKWShannon.solve, #[localName `BKWCut.improve, localName `BKWCut.flipTable,
+      localName `BKWGreedyEdges.paintH, localName `BKWBipartitePart.reduced, localName `BKWTheoremThree.solve]),
+    (`BKWShannon.theorem_4, #[localName `BKWShannon.local_bound_le, localName `BKWShannon.half_internal,
+      localName `BKWCut.greedyCut_correct, localName `BKWDecomposition.lemma_4_1]),
+    (`BKWShannon.shannon_list_bound, #[localName `BKWShannon.theorem_4, localName `BKWShannon.maxDegree]),
+    (`BKWShannon.time_bound, #[localName `BKWShannon.execute, localName `BKWTheoremThree.time_bound,
+      localName `BKWBipartitePart.reduced_entries, localName `BKWGreedyEdges.step, localName `BKWCut.countAt,
+      localName `BKWMachine.visits_le, localName `BKWMachine.anyClock_le]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -187,6 +203,11 @@ run_cmd do
            modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Hall" ||
                                  m.startsWith "Mathlib.Combinatorics.SimpleGraph.")) then
         throwError "BKW Theorem 3 uses a specialised colouring or external graph dependency: {root}, {dep}"
+      if ["BKWCut.", "BKWDecomposition.", "BKWShannon."].any (fun ns => name.toString.startsWith ns) &&
+          modName.any (fun m => m.startsWith "Mathlib.Combinatorics.SimpleGraph." ||
+                                m.startsWith "Mathlib.Combinatorics.Graph." ||
+                                m.startsWith "Mathlib.Combinatorics.Hall") then
+        throwError "BKW Theorem 4 uses an external graph result: {root}, {dep}"
       if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Additive.") then
         throwError "Alon route reaches external additive combinatorics: {root}, {dep}"
     if name == `AlonCompositeZeroSum.zero_one_obstruction && st.visited.contains (localName `AlonZeroSum.proposition_8_2) then

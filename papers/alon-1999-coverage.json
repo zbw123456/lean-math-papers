@@ -309,6 +309,23 @@
         "upper_bound": "10000*(m+L+1)^5",
         "cost_model": "按单位成本计算标签比较、向量访问和需求字算术。m 为边数，L 为全部原始列表项数。计入匹配、需求递减与输出构造。"
       }
+    },
+    "bkw_theorem_4": {
+      "status": "kernel_checked",
+      "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=6",
+      "notes": "papers/borodin-kostochka-woodall-1997.md",
+      "cut": "MathPapers.Combinatorics.BKWCut.greedyCut_correct",
+      "lemma_4_1": "MathPapers.Combinatorics.BKWDecomposition.lemma_4_1",
+      "cover": "MathPapers.Combinatorics.BKWDecomposition.lemma_4_1_cover",
+      "implementation": "MathPapers.Combinatorics.BKWShannon.solve",
+      "correctness": "MathPapers.Combinatorics.BKWShannon.theorem_4",
+      "shannon": "MathPapers.Combinatorics.BKWShannon.shannon_list_bound",
+      "time_bound": "MathPapers.Combinatorics.BKWShannon.time_bound",
+      "scope": "有限无自环多重图，边编号互异，允许平行边、孤立顶点、重复输入标签和空图。引理允许 F 与 H 有公共边。",
+      "local_bound": "max(d(u),d(v)) + floor(min(d(u),d(v))/2)",
+      "uniform_bound": "floor(3*Delta/2)",
+      "upper_bound": "21000*(n+m+L+1)^5",
+      "cost_model": "n 个显式顶点、m 条边和 L 个原始列表项。顺序字操作模型，计入割、补图着色、列表筛选、二部求解和输出。"
     }
   },
   "references_pages": [
