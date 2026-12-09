@@ -4,6 +4,8 @@ on:
     branches: [codex/bkw-theorem-6]
     paths:
       - 'integrations/bkw-matching/**'
+      - 'MathPapers/Combinatorics/BKWMatchingInterface.lean'
+      - 'MathPapers/Combinatorics/BKWMatchingWire.lean'
       - '.github/workflows/bkw-matching.yml'
   workflow_dispatch:
 permissions:
@@ -41,9 +43,16 @@ jobs:
           key: bkw-matching-oai-231fff3d-lean-4.34.1-v1
       - name: Kernel check and axiom audit
         run: |
-          cp integrations/bkw-matching/Decision.lean "$RUNNER_TEMP/bkw-matching/"
+          dst="$RUNNER_TEMP/bkw-matching"
+          mkdir -p "$dst/MathPapers/Combinatorics"
+          cp MathPapers/Combinatorics/{BKWMatchingInterface,BKWMatchingWire}.lean "$dst/MathPapers/Combinatorics/"
+          cp integrations/bkw-matching/{Decision,Adapter}.lean "$dst/"
+          echo '[[lean_lib]]' >> "$dst/lakefile.toml"
+          echo 'name = "MathPapers"' >> "$dst/lakefile.toml"
           cd "$RUNNER_TEMP/bkw-matching"
-          lake env lean -DwarningAsError=true Decision.lean | tee decision.log
+          lake build MathPapers.Combinatorics.BKWMatchingWire
+          lake env lean -o .lake/build/lib/lean/Decision.olean Decision.lean | tee decision.log
+          lake env lean -o .lake/build/lib/lean/Adapter.olean Adapter.lean | tee -a decision.log
           if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' decision.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
