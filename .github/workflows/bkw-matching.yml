@@ -1,0 +1,53 @@
+name: BKW matching kernel check
+on:
+  push:
+    branches: [codex/bkw-theorem-6]
+    paths:
+      - 'integrations/bkw-matching/**'
+      - '.github/workflows/bkw-matching.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned Lean import closure
+        run: python3 integrations/bkw-matching/fetch.py "$RUNNER_TEMP/bkw-matching"
+      - name: Install the pinned compiler and library
+        run: |
+          cd "$RUNNER_TEMP/bkw-matching"
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake update
+          lake exe cache get
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/bkw-matching/.lake/build
+          key: bkw-matching-oai-231fff3d-lean-4.34.1-v1
+      - name: Verify the upstream decision algorithm
+        run: |
+          cd "$RUNNER_TEMP/bkw-matching"
+          lake build OAI.Computability.MatchingCount.BinarySolve
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/bkw-matching/.lake/build
+          key: bkw-matching-oai-231fff3d-lean-4.34.1-v1
+      - name: Kernel check and axiom audit
+        run: |
+          cp integrations/bkw-matching/Decision.lean "$RUNNER_TEMP/bkw-matching/"
+          cd "$RUNNER_TEMP/bkw-matching"
+          lake env lean -DwarningAsError=true Decision.lean | tee decision.log
+          if grep -Eq 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' decision.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matching-decision-audit
+          path: |
+            ${{ runner.temp }}/bkw-matching/source-hashes.json
+            ${{ runner.temp }}/bkw-matching/decision.log
