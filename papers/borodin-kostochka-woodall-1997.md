@@ -309,3 +309,7 @@ $$
 | 猜想 D 的加强，另加连通且非完全 | $\Delta$ | $\lfloor3\Delta/2\rfloor$ |
 
 两条猜想在独立模块中各有一个 `def … : Prop`，以自然数标签表示有限输入中出现的颜色。目录状态为 `stated_conjecture`，记录其在原论文中的身份。验证器检查两项登记，并在传递依赖中拒绝任何使用这些猜想的定理路线。[猜想声明](../MathPapers/Combinatorics/BKWSectionSevenQuestions.lean) · [审计源码](../scripts/CheckAlonFinalDependencies.lean)
+
+## 猜想 C 的完全二部图特例
+
+对一般二部多重图，顶点 $\Delta+2$、边 $\Delta+1$ 的组合继续登记为猜想。对所有 $K_{2,n}$，本地程序先用定理 3 给边着色，再在剩余列表中给顶点着色，Lean 已验证其输出。后续文献还给出了近均衡完全二部图上逐侧预算的结果。[文献、假设与证明对照](matsuo-zhou-nishizeki-2007.md)

@@ -541,6 +541,23 @@
           "uniform_impossible": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_impossible",
           "uniform_failure": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure"
         }
+      },
+      "conjecture_C_complete_bipartite": {
+        "status": "kernel_checked",
+        "source": "Matsuo, Zhou & Nishizeki (2007), Theorem 1, p. 908, Eqs. (1)–(2), specialized to simple K_{2,n}.",
+        "scope": "All n >= 0. For every vertex at least Delta+2 distinct colours and every edge at least Delta+1. The edge-first solver also works with Delta edge colours on this family.",
+        "audited": {
+          "maximum_two": "MathPapers.Combinatorics.MZNCompleteBipartite.maximum_two",
+          "edgeStage_correct": "MathPapers.Combinatorics.MZNCompleteBipartite.edgeStage_correct",
+          "residual_count": "MathPapers.Combinatorics.MZNCompleteBipartite.residual_count",
+          "extend_edges": "MathPapers.Combinatorics.MZNCompleteBipartite.extend_edges",
+          "small_vertices": "MathPapers.Combinatorics.MZNCompleteBipartite.small_vertices",
+          "pickRows_correct": "MathPapers.Combinatorics.MZNCompleteBipartite.pickRows_correct",
+          "shoreVertices_correct": "MathPapers.Combinatorics.MZNCompleteBipartite.shoreVertices_correct",
+          "solve_correct": "MathPapers.Combinatorics.MZNCompleteBipartite.solve_correct",
+          "k_two_n": "MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n"
+        },
+        "notes": "papers/matsuo-zhou-nishizeki-2007.md"
       }
     },
     "bkw_section_7_conjectures": {
@@ -548,7 +565,8 @@
         "status": "stated_conjecture",
         "declaration": "MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_C",
         "source": "BKW (1997), section 7, printed p. 202",
-        "statement": "Bipartite multigraph; vertex budget d+2, edge budget d+1."
+        "statement": "Bipartite multigraph; vertex budget d+2, edge budget d+1.",
+        "literature_review": "2026-12-10: no general proof or counterexample located for the mixed budgets. The simple K_{2,n} family is verified separately. arXiv:2611.37707v1, Lemma 8, also proves the literature case K_{t-1,t} for t >= 3."
       },
       "D": {
         "status": "stated_conjecture",

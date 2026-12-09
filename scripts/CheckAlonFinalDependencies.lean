@@ -36,6 +36,7 @@ import MathPapers.Combinatorics.BKWEightTime
 import MathPapers.Combinatorics.BKWNineTime
 import MathPapers.Combinatorics.BKWSectionSevenQuestions
 import MathPapers.Combinatorics.BKWTheoremCCounterexamples
+import MathPapers.Combinatorics.MZNCompleteBipartite
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -333,6 +334,15 @@ run_cmd do
     (`BKWTheoremCCounterexamples.star_missing_one, #[localName `BKWTheoremCCounterexamples.avoids_incident, localName `BKWSevenChoice.star_injection, localName `BKWCompleteBipartite.degree]),
     (`BKWTheoremCCounterexamples.uniform_impossible, #[localName `BKWTheoremCCounterexamples.star_missing_one, localName `BKWCompleteBipartite.cross_edge, localName `BKWCompleteBipartite.right_star, `Finite.surjective_of_injective]),
     (`BKWTheoremCCounterexamples.uniform_failure, #[localName `BKWTheoremCCounterexamples.uniform_impossible, localName `BKWCompleteBipartite.maximum]),
+    (`MZNCompleteBipartite.maximum_two, #[localName `MZNCompleteBipartite.left_degree, localName `MZNCompleteBipartite.right_degree, localName `BKWSectionSeven.degree_le_max]),
+    (`MZNCompleteBipartite.edgeStage_correct, #[localName `BKWTheoremThree.theorem_3, localName `BKWTotalColoring.bip_demand, localName `BKWTotalColoring.partition_correct]),
+    (`MZNCompleteBipartite.residual_count, #[localName `MZNCompleteBipartite.residual_mem, `Finset.card_le_card_sdiff_add_card]),
+    (`MZNCompleteBipartite.extend_edges, #[localName `MZNCompleteBipartite.residual_mem, localName `BKWTotalColoring.totalLegal]),
+    (`MZNCompleteBipartite.small_vertices, #[localName `BKWSectionSeven.bipartite_components, localName `BKWTotalColoring.uniform_vertices, localName `BKWVertexTheorem.vertex_correct]),
+    (`MZNCompleteBipartite.pickRows_correct, #[localName `BKWTheoremSeven.decode_full, `List.find?_eq_none]),
+    (`MZNCompleteBipartite.shoreVertices_correct, #[localName `MZNCompleteBipartite.pickRows_correct, localName `BKWCompleteBipartite.first_edge, localName `BKWCompleteBipartite.second_edge]),
+    (`MZNCompleteBipartite.solve_correct, #[localName `MZNCompleteBipartite.edgeStage_correct, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.maximum_two, localName `MZNCompleteBipartite.small_vertices, localName `MZNCompleteBipartite.shoreVertices_correct, localName `MZNCompleteBipartite.extend_edges]),
+    (`MZNCompleteBipartite.k_two_n, #[localName `MZNCompleteBipartite.solve_correct, localName `BKWTheoremThree.theorem_3]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -341,6 +351,10 @@ run_cmd do
       if (#[localName `BKWSectionSevenQuestions.conjecture_C,
              localName `BKWSectionSevenQuestions.conjecture_D].contains dep) then
         throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
+      let mixed := name.toString.startsWith "MZNCompleteBipartite."
+      if mixed && (#[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
+                    localName `BKWTotalColoring.corollary_5_1].contains dep) then
+        throwError "Mixed K2n route uses a vertex-first total-colouring theorem: {root}, {dep}"
       if name.toString.startsWith "BKWTheoremCCounterexamples." &&
           (#[localName `BKWTotalColoring.solve, localName `BKWTotalTime.execute].contains dep) then
         throwError "BKW counterexample uses a colouring solver: {root}, {dep}"
@@ -348,7 +362,7 @@ run_cmd do
           (dep == localName `AlonQuestions.conjecture_8_4 &&
            name != `AlonPermanentConsequences.conjecture_8_4_implies_additive_basis) then
         throwError "Alon route uses a conjecture: {root}, {dep}"
-      if name.toString.startsWith "BKW" && (dep.toString.startsWith "FourColor." ||
+      if (name.toString.startsWith "BKW" || mixed) && (dep.toString.startsWith "FourColor." ||
           ["AlonSearch", "AlonGraphSearch", "PlaneFourColorBridge", "AlonTarsi"].any
             (fun ns => dep.toString.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
         throwError "BKW uses an unrelated existence or exhaustive search: {root}, {dep}"
@@ -358,7 +372,7 @@ run_cmd do
              localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total].contains dep) then
         throwError "BKW Theorem 9 uses a different colouring theorem: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
-      if name.toString.startsWith "BKW" && modName.any (fun m =>
+      if (name.toString.startsWith "BKW" || mixed) && modName.any (fun m =>
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.Coloring" ||
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.EdgeColoring" ||
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.TotalColoring") then

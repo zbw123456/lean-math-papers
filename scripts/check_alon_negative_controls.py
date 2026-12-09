@@ -515,6 +515,24 @@ def main() -> None:
          "BKWTheoremCCounterexamples.star_missing_one"),
         ("bkw_counter_uniform_failure", "BKWTheoremCCounterexamples.uniform_failure", "BKWSevenThreshold.q",
          "BKWTheoremCCounterexamples.uniform_impossible"),
+        ("mzn_maximum_two", "MZNCompleteBipartite.maximum_two", "BKWSevenThreshold.q",
+         "MZNCompleteBipartite.left_degree"),
+        ("mzn_edgeStage_correct", "MZNCompleteBipartite.edgeStage_correct", "BKWSevenThreshold.q",
+         "BKWTheoremThree.theorem_3"),
+        ("mzn_residual_count", "MZNCompleteBipartite.residual_count", "BKWSevenThreshold.q",
+         "MZNCompleteBipartite.residual_mem"),
+        ("mzn_extend_edges", "MZNCompleteBipartite.extend_edges", "BKWSevenThreshold.q",
+         "MZNCompleteBipartite.residual_mem"),
+        ("mzn_small_vertices", "MZNCompleteBipartite.small_vertices", "BKWSevenThreshold.q",
+         "BKWSectionSeven.bipartite_components"),
+        ("mzn_pickRows_correct", "MZNCompleteBipartite.pickRows_correct", "BKWSevenThreshold.q",
+         "BKWTheoremSeven.decode_full"),
+        ("mzn_shoreVertices_correct", "MZNCompleteBipartite.shoreVertices_correct", "BKWSevenThreshold.q",
+         "MZNCompleteBipartite.pickRows_correct"),
+        ("mzn_solve_correct", "MZNCompleteBipartite.solve_correct", "BKWSevenThreshold.q",
+         "MZNCompleteBipartite.edgeStage_correct"),
+        ("mzn_k_two_n", "MZNCompleteBipartite.k_two_n", "BKWSevenThreshold.q",
+         "MZNCompleteBipartite.solve_correct"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -541,6 +559,14 @@ def main() -> None:
     counter_solver = counter_solver.replace("for (name, required) in routes do",
         "for (name, required) in routes.filter (fun row => row.1 == `BKWTheoremCCounterexamples.audit_solver) do", 1)
     cases.append(("bkw_counter_wrapped_solver", counter_solver, "BKW counterexample uses a colouring solver:"))
+    mixed_wrapper = final.replace("open Lean in\nrun_cmd do",
+        "def MathPapers.Combinatorics.MZNCompleteBipartite.audit_old_budget := "
+        "@MathPapers.Combinatorics.BKWSectionSeven.theorem_C\n\nopen Lean in\nrun_cmd do", 1)
+    mixed_wrapper = mixed_wrapper.replace("(`MZNCompleteBipartite.k_two_n, #[",
+        "(`MZNCompleteBipartite.audit_old_budget, #[", 1)
+    mixed_wrapper = mixed_wrapper.replace("for (name, required) in routes do",
+        "for (name, required) in routes.filter (fun row => row.1 == `MZNCompleteBipartite.audit_old_budget) do", 1)
+    cases.append(("mzn_wrapped_old_budget", mixed_wrapper, "Mixed K2n route uses a vertex-first total-colouring theorem:"))
     for letter in ("C", "D"):
         # A wrapper tests transitive reachability of each registered statement.
         root = f"BKWSectionSeven.audit_question_{letter}"

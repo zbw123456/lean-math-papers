@@ -5,7 +5,7 @@
     1990,
     2026
   ],
-  "coverage_note": "首批人工筛选的候选年份为1999—2024，后续增列1997年的 Borodin–Kostochka–Woodall 论文。重复证明论文不重复计算数学主结果。",
+  "coverage_note": "首批人工筛选的候选年份为1999—2024，后续增列1997年的 Borodin–Kostochka–Woodall 和2007年的 Matsuo–Zhou–Nishizeki 论文。重复证明论文不重复计算数学主结果。",
   "papers": [
     {
       "id": "borodin-kostochka-woodall-1997",
@@ -99,7 +99,8 @@
             "status": "stated_conjecture",
             "declaration": "MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_C",
             "source": "BKW (1997), section 7, printed p. 202",
-            "statement": "Bipartite multigraph; vertex budget d+2, edge budget d+1."
+            "statement": "Bipartite multigraph; vertex budget d+2, edge budget d+1.",
+            "literature_review": "2026-12-10: no general proof or counterexample located for the mixed budgets. The simple K_{2,n} family is verified separately. arXiv:2611.37707v1, Lemma 8, also proves the literature case K_{t-1,t} for t >= 3."
           },
           "D": {
             "status": "stated_conjecture",
@@ -116,6 +117,11 @@
           "no_constant": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.no_fixed_constant",
           "uniform": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure",
           "notes": "papers/borodin-kostochka-woodall-1997.md#定理-c-后的完全二部图反例"
+        },
+        "conjecture_C_complete_bipartite": {
+          "status": "kernel_checked",
+          "declaration": "MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n",
+          "mapping": "papers/matsuo-zhou-nishizeki-2007.md"
         }
       }
     },
@@ -272,6 +278,30 @@
       "next_step": "对接 mathlib 一般概率空间 API；当前有限标量试点已通过验证",
       "verification": "reports/verification.json",
       "result_scope": "同一试点：有限标量加权/等权方差上界及等号条件；不是整篇论文完成"
+    },
+    {
+      "id": "matsuo-zhou-nishizeki-2007",
+      "title": "Sufficient Condition and Algorithm for List Total Colorings of Series-Parallel Graphs",
+      "authors": [
+        "Yuki Matsuo",
+        "Xiao Zhou",
+        "Takao Nishizeki"
+      ],
+      "year": 2007,
+      "preprint_year": null,
+      "publication_year": 2007,
+      "journal": "IEICE Transactions on Fundamentals E90-A(5), 907–916",
+      "url": "https://doi.org/10.1093/ietfec/e90-a.5.907",
+      "area": "组合数学",
+      "priority": "P1",
+      "status": "kernel_checked",
+      "source_review": "期刊正文第907页简单串并联图和闭邻域度数定义，第908页定理1及式(1)、(2)。",
+      "target": "K_{2,n} 的逐对象混合列表全着色，对任意自然数 n。",
+      "result_scope": "以独立的先边后顶点算法证明定理1对该完全二部图族的特例。",
+      "mapping": "papers/matsuo-zhou-nishizeki-2007.md",
+      "declaration": "MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n",
+      "verification": "reports/verification.json",
+      "source_reviewed_on": "2026-12-10"
     },
     {
       "id": "michalek-2009",

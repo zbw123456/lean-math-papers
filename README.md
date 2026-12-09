@@ -122,7 +122,7 @@ python3 scripts/verify.py
 定理 6.1 的独立审计检查平方自由系数、组合零点定理、非空边集和端点度数，并检查传递依赖中的外部正则子图定理。
 定理 6.3 的审计追踪坐标翻转、原点消去、关键系数和组合零点定理，并单独核验坐标面构造独立于下界。
 定理 7.2 的审计检查边集展开、逐点入出度平衡、整数系数差与顶点编号符号，以及整数网格给出的合法着色。
-验证自动运行 218 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
+验证自动运行 228 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
 失败会把报告状态改为 `failed`，不会保留旧的成功标记。报告只对其中记录的源码哈希有效。
 声明与论文语义是否一致仍要查看人工对照说明。
 
@@ -191,3 +191,5 @@ BKW 第 6 节定理 9 将定理 8 的构形搜索接到定理 3 的二部列表�
 BKW 第 7 节定理 C、D 已从推论 5.1、5.2 接入全着色程序。二部多重图在 $\Delta\ge2$ 时可给顶点 $\Delta$ 色、给边 $\Delta+2$ 色。连通且排除完全图和奇圈的一般多重图可给顶点 $\Delta$ 色、给边 $\lfloor3\Delta/2\rfloor+2$ 色。后一数值也是所有多重图的统一上界。[定理源码](MathPapers/Combinatorics/BKWSectionSeven.lean) · [同名猜想](MathPapers/Combinatorics/BKWSectionSevenQuestions.lean) · [文献与计时说明](papers/borodin-kostochka-woodall-1997.md#第-7-节定理-cd)
 
 BKW 定理 C 后的两项反例也已验证。对任意固定自然数 $c$，程序给出一个完全二部图和恰有 $\Delta+c$ 种顶点颜色、$\Delta$ 种边颜色的列表赋值，并证明无法全着色。对每个 $d\ge1$，$K_{d,d}$ 上统一使用同一张 $d+1$ 色列表也无法全着色。[显式列表与证明](MathPapers/Combinatorics/BKWTheoremCCounterexamples.lean) · [文献笔记](papers/borodin-kostochka-woodall-1997.md#定理-c-后的完全二部图反例)
+
+BKW 猜想 C 的顶点 $\Delta+2$ 色、边 $\Delta+1$ 色预算，已在每个简单完全二部图 $K_{2,n}$ 上通过 Lean 验证。对一般二部多重图，目前核到的文献尚无定论。[源码](MathPapers/Combinatorics/MZNCompleteBipartite.lean) · [文献与验证范围](papers/matsuo-zhou-nishizeki-2007.md)

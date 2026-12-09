@@ -1,6 +1,6 @@
 # 首批论文目录
 
-首批筛选于 2026-11-20，收录 1999—2024 年的 11 篇候选。优先级反映项目的研究方向。2026-12-09 增列 Borodin–Kostochka–Woodall，现共 12 篇。
+首批筛选于 2026-11-20，收录 1999—2024 年的 11 篇候选。优先级反映项目的研究方向。2026-12-09 增列 Borodin–Kostochka–Woodall，2026-12-10 增列 Matsuo–Zhou–Nishizeki，现共 13 篇。
 
 | 年份 | 论文 | 方向 | 优先级 | 下一步 |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@
 | 1999 | [Combinatorial Nullstellensatz](https://doi.org/10.1017/S0963548398003411) | 组合代数 | P1 | 31 个编号中，29 个结果已核验，另有两项原文猜想。第 10 节的三正则二部图特例有可执行的四次时间列表边着色算法。[编号、来源与代码](alon-1999-final-sections.md) · [7.5 与第 10 节平面搜索联合验证](../reports/alon-7-5-joint.json) |
 | 2000 | [A Better Bound on the Variance](https://doi.org/10.1080/00029890.2000.12005203) | 概率不等式 | P0 | 有限标量试点已验证；下一步对接概率 API |
 | 2003 | [An Elementary Proof of the Inequality: variance ≤ (M − x̄)(x̄ − m)](https://cms.math.ca/wp-content/uploads/crux-pdfs/CRUXv29n5.pdf) | 不等式初等证明 | P0 | 加权、等权与等号条件已验证 |
+| 2007 | [Sufficient Condition and Algorithm for List Total Colorings of Series-Parallel Graphs](https://doi.org/10.1093/ietfec/e90-a.5.907) | 组合数学 | P1 | 定理 1 在所有简单 $K_{2,n}$ 上的特例已验证，覆盖 BKW 猜想 C 的两种列表预算。[范围与源码](matsuo-zhou-nishizeki-2007.md) |
 | 2009预印本 / 2010发表 | [A short proof of Combinatorial Nullstellensatz](https://arxiv.org/abs/0904.4573) | 组合代数 | P1 | 阅读全文、拆分归纳步骤 |
 | 2013预印本 / 2010发表 | [A generalization of Combinatorial Nullstellensatz](https://arxiv.org/abs/1302.4647) | 组合代数 | P1 | 核对定理2、3的准确假设，再检查库接口 |
 | 2016预印本 / 2017发表 | [Progression-free sets in Z_4^n are exponentially small](https://arxiv.org/abs/1605.01506) | 组合数论 | P2 | 全文依赖图与现有代码检索 |

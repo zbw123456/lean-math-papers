@@ -2192,6 +2192,35 @@
 'MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.left_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.right_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.maximum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.edgeStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.edgeStage_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.residual_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.residual_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.extend_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.small_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.pickRows' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.pickRows_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.joinShores' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.shoreVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.shoreVertices_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonFoundations.finite_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonFoundations.lemma_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonFoundations.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]

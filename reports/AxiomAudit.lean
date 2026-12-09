@@ -151,6 +151,7 @@ import MathPapers.Combinatorics.HypergraphIdeal
 import MathPapers.Combinatorics.IdealCoefficientRings
 import MathPapers.Combinatorics.IndependentSetIdeal
 import MathPapers.Combinatorics.ListColorSearch
+import MathPapers.Combinatorics.MZNCompleteBipartite
 import MathPapers.Combinatorics.NullstellensatzFoundations
 import MathPapers.Combinatorics.PermanentApplications
 import MathPapers.Combinatorics.PermanentConsequences
@@ -189,6 +190,7 @@ import MathPapers.Examples.GeneralRestrictedSums
 import MathPapers.Examples.GraphIdeals
 import MathPapers.Examples.GreedySharpness
 import MathPapers.Examples.HypercubeCover
+import MathPapers.Examples.MZNCompleteBipartite
 import MathPapers.Examples.PermanentLemma
 import MathPapers.Examples.PlanarColorSigns
 import MathPapers.Examples.PlaneEdgeSearch
@@ -2096,6 +2098,25 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findColor_correct
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.left_degree
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.right_degree
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.maximum_two
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.edgeStage
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.edgeStage_correct
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.used
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.residual
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.residual_mem
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.residual_count
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.extend_edges
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.small_vertices
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.pickRows
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.pickRows_correct
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.joinShores
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.shoreVertices
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.shoreVertices_correct
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.solve
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.solve_correct
+#print axioms MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n
 #print axioms MathPapers.Combinatorics.AlonFoundations.finite_selection
 #print axioms MathPapers.Combinatorics.AlonFoundations.lemma_2_1
 #print axioms MathPapers.Combinatorics.AlonFoundations.theorem_1_2

@@ -198,3 +198,5 @@ import MathPapers.Examples.BKWSectionSeven
 import MathPapers.Combinatorics.BKWCompleteBipartite
 import MathPapers.Combinatorics.BKWCounterPalettes
 import MathPapers.Combinatorics.BKWTheoremCCounterexamples
+import MathPapers.Combinatorics.MZNCompleteBipartite
+import MathPapers.Examples.MZNCompleteBipartite

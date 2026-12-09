@@ -189,4 +189,13 @@ ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.no_fixed_
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.star_missing_one: 2640 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_impossible: 2818 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure: 2954 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.maximum_two: 2656 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.edgeStage_correct: 4987 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.residual_count: 2931 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.extend_edges: 2171 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.small_vertices: 4258 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.pickRows_correct: 2157 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.shoreVertices_correct: 2758 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.solve_correct: 5675 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n: 5677 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonSearch.boolean_grid_length: 3292 declarations; required proof steps reached.
