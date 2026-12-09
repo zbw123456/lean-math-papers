@@ -498,6 +498,44 @@
         "edge_time": "MathPapers.Combinatorics.BKWNineTime.edge_time",
         "total_time": "MathPapers.Combinatorics.BKWNineTime.total_time"
       }
+    },
+    "bkw_section_7": {
+      "status": "kernel_checked",
+      "source": "BKW (1997), section 7, printed p. 202, Theorems C and D",
+      "graph": "Finite loopless multigraphs with labelled parallel edges; maximum degree counts multiplicity.",
+      "theorem_C": "Bipartite, maximum degree d >= 2. Vertex lists contain at least d distinct colours, edge lists at least d+2. Uniform d+2 follows.",
+      "theorem_D": "Uniform floor(3d/2)+2 for every multigraph. Connected graphs other than simple complete graphs and odd cycles admit vertex budget d with the same edge budget.",
+      "implementation": "MathPapers.Combinatorics.BKWTotalColoring.solve",
+      "execution": "MathPapers.Combinatorics.BKWTotalTime.execute",
+      "time_bound": "1000000*(n+m+raw_vertex_entries+raw_edge_entries+1)^12 sequential model operations",
+      "audited": {
+        "terminal_piece": "MathPapers.Combinatorics.BKWEndBlock.terminal_piece",
+        "terminal_block": "MathPapers.Combinatorics.BKWEndBlock.terminal_block",
+        "proper_terminal_irregular": "MathPapers.Combinatorics.BKWEndBlock.proper_terminal_irregular",
+        "regular_good_block": "MathPapers.Combinatorics.BKWEndBlock.regular_good_block",
+        "bipartite_components": "MathPapers.Combinatorics.BKWSectionSeven.bipartite_components",
+        "tight_simple": "MathPapers.Combinatorics.BKWSectionSeven.tight_simple",
+        "connected_components": "MathPapers.Combinatorics.BKWSectionSeven.connected_components",
+        "theorem_C": "MathPapers.Combinatorics.BKWSectionSeven.theorem_C",
+        "theorem_C_uniform": "MathPapers.Combinatorics.BKWSectionSeven.theorem_C_uniform",
+        "theorem_D": "MathPapers.Combinatorics.BKWSectionSeven.theorem_D",
+        "theorem_D_uniform": "MathPapers.Combinatorics.BKWSectionSeven.theorem_D_uniform",
+        "algorithm_time": "MathPapers.Combinatorics.BKWSectionSeven.algorithm_time"
+      }
+    },
+    "bkw_section_7_conjectures": {
+      "C": {
+        "status": "stated_conjecture",
+        "declaration": "MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_C",
+        "source": "BKW (1997), section 7, printed p. 202",
+        "statement": "Bipartite multigraph; vertex budget d+2, edge budget d+1."
+      },
+      "D": {
+        "status": "stated_conjecture",
+        "declaration": "MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_D",
+        "source": "BKW (1997), section 7, printed p. 202",
+        "statement": "Maximum degree d >= 4; uniform floor(3d/2), and vertex budget d with edge budget floor(3d/2) for connected non-complete graphs."
+      }
     }
   },
   "references_pages": [

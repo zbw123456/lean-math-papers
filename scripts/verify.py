@@ -201,6 +201,16 @@ def check_coverage(declarations, reachable):
     if ninth["status"] != "kernel_checked":
         raise RuntimeError("Missing BKW Theorem 9 verification scope")
     extra_roots.extend(ninth["audited"].values())
+    section = search["bkw_section_7"]
+    questions = search["bkw_section_7_conjectures"]
+    if section["status"] != "kernel_checked" or set(questions) != {"C", "D"}:
+        raise RuntimeError("Incorrect BKW section 7 registration")
+    for letter, question in questions.items():
+        name = f"MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_{letter}"
+        if (question["status"] != "stated_conjecture" or question["declaration"] != name
+                or names.get(name) != "def" or name in reachable):
+            raise RuntimeError(f"BKW Conjecture {letter} must be a statement only")
+    extra_roots.extend(section["audited"].values())
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -363,7 +373,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 192" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 206" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -381,6 +391,9 @@ def main() -> None:
             "actions_run": joint_evidence["actions_run"], "evidence": str(FOUR_COLOR_RECORD.relative_to(ROOT)),
         }
         report["bipartite_list_algorithm"] = json.loads(COVERAGE.read_text())["section_10"]["bipartite_list_algorithm"]
+        bkw_scope = json.loads(COVERAGE.read_text())["section_10"]
+        report["bkw_section_7"] = bkw_scope["bkw_section_7"]
+        report["bkw_section_7_conjectures"] = bkw_scope["bkw_section_7_conjectures"]
         report["bkw_theorem_9"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_9"]
         report["bkw_theorem_8"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_8"]
         report["bkw_theorem_7"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_7"]
@@ -398,7 +411,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 192,
+                          "negative_control_count": 206,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

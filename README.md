@@ -122,7 +122,7 @@ python3 scripts/verify.py
 定理 6.1 的独立审计检查平方自由系数、组合零点定理、非空边集和端点度数，并检查传递依赖中的外部正则子图定理。
 定理 6.3 的审计追踪坐标翻转、原点消去、关键系数和组合零点定理，并单独核验坐标面构造独立于下界。
 定理 7.2 的审计检查边集展开、逐点入出度平衡、整数系数差与顶点编号符号，以及整数网格给出的合法着色。
-验证自动运行 192 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
+验证自动运行 206 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
 失败会把报告状态改为 `failed`，不会保留旧的成功标记。报告只对其中记录的源码哈希有效。
 声明与论文语义是否一致仍要查看人工对照说明。
 
@@ -187,3 +187,5 @@ BKW 定理 7 给出两种稀疏条件下的列表边着色与全着色程序。�
 BKW 第 6 节定理 8 验证了非负欧拉特征曲面上简单图的轻边定理。对具有这种嵌入、最小度至少为 2 的非空简单图，程序会返回端点度和至多 13 的边、一个 2-交替圈或一个 3-交替子图。搜索只读取端点表。[定理与算法](MathPapers/Combinatorics/BKWTheoremEight.lean) · [放电证明与计时说明](papers/borodin-kostochka-woodall-1997.md#第-6-节定理-8)
 
 BKW 第 6 节定理 9 将定理 8 的构形搜索接到定理 3 的二部列表边着色。对嵌入非负欧拉特征曲面、最大度至多 $\Delta$ 的简单图，$\Delta\ge12$ 时，边列表各含 $\Delta$ 个不同颜色即可构造边着色，顶点和边列表各含 $\Delta+1$ 个不同颜色即可构造全着色。[两个着色入口](MathPapers/Combinatorics/BKWTheoremNine.lean) · [时间界与文献对照](papers/borodin-kostochka-woodall-1997.md#第-6-节定理-9)
+
+BKW 第 7 节定理 C、D 已从推论 5.1、5.2 接入全着色程序。二部多重图在 $\Delta\ge2$ 时可给顶点 $\Delta$ 色、给边 $\Delta+2$ 色。连通且排除完全图和奇圈的一般多重图可给顶点 $\Delta$ 色、给边 $\lfloor3\Delta/2\rfloor+2$ 色。后一数值也是所有多重图的统一上界。[定理源码](MathPapers/Combinatorics/BKWSectionSeven.lean) · [同名猜想](MathPapers/Combinatorics/BKWSectionSevenQuestions.lean) · [文献与计时说明](papers/borodin-kostochka-woodall-1997.md#第-7-节定理-cd)

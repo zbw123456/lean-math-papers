@@ -191,3 +191,7 @@ import MathPapers.Combinatorics.BKWNineSearch
 import MathPapers.Combinatorics.BKWNineTime
 import MathPapers.Combinatorics.BKWTheoremNine
 import MathPapers.Examples.BKWTheoremNine
+import MathPapers.Combinatorics.BKWEndBlock
+import MathPapers.Combinatorics.BKWSectionSeven
+import MathPapers.Combinatorics.BKWSectionSevenQuestions
+import MathPapers.Examples.BKWSectionSeven

@@ -34,6 +34,7 @@ import MathPapers.Combinatorics.BKWSevenTime
 import MathPapers.Combinatorics.BKWSevenCycles
 import MathPapers.Combinatorics.BKWEightTime
 import MathPapers.Combinatorics.BKWNineTime
+import MathPapers.Combinatorics.BKWSectionSevenQuestions
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -308,11 +309,26 @@ run_cmd do
     (`BKWNineTime.total_agrees, #[localName `BKWNineTime.totalRun, localName `BKWVertexClock.Meter.agrees]),
     (`BKWNineTime.edge_time, #[localName `BKWNineTime.polynomial, localName `BKWNineTime.runM, localName `BKWNineTime.witnessM, localName `BKWEightTime.run, localName `BKWSevenSolverTime.batchM, localName `BKWTheoremThree.execute]),
     (`BKWNineTime.total_time, #[localName `BKWNineTime.polynomial, localName `BKWNineTime.runM, localName `BKWNineTime.witnessM, localName `BKWEightTime.run, localName `BKWSevenSolverTime.batchM, localName `BKWTheoremThree.execute]),
+    (`BKWEndBlock.terminal_piece, #[localName `BKWVertexGraph.component_spec, localName `BKWVertexGraph.component_eq_of_mem, localName `BKWVertexGraph.connected_insert]),
+    (`BKWEndBlock.terminal_block, #[localName `BKWEndBlock.closedExcept, localName `BKWVertexGraph.robust]),
+    (`BKWEndBlock.proper_terminal_irregular, #[localName `BKWEndBlock.closedExcept, localName `BKWVertexGraph.connected]),
+    (`BKWEndBlock.regular_good_block, #[localName `BKWEndBlock.terminal_piece, localName `BKWEndBlock.terminal_block, localName `BKWEndBlock.proper_terminal_irregular, localName `BKWEndBlock.clique_neighbors]),
+    (`BKWSectionSeven.bipartite_components, #[localName `BKWSectionSeven.tight_or_slack, localName `BKWSectionSeven.bipartite_nonclique, localName `BKWEndBlock.regular_good_block]),
+    (`BKWSectionSeven.tight_simple, #[localName `BKWEightConfigurations.neighbors_eq, localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWSectionSeven.connected_components, #[localName `BKWSectionSeven.tight_or_slack, localName `BKWSectionSeven.tight_simple, localName `BKWEndBlock.regular_good_block, localName `BKWVertexGraph.connected_subset]),
+    (`BKWSectionSeven.theorem_C, #[localName `BKWTotalColoring.corollary_5_1, localName `BKWSectionSeven.bipartite_components, localName `BKWSectionSeven.vertex_budget, localName `BKWTheoremThree.theorem_3]),
+    (`BKWSectionSeven.theorem_C_uniform, #[localName `BKWSectionSeven.theorem_C]),
+    (`BKWSectionSeven.theorem_D, #[localName `BKWTotalColoring.corollary_5_2, localName `BKWSectionSeven.connected_components, localName `BKWSectionSeven.vertex_budget, localName `BKWShannon.theorem_4]),
+    (`BKWSectionSeven.theorem_D_uniform, #[localName `BKWTotalColoring.shannon_uniform, localName `BKWTotalColoring.corollary_5_2, localName `BKWTotalColoring.uniform_vertices]),
+    (`BKWSectionSeven.algorithm_time, #[localName `BKWTotalTime.execute_value, localName `BKWTotalTime.time_bound, localName `BKWTotalTime.execute, localName `BKWTotalTime.edgesM, localName `BKWTotalTime.cap_polynomial]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
     let (_, st) := ((CollectAxioms.collect root).run env).run {}
     for dep in st.visited.toList do
+      if (#[localName `BKWSectionSevenQuestions.conjecture_C,
+             localName `BKWSectionSevenQuestions.conjecture_D].contains dep) then
+        throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
       if dep == localName `AlonQuestions.conjecture_7_1 ||
           (dep == localName `AlonQuestions.conjecture_8_4 &&
            name != `AlonPermanentConsequences.conjecture_8_4_implies_additive_basis) then

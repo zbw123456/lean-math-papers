@@ -3,7 +3,7 @@ Graph audit source SHA-256: 1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc
 Audit source SHA-256: c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea
 Cube audit source SHA-256: 68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988
 Alon–Tarsi audit source SHA-256: 2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5
-Final sections audit source SHA-256: b66a3e3dc8824ab0635daa70ab8177c7aafa3d394fadfb68228e47b4c5a6002a
+Final sections audit source SHA-256: b07c59d586596a311ab3f0b8cc7c22ea955cef21959dd3298463f7c24ea94dd2
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_expansion: Alon 7.2 omits signed expansion over edge subsets
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_balance: Alon 7.2 omits balanced flipped edges
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_coefficient: Alon 7.2 omits Eulerian parity coefficient
@@ -193,7 +193,21 @@ ALON_NEGATIVE_CONTROL_OK bkw9_edge_agrees: Alon route omits required helper: Mat
 ALON_NEGATIVE_CONTROL_OK bkw9_total_agrees: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWNineTime.totalRun
 ALON_NEGATIVE_CONTROL_OK bkw9_edge_time: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWNineTime.polynomial
 ALON_NEGATIVE_CONTROL_OK bkw9_total_time: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWNineTime.polynomial
+ALON_NEGATIVE_CONTROL_OK bkw_cd_terminal_piece: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWVertexGraph.component_spec
+ALON_NEGATIVE_CONTROL_OK bkw_cd_terminal_block: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWEndBlock.closedExcept
+ALON_NEGATIVE_CONTROL_OK bkw_cd_proper_terminal_irregular: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWEndBlock.closedExcept
+ALON_NEGATIVE_CONTROL_OK bkw_cd_regular_good_block: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWEndBlock.terminal_piece
+ALON_NEGATIVE_CONTROL_OK bkw_cd_bipartite_components: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSectionSeven.tight_or_slack
+ALON_NEGATIVE_CONTROL_OK bkw_cd_tight_simple: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWEightConfigurations.neighbors_eq
+ALON_NEGATIVE_CONTROL_OK bkw_cd_connected_components: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSectionSeven.tight_or_slack
+ALON_NEGATIVE_CONTROL_OK bkw_cd_theorem_C: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWTotalColoring.corollary_5_1
+ALON_NEGATIVE_CONTROL_OK bkw_cd_theorem_C_uniform: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSectionSeven.theorem_C
+ALON_NEGATIVE_CONTROL_OK bkw_cd_theorem_D: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWTotalColoring.corollary_5_2
+ALON_NEGATIVE_CONTROL_OK bkw_cd_theorem_D_uniform: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWTotalColoring.shannon_uniform
+ALON_NEGATIVE_CONTROL_OK bkw_cd_algorithm_time: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWTotalTime.execute_value
 ALON_NEGATIVE_CONTROL_OK search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.mem_gridPoints, MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
 ALON_NEGATIVE_CONTROL_OK bkw9_wrapped_colouring: BKW Theorem 9 uses a different colouring theorem:
+ALON_NEGATIVE_CONTROL_OK bkw_wrapped_conjecture_C: BKW route uses a section 7 conjecture:
+ALON_NEGATIVE_CONTROL_OK bkw_wrapped_conjecture_D: BKW route uses a section 7 conjecture:
 ALON_NEGATIVE_CONTROL_OK conjecture_dependency: Alon route uses a conjecture:
-ALON_NEGATIVE_CONTROLS_OK 192
+ALON_NEGATIVE_CONTROLS_OK 206

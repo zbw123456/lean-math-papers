@@ -469,6 +469,30 @@ def main() -> None:
          "BKWNineTime.polynomial"),
         ("bkw9_total_time", "BKWNineTime.total_time", "BKWSevenThreshold.q",
          "BKWNineTime.polynomial"),
+        ("bkw_cd_terminal_piece", "BKWEndBlock.terminal_piece", "BKWSevenThreshold.q",
+         "BKWVertexGraph.component_spec"),
+        ("bkw_cd_terminal_block", "BKWEndBlock.terminal_block", "BKWSevenThreshold.q",
+         "BKWEndBlock.closedExcept"),
+        ("bkw_cd_proper_terminal_irregular", "BKWEndBlock.proper_terminal_irregular", "BKWSevenThreshold.q",
+         "BKWEndBlock.closedExcept"),
+        ("bkw_cd_regular_good_block", "BKWEndBlock.regular_good_block", "BKWSevenThreshold.q",
+         "BKWEndBlock.terminal_piece"),
+        ("bkw_cd_bipartite_components", "BKWSectionSeven.bipartite_components", "BKWSevenThreshold.q",
+         "BKWSectionSeven.tight_or_slack"),
+        ("bkw_cd_tight_simple", "BKWSectionSeven.tight_simple", "BKWSevenThreshold.q",
+         "BKWEightConfigurations.neighbors_eq"),
+        ("bkw_cd_connected_components", "BKWSectionSeven.connected_components", "BKWSevenThreshold.q",
+         "BKWSectionSeven.tight_or_slack"),
+        ("bkw_cd_theorem_C", "BKWSectionSeven.theorem_C", "BKWSevenThreshold.q",
+         "BKWTotalColoring.corollary_5_1"),
+        ("bkw_cd_theorem_C_uniform", "BKWSectionSeven.theorem_C_uniform", "BKWSevenThreshold.q",
+         "BKWSectionSeven.theorem_C"),
+        ("bkw_cd_theorem_D", "BKWSectionSeven.theorem_D", "BKWSevenThreshold.q",
+         "BKWTotalColoring.corollary_5_2"),
+        ("bkw_cd_theorem_D_uniform", "BKWSectionSeven.theorem_D_uniform", "BKWSevenThreshold.q",
+         "BKWTotalColoring.shannon_uniform"),
+        ("bkw_cd_algorithm_time", "BKWSectionSeven.algorithm_time", "BKWSevenThreshold.q",
+         "BKWTotalTime.execute_value"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -487,6 +511,16 @@ def main() -> None:
     fallback = fallback.replace("for (name, required) in routes do",
         "for (name, required) in routes.filter (fun row => row.1 == `BKWTheoremNine.audit_fallback) do", 1)
     cases.append(("bkw9_wrapped_colouring", fallback, "BKW Theorem 9 uses a different colouring theorem:"))
+    for letter in ("C", "D"):
+        # A wrapper tests transitive reachability of each registered statement.
+        root = f"BKWSectionSeven.audit_question_{letter}"
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{root} : Prop := "
+            f"MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_{letter}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`BKWSectionSeven.theorem_{letter}, #[", f"(`{root}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{root}) do", 1)
+        cases.append((f"bkw_wrapped_conjecture_{letter}", wrapper, "BKW route uses a section 7 conjecture:"))
     cases.append(("conjecture_dependency", final.replace("(`AlonFoundations.theorem_1_1, #[",
         "(`AlonQuestions.conjecture_8_4, #[", 1), "Alon route uses a conjecture:"))
     print("Final sections audit source SHA-256:", hashlib.sha256(final.encode()).hexdigest(), flush=True)

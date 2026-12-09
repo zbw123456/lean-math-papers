@@ -22,6 +22,7 @@ import MathPapers.Combinatorics.BKWEightEuler
 import MathPapers.Combinatorics.BKWEightMasters
 import MathPapers.Combinatorics.BKWEightReach
 import MathPapers.Combinatorics.BKWEightTime
+import MathPapers.Combinatorics.BKWEndBlock
 import MathPapers.Combinatorics.BKWEvenFactor
 import MathPapers.Combinatorics.BKWEvenOrientation
 import MathPapers.Combinatorics.BKWFactorSearch
@@ -58,6 +59,8 @@ import MathPapers.Combinatorics.BKWReference
 import MathPapers.Combinatorics.BKWReferenceTime
 import MathPapers.Combinatorics.BKWRegularBridge
 import MathPapers.Combinatorics.BKWRegularize
+import MathPapers.Combinatorics.BKWSectionSeven
+import MathPapers.Combinatorics.BKWSectionSevenQuestions
 import MathPapers.Combinatorics.BKWSevenAlgorithm
 import MathPapers.Combinatorics.BKWSevenAlternator
 import MathPapers.Combinatorics.BKWSevenBalance
@@ -164,6 +167,7 @@ import MathPapers.Examples.AlonFinalSections
 import MathPapers.Examples.AlonTarsi
 import MathPapers.Examples.BKWListColoring
 import MathPapers.Examples.BKWMultiple
+import MathPapers.Examples.BKWSectionSeven
 import MathPapers.Examples.BKWShannon
 import MathPapers.Examples.BKWTheoremEight
 import MathPapers.Examples.BKWTheoremNine
@@ -472,6 +476,12 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWEightTime.agrees
 #print axioms MathPapers.Combinatorics.BKWEightTime.polynomial
 #print axioms MathPapers.Combinatorics.BKWEightTime.time_bound
+#print axioms MathPapers.Combinatorics.BKWEndBlock.closedExcept
+#print axioms MathPapers.Combinatorics.BKWEndBlock.terminal_piece
+#print axioms MathPapers.Combinatorics.BKWEndBlock.terminal_block
+#print axioms MathPapers.Combinatorics.BKWEndBlock.clique_neighbors
+#print axioms MathPapers.Combinatorics.BKWEndBlock.proper_terminal_irregular
+#print axioms MathPapers.Combinatorics.BKWEndBlock.regular_good_block
 #print axioms MathPapers.Combinatorics.BKWEvenFactor.directed
 #print axioms MathPapers.Combinatorics.BKWEvenFactor.paint
 #print axioms MathPapers.Combinatorics.BKWEvenFactor.paint_correct
@@ -932,6 +942,23 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWRegularize.crossing
 #print axioms MathPapers.Combinatorics.BKWRegularize.cut_size
 #print axioms MathPapers.Combinatorics.BKWRegularize.single_cut
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.completeGraph
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.oddCycleGraph
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.degree_le_max
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.vertex_budget
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.tight_or_slack
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.bipartite_nonclique
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.bipartite_components
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.tight_simple
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.connected_components
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.theorem_C
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.theorem_C_uniform
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.theorem_D
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.theorem_D_uniform
+#print axioms MathPapers.Combinatorics.BKWSectionSeven.algorithm_time
+#print axioms MathPapers.Combinatorics.BKWSectionSevenQuestions.mixedChoosable
+#print axioms MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_C
+#print axioms MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_D
 #print axioms MathPapers.Combinatorics.BKWSevenAlgorithm.run
 #print axioms MathPapers.Combinatorics.BKWSevenAlgorithm.smaller
 #print axioms MathPapers.Combinatorics.BKWSevenAlgorithm.run_correct
@@ -2290,6 +2317,13 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Examples.BKWMultiple.lists
 #print axioms MathPapers.Examples.BKWMultiple.check
 #print axioms MathPapers.Examples.BKWMultiple.parallel_sets_disjoint
+#print axioms MathPapers.Examples.BKWSectionSeven.squareIsolate
+#print axioms MathPapers.Examples.BKWSectionSeven.parallelPair
+#print axioms MathPapers.Examples.BKWSectionSeven.cubicBridge
+#print axioms MathPapers.Examples.BKWSectionSeven.completeFour
+#print axioms MathPapers.Examples.BKWSectionSeven.pentagon
+#print axioms MathPapers.Examples.BKWSectionSeven.short_complete
+#print axioms MathPapers.Examples.BKWSectionSeven.short_odd_cycle
 #print axioms MathPapers.Examples.BKWShannon.doubledTriangle
 #print axioms MathPapers.Examples.BKWShannon.lists
 #print axioms MathPapers.Examples.BKWShannon.check
