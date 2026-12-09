@@ -84,3 +84,7 @@ import MathPapers.Combinatorics.BKWRankTime
 import MathPapers.Combinatorics.BKWVariableLists
 import MathPapers.Combinatorics.BKWTheoremThree
 import MathPapers.Examples.BKWTheoremThree
+import MathPapers.Combinatorics.BKWDemand
+import MathPapers.Combinatorics.BKWMultipleRounds
+import MathPapers.Combinatorics.BKWMultiple
+import MathPapers.Examples.BKWMultiple

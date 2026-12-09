@@ -122,7 +122,7 @@ python3 scripts/verify.py
 定理 6.1 的独立审计检查平方自由系数、组合零点定理、非空边集和端点度数，并检查传递依赖中的外部正则子图定理。
 定理 6.3 的审计追踪坐标翻转、原点消去、关键系数和组合零点定理，并单独核验坐标面构造独立于下界。
 定理 7.2 的审计检查边集展开、逐点入出度平衡、整数系数差与顶点编号符号，以及整数网格给出的合法着色。
-验证自动运行 76 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
+验证自动运行 81 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
 失败会把报告状态改为 `failed`，不会保留旧的成功标记。报告只对其中记录的源码哈希有效。
 声明与论文语义是否一致仍要查看人工对照说明。
 
@@ -171,5 +171,7 @@ python3 scripts/verify.py
 第 10 节的二部图特例已有多项式时间实现。输入左右端点表和每边三个不同颜色后，程序直接返回边着色向量。顺序扫描模型把初始普通边着色和最终写出都计入，$m$ 条边的时间上界为 $2000(m+1)^4$。[Lean 算法](MathPapers/Combinatorics/BKWAlgorithm.lean) · [文献与计时说明](papers/alon-1999-final-sections.md)
 
 Borodin–Kostochka–Woodall 定理 3 将算法扩展到任意有限二部多重图。每条边的列表可以有不同长度，只要不同颜色数达到两个端点度数的最大值。令 $L$ 为原始列表总长度，已验证的顺序时间界为 $10000(m+L+1)^5$。[源码](MathPapers/Combinatorics/BKWTheoremThree.lean) · [引理 3.1、文献对照与运行示例](papers/borodin-kostochka-woodall-1997.md)
+
+定理 3 的多重版本按原文定理 1 和推论 1.1 构造着色。当每条边有至少 $t\max(d(u),d(v))$ 个不同的可选颜色时，程序为它选出恰好 $t$ 个，相邻不同边的颜色集不交。Lean 验证了包括写出这些颜色在内的 $10000(m+L+1)^5$ 顺序时间界。[多重着色算法](MathPapers/Combinatorics/BKWMultiple.lean) · [加权需求与平行边实例](papers/borodin-kostochka-woodall-1997.md)
 
 CLP、Ellenberg–Gijswijt 和 Huang 等论文仍列为研究候选。

@@ -23,11 +23,13 @@
       "area": "组合数学",
       "priority": "P1",
       "status": "kernel_checked",
-      "source_review": "期刊正文第187–190页，引理1.1、定理1、引理3.1、定理3及算法说明。",
-      "target": "定理3的单色需求版本与引理3.1的可执行匹配构造",
+      "source_review": "期刊正文第187–190页，引理1.1、逐边需求定理1、统一需求推论1.1、引理3.1、定理3两项结论及算法说明。",
+      "target": "任意有限二部多重图的单色及 t 重列表边着色、引理3.1的可执行匹配构造和顺序时间界。",
       "mapping": "papers/borodin-kostochka-woodall-1997.md",
       "declaration": "MathPapers.Combinatorics.BKWTheoremThree.theorem_3",
-      "complexity": "MathPapers.Combinatorics.BKWTheoremThree.time_bound"
+      "complexity": "MathPapers.Combinatorics.BKWTheoremThree.time_bound",
+      "multiple_declaration": "MathPapers.Combinatorics.BKWMultiple.theorem_3_multiple",
+      "multiple_complexity": "MathPapers.Combinatorics.BKWMultiple.time_bound"
     },
     {
       "id": "alon-1999",

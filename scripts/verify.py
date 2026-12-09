@@ -168,6 +168,11 @@ def check_coverage(declarations, reachable):
             or general["implementation"] not in reachable):
         raise RuntimeError("Missing general BKW list-colouring algorithm or dependency audit")
     extra_roots.extend(general[key] for key in ("matching", "minimal_block", "local_ranks", "correctness", "time_bound"))
+    multiple = general["multiple"]
+    if (multiple["status"] != "kernel_checked" or names.get(multiple["implementation"]) != "def"
+            or multiple["implementation"] not in reachable):
+        raise RuntimeError("Missing executable multiple-demand solver or dependency audit")
+    extra_roots.extend(multiple[key] for key in ("theorem_1", "corollary_1_1", "correctness", "time_bound"))
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -325,7 +330,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 76" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 81" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -353,7 +358,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 76,
+                          "negative_control_count": 81,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

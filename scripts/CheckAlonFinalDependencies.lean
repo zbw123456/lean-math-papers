@@ -21,6 +21,7 @@ import MathPapers.Combinatorics.PermanentConsequences
 import MathPapers.Combinatorics.CompositeZeroSum
 import MathPapers.Combinatorics.BKWAlgorithm
 import MathPapers.Combinatorics.BKWTheoremThree
+import MathPapers.Combinatorics.BKWMultiple
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -148,6 +149,20 @@ run_cmd do
       localName `BKWVariableLists.gatherCost_eq, localName `BKWMatchingTime.charges_le,
       localName `BKWMachine.dedupClock_le, localName `BKWHallTime.selectBlock,
       localName `BKWReferenceTime.reach, localName `BKWKernelTime.matchRows, localName `BKWRankTime.layer]),
+    (`BKWMultipleRounds.theorem_1, #[localName `BKWDemand.feasible_after, localName `BKWDemand.weighted_drop,
+      localName `BKWKernel.kernel_spec, localName `BKWDemand.prepend_valid, localName `BKWMultipleRounds.lowerRows_value,
+      localName `BKWMultipleRounds.addRows_value, localName `BKWVariableLists.chosen_value]),
+    (`BKWMultipleRounds.corollary_1_1, #[localName `BKWMultipleRounds.theorem_1, localName `BKWDemand.weighted]),
+    (`BKWMultiple.solve, #[localName `BKWMultipleRounds.paint, localName `BKWRankTime.rankRows,
+      localName `BKWVariableLists.labels, localName `BKWKernelTime.matchRows, localName `BKWMultipleRounds.lowerRows,
+      localName `BKWMultipleRounds.addRows]),
+    (`BKWMultiple.theorem_3_multiple, #[localName `BKWMultipleRounds.corollary_1_1,
+      localName `BKWLocalRank.ranks_good, localName `BKWHallBlock.lemma_3_1_minimal,
+      localName `BKWDemand.valid_sets, localName `BKWMultiple.solve_valid]),
+    (`BKWMultiple.time_bound, #[localName `BKWMultiple.execute, localName `BKWMachine.Work.bounded,
+      localName `BKWMachine.visits_le, localName `BKWMachine.dedupClock_le, localName `BKWRankTime.layer,
+      localName `BKWMultipleRounds.candidates, localName `BKWKernelTime.matchRows,
+      localName `BKWMultipleRounds.lowerRows, localName `BKWMultipleRounds.addRows]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -162,7 +177,11 @@ run_cmd do
             (fun ns => dep.toString.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
         throwError "BKW uses an unrelated existence or exhaustive search: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
-      if name.toString.startsWith "BKWTheoremThree." &&
+      if name.toString.startsWith "BKWMultiple" &&
+          (#[localName `BKWTheoremThree.solve, localName `BKWTheoremThree.theorem_3,
+             localName `BKWVariableLists.paint, localName `BKWListColoring.rounds_spec].contains dep) then
+        throwError "BKW multiple colouring uses a unit-demand solver: {root}, {dep}"
+      if (name.toString.startsWith "BKWTheoremThree." || name.toString.startsWith "BKWMultiple") &&
           (#[localName `BKWReference.reference_proper, localName `BKWKernel.outgoing_card,
              localName `BKWListColoring.color_correct, localName `BKWAlgorithm.solve].contains dep ||
            modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Hall" ||
