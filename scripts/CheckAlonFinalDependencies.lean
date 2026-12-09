@@ -19,6 +19,7 @@ import MathPapers.Combinatorics.PlaneFourColorBridge
 import MathPapers.Combinatorics.GraphWitnessSearch
 import MathPapers.Combinatorics.PermanentConsequences
 import MathPapers.Combinatorics.CompositeZeroSum
+import MathPapers.Combinatorics.BKWAlgorithm
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -112,6 +113,20 @@ run_cmd do
       localName `AlonGraphSearch.findColor_correct]),
     (`AlonSearch.search_of_top_coefficient, #[cn, localName `AlonSearch.findWitness_sound,
       localName `AlonSearch.findWitness_complete, localName `AlonSearch.mem_gridPoints]),
+    (`BKWReference.reference_proper, #[localName `BKWReference.extend_proper,
+      localName `BKWReference.closure_arc_iff, localName `BKWReference.missing_spec]),
+    (`BKWKernel.kernel_spec, #[localName `BKWKernel.restore_loser, localName `BKWKernel.proposals_matching,
+      localName `BKWKernel.proposals_absorb]),
+    (`BKWAlgorithm.solve, #[localName `BKWAlgorithm.execute, localName `BKWReferenceTime.rankPrefix,
+      localName `BKWReferenceTime.reach, localName `BKWKernelTime.matchRows, localName `BKWAlgorithm.paint,
+      localName `BKWMachine.unique, localName `BKWMachine.tabulate]),
+    (`BKWAlgorithm.solve_correct, #[localName `BKWAlgorithm.solve_eq_color, localName `BKWListColoring.rounds_spec,
+      localName `BKWListColoring.budget_after, localName `BKWKernel.outgoing_card,
+      localName `BKWKernel.kernel_spec, localName `BKWReference.reference_proper,
+      localName `BKWKernelTime.matchRows_value, localName `BKWReferenceTime.extendRows_value]),
+    (`BKWAlgorithm.time_bound, #[localName `BKWAlgorithm.execute, localName `BKWMachine.Work.bounded,
+      localName `BKWMachine.anyClock_le, localName `BKWMachine.visits_le, localName `BKWMachine.dedupClock_le,
+      localName `BKWReferenceTime.rankPrefix, localName `BKWKernelTime.matchRows, localName `BKWAlgorithm.paint]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -121,6 +136,10 @@ run_cmd do
           (dep == localName `AlonQuestions.conjecture_8_4 &&
            name != `AlonPermanentConsequences.conjecture_8_4_implies_additive_basis) then
         throwError "Alon route uses a conjecture: {root}, {dep}"
+      if name.toString.startsWith "BKW" && (dep.toString.startsWith "FourColor." ||
+          ["AlonSearch", "AlonGraphSearch", "PlaneFourColorBridge", "AlonTarsi"].any
+            (fun ns => dep.toString.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
+        throwError "BKW uses an unrelated existence or exhaustive search: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
       if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Additive.") then
         throwError "Alon route reaches external additive combinatorics: {root}, {dep}"

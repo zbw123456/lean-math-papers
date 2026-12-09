@@ -67,3 +67,11 @@ import MathPapers.Combinatorics.FiniteColorLists
 import MathPapers.Combinatorics.ListColorSearch
 import MathPapers.Combinatorics.GraphWitnessSearch
 import MathPapers.Combinatorics.PermanentConsequences
+import MathPapers.Combinatorics.BKWAlgorithm
+import MathPapers.Combinatorics.BKWKernel
+import MathPapers.Combinatorics.BKWKernelTime
+import MathPapers.Combinatorics.BKWListColoring
+import MathPapers.Combinatorics.BKWMachine
+import MathPapers.Combinatorics.BKWReference
+import MathPapers.Combinatorics.BKWReferenceTime
+import MathPapers.Examples.BKWListColoring

@@ -40,4 +40,9 @@ ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges: 2412
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct: 2982 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring: 12086 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonSearch.search_of_top_coefficient: 10424 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWReference.reference_proper: 3450 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWKernel.kernel_spec: 2936 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWAlgorithm.solve: 3921 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWAlgorithm.solve_correct: 4342 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWAlgorithm.time_bound: 3922 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonSearch.boolean_grid_length: 3292 declarations; required proof steps reached.

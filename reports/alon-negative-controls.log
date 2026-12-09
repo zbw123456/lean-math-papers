@@ -3,7 +3,7 @@ Graph audit source SHA-256: 1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc
 Audit source SHA-256: c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea
 Cube audit source SHA-256: 68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988
 Alon–Tarsi audit source SHA-256: 2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5
-Final sections audit source SHA-256: c4e1e43665a757151fcd22d9e7259f644e88b478397046cbafe0677739134a08
+Final sections audit source SHA-256: 61f10ee258ec910d16d1417a3491205698bf03f8023cedfb37821f230ff93670
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_expansion: Alon 7.2 omits signed expansion over edge subsets
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_balance: Alon 7.2 omits balanced flipped edges
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_coefficient: Alon 7.2 omits Eulerian parity coefficient
@@ -68,6 +68,10 @@ ALON_NEGATIVE_CONTROL_OK composite_zero_sum: Alon route omits required helper: M
 ALON_NEGATIVE_CONTROL_OK regular_search_witness: Alon route omits required helper: MathPapers.Combinatorics.AlonGraph.theorem_6_1, MathPapers.Combinatorics.AlonSearch.findWitness_complete
 ALON_NEGATIVE_CONTROL_OK edge_search_enumeration: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.gridPoints, MathPapers.Combinatorics.AlonGraphSearch.findColor
 ALON_NEGATIVE_CONTROL_OK edge_search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.findWitness_sound, MathPapers.Combinatorics.AlonGraphSearch.findColor_correct
+ALON_NEGATIVE_CONTROL_OK bkw_reference_construction: Alon route omits required helper: MathPapers.Combinatorics.BKWReference.closure_closed, MathPapers.Combinatorics.BKWReference.extend_proper
+ALON_NEGATIVE_CONTROL_OK bkw_absorbing_matching: Alon route omits required helper: MathPapers.Combinatorics.BKWKernel.proposals_absorb, MathPapers.Combinatorics.BKWKernel.restore_loser
+ALON_NEGATIVE_CONTROL_OK bkw_polynomial_implementation: Alon route omits required helper: MathPapers.Combinatorics.BKWListColoring.color_correct, MathPapers.Combinatorics.BKWAlgorithm.solve_eq_color
+ALON_NEGATIVE_CONTROL_OK bkw_whole_program_time: Alon route omits required helper: MathPapers.Combinatorics.BKWMachine.visits_le, MathPapers.Combinatorics.BKWAlgorithm.execute
 ALON_NEGATIVE_CONTROL_OK search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.mem_gridPoints, MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
 ALON_NEGATIVE_CONTROL_OK conjecture_dependency: Alon route uses a conjecture:
-ALON_NEGATIVE_CONTROLS_OK 66
+ALON_NEGATIVE_CONTROLS_OK 70

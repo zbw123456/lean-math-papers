@@ -69,3 +69,40 @@
 这一穷举算法的候选数可随边数指数增长。作者稿第 22 页另问能否在多项式时间内求出见证。[三种图见证搜索](../MathPapers/Combinatorics/GraphWitnessSearch.lean) · [已验证的搜索与候选数](../MathPapers/Combinatorics/GridSearch.lean) · [作者稿第 22 页](https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=22)
 
 验证命令为 `python3 scripts/verify.py`。机器报告记录项目声明、公理、递归依赖检查、负例和源码哈希；编号覆盖清单另行区分已证条目、条件推论、猜想。[全篇编号清单](alon-1999-coverage.json) · [验证报告](../reports/verification.json)
+
+### 任意三色边列表的算法文献（2026-12-09 核对）
+
+检索针对以下输入和输出。给定二连通三正则平面图及每条边各自的三元素颜色集合，算法须在输入长度的多项式时间内输出合法边着色。本次未找到覆盖这些输入并给出时间界的确定性或随机算法。Alon 在 1999 年作者稿第 22 页提出此问题，又在 2002 年国际数学家大会综述第 130–131 页将其列为开放问题。David Eppstein 对 Alon 2022 年讲座的记录再次提到逐边给定三色列表的搜索问题。二连通条件见 Alon 的两篇原文。[1999 年作者稿](https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=22) · [2002 年综述](https://arxiv.org/pdf/math/0212390#page=13) · [2022 年讲座记录](https://11011110.github.io/blog/2022/01/27/open-algorithmic-problems.html)
+
+| 核对的结果 | 对第 10 节问题的适用范围 |
+| --- | --- |
+| Goddyn–Spencer，2012 年预印本，定理 1.1、引理 2.1 和第 6 节 | 无桥时定理给出任意逐边三色列表的可着色性。证明利用非零系数推出存在性，文中未给出从输入列表提取着色的多项式时间界。[预印本正文](https://arxiv.org/pdf/1210.7944#page=2) |
+| Borodin–Kostochka–Woodall，1997 年，定理 3、4 | 对二部多重图，定理 3 的构造可处理三正则图上每边三色的输入。定理 4 覆盖非二部多重图，但在两个端点度数均为三时，其列表长度条件为四。二连通三正则平面图可以含三角形，例如四面体图。[论文正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf) |
+| Inoue 等，2026 年 10 月预印本，定理 1 | 线性时间界针对平面图的普通顶点四色。对偶变换可以得到共用三种颜色的边着色。若四面体的一对对边给定互不相交的三色列表，普通三边着色让这两条边同色，任何全局颜色重命名都无法同时满足这两个列表。[预印本定理 1](https://arxiv.org/abs/2610.39753) |
+
+### 二部图特例的构造和复杂度
+
+Borodin、Kostochka 和 Woodall 的《List Edge and List Total Colourings of Multigraphs》发表于 1997 年的 *Journal of Combinatorial Theory, Series B* 71 卷，第 184–204 页。本项目按期刊版第 187–188 页的引理 1.1、定理 1、推论 1.1 及定理 2 的正则特例实现。定理 3 陈述在第 188 页，证明从第 189 页开始。它还允许边的列表长度随两个端点的度数变化。这里每条边输入三个不同的标签。[期刊正文第 187 页](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4)
+
+输入按边编号给出左、右端点表。左右两侧分别编号，同一对端点可以出现多次。输出向量与输入使用相同的边编号。正确性定理适用于最大度至多三的二部多重图，因而涵盖三正则、非连通、非平面以及空图。执行程序只读取端点和颜色列表，度数和列表大小条件用于证明。[算法入口和定理](../MathPapers/Combinatorics/BKWAlgorithm.lean) · [可执行实例](../MathPapers/Examples/BKWListColoring.lean)
+
+1. 先为边编上三个普通颜色作为秩。原文定理 2(b) 通过反复取匹配得到普通着色。这里用二部图的交错路算法实现这一准备步骤。逐条插边，在左、右端点各找一个缺失秩，交换左端可达分支中的两个秩，再给新边赋秩。Lean 证明右端点在分支之外，并证明换色保持先前所有边的合法性。[参考着色证明](../MathPapers/Combinatorics/BKWReference.lean)
+2. 同一左端点处，大秩边“看到”小秩边，同一右端点处方向相反。每条边最多看到两条边。对当前允许某个颜色的边，每个左端点提出秩最小的边。若两个提案在右端点冲突，删去其中秩较小者，再递归求匹配。原文删去冲突右端点所有候选边中秩最小的一条，这里只在相互冲突的提案中选一条秩较小者。保留下来的较大提案要么进入匹配，要么在同一右端点看到更大秩的匹配边，故被删边也受到该匹配覆盖。[吸收匹配证明](../MathPapers/Combinatorics/BKWKernel.lean)
+3. 按定理 1，把当前颜色分给匹配里的全部边。从其余边的列表中扣除此色时，每条能用此色而未入选的边都少看到至少一条待着色边。由此维持“剩余颜色个数严格大于还能看到的边数”。所有输入颜色处理完毕后，每条边均已着色。[逐色分配证明](../MathPapers/Combinatorics/BKWListColoring.lean)
+
+设边数为 $m$。`BKWAlgorithm.solve` 返回输出向量，`BKWAlgorithm.execute` 还给出该次执行的计时函数。顺序模型按元素扫描列表，逐项计入短路比较、向量读写和结果物化。端点编号和颜色相等测试按单位成本计算。任意自定义标签的比较开销取决于其实现。提取输入中至多 $3m$ 个标签、普通三边着色、每轮的匹配搜索以及写出最终结果均纳入计时。一次匹配至多删去 $m$ 条边，每次比较至多两层边列表。普通着色的每次插边至多进行 $m$ 轮可达性更新。Lean 证明同一程序的计时值至多为 $2000(m+1)^4$。原文第 190 页在讨论定理 4 的算法时，明确指出引理 1.1 和 3.1 的两个过程均为多项式时间。这里的四次上界和常数针对本项目的顺序操作模型。`solve` 只返回颜色向量。额外调用 `clock ()` 可以读取模型步数，计数器自身的运行开销和特定 Lean 编译器的机器指令数在此界的范围之外。[计时模型](../MathPapers/Combinatorics/BKWMachine.lean) · [初始着色的计时](../MathPapers/Combinatorics/BKWReferenceTime.lean) · [匹配搜索的计时](../MathPapers/Combinatorics/BKWKernelTime.lean) · [总时间界](../MathPapers/Combinatorics/BKWAlgorithm.lean)
+
+以下输入有三条平行边。把代码存为项目根目录的 `Demo.lean` 后，执行 `bash scripts/lake.sh env lean Demo.lean` 即可按边号查看输出和计时。
+
+```lean
+import MathPapers.Combinatorics.BKWAlgorithm
+
+open MathPapers.Combinatorics.BKWReference MathPapers.Combinatorics.BKWListColoring
+open MathPapers.Combinatorics.BKWAlgorithm
+
+def G : Graph 3 := ⟨#v[0, 0, 0], #v[0, 0, 0]⟩
+def L : Lists 3 ℕ := #v[#v[0, 1, 2], #v[1, 2, 3], #v[0, 2, 3]]
+
+#eval (solve G L).toList       -- [2, 1, 0]
+#eval (execute G L).clock ()   -- 1583
+```

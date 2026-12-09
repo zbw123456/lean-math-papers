@@ -104,7 +104,21 @@
       "numbered_result_map": "papers/alon-1999-coverage.json",
       "final_dependency_audit": "scripts/CheckAlonFinalDependencies.lean",
       "four_color_joint_verification": "reports/alon-7-5-joint.json",
-      "section_10_plane_edge_search": "MathPapers.Integrations.FourColor.find_plane_edge_coloring"
+      "section_10_plane_edge_search": "MathPapers.Integrations.FourColor.find_plane_edge_coloring",
+      "section_10_bipartite_list_algorithm": {
+        "authors": [
+          "O. V. Borodin",
+          "A. V. Kostochka",
+          "D. R. Woodall"
+        ],
+        "publication_year": 1997,
+        "preprint_year": null,
+        "paper": "List Edge and List Total Colourings of Multigraphs",
+        "source_url": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf",
+        "mapping": "papers/alon-1999-final-sections.md",
+        "declaration": "MathPapers.Combinatorics.BKWAlgorithm.solve_correct",
+        "complexity": "MathPapers.Combinatorics.BKWAlgorithm.time_bound"
+      }
     },
     {
       "id": "bhatia-davis-2000",

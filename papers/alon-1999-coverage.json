@@ -273,6 +273,16 @@
       "lean_4_19_reduction": "MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring",
       "evidence": "reports/alon-7-5-joint.json",
       "scope": "作者稿第 22 页的平面边列表着色搜索。列表去重后各有三色，颜色类型具有可判定的相等关系。程序从三价关联表判断邻接，返回逐边取自输入列表且相邻边异色的赋值。球面树–余树嵌入、零亏格和逐顶点删除后的连通性保证搜索成功。候选数是各原始列表长度之积。"
+    },
+    "bipartite_list_algorithm": {
+      "status": "kernel_checked",
+      "implementation": "MathPapers.Combinatorics.BKWAlgorithm.solve",
+      "correctness": "MathPapers.Combinatorics.BKWAlgorithm.solve_correct",
+      "time_bound": "MathPapers.Combinatorics.BKWAlgorithm.time_bound",
+      "scope": "二部端点表，最大度至多三，每边三种不同标签，允许平行边。",
+      "cost_model": "顺序列表扫描及向量随机访问，端点和标签的比较计一个基本操作。包括初始普通边着色、去重、匹配、删边及输出。",
+      "upper_bound": "2000 * (m + 1)^4, m = number of edges",
+      "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4"
     }
   },
   "references_pages": [
