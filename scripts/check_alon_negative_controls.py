@@ -223,6 +223,10 @@ def main() -> None:
          "AlonCompositeZeroSum.mul_sequence"),
         ("regular_search_witness", "AlonGraphSearch.findRegular_correct", "AlonGraph.theorem_6_1",
          "AlonSearch.findWitness_complete"),
+        ("edge_search_enumeration", "AlonGraphSearch.findPlaneEdges", "AlonSearch.gridPoints",
+         "AlonGraphSearch.findColor"),
+        ("edge_search_completeness", "AlonGraphSearch.findPlaneEdges_correct", "AlonSearch.findWitness_sound",
+         "AlonGraphSearch.findColor_correct"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:

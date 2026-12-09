@@ -265,9 +265,15 @@
     "graph_witness_searches": [
       "MathPapers.Combinatorics.AlonGraphSearch.findRegular_correct",
       "MathPapers.Combinatorics.AlonGraphSearch.find_cycle_triangle_coloring",
-      "MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring"
+      "MathPapers.Integrations.FourColor.find_plane_edge_coloring"
     ],
-    "planar_search_completeness_requires": "FiniteHypermapFourColor"
+    "planar_edge_search": {
+      "status": "kernel_checked_joint",
+      "executable": "MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges",
+      "lean_4_19_reduction": "MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring",
+      "evidence": "reports/alon-7-5-joint.json",
+      "scope": "作者稿第 22 页的平面边列表着色搜索。列表去重后各有三色，颜色类型具有可判定的相等关系。程序从三价关联表判断邻接，返回逐边取自输入列表且相邻边异色的赋值。球面树–余树嵌入、零亏格和逐顶点删除后的连通性保证搜索成功。候选数是各原始列表长度之积。"
+    }
   },
   "references_pages": [
     23,

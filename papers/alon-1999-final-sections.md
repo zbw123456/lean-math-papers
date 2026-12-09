@@ -24,7 +24,7 @@
 
 原文随后给出紧性例子。对完全二部图 K₂,₄，给左边两点不相交的二元素列表，四个右点的列表逐一封锁左边四种选择。列表大小为 3 时，任取两个左侧颜色，每个右点总能避开它们。因此选择数恰为 3。[K₂,₄ 的下界和上界](../MathPapers/Combinatorics/BipartiteSharpness.lean)
 
-**7.5，作者稿第 15 页。** 对平面三次图，先在三点网格上证明线图多项式的中心系数公式。一个正确三边着色在每个顶点恰用一次中间颜色，因此所有着色的插值权重相同。给定一个与着色无关的球面树–余树证书，可以把三边着色积分为 Klein 四元群上的面颜色。沿边配对消去两端符号，得到每个正确三边着色的相同取值 `(−2)^|V| (−1)^|E|`。于是只要存在一个正确面四色着色，中心系数就非零，7.2 给出列表边色数恰为 3。Lean 的列表用整数标记颜色。对有限图，所有边列表的并集有限，可以用项目中的一般引理把颜色重新编号。四面体给出具体嵌入证书。[有限列表的颜色重编号](../MathPapers/Combinatorics/CycleTriangleTheorem.lean) · [插值和边着色归约](../MathPapers/Combinatorics/CubicEdgeColoring.lean) · [平面同号与 Tait 着色](../MathPapers/Combinatorics/PlanarColorSigns.lean) · [四面体实例](../MathPapers/Examples/PlanarColorSigns.lean)
+**7.5，作者稿第 15 页。** 对平面三次图，先在三点网格上证明线图多项式的中心系数公式。一个正确三边着色在每个顶点恰用一次中间颜色，因此所有着色的插值权重相同。给定一个与着色无关的球面树–余树证书，可以把三边着色积分为 Klein 四元群上的面颜色。沿边配对消去两端符号，得到每个正确三边着色的相同取值 `(−2)^|V| (−1)^|E|`。于是只要存在一个正确面四色着色，中心系数就非零，7.2 给出列表边色数恰为 3。Lean 的列表用整数标记颜色。对有限图，所有边列表的并集有限，可以用项目中的一般引理把颜色重新编号。四面体给出具体嵌入证书。[有限列表的颜色重编号](../MathPapers/Combinatorics/FiniteColorLists.lean) · [插值和边着色归约](../MathPapers/Combinatorics/CubicEdgeColoring.lean) · [平面同号与 Tait 着色](../MathPapers/Combinatorics/PlanarColorSigns.lean) · [四面体实例](../MathPapers/Examples/PlanarColorSigns.lean)
 
 在 Lean 4.19 的中间引理中，删去任何顶点后仍连通可推出无桥。利用替代路径证明每条边的两侧面相异，再把面四色着色变成三边着色。[图论归约](../MathPapers/Combinatorics/PlaneFourColorBridge.lean)
 
@@ -64,6 +64,8 @@
 
 第 21–22 页讨论如何有效地找出存在性证明给出的见证。原文以 6.1 的三正则子图、7.3 的顶点列表着色、7.5 的边列表着色为例，还讨论 9.5 的理想成员证书大小。该节没有新的编号定理。这里记录的是 1999 年文本提出的问题。
 
-项目补充了可执行的有限网格穷举器 `findWitness`。Lean 证明它返回的点满足给定布尔判据，并证明在 1.2 的系数条件下，若测试函数正确计算“求值非零”，搜索一定返回一个见证。候选列表的长度恰为各坐标列表长度的乘积，布尔网格为 2ⁿ；零维有一个候选。项目还把原文的三个搜索例子接到可执行入口。正则子图搜索枚举边的布尔选择，着色搜索枚举各顶点或线图顶点的列表。前两项的完备性分别用 6.1 和 7.3，Lean 4.19 下的平面列表边着色搜索接口仍取四色定理为参数。上述联合构建给出了 7.5 本身的无条件证明。这些数值给出了穷举规模，多项式时间算法问题保持独立。[三种图见证搜索](../MathPapers/Combinatorics/GraphWitnessSearch.lean) · [已验证的搜索与候选数](../MathPapers/Combinatorics/GridSearch.lean) · [作者稿结语](https://www.tau.ac.il/~nogaa/PDFS/null2.pdf#page=21)
+项目补充了可执行的有限网格穷举器 `findWitness`。Lean 证明它返回的点满足给定布尔判据，并证明在 1.2 的系数条件下，若测试函数正确计算“求值非零”，搜索一定返回一个见证。候选列表的长度恰为各坐标列表长度的乘积，布尔网格为 2ⁿ；零维有一个候选。项目还把原文的三个搜索例子接到可执行入口。正则子图搜索枚举边的布尔选择，着色搜索枚举各顶点或线图顶点的列表。前两项的完备性分别使用 6.1 和 7.3。平面边着色使用已闭合的 7.5，程序从顶点关联表判断两条边是否相邻。输入列表允许重复，条件是每条边去重后恰有三色。Lean 证明程序返回 `some c`，每条边取到本表中的颜色，且相邻边异色。枚举的候选数是各边原始列表长度的乘积。若有 $m$ 条边且每表恰有三项，候选数为 $3^m$。[平面边着色程序](../MathPapers/Combinatorics/ListColorSearch.lean) · [搜索成功定理](../integrations/fourcolor/FromUpstream.lean)
+
+这一穷举算法的候选数可随边数指数增长。作者稿第 22 页另问能否在多项式时间内求出见证。[三种图见证搜索](../MathPapers/Combinatorics/GraphWitnessSearch.lean) · [已验证的搜索与候选数](../MathPapers/Combinatorics/GridSearch.lean) · [作者稿第 22 页](https://web.math.princeton.edu/~nalon/PDFS/null2.pdf#page=22)
 
 验证命令为 `python3 scripts/verify.py`。机器报告记录项目声明、公理、递归依赖检查、负例和源码哈希；编号覆盖清单另行区分已证条目、条件推论、猜想。[全篇编号清单](alon-1999-coverage.json) · [验证报告](../reports/verification.json)

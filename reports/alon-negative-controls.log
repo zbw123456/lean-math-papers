@@ -3,7 +3,7 @@ Graph audit source SHA-256: 1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc
 Audit source SHA-256: c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea
 Cube audit source SHA-256: 68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988
 Alon–Tarsi audit source SHA-256: 2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5
-Final sections audit source SHA-256: 2b496879902462afafa4f8c688922833f21b97c610b6d98b9e0d3338620afe2a
+Final sections audit source SHA-256: c4e1e43665a757151fcd22d9e7259f644e88b478397046cbafe0677739134a08
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_expansion: Alon 7.2 omits signed expansion over edge subsets
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_balance: Alon 7.2 omits balanced flipped edges
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_coefficient: Alon 7.2 omits Eulerian parity coefficient
@@ -66,6 +66,8 @@ ALON_NEGATIVE_CONTROL_OK clique_ideal_converse: Alon route omits required helper
 ALON_NEGATIVE_CONTROL_OK universal_four_color_bridge: Alon route omits required helper: MathPapers.Combinatorics.PlanarColorSigns.corollary_7_5_of_four_faces, MathPapers.Combinatorics.PlaneFourColorBridge.no_primal_bridge_of_vertex_deletion
 ALON_NEGATIVE_CONTROL_OK composite_zero_sum: Alon route omits required helper: MathPapers.Combinatorics.AlonCompositeZeroSum.prime_sequence, MathPapers.Combinatorics.AlonCompositeZeroSum.mul_sequence
 ALON_NEGATIVE_CONTROL_OK regular_search_witness: Alon route omits required helper: MathPapers.Combinatorics.AlonGraph.theorem_6_1, MathPapers.Combinatorics.AlonSearch.findWitness_complete
+ALON_NEGATIVE_CONTROL_OK edge_search_enumeration: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.gridPoints, MathPapers.Combinatorics.AlonGraphSearch.findColor
+ALON_NEGATIVE_CONTROL_OK edge_search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.findWitness_sound, MathPapers.Combinatorics.AlonGraphSearch.findColor_correct
 ALON_NEGATIVE_CONTROL_OK search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.mem_gridPoints, MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
 ALON_NEGATIVE_CONTROL_OK conjecture_dependency: Alon route uses a conjecture:
-ALON_NEGATIVE_CONTROLS_OK 64
+ALON_NEGATIVE_CONTROLS_OK 66

@@ -244,7 +244,6 @@
 'MathPapers.Combinatorics.AlonCycleTriangle.palette_pullback' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.AlonCycleTriangle.lists_pullback' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.AlonCycleTriangle.theorem_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MathPapers.Combinatorics.AlonCycleTriangle.arbitrary_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonCycleTriangle.theorem_7_3_lists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -324,6 +323,7 @@
  Quot.sound]
 'MathPapers.Combinatorics.AlonErdosHeilbronn.erdos_heilbronn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonErdosHeilbronn.theorem_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonCycleTriangle.arbitrary_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonFixed.mem_distinctSumsOfCard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonFixed.mem_distinctSumsOfCard_iff_subset' depends on axioms: [propext,
@@ -419,8 +419,6 @@
 'MathPapers.Combinatorics.AlonGraphSearch.findRegular_correct' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'MathPapers.Combinatorics.AlonGraphSearch.findColor' depends on axioms: [propext]
-'MathPapers.Combinatorics.AlonGraphSearch.findColor_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonGraphSearch.find_cycle_triangle_coloring' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -602,6 +600,12 @@
  Classical.choice,
  Quot.sound]
 'MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.findColor' depends on axioms: [propext]
+'MathPapers.Combinatorics.AlonGraphSearch.findColor_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'MathPapers.Combinatorics.AlonFoundations.finite_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1228,6 +1232,8 @@
 'MathPapers.Examples.PlanarColorSigns.tetraStar_injective' depends on axioms: [propext]
 'MathPapers.Examples.PlanarColorSigns.tetra_list_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.PlanarColorSigns.tetra_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.PlaneEdgeSearch.tetraLists' depends on axioms: [propext]
+'MathPapers.Examples.PlaneEdgeSearch.tetraLists_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.PlaneFourColorDomain.tetra_spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.PlaneFourColorDomain.tetra_vertex_deletion' depends on axioms: [propext,
  Classical.choice,

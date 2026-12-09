@@ -24,6 +24,10 @@ python3 integrations/fourcolor/check_closed.py complete .tools/4ct --report /tmp
 
 GitHub Actions 的完整构建在标准 Ubuntu runner 上分组检查放电证明与可约构型。汇总任务恢复上游原始模块入口，按源码、工具链与传递依赖的摘要核对各组编译结果，构建完整的四色定理，再执行上游及本项目的审计。在仓库的 Actions 页面手动运行工作流时，留空 `checkpoint` 会从头构建。重试同一上游版本时可填入上一次生成缓存的运行编号，GitHub 仍可读取的已完成分组会被复用。[工作流](../../.github/workflows/alon-fourcolor.yml) · [分组构建脚本](partition_build.py)
 
+## 第 10 节的平面边列表着色搜索
+
+`MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges` 以顶点的三条关联边和逐边颜色列表为输入。边编号为 `Fin m`，颜色类型可由调用者选择。程序枚举各边列表的笛卡尔积，按关联表逐对检查颜色，返回首个合法赋值。联合环境中的 `MathPapers.Integrations.FourColor.find_plane_edge_coloring` 用 7.5 证明，有给定球面嵌入、删点连通性和每表三种不同颜色时，返回值为 `some c`。四面体实例使用带重复项的非统一列表，并测试只有两种颜色时的失败结果。[搜索与正确性](../../MathPapers/Combinatorics/ListColorSearch.lean) · [可运行的四面体实例](../../MathPapers/Examples/PlaneEdgeSearch.lean) · [联合定理](FromUpstream.lean)
+
 ## Lean 4.19 接口复查
 
 在项目根目录执行以下命令，可单独复查 `Translate.lean`。检查器核对五个上游文件的完整 SHA-256，取出下表列明的定义，然后编译同一份着色转换源码。此项检查的输入包括有限超地图的四色存在性。

@@ -5,7 +5,8 @@ import MathPapers.Combinatorics.PlaneFourColorBridge
 
 /-! Exhaustive algorithms for the three graph-search questions on manuscript pp. 21–22.
 The runtime tests only use the input graph and lists. Existence theorems enter the
-completeness proofs, and the planar edge-coloring guarantee retains its 4CT input. -/
+completeness proofs. Here the Lean 4.19 planar reduction accepts the finite four-colour
+theorem. The joint build exposes the closed search theorem in MathPapers.Integrations.FourColor. -/
 open MathPapers.Combinatorics.AlonSearch MathPapers.Combinatorics.AlonGraph
 open MathPapers.Combinatorics.CycleTriangleColoring
 open MathPapers.Combinatorics.PlanarColorSigns MathPapers.Combinatorics.PlaneFourColorBridge

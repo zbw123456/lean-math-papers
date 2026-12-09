@@ -15,6 +15,7 @@ import MathPapers.Combinatorics.CycleTriangleTheorem
 import MathPapers.Combinatorics.DigitInitialSegments
 import MathPapers.Combinatorics.DistinctSums
 import MathPapers.Combinatorics.ErdosHeilbronn
+import MathPapers.Combinatorics.FiniteColorLists
 import MathPapers.Combinatorics.FixedCardinalitySums
 import MathPapers.Combinatorics.GeneralRestrictedSums
 import MathPapers.Combinatorics.GraphIdeals
@@ -28,6 +29,7 @@ import MathPapers.Combinatorics.HypercubeCover
 import MathPapers.Combinatorics.HypergraphIdeal
 import MathPapers.Combinatorics.IdealCoefficientRings
 import MathPapers.Combinatorics.IndependentSetIdeal
+import MathPapers.Combinatorics.ListColorSearch
 import MathPapers.Combinatorics.NullstellensatzFoundations
 import MathPapers.Combinatorics.PermanentApplications
 import MathPapers.Combinatorics.PermanentConsequences
@@ -58,6 +60,7 @@ import MathPapers.Examples.GreedySharpness
 import MathPapers.Examples.HypercubeCover
 import MathPapers.Examples.PermanentLemma
 import MathPapers.Examples.PlanarColorSigns
+import MathPapers.Examples.PlaneEdgeSearch
 import MathPapers.Examples.PlaneFourColorDomain
 import MathPapers.Examples.ProductRestrictedSums
 import MathPapers.Examples.ProductSharpness
@@ -222,7 +225,6 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonCycleTriangle.palette_pullback
 #print axioms MathPapers.Combinatorics.AlonCycleTriangle.lists_pullback
 #print axioms MathPapers.Combinatorics.AlonCycleTriangle.theorem_7_3
-#print axioms MathPapers.Combinatorics.AlonCycleTriangle.arbitrary_lists
 #print axioms MathPapers.Combinatorics.AlonCycleTriangle.theorem_7_3_lists
 #print axioms MathPapers.Combinatorics.AlonDigit.digits
 #print axioms MathPapers.Combinatorics.AlonDigit.value
@@ -272,6 +274,7 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonErdosHeilbronn.saturated_eq_univ
 #print axioms MathPapers.Combinatorics.AlonErdosHeilbronn.erdos_heilbronn
 #print axioms MathPapers.Combinatorics.AlonErdosHeilbronn.theorem_4_3
+#print axioms MathPapers.Combinatorics.AlonCycleTriangle.arbitrary_lists
 #print axioms MathPapers.Combinatorics.AlonFixed.distinctSumsOfCard
 #print axioms MathPapers.Combinatorics.AlonFixed.mem_distinctSumsOfCard
 #print axioms MathPapers.Combinatorics.AlonFixed.mem_distinctSumsOfCard_iff_subset
@@ -341,8 +344,6 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.regularTest
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findRegular
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findRegular_correct
-#print axioms MathPapers.Combinatorics.AlonGraphSearch.findColor
-#print axioms MathPapers.Combinatorics.AlonGraphSearch.findColor_correct
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.find_cycle_triangle_coloring
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring
 #print axioms MathPapers.Combinatorics.AlonSharp.initial
@@ -472,6 +473,10 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1
 #print axioms MathPapers.Combinatorics.AlonIndependentIdeal.noLargeIndependentSet_iff
 #print axioms MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1_exact
+#print axioms MathPapers.Combinatorics.AlonGraphSearch.findColor
+#print axioms MathPapers.Combinatorics.AlonGraphSearch.findColor_correct
+#print axioms MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges
+#print axioms MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct
 #print axioms MathPapers.Combinatorics.AlonFoundations.finite_selection
 #print axioms MathPapers.Combinatorics.AlonFoundations.lemma_2_1
 #print axioms MathPapers.Combinatorics.AlonFoundations.theorem_1_2
@@ -831,6 +836,8 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Examples.PlanarColorSigns.tetraStar_injective
 #print axioms MathPapers.Examples.PlanarColorSigns.tetra_list_chromatic
 #print axioms MathPapers.Examples.PlanarColorSigns.tetra_evaluation
+#print axioms MathPapers.Examples.PlaneEdgeSearch.tetraLists
+#print axioms MathPapers.Examples.PlaneEdgeSearch.tetraLists_card
 #print axioms MathPapers.Examples.PlaneFourColorDomain.tetra_spherical
 #print axioms MathPapers.Examples.PlaneFourColorDomain.tetra_vertex_deletion
 #print axioms MathPapers.Examples.ProductRestrictedSums.mixed_coefficient_mod_seven

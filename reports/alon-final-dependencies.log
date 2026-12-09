@@ -36,6 +36,8 @@ ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonPermanentConsequences.additive_b
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonPermanentConsequences.conjecture_8_4_implies_additive_basis: 12434 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.findRegular_correct: 13008 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.find_cycle_triangle_coloring: 13613 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges: 2412 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct: 2982 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonGraphSearch.find_plane_edge_coloring: 12086 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonSearch.search_of_top_coefficient: 10424 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonSearch.boolean_grid_length: 3292 declarations; required proof steps reached.
