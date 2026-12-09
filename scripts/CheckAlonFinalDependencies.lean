@@ -23,6 +23,7 @@ import MathPapers.Combinatorics.BKWAlgorithm
 import MathPapers.Combinatorics.BKWTheoremThree
 import MathPapers.Combinatorics.BKWMultiple
 import MathPapers.Combinatorics.BKWShannon
+import MathPapers.Combinatorics.BKWTotalTime
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -179,6 +180,32 @@ run_cmd do
     (`BKWShannon.time_bound, #[localName `BKWShannon.execute, localName `BKWTheoremThree.time_bound,
       localName `BKWBipartitePart.reduced_entries, localName `BKWGreedyEdges.step, localName `BKWCut.countAt,
       localName `BKWMachine.visits_le, localName `BKWMachine.anyClock_le]),
+    (`BKWBlockSearch.isolate_block, #[localName `BKWVertexGraph.connected_insert, localName `BKWVertexGraph.connected_subset,
+      localName `BKWVertexGraph.component_spec]),
+    (`BKWBlockPair.nonseparating_pair, #[localName `BKWBlockPair.erase_twin, localName `BKWBlockPair.attachment,
+      localName `BKWBlockPair.wedge_exists]),
+    (`BKWVertexTheorem.theorem_5, #[localName `BKWVertexTheorem.piece_correct, localName `BKWBlockSearch.isolate_block,
+      localName `BKWBlockColors.double_seed, localName `BKWBlockColors.mismatch,
+      localName `BKWBlockColors.alternate_valid, localName `BKWBlockPair.nonseparating_pair,
+      localName `BKWVertexPaint.exterior_reducible]),
+    (`BKWTotalColoring.partition_correct, #[localName `BKWBlockColors.spread_sides, localName `BKWBlockColors.spread_cover,
+      localName `BKWVertexGraph.component_eq_of_mem]),
+    (`BKWTotalColoring.corollary_5_1, #[localName `BKWTotalColoring.partition_correct, localName `BKWTheoremThree.theorem_3,
+      localName `BKWVertexTheorem.vertex_correct, localName `BKWTotalColoring.trim_card,
+      localName `BKWTotalColoring.assemble, localName `BKWTotalColoring.bip_demand]),
+    (`BKWTotalColoring.corollary_5_2, #[localName `BKWTotalColoring.trim_card, localName `BKWShannon.theorem_4,
+      localName `BKWVertexTheorem.vertex_correct, localName `BKWTotalColoring.assemble]),
+    (`BKWTotalColoring.bipartite_uniform, #[localName `BKWTotalColoring.corollary_5_1, localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWTotalColoring.shannon_uniform, #[localName `BKWTotalColoring.corollary_5_2, localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWTotalTime.execute, #[localName `BKWVertexTime.tableM, localName `BKWVertexClock.isolateM,
+      localName `BKWVertexClock.drainM, localName `BKWVertexClock.trialM,
+      localName `BKWVertexTime.validM, localName `BKWTotalTime.partitionM,
+      localName `BKWTotalColoring.trim, localName `BKWVariableLists.decode]),
+    (`BKWTotalTime.execute_value, #[localName `BKWTotalTime.execute, localName `BKWVertexClock.Meter.agrees]),
+    (`BKWTotalTime.time_bound, #[localName `BKWTotalTime.execute, localName `BKWTotalTime.cap_polynomial,
+      localName `BKWVertexTime.seeds_bound, localName `BKWVertexTime.colors_bound,
+      localName `BKWTotalColoring.trim_entries, localName `BKWTheoremThree.time_bound,
+      localName `BKWShannon.time_bound, localName `BKWMachine.visits_le]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -203,11 +230,11 @@ run_cmd do
            modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Hall" ||
                                  m.startsWith "Mathlib.Combinatorics.SimpleGraph.")) then
         throwError "BKW Theorem 3 uses a specialised colouring or external graph dependency: {root}, {dep}"
-      if ["BKWCut.", "BKWDecomposition.", "BKWShannon."].any (fun ns => name.toString.startsWith ns) &&
+      if ["BKWCut.", "BKWDecomposition.", "BKWShannon.", "BKWBlock", "BKWVertex", "BKWTotal"].any (fun ns => name.toString.startsWith ns) &&
           modName.any (fun m => m.startsWith "Mathlib.Combinatorics.SimpleGraph." ||
                                 m.startsWith "Mathlib.Combinatorics.Graph." ||
                                 m.startsWith "Mathlib.Combinatorics.Hall") then
-        throwError "BKW Theorem 4 uses an external graph result: {root}, {dep}"
+        throwError "BKW graph construction uses an external graph result: {root}, {dep}"
       if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Additive.") then
         throwError "Alon route reaches external additive combinatorics: {root}, {dep}"
     if name == `AlonCompositeZeroSum.zero_one_obstruction && st.visited.contains (localName `AlonZeroSum.proposition_8_2) then

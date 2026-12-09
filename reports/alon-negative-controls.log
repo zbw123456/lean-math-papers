@@ -3,7 +3,7 @@ Graph audit source SHA-256: 1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc
 Audit source SHA-256: c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea
 Cube audit source SHA-256: 68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988
 Alon–Tarsi audit source SHA-256: 2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5
-Final sections audit source SHA-256: 95e96358906ae6002144e8ac7cd46c1c1ac9ffa730afbc5e0b1df5cde17248f0
+Final sections audit source SHA-256: 68e8bc88f9e09554a3eba49462f5ee0094354840a1aee4123ed4adef66f61333
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_expansion: Alon 7.2 omits signed expansion over edge subsets
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_balance: Alon 7.2 omits balanced flipped edges
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_coefficient: Alon 7.2 omits Eulerian parity coefficient
@@ -90,6 +90,17 @@ ALON_NEGATIVE_CONTROL_OK bkw4_execution: Alon route omits required helper: MathP
 ALON_NEGATIVE_CONTROL_OK bkw4_local_degrees: Alon route omits required helper: MathPapers.Combinatorics.BKWCut.greedyCut_correct, MathPapers.Combinatorics.BKWShannon.local_bound_le
 ALON_NEGATIVE_CONTROL_OK bkw4_shannon: Alon route omits required helper: MathPapers.Combinatorics.BKWShannon.local_bound_le, MathPapers.Combinatorics.BKWShannon.theorem_4
 ALON_NEGATIVE_CONTROL_OK bkw4_clock: Alon route omits required helper: MathPapers.Combinatorics.BKWTheoremThree.time_bound, MathPapers.Combinatorics.BKWShannon.execute
+ALON_NEGATIVE_CONTROL_OK bkw5_block: Alon route omits required helper: MathPapers.Combinatorics.BKWBlockSearch.branchSet, MathPapers.Combinatorics.BKWVertexGraph.connected_insert
+ALON_NEGATIVE_CONTROL_OK bkw5_pair: Alon route omits required helper: MathPapers.Combinatorics.BKWBlockPair.wedge_exists, MathPapers.Combinatorics.BKWBlockPair.erase_twin
+ALON_NEGATIVE_CONTROL_OK bkw5_vertex: Alon route omits required helper: MathPapers.Combinatorics.BKWVertexPaint.drain_correct, MathPapers.Combinatorics.BKWVertexTheorem.piece_correct
+ALON_NEGATIVE_CONTROL_OK bkw5_partition: Alon route omits required helper: MathPapers.Combinatorics.BKWVertexGraph.component_spec, MathPapers.Combinatorics.BKWBlockColors.spread_sides
+ALON_NEGATIVE_CONTROL_OK bkw5_bipartite: Alon route omits required helper: MathPapers.Combinatorics.BKWTheoremThree.theorem_3, MathPapers.Combinatorics.BKWTotalColoring.partition_correct
+ALON_NEGATIVE_CONTROL_OK bkw5_general: Alon route omits required helper: MathPapers.Combinatorics.BKWShannon.theorem_4, MathPapers.Combinatorics.BKWTotalColoring.trim_card
+ALON_NEGATIVE_CONTROL_OK bkw5_uniform_bip: Alon route omits required helper: MathPapers.Combinatorics.BKWTotalColoring.uniform_vertices, MathPapers.Combinatorics.BKWTotalColoring.corollary_5_1
+ALON_NEGATIVE_CONTROL_OK bkw5_uniform_general: Alon route omits required helper: MathPapers.Combinatorics.BKWShannon.shannon_list_bound, MathPapers.Combinatorics.BKWTotalColoring.corollary_5_2
+ALON_NEGATIVE_CONTROL_OK bkw5_execution: Alon route omits required helper: MathPapers.Combinatorics.BKWTotalTime.edgesM, MathPapers.Combinatorics.BKWVertexTime.tableM
+ALON_NEGATIVE_CONTROL_OK bkw5_agreement: Alon route omits required helper: MathPapers.Combinatorics.BKWVertexTheorem.table, MathPapers.Combinatorics.BKWTotalTime.execute
+ALON_NEGATIVE_CONTROL_OK bkw5_time: Alon route omits required helper: MathPapers.Combinatorics.BKWTotalTime.cap_polynomial, MathPapers.Combinatorics.BKWTotalTime.execute
 ALON_NEGATIVE_CONTROL_OK search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.mem_gridPoints, MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
 ALON_NEGATIVE_CONTROL_OK conjecture_dependency: Alon route uses a conjecture:
-ALON_NEGATIVE_CONTROLS_OK 88
+ALON_NEGATIVE_CONTROLS_OK 99

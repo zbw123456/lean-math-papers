@@ -122,7 +122,7 @@ python3 scripts/verify.py
 定理 6.1 的独立审计检查平方自由系数、组合零点定理、非空边集和端点度数，并检查传递依赖中的外部正则子图定理。
 定理 6.3 的审计追踪坐标翻转、原点消去、关键系数和组合零点定理，并单独核验坐标面构造独立于下界。
 定理 7.2 的审计检查边集展开、逐点入出度平衡、整数系数差与顶点编号符号，以及整数网格给出的合法着色。
-验证自动运行 88 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
+验证自动运行 99 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
 失败会把报告状态改为 `failed`，不会保留旧的成功标记。报告只对其中记录的源码哈希有效。
 声明与论文语义是否一致仍要查看人工对照说明。
 
@@ -177,3 +177,5 @@ Borodin–Kostochka–Woodall 定理 3 将算法扩展到任意有限二部多�
 BKW 定理 4 给一般无自环多重图的每条边 $uv$ 保留局部门槛 $\max(d(u),d(v))+\lfloor\min(d(u),d(v))/2\rfloor$，并推出 $\lfloor3\Delta/2\rfloor$ 的 Shannon 列表上界。程序计算贪心割，经引理 4.1 调用定理 3，验证的顺序时间上界为 $21000(n+m+L+1)^5$。[Lean 算法](MathPapers/Combinatorics/BKWShannon.lean) · [引理、论文与实例](papers/borodin-kostochka-woodall-1997.md)
 
 CLP、Ellenberg–Gijswijt 和 Huang 等论文仍列为研究候选。
+
+BKW 定理 5 的顶点列表着色已接入推论 5.1 和 5.2。先在底层简单图的各分量处理块条件，再从边列表删去两个端点的颜色。二部多重图可统一提供 $\Delta+2$ 种颜色，一般无自环多重图可统一提供 $\lfloor3\Delta/2\rfloor+2$ 种颜色。逐边版本保留两个端点各自的度数。[全着色源码](MathPapers/Combinatorics/BKWTotalColoring.lean) · [模型时间界](MathPapers/Combinatorics/BKWTotalTime.lean) · [来源与运行实例](papers/borodin-kostochka-woodall-1997.md)

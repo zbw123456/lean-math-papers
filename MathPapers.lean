@@ -94,3 +94,14 @@ import MathPapers.Combinatorics.BKWBipartitePart
 import MathPapers.Combinatorics.BKWDecomposition
 import MathPapers.Combinatorics.BKWShannon
 import MathPapers.Examples.BKWShannon
+import MathPapers.Combinatorics.BKWBlockColors
+import MathPapers.Combinatorics.BKWBlockPair
+import MathPapers.Combinatorics.BKWBlockSearch
+import MathPapers.Combinatorics.BKWTotalColoring
+import MathPapers.Combinatorics.BKWTotalTime
+import MathPapers.Combinatorics.BKWVertexClock
+import MathPapers.Combinatorics.BKWVertexGraph
+import MathPapers.Combinatorics.BKWVertexPaint
+import MathPapers.Combinatorics.BKWVertexTheorem
+import MathPapers.Combinatorics.BKWVertexTime
+import MathPapers.Examples.BKWTotalColoring

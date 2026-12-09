@@ -326,6 +326,31 @@
       "uniform_bound": "floor(3*Delta/2)",
       "upper_bound": "21000*(n+m+L+1)^5",
       "cost_model": "n 个显式顶点、m 条边和 L 个原始列表项。顺序字操作模型，计入割、补图着色、列表筛选、二部求解和输出。"
+    },
+    "bkw_theorem_5": {
+      "status": "kernel_checked",
+      "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=7",
+      "cited_source": "https://old.renyi.hu/~p_erdos/1980-07.pdf",
+      "notes": "papers/borodin-kostochka-woodall-1997.md",
+      "block": "MathPapers.Combinatorics.BKWBlockSearch.isolate_block",
+      "pair": "MathPapers.Combinatorics.BKWBlockPair.nonseparating_pair",
+      "vertex": "MathPapers.Combinatorics.BKWVertexTheorem.theorem_5",
+      "partition": "MathPapers.Combinatorics.BKWTotalColoring.partition_correct",
+      "bipartite": "MathPapers.Combinatorics.BKWTotalColoring.corollary_5_1",
+      "general": "MathPapers.Combinatorics.BKWTotalColoring.corollary_5_2",
+      "uniform_bip": "MathPapers.Combinatorics.BKWTotalColoring.bipartite_uniform",
+      "uniform_general": "MathPapers.Combinatorics.BKWTotalColoring.shannon_uniform",
+      "execution": "MathPapers.Combinatorics.BKWTotalTime.execute",
+      "agreement": "MathPapers.Combinatorics.BKWTotalTime.execute_value",
+      "time": "MathPapers.Combinatorics.BKWTotalTime.time_bound",
+      "local_bipartite": "max(d(u),d(v))+2",
+      "local_general": "max(d(u),d(v))+floor(min(d(u),d(v))/2)+2",
+      "uniform_bounds": [
+        "Delta+2",
+        "floor(3*Delta/2)+2"
+      ],
+      "upper_bound": "1000000*(n+m+Lv+Le+1)^12",
+      "cost_model": "顺序字操作模型。计量递归、候选试验、有限表扫描和边求解器，有限集操作采用矩形扫描预算。Lv、Le 计入原始列表中的每个重复项。"
     }
   },
   "references_pages": [

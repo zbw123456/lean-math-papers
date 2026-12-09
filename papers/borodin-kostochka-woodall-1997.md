@@ -1,4 +1,4 @@
-# Borodin–Kostochka–Woodall 定理 3 与定理 4 的列表边着色算法
+# Borodin–Kostochka–Woodall 的列表边着色与列表全着色
 
 对于有限二部多重图，令 $D(e)=\max(d(u),d(v))$，其中 $e=uv$。给定 $t\geq 0$，只要每条边的列表含至少 $tD(e)$ 个不同颜色，`BKWMultiple.solve G L t` 就为每条边返回恰好 $t$ 个互异的表内颜色。共享端点的不同边所得颜色集不交。端点由左右两张向量表给出，平行边分别计入度数，孤立顶点可以省略。[多重着色源码](../MathPapers/Combinatorics/BKWMultiple.lean) · [单色需求接口](../MathPapers/Combinatorics/BKWTheoremThree.lean)
 
@@ -6,7 +6,7 @@
 
 ## 原文与 Lean 的对应
 
-O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Colourings of Multigraphs* 发表于 1997 年的 *Journal of Combinatorial Theory, Series B* 71 卷，第 184–204 页。期刊首页记载 1996 年 6 月 5 日收稿，预印本年份未核实。此次查阅期刊正文第 187–190 页。第 187 页给出逐边需求定理及其统一需求推论，第 188–189 页用局部度数秩证明定理 3 的两种结论。[期刊正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4)
+O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Colourings of Multigraphs* 发表于 1997 年的 *Journal of Combinatorial Theory, Series B* 71 卷，第 184–204 页。期刊首页记载 1996 年 6 月 5 日收稿，预印本年份未核实。查阅范围包括期刊正文第 187–191 页。第 187 页给出逐边需求定理及其统一需求推论，第 188–189 页用局部度数秩证明定理 3 的两种结论。[期刊正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4)
 
 | 原文位置 | Lean 声明 | 验证内容 |
 | --- | --- | --- |
@@ -20,6 +20,10 @@ O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Co
 | 第 188–189 页，定理 3 的多重结论 | `BKWMultiple.theorem_3_multiple`、`BKWMultiple.time_bound` | 自动构造秩，输出每边的颜色集并验证基数、包含、不交及同一程序的计时界。 |
 | 第 189 页，引理 4.1 | `BKWDecomposition.lemma_4_1`、`lemma_4_1_cover` | 给定二部子图及其两侧，在补图着色后用定理 3 完成列表着色，允许输入的两个子图有公共边。 |
 | 第 190 页，定理 4 与算法说明 | `BKWCut.greedyCut_correct`、`BKWShannon.theorem_4`、`shannon_list_bound`、`time_bound` | 计算满足逐顶点度数条件的割，验证逐边与统一列表界及完整程序的顺序时间。 |
+| 第 190 页，定理 5 | `BKWVertexTheorem.theorem_5`、`vertex_correct` | 连通图的顶点度数列表着色及其逐分量版本。 |
+| 第 191 页，推论 5.1 | `BKWTotalColoring.corollary_5_1`、`bipartite_uniform` | 自动构造二部划分，先给顶点着色，再调用定理 3。 |
+| 第 191 页，推论 5.2 | `BKWTotalColoring.corollary_5_2`、`shannon_uniform` | 从每条边的列表去掉端点颜色，调用定理 4，推出统一全着色界。 |
+| 两条推论的构造与计时 | `BKWTotalTime.execute_value`、`time_bound` | 计时程序与正确性定理中的求解器返回相同的顶点、边着色向量。 |
 
 ## 每种颜色如何减少需求
 
@@ -94,3 +98,32 @@ $$
 同一程序包含求割、补图着色、构造二部端点表、过滤列表、运行定理 3 及输出着色向量。$n$ 为显式顶点数（含孤立点），$m$ 为边数，$L$ 为全部输入列表的原始总长度（含重复项）。顺序字操作模型中，Lean 证明总操作数至多为 $21000(n+m+L+1)^5$。计数按单位成本处理索引字算术、颜色比较和向量访问。过滤后原始列表总长度至多为 $L$，据此把同一个二部程序的计时界计入总界。[列表长度证明](../MathPapers/Combinatorics/BKWBipartitePart.lean) · [整段计时定理](../MathPapers/Combinatorics/BKWShannon.lean)
 
 运行实例包含一个有一对平行边的三角形、一条独立边及一个孤立顶点。平行边的两个端点按相反次序输入。五条边的局部门槛依次为 `[4,4,4,4,1]`，独立边的输入列表 `[8,8]` 只有一种颜色。程序返回 `[3,1,2,0,8]`，模型计 27,049 步。可执行检查遍历所有邻边对，也覆盖零顶点和仅有孤立顶点的图。同一示例模块还用引理 4.1 验证了 $F$ 和 $H$ 有公共边的分解。[运行实例](../MathPapers/Examples/BKWShannon.lean)
+
+## 定理 5 的引用与块条件
+
+BKW 在第 190 页引用 Borodin [3, 4] 和 Erdős–Rubin–Taylor [10]。对连通简单图，顶点 $v$ 的列表须含至少 $d(v)$ 个不同颜色。此外，至少一个顶点有多余颜色，或至少有一个块既非完全图也非奇圈。对多重图，BKW 要求把这两个条件施加于底层简单图的每个连通分量。孤立点自成一个完全块，因而需要至少一种颜色。本文用实际列表的不同颜色数表示原文的 $f(v)$，原始列表允许重复。[定理 5](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=7)
+
+[3] 是 Borodin 1977 年的俄文会议摘要，[4] 是他 1979 年的俄文学位论文，两项仅核对了 BKW 书目。[10] 的会议举行于 1979 年，会议录第 26 卷出版于 1980 年，BKW 的书目作 1979 年，预印本年份未核实。已核对 [10] 印刷页 140–142 的判据、诱导子图扩张引理及证明。该文从完全图和奇圈出发，通过在割点处拼接描述度数列表不可选的连通图。这里形式化 BKW 所用的充分方向。[BKW 书目](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=20) · [Erdős–Rubin–Taylor 正文](https://old.renyi.hu/~p_erdos/1980-07.pdf#page=17) · [会议及出版年份](https://ftp.gwdg.de/pub/EMIS/classics/Erdos/cit/46905032.htm)
+
+Lean 把块表示为按包含关系极大的诱导顶点集，要求它连通且删去任意一点后仍连通。桥的两个端点、孤立顶点也适用。奇圈使用连通简单图上的等价描述，即各点内部度数均为二且不可二着色。程序从连通分量中的一对顶点出发，遇到割点就保留该割点及包含锚点的分支。只要初选的两个不同顶点属于同一块，删减始终保留整个块，并在至多 $n$ 轮内由极大性得到该块。[块的定义](../MathPapers/Combinatorics/BKWVertexGraph.lean) · [块搜索](../MathPapers/Combinatorics/BKWBlockSearch.lean)
+
+若有顶点的颜色数多于剩余邻点数，程序将它留到回溯时着色。若只有块条件可用，先给块外顶点着色，扣掉它们已占的颜色，每个块内顶点仍有至少其内部度数个颜色。对于列表恰好等于度数的块，本实现采用另一种构造。[10] 第 136–139 页的 Theorem R 使用诱导偶圈或只有一条弦的偶圈。本实现检查下列局部情况。[原文的结构定理](https://old.renyi.hu/~p_erdos/1980-07.pdf#page=13) · [扣除禁色与扩张](../MathPapers/Combinatorics/BKWVertexPaint.lean)
+
+- 相邻顶点的列表不同时，先在一端选择另一端没有的颜色。删去已着色顶点后，另一端便有多余颜色。
+- 各点列表相同时，内部度数相同。度数为二的合格块是偶圈，可交替着色。
+- 度数至少为三时，块内有两个互不相邻、具有共同邻点的顶点，同时删去两点后仍连通。给两点相同的表内颜色，共同邻点就少了两个邻点却至多损失一种颜色。存在性证明使用极大连通集，执行程序只试顶点对与列表项。[非分离顶点对引理](../MathPapers/Combinatorics/BKWBlockPair.lean) · [三种着色构造](../MathPapers/Combinatorics/BKWBlockColors.lean) · [顶点求解器与定理 5](../MathPapers/Combinatorics/BKWVertexTheorem.lean)
+
+## 推论 5.1、5.2 与全程序时间
+
+两条推论都先固定顶点颜色，再从每条边 $uv$ 的原始列表删去两端所选的颜色。Lean 证明每条边至多损失两种不同颜色，并逐一核对输出满足顶点相邻、边相邻、顶点与关联边三类互异要求。设 $a=\max(d_G(u),d_G(v))$，$b=\min(d_G(u),d_G(v))$，此处的度数计入所有平行边。[推论 5.1、5.2 原文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=8) · [全着色的正确性](../MathPapers/Combinatorics/BKWTotalColoring.lean)
+
+| 图类 | 每条边的不同颜色数下界 | 对全部顶点和边统一给表时的充分大小 |
+| --- | --- | --- |
+| 二部多重图 | $a+2$ | $\Delta+2$ |
+| 任意无自环多重图 | $a+\lfloor b/2\rfloor+2$ | $\lfloor3\Delta/2\rfloor+2$ |
+
+二部程序从每个分量的最小编号顶点出发，按距离奇偶生成一致的两侧标记，再把端点表交给定理 3。一般程序将剩余列表交给定理 4。由不同邻点数不超过关联边数，统一列表在每个非空分量都为顶点提供余量。两个程序均只接收端点、原始顶点列表和原始边列表。块和二部性的假设写在正确性命题中，相应数据由程序计算。[两条推论与统一界](../MathPapers/Combinatorics/BKWTotalColoring.lean)
+
+令 $N=n+m+L_V+L_E$，$L_V,L_E$ 为含重复项的原始总长度。Lean 证明两条入口的模型时钟都不超过 $10^6(N+1)^{12}$。该保守界对应这份逐分量重复求解的顺序实现。模型按单位成本处理索引字、颜色比较和向量访问，对底层有限集操作采用显式扫描预算。行预算为 $R=64(N+1)^3$，包含关联边查找、颜色去重或成员测试。整表预算为 $16(N+1)^2(R+4)$。顶点列表和边约束检查按索引扫描，递归只计实际进入的分支。每次块试探至多使用 $n^2$ 对锚点，每个块至多试 $n^2 N$ 个同色种子及 $N^2$ 对交替颜色。末阶段计入删色、输出和相应边求解器的五次界。核验对象是上述模型时钟，机器运行秒数及底层 Lean 容器的逐指令成本未作建模。[循环与时钟](../MathPapers/Combinatorics/BKWVertexClock.lean) · [候选数与顶点阶段](../MathPapers/Combinatorics/BKWVertexTime.lean) · [全程序时间定理](../MathPapers/Combinatorics/BKWTotalTime.lean)
+
+四圈各顶点只获得两种不同颜色时，程序输出顶点颜色 `[0,1,0,1]`、边颜色 `[3,2,3,2]`。在一个含一条加倍边的三角形和一个孤立点上，输出顶点颜色 `[2,1,0,9]`、边颜色 `[0,3,2,1]`。测试还覆盖带悬挂边的四圈、列表恰好等于度数的 $K_{3,3}$、三角形相同两色表的失败边界、空图及孤立点空列表。[可执行实例](../MathPapers/Examples/BKWTotalColoring.lean)
