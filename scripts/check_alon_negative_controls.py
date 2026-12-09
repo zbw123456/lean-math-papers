@@ -493,6 +493,28 @@ def main() -> None:
          "BKWTotalColoring.shannon_uniform"),
         ("bkw_cd_algorithm_time", "BKWSectionSeven.algorithm_time", "BKWSevenThreshold.q",
          "BKWTotalTime.execute_value"),
+        ("bkw_counter_maximum", "BKWCompleteBipartite.maximum", "BKWSevenThreshold.q",
+         "BKWCompleteBipartite.degree"),
+        ("bkw_counter_represents", "BKWCounterPalettes.represents", "BKWSevenThreshold.q",
+         "BKWCounterPalettes.family"),
+        ("bkw_counter_monochromatic_row", "BKWCounterPalettes.monochromatic_row", "BKWSevenThreshold.q",
+         "BKWCounterPalettes.represents"),
+        ("bkw_counter_vertex_size", "BKWCounterPalettes.vertex_size", "BKWSevenThreshold.q",
+         "BKWCounterPalettes.row_size"),
+        ("bkw_counter_star_saturates", "BKWTheoremCCounterexamples.star_saturates", "BKWSevenThreshold.q",
+         "BKWSevenChoice.star_injection"),
+        ("bkw_counter_mixed_impossible", "BKWTheoremCCounterexamples.mixed_impossible", "BKWSevenThreshold.q",
+         "BKWCounterPalettes.monochromatic_row"),
+        ("bkw_counter_fixed_constant_witness", "BKWTheoremCCounterexamples.fixed_constant_witness", "BKWSevenThreshold.q",
+         "BKWTheoremCCounterexamples.mixed_impossible"),
+        ("bkw_counter_no_fixed_constant", "BKWTheoremCCounterexamples.no_fixed_constant", "BKWSevenThreshold.q",
+         "BKWTheoremCCounterexamples.fixed_constant_witness"),
+        ("bkw_counter_star_missing_one", "BKWTheoremCCounterexamples.star_missing_one", "BKWSevenThreshold.q",
+         "BKWTheoremCCounterexamples.avoids_incident"),
+        ("bkw_counter_uniform_impossible", "BKWTheoremCCounterexamples.uniform_impossible", "BKWSevenThreshold.q",
+         "BKWTheoremCCounterexamples.star_missing_one"),
+        ("bkw_counter_uniform_failure", "BKWTheoremCCounterexamples.uniform_failure", "BKWSevenThreshold.q",
+         "BKWTheoremCCounterexamples.uniform_impossible"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -511,6 +533,14 @@ def main() -> None:
     fallback = fallback.replace("for (name, required) in routes do",
         "for (name, required) in routes.filter (fun row => row.1 == `BKWTheoremNine.audit_fallback) do", 1)
     cases.append(("bkw9_wrapped_colouring", fallback, "BKW Theorem 9 uses a different colouring theorem:"))
+    counter_solver = final.replace("open Lean in\nrun_cmd do",
+        "def MathPapers.Combinatorics.BKWTheoremCCounterexamples.audit_solver := "
+        "@MathPapers.Combinatorics.BKWTotalColoring.solve\n\nopen Lean in\nrun_cmd do", 1)
+    counter_solver = counter_solver.replace("(`BKWTheoremCCounterexamples.uniform_impossible, #[",
+        "(`BKWTheoremCCounterexamples.audit_solver, #[", 1)
+    counter_solver = counter_solver.replace("for (name, required) in routes do",
+        "for (name, required) in routes.filter (fun row => row.1 == `BKWTheoremCCounterexamples.audit_solver) do", 1)
+    cases.append(("bkw_counter_wrapped_solver", counter_solver, "BKW counterexample uses a colouring solver:"))
     for letter in ("C", "D"):
         # A wrapper tests transitive reachability of each registered statement.
         root = f"BKWSectionSeven.audit_question_{letter}"

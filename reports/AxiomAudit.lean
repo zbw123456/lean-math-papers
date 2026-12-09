@@ -7,8 +7,10 @@ import MathPapers.Combinatorics.BKWBlockColors
 import MathPapers.Combinatorics.BKWBlockPair
 import MathPapers.Combinatorics.BKWBlockSearch
 import MathPapers.Combinatorics.BKWBridgeGlue
+import MathPapers.Combinatorics.BKWCompleteBipartite
 import MathPapers.Combinatorics.BKWCoreAlgorithm
 import MathPapers.Combinatorics.BKWCoreClock
+import MathPapers.Combinatorics.BKWCounterPalettes
 import MathPapers.Combinatorics.BKWCubicBlock
 import MathPapers.Combinatorics.BKWCut
 import MathPapers.Combinatorics.BKWCutSearch
@@ -100,6 +102,7 @@ import MathPapers.Combinatorics.BKWSixFactorColor
 import MathPapers.Combinatorics.BKWSixLeaves
 import MathPapers.Combinatorics.BKWSixRemainder
 import MathPapers.Combinatorics.BKWSixSubgraph
+import MathPapers.Combinatorics.BKWTheoremCCounterexamples
 import MathPapers.Combinatorics.BKWTheoremEight
 import MathPapers.Combinatorics.BKWTheoremNine
 import MathPapers.Combinatorics.BKWTheoremSeven
@@ -304,6 +307,22 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWBridgeGlue.paste
 #print axioms MathPapers.Combinatorics.BKWBridgeGlue.paste_correct
 #print axioms MathPapers.Combinatorics.BKWBridgeGlue.glue
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.left
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.right
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.edge
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.shores_distinct
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.graph
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.first_edge
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.second_edge
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.left_inj
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.right_inj
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.cross_edge
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.cross_linked
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.bipartite
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.left_star
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.right_star
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.degree
+#print axioms MathPapers.Combinatorics.BKWCompleteBipartite.maximum
 #print axioms MathPapers.Combinatorics.BKWCoreAlgorithm.cyclic
 #print axioms MathPapers.Combinatorics.BKWCoreAlgorithm.qualifies_if_needed
 #print axioms MathPapers.Combinatorics.BKWCoreAlgorithm.cubic
@@ -319,6 +338,21 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWCoreClock.cubicM
 #print axioms MathPapers.Combinatorics.BKWCoreClock.largeM
 #print axioms MathPapers.Combinatorics.BKWCoreClock.runM
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.pool
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.family
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.side
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.side_formula
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.extra
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.extra_spec
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.represents
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.monochromatic_row
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.row
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.row_size
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.vertices
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.vertices_get
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.vertices_left
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.vertices_right
+#print axioms MathPapers.Combinatorics.BKWCounterPalettes.vertex_size
 #print axioms MathPapers.Combinatorics.BKWCubicBlock.boundary
 #print axioms MathPapers.Combinatorics.BKWCubicBlock.mem_boundary
 #print axioms MathPapers.Combinatorics.BKWCubicBlock.two_cross
@@ -1373,6 +1407,15 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.BKWSixSubgraph.maximal_on_factor
 #print axioms MathPapers.Combinatorics.BKWSixSubgraph.subgraph
 #print axioms MathPapers.Combinatorics.BKWSixSubgraph.subgraph_correct
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.avoids_incident
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.star_saturates
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.outside_base
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.mixed_impossible
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.fixed_constant_witness
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.no_fixed_constant
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.star_missing_one
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_impossible
+#print axioms MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure
 #print axioms MathPapers.Combinatorics.BKWTheoremEight.valid
 #print axioms MathPapers.Combinatorics.BKWTheoremEight.firstLight
 #print axioms MathPapers.Combinatorics.BKWTheoremEight.core

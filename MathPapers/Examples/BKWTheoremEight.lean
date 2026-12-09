@@ -1,4 +1,5 @@
 import MathPapers.Combinatorics.BKWEightTime
+import MathPapers.Combinatorics.BKWCompleteBipartite
 
 namespace MathPapers.Examples.BKWTheoremEight
 open MathPapers.Combinatorics BKWCut BKWEightConfigurations BKWEightAlternating BKWTheoremEight
@@ -8,16 +9,8 @@ def triangle : Multi 3 3 := ⟨#v[0,1,2],#v[1,2,0],by decide⟩
 def empty : Multi 0 0 := ⟨#v[],#v[],by decide⟩
 
 /-- Left vertices occupy indices below a, right vertices the next b indices. -/
-def completeBipartite (a b : ℕ) (hb : 0<b) : Multi (a+b) (a*b) where
-  first := Vector.ofFn fun e => ⟨e.val/b, (Nat.div_lt_iff_lt_mul hb).mpr (by have := e.isLt; omega) |>.trans_le (Nat.le_add_right ..)⟩
-  second := Vector.ofFn fun e => ⟨a+e.val%b, Nat.add_lt_add_left (Nat.mod_lt _ hb) _⟩
-  distinct := by
-    intro e
-    intro eq
-    have val := congrArg Fin.val eq
-    simp [Vector.get] at val
-    have bound := (Nat.div_lt_iff_lt_mul hb).mpr e.isLt
-    omega
+def completeBipartite (a b : ℕ) (_hb : 0<b) : Multi (a+b) (a*b) :=
+  BKWCompleteBipartite.graph a b
 
 def k212 := completeBipartite 2 12 (by decide)
 def k311 := completeBipartite 3 11 (by decide)

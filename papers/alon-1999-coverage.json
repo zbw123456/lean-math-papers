@@ -521,6 +521,26 @@
         "theorem_D": "MathPapers.Combinatorics.BKWSectionSeven.theorem_D",
         "theorem_D_uniform": "MathPapers.Combinatorics.BKWSectionSeven.theorem_D_uniform",
         "algorithm_time": "MathPapers.Combinatorics.BKWSectionSeven.algorithm_time"
+      },
+      "after_theorem_C": {
+        "status": "kernel_checked",
+        "source": "BKW (1997), section 7, printed p. 202, unnumbered paragraph between Theorem C and Conjecture C",
+        "source_scope": "The paper identifies complete bipartite graphs and gives the two budgets. The explicit list assignments and counting proofs are reconstructed here.",
+        "mixed": "For each natural c take K_{d,d} with d=max(2, choose(2c-1,c)), using truncated natural subtraction. All edge lists are range(d). Each shore receives all c-subsets of the extra palette, shifted by d and appended to range(d); short families are padded to two rows. Actual distinct sizes are d and d+c.",
+        "uniform": "For every d>0 the common list range(d+1) on vertices and edges of K_{d,d} has no legal total colouring. In particular K_{2,2} witnesses failure at maximum degree two.",
+        "audited": {
+          "maximum": "MathPapers.Combinatorics.BKWCompleteBipartite.maximum",
+          "represents": "MathPapers.Combinatorics.BKWCounterPalettes.represents",
+          "monochromatic_row": "MathPapers.Combinatorics.BKWCounterPalettes.monochromatic_row",
+          "vertex_size": "MathPapers.Combinatorics.BKWCounterPalettes.vertex_size",
+          "star_saturates": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.star_saturates",
+          "mixed_impossible": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.mixed_impossible",
+          "fixed_constant_witness": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.fixed_constant_witness",
+          "no_fixed_constant": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.no_fixed_constant",
+          "star_missing_one": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.star_missing_one",
+          "uniform_impossible": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_impossible",
+          "uniform_failure": "MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure"
+        }
       }
     },
     "bkw_section_7_conjectures": {

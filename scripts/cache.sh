@@ -8,7 +8,7 @@ bash scripts/lake.sh build Cache.Main
 bash scripts/lake.sh env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.Algebra.Order.BigOperators.Group.Finset \
   Mathlib.Algebra.BigOperators.Ring.Finset \
-  Mathlib.Data.Finset.Card Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Prod Mathlib.Data.List.Dedup \
+  Mathlib.Data.Finset.Card Mathlib.Data.Finset.Max Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Prod Mathlib.Data.List.Dedup Mathlib.Data.List.Sublists \
   Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring \
   Mathlib.Combinatorics.Nullstellensatz Mathlib.Combinatorics.SimpleGraph.Basic Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Data.Nat.Choose.Dvd Mathlib.Data.Nat.Choose.Lucas \
   Mathlib.Algebra.Field.ZMod Mathlib.Algebra.Group.Pointwise.Finset.Basic \
@@ -17,7 +17,7 @@ bash scripts/lake.sh env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.LinearAlgebra.Matrix.Permanent Mathlib.Data.Fintype.Units Mathlib.FieldTheory.IsAlgClosed.Basic \
   Mathlib.Data.Int.Interval Mathlib.Combinatorics.Hall.Finite Mathlib.Combinatorics.SimpleGraph.DegreeSum Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph \
   Mathlib.Data.Set.Card Mathlib.Data.Nat.Pairing Mathlib.Data.Nat.Size Mathlib.Algebra.Polynomial.Eval.Defs Mathlib.Algebra.BigOperators.Fin Mathlib.LinearAlgebra.Matrix.Determinant.Basic \
-  Mathlib.Tactic.FinCases Mathlib.Logic.Equiv.Fin.Rotate Mathlib.LinearAlgebra.FiniteDimensional.Lemmas \
+  Mathlib.Tactic.FinCases Mathlib.Logic.Equiv.Fin.Basic Mathlib.Logic.Equiv.Fin.Rotate Mathlib.LinearAlgebra.FiniteDimensional.Lemmas \
   Mathlib.Data.Nat.Factorization.Induction Mathlib.Algebra.CharP.Two Mathlib.LinearAlgebra.Matrix.Basis \
   Mathlib.GroupTheory.Perm.Cycle.Basic Mathlib.Combinatorics.SimpleGraph.Path Mathlib.Combinatorics.SimpleGraph.Tutte Mathlib.Combinatorics.SimpleGraph.Metric \
   Mathlib.Data.Fintype.Perm Mathlib.Data.Matrix.Rank Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure \

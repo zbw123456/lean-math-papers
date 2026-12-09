@@ -195,3 +195,6 @@ import MathPapers.Combinatorics.BKWEndBlock
 import MathPapers.Combinatorics.BKWSectionSeven
 import MathPapers.Combinatorics.BKWSectionSevenQuestions
 import MathPapers.Examples.BKWSectionSeven
+import MathPapers.Combinatorics.BKWCompleteBipartite
+import MathPapers.Combinatorics.BKWCounterPalettes
+import MathPapers.Combinatorics.BKWTheoremCCounterexamples

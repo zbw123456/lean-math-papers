@@ -178,4 +178,15 @@ ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWSectionSeven.theorem_C_uniform: 5
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWSectionSeven.theorem_D: 5933 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWSectionSeven.theorem_D_uniform: 5900 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWSectionSeven.algorithm_time: 5605 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWCompleteBipartite.maximum: 2652 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWCounterPalettes.represents: 2221 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWCounterPalettes.monochromatic_row: 3024 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWCounterPalettes.vertex_size: 2235 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.star_saturates: 2591 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.mixed_impossible: 3428 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.fixed_constant_witness: 3792 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.no_fixed_constant: 3793 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.star_missing_one: 2640 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_impossible: 2818 declarations; required proof steps reached.
+ALON_DEPENDENCY_OK MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure: 2954 declarations; required proof steps reached.
 ALON_DEPENDENCY_OK MathPapers.Combinatorics.AlonSearch.boolean_grid_length: 3292 declarations; required proof steps reached.

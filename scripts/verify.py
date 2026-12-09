@@ -211,6 +211,12 @@ def check_coverage(declarations, reachable):
                 or names.get(name) != "def" or name in reachable):
             raise RuntimeError(f"BKW Conjecture {letter} must be a statement only")
     extra_roots.extend(section["audited"].values())
+    counterexamples = section["after_theorem_C"]
+    if (counterexamples["status"] != "kernel_checked" or
+            not {"fixed_constant_witness", "no_fixed_constant", "uniform_impossible", "uniform_failure"}
+            <= counterexamples["audited"].keys()):
+        raise RuntimeError("Missing complete bipartite counterexamples after BKW Theorem C")
+    extra_roots.extend(counterexamples["audited"].values())
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -373,7 +379,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 206" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 218" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -411,7 +417,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 206,
+                          "negative_control_count": 218,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

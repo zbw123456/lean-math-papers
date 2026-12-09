@@ -35,6 +35,7 @@ import MathPapers.Combinatorics.BKWSevenCycles
 import MathPapers.Combinatorics.BKWEightTime
 import MathPapers.Combinatorics.BKWNineTime
 import MathPapers.Combinatorics.BKWSectionSevenQuestions
+import MathPapers.Combinatorics.BKWTheoremCCounterexamples
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -321,6 +322,17 @@ run_cmd do
     (`BKWSectionSeven.theorem_D, #[localName `BKWTotalColoring.corollary_5_2, localName `BKWSectionSeven.connected_components, localName `BKWSectionSeven.vertex_budget, localName `BKWShannon.theorem_4]),
     (`BKWSectionSeven.theorem_D_uniform, #[localName `BKWTotalColoring.shannon_uniform, localName `BKWTotalColoring.corollary_5_2, localName `BKWTotalColoring.uniform_vertices]),
     (`BKWSectionSeven.algorithm_time, #[localName `BKWTotalTime.execute_value, localName `BKWTotalTime.time_bound, localName `BKWTotalTime.execute, localName `BKWTotalTime.edgesM, localName `BKWTotalTime.cap_polynomial]),
+    (`BKWCompleteBipartite.maximum, #[localName `BKWCompleteBipartite.degree, localName `BKWCompleteBipartite.left_star, localName `BKWCompleteBipartite.right_star]),
+    (`BKWCounterPalettes.represents, #[localName `BKWCounterPalettes.family, `List.mem_sublistsLen]),
+    (`BKWCounterPalettes.monochromatic_row, #[localName `BKWCounterPalettes.represents, `Finset.exists_subset_card_eq, `Finset.card_sdiff_add_card_eq_card]),
+    (`BKWCounterPalettes.vertex_size, #[localName `BKWCounterPalettes.row_size, localName `BKWCounterPalettes.extra_spec]),
+    (`BKWTheoremCCounterexamples.star_saturates, #[localName `BKWSevenChoice.star_injection, localName `BKWCompleteBipartite.degree]),
+    (`BKWTheoremCCounterexamples.mixed_impossible, #[localName `BKWCounterPalettes.monochromatic_row, localName `BKWTheoremCCounterexamples.outside_base, localName `BKWTheoremCCounterexamples.star_saturates, localName `BKWCompleteBipartite.cross_edge]),
+    (`BKWTheoremCCounterexamples.fixed_constant_witness, #[localName `BKWTheoremCCounterexamples.mixed_impossible, localName `BKWCounterPalettes.vertex_size, localName `BKWCompleteBipartite.maximum, localName `BKWCompleteBipartite.bipartite]),
+    (`BKWTheoremCCounterexamples.no_fixed_constant, #[localName `BKWTheoremCCounterexamples.fixed_constant_witness]),
+    (`BKWTheoremCCounterexamples.star_missing_one, #[localName `BKWTheoremCCounterexamples.avoids_incident, localName `BKWSevenChoice.star_injection, localName `BKWCompleteBipartite.degree]),
+    (`BKWTheoremCCounterexamples.uniform_impossible, #[localName `BKWTheoremCCounterexamples.star_missing_one, localName `BKWCompleteBipartite.cross_edge, localName `BKWCompleteBipartite.right_star, `Finite.surjective_of_injective]),
+    (`BKWTheoremCCounterexamples.uniform_failure, #[localName `BKWTheoremCCounterexamples.uniform_impossible, localName `BKWCompleteBipartite.maximum]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -329,6 +341,9 @@ run_cmd do
       if (#[localName `BKWSectionSevenQuestions.conjecture_C,
              localName `BKWSectionSevenQuestions.conjecture_D].contains dep) then
         throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
+      if name.toString.startsWith "BKWTheoremCCounterexamples." &&
+          (#[localName `BKWTotalColoring.solve, localName `BKWTotalTime.execute].contains dep) then
+        throwError "BKW counterexample uses a colouring solver: {root}, {dep}"
       if dep == localName `AlonQuestions.conjecture_7_1 ||
           (dep == localName `AlonQuestions.conjecture_8_4 &&
            name != `AlonPermanentConsequences.conjecture_8_4_implies_additive_basis) then

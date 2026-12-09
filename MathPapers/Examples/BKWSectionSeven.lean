@@ -1,4 +1,4 @@
-import MathPapers.Combinatorics.BKWSectionSeven
+import MathPapers.Combinatorics.BKWTheoremCCounterexamples
 import MathPapers.Examples.BKWTotalColoring
 
 namespace MathPapers.Examples.BKWSectionSeven
@@ -90,5 +90,27 @@ example (E : Input 5 ℕ) : ¬ ∃ w, totalLegal pentagon (palette 5 2) E w := b
       intro a b c d e
       cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
     apply cycle (b 0) (b 1) (b 2) (b 3) (b 4) <;> apply h <;> decide
+
+-- c=0 and c=1 pad to the four-cycle. For c=2 the two shores of K₃,₃
+-- each carry the three pairs drawn from the extra colours 3, 4, 5.
+open BKWCounterPalettes BKWTheoremCCounterexamples BKWCompleteBipartite
+
+#guard [side 0,side 1,side 2,side 3] == [2,2,3,10]
+#guard row 0 ⟨1,by decide⟩ == [0,1] && row 1 ⟨1,by decide⟩ == [0,1,2]
+#guard let rows := (List.finRange (side 2)).map (fun i => (row 2 i).toFinset)
+       rows.toFinset == {({0,1,2,3,4} : Finset ℕ),{0,1,2,3,5},{0,1,2,4,5}}
+#guard (List.finRange 6).all (fun x => (star (graph 3 3) x).card == 3)
+
+example : ¬ ∃ w, totalLegal (graph 3 3) (vertices 2) (palette 9 3) w :=
+  mixed_impossible 2
+
+example : ¬ BKWSevenChoice.totalChoosable (graph 2 2) 3 := by
+  simpa only [maximum] using uniform_failure 2 (by decide)
+
+-- The nonempty-shore hypothesis in the uniform obstruction is necessary.
+example : BKWSevenChoice.totalChoosable (graph 0 0) 1 := by
+  intro V E _ _
+  refine ⟨(#v[],#v[]),⟨(fun x => Fin.elim0 x),(fun x => Fin.elim0 x)⟩,
+    ⟨(fun e => Fin.elim0 e),(fun e => Fin.elim0 e)⟩,(fun e => Fin.elim0 e)⟩
 
 end MathPapers.Examples.BKWSectionSeven
