@@ -58,9 +58,12 @@ import MathPapers.Examples.GraphIdeals
 import MathPapers.Examples.PermanentLemma
 import MathPapers.Examples.PlanarColorSigns
 import MathPapers.Examples.PlaneFourColorDomain
+import MathPapers.Examples.PlaneEdgeSearch
 import MathPapers.Combinatorics.IdealCoefficientRings
 import MathPapers.Combinatorics.SphericalRotationColoring
 import MathPapers.Combinatorics.PlaneFourColorBridge
 import MathPapers.Combinatorics.CompositeZeroSum
+import MathPapers.Combinatorics.FiniteColorLists
+import MathPapers.Combinatorics.ListColorSearch
 import MathPapers.Combinatorics.GraphWitnessSearch
 import MathPapers.Combinatorics.PermanentConsequences

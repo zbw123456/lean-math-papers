@@ -10,10 +10,11 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 REVISION = "3db71e0a786a1f19be04c5266fe3d06fed216885"
-NAMES = ("AlonTarsi", "CycleTriangleColoring", "CubicEdgeColoring", "PlanarColorSigns", "PlaneFourColorBridge")
+NAMES = ("AlonTarsi", "CycleTriangleColoring", "CubicEdgeColoring", "PlanarColorSigns", "PlaneFourColorBridge",
+         "GridSearch", "FiniteColorLists", "ListColorSearch")
 PROJECT_MODULES = [Path("MathPapers/Combinatorics", name + ".lean") for name in NAMES]
 PROJECT_MODULES += [Path("MathPapers/Examples", name + ".lean")
-                    for name in ("PlanarColorSigns", "PlaneFourColorDomain")]
+                    for name in ("PlanarColorSigns", "PlaneFourColorDomain", "PlaneEdgeSearch")]
 INTEGRATION = Path("integrations/fourcolor")
 ADAPTER = INTEGRATION / "FromUpstream.lean"
 ASSEMBLY = INTEGRATION / "Assemble.lean"
@@ -26,6 +27,7 @@ REDUCTION_AUDIT = INTEGRATION / "CheckReduction.lean"
 PATCH = INTEGRATION / "lean-4.34.patch"
 TOOL = INTEGRATION / "check_closed.py"
 ENDPOINT = "MathPapers.Integrations.FourColor.corollary_7_5"
+SEARCH_ENDPOINT = "MathPapers.Integrations.FourColor.find_plane_edge_coloring"
 INPUTS = [*PROJECT_MODULES, TRANSLATION, ASSEMBLY, ADAPTER, AUDIT, REDUCTION_AUDIT, PATCH, TOOL]
 COMPILED = [*PROJECT_MODULES, TRANSLATION_MODULE, ASSEMBLY_MODULE, MODULE]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -62,6 +64,12 @@ def read_joint_evidence(path):
             or "ALON75_CONFIGURATIONS 633" not in log
             or not any(line.startswith(f"{ENDPOINT} depends on ") for line in log)):
         raise ValueError(f"Invalid joint axiom or configuration audit: {path}")
+    search_axioms = sorted(line.split()[-1] for line in log if line.startswith("ALON10_AXIOM "))
+    if (record.get("plane_edge_search") != {"declaration": SEARCH_ENDPOINT, "axioms": search_axioms}
+            or not set(search_axioms) <= ALLOWED_AXIOMS
+            or f"{SEARCH_ENDPOINT} -> {ENDPOINT}" not in log
+            or not any(line.startswith(f"{SEARCH_ENDPOINT} depends on ") for line in log)):
+        raise ValueError(f"Invalid joint plane edge search audit: {path}")
     with tempfile.TemporaryDirectory(prefix="alon-source-check-") as temp:
         compiled = Path(temp)
         materialize(compiled)
@@ -144,6 +152,11 @@ def main():
                     "source_sha256": digests(ROOT, INPUTS),
                     "compiled_source_sha256": digests(compiled, sources),
                     "audit_output": audit_log.splitlines(),
+                    "plane_edge_search": {
+                        "declaration": SEARCH_ENDPOINT,
+                        "axioms": sorted(line.split()[-1] for line in audit_log.splitlines()
+                                         if line.startswith("ALON10_AXIOM ")),
+                    },
                     "axioms": sorted(line.split()[-1] for line in audit_log.splitlines() if "ALON75_AXIOM " in line),
                 }
                 if run_id := os.environ.get("GITHUB_RUN_ID"):

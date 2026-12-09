@@ -1,5 +1,6 @@
 import MathPapers.Integrations.FourColor
 import MathPapers.Examples.PlaneFourColorDomain
+import MathPapers.Examples.PlaneEdgeSearch
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -24,16 +25,33 @@ example : let G := AlonTarsi.underlying (CubicEdgeColoring.lineOrientation tetra
       IsLeast {k | CycleTriangleColoring.FromLists G k} 3 :=
   MathPapers.Integrations.FourColor.corollary_7_5 tetraMap tetraStar_injective tetra_spherical tetra_vertex_deletion
 
+-- A client can execute the same search with arbitrary decidable colour labels.
+open MathPapers.Examples.PlanarColorSigns MathPapers.Examples.PlaneFourColorDomain in
+example {C : Type*} [DecidableEq C] (L : Fin 6 → List C)
+    (hL : ∀ e, (L e).toFinset.card = 3) :
+    ∃ c, AlonGraphSearch.findPlaneEdges tetraStar tetraStar_injective L = some c ∧
+      (∀ e, c e ∈ L e) ∧ ∀ e f, (AlonTarsi.underlying
+        (CubicEdgeColoring.lineOrientation tetraStar tetraStar_injective)).Adj e f → c e ≠ c f :=
+  MathPapers.Integrations.FourColor.find_plane_edge_coloring tetraMap tetraStar_injective
+    tetra_spherical tetra_vertex_deletion L hL
+
 example : FourColor.ReducibleInRange 0 633 FourColor.theConfigs := FourColor.reducible_all
 
 open Lean in
 run_cmd do
   let env ← getEnv
   let endpoint := `MathPapers.Integrations.FourColor.corollary_7_5
+  let search := `MathPapers.Integrations.FourColor.find_plane_edge_coloring
   let closed := `MathPapers.Integrations.FourColor.fromUpstream
   let localReduction := `MathPapers.Combinatorics.PlaneFourColorBridge.corollary_7_5_from_universal_4ct
   let required : List (Name × List Name) := [
     (endpoint, [closed, localReduction]),
+    (search, [endpoint, `MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct]),
+    (`MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges_correct,
+      [`MathPapers.Combinatorics.AlonGraphSearch.findColor_correct]),
+    (`MathPapers.Combinatorics.AlonGraphSearch.findColor_correct,
+      [`MathPapers.Combinatorics.AlonCycleTriangle.arbitrary_lists,
+       `MathPapers.Combinatorics.AlonSearch.findWitness_sound, `MathPapers.Combinatorics.AlonSearch.findWitness_complete]),
     (closed, [`MathPapers.Integrations.FourColor.translate, `MathPapers.Integrations.FourColor.finite_of_checks,
       `FourColor.reducibility, `FourColor.exclude5, `FourColor.exclude6, `FourColor.exclude7,
       `FourColor.exclude8, `FourColor.exclude9, `FourColor.exclude10, `FourColor.exclude11]),
@@ -61,9 +79,10 @@ run_cmd do
       unless (names.filter used.contains).length == 1 do
         throwError "Expected one checked configuration proof for {i} in {block}"
   logInfo "ALON75_CONFIGURATIONS 633"
-  let axioms ← Lean.Elab.Command.liftCoreM <| collectAxioms endpoint
-  for ax in axioms do
-    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-      throwError "Unexpected axiom: {ax}"
-    logInfo m!"ALON75_AXIOM {ax}"
-  logInfo m!"{endpoint} depends on {axioms}"
+  for (root, marker) in [(endpoint, "ALON75_AXIOM"), (search, "ALON10_AXIOM")] do
+    let axioms ← Lean.Elab.Command.liftCoreM <| collectAxioms root
+    for ax in axioms do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "Unexpected axiom in {root}: {ax}"
+      logInfo m!"{marker} {ax}"
+    logInfo m!"{root} depends on {axioms}"

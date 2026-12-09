@@ -1,4 +1,4 @@
-import MathPapers.Combinatorics.GridSearch
+import MathPapers.Combinatorics.ListColorSearch
 import MathPapers.Combinatorics.RegularSubgraph
 import MathPapers.Combinatorics.CycleTriangleTheorem
 import MathPapers.Combinatorics.PlaneFourColorBridge
@@ -43,23 +43,6 @@ theorem findRegular_correct {p n m : ℕ} (hp : p.Prime) (G : LooplessMultigraph
   have good := (findWitness_sound _ (regularTest G p) hy).2
   simp only [regularTest, decide_eq_true_eq] at good
   exact ⟨edgeSelection y, by simp [findRegular,hy], good.1,good.2.1,rfl,good.2.2⟩
-
-/-- Users can supply the decidable adjacency of their graph. Only the vertex numbers and
-the lists are enumerated. A machine-readable coloring is returned. -/
-def findColor {n : ℕ} {C : Type*} [DecidableEq C] (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
-    (L : Fin n → List C) : Option (Fin n → C) :=
-  findWitness L (fun c => decide (∀ u v, G.Adj u v → c u ≠ c v))
-
-theorem findColor_correct {n k : ℕ} {C : Type*} [DecidableEq C] (G : SimpleGraph (Fin n))
-    [DecidableRel G.Adj] (L : Fin n → List C) (hL : ∀ v, (L v).toFinset.card = k)
-    (hc : FromLists G k) :
-    ∃ c, findColor G L = some c ∧ (∀ v, c v ∈ L v) ∧ ∀ u v, G.Adj u v → c u ≠ c v := by
-  obtain ⟨x,hx,hproper⟩ := AlonCycleTriangle.arbitrary_lists hc (fun v => (L v).toFinset) hL
-  let test (c : Fin n → C) := decide (∀ u v, G.Adj u v → c u ≠ c v)
-  obtain ⟨c,hc⟩ := findWitness_complete L test (x := x) (fun i => List.mem_toFinset.mp (hx i))
-    (decide_eq_true hproper)
-  obtain ⟨hm,ht⟩ := findWitness_sound L test hc
-  exact ⟨c,hc,hm,of_decide_eq_true ht⟩
 
 theorem find_cycle_triangle_coloring {n : ℕ} (hn : 0 < n) {C : Type*} [DecidableEq C]
     (G : SimpleGraph (Fin (3*n))) [DecidableRel G.Adj]
