@@ -15,7 +15,7 @@ bash scripts/lake.sh env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.Data.Fintype.Pi Mathlib.Data.Fin.Tuple.Sort Mathlib.LinearAlgebra.Vandermonde Mathlib.FieldTheory.Finite.GaloisField Mathlib.FieldTheory.Finite.Basic \
   Mathlib.RingTheory.Polynomial.Pochhammer Mathlib.Data.Nat.Choose.Multinomial \
   Mathlib.LinearAlgebra.Matrix.Permanent Mathlib.Data.Fintype.Units Mathlib.FieldTheory.IsAlgClosed.Basic \
-  Mathlib.Data.Int.Interval Mathlib.Combinatorics.Hall.Finite Mathlib.Combinatorics.SimpleGraph.DegreeSum \
+  Mathlib.Data.Int.Interval Mathlib.Combinatorics.Hall.Finite Mathlib.Combinatorics.SimpleGraph.DegreeSum Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph \
   Mathlib.Data.Set.Card Mathlib.Data.Nat.Pairing Mathlib.Data.Nat.Size Mathlib.Algebra.Polynomial.Eval.Defs Mathlib.Algebra.BigOperators.Fin Mathlib.LinearAlgebra.Matrix.Determinant.Basic \
   Mathlib.Tactic.FinCases Mathlib.Logic.Equiv.Fin.Rotate Mathlib.LinearAlgebra.FiniteDimensional.Lemmas \
   Mathlib.Data.Nat.Factorization.Induction Mathlib.Algebra.CharP.Two Mathlib.LinearAlgebra.Matrix.Basis \

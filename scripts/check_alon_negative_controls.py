@@ -435,6 +435,40 @@ def main() -> None:
          "BKWEightTime.run"),
         ("bkw8_time_bound", "BKWEightTime.time_bound", "BKWSevenThreshold.q",
          "BKWEightTime.polynomial"),
+        ("bkw9_compact_simple", "BKWNineRestriction.compact_simple", "BKWSevenThreshold.q",
+         "BKWNineRestriction.incident_iff"),
+        ("bkw9_compact_degree", "BKWNineRestriction.compact_degree", "BKWSevenThreshold.q",
+         "BKWNineRestriction.mapped_degree"),
+        ("bkw9_cycle_block", "BKWNineBlocks.cycle_block", "BKWSevenThreshold.q",
+         "BKWNineBlocks.cycle_degree"),
+        ("bkw9_alternator_block", "BKWNineBlocks.alternator_block", "BKWSevenThreshold.q",
+         "BKWNineBlocks.exceptional_supply"),
+        ("bkw9_lift_block", "BKWNineExtension.lift_block", "BKWSevenThreshold.q",
+         "BKWNineRestriction.mapped_degree"),
+        ("bkw9_single_edge", "BKWNineExtension.single_edge", "BKWSevenThreshold.q",
+         "BKWSevenState.edge_neighbors"),
+        ("bkw9_block_extension", "BKWNineExtension.block_extension", "BKWSevenThreshold.q",
+         "BKWSevenBlock.residual_count"),
+        ("bkw9_structural_step", "BKWNineSearch.structural_step", "BKWSevenThreshold.q",
+         "BKWTheoremEight.search_complete"),
+        ("bkw9_choose_correct", "BKWNineSearch.choose_correct", "BKWSevenThreshold.q",
+         "BKWNineSearch.structural_step"),
+        ("bkw9_run_correct", "BKWTheoremNine.run_correct", "BKWSevenThreshold.q",
+         "BKWNineSearch.choose_correct"),
+        ("bkw9_theorem_9_edges", "BKWTheoremNine.theorem_9_edges", "BKWSevenThreshold.q",
+         "BKWTheoremNine.run_correct"),
+        ("bkw9_theorem_9_total", "BKWTheoremNine.theorem_9_total", "BKWSevenThreshold.q",
+         "BKWTheoremNine.run_correct"),
+        ("bkw9_exact_at_maximum", "BKWTheoremNine.exact_at_maximum", "BKWSevenThreshold.q",
+         "BKWTheoremNine.theorem_9_edges"),
+        ("bkw9_edge_agrees", "BKWNineTime.edge_agrees", "BKWSevenThreshold.q",
+         "BKWNineTime.edgeRun"),
+        ("bkw9_total_agrees", "BKWNineTime.total_agrees", "BKWSevenThreshold.q",
+         "BKWNineTime.totalRun"),
+        ("bkw9_edge_time", "BKWNineTime.edge_time", "BKWSevenThreshold.q",
+         "BKWNineTime.polynomial"),
+        ("bkw9_total_time", "BKWNineTime.total_time", "BKWSevenThreshold.q",
+         "BKWNineTime.polynomial"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -445,6 +479,14 @@ def main() -> None:
         helper = missing if missing.startswith(("MonomialOrder.", "MvPolynomial.")) else "MathPapers.Combinatorics." + missing
         expected = f"Alon route omits required helper: MathPapers.Combinatorics.{weaker}, {helper}"
         cases.append((label, modified, expected))
+    # The acceptance audit must reject a wrapper around a previous colouring theorem.
+    fallback = final.replace("open Lean in\nrun_cmd do",
+        "def MathPapers.Combinatorics.BKWTheoremNine.audit_fallback := "
+        "@MathPapers.Combinatorics.BKWTheoremSeven.theorem_7b_edges\n\nopen Lean in\nrun_cmd do", 1)
+    fallback = fallback.replace("(`BKWTheoremNine.theorem_9_edges, #[", "(`BKWTheoremNine.audit_fallback, #[", 1)
+    fallback = fallback.replace("for (name, required) in routes do",
+        "for (name, required) in routes.filter (fun row => row.1 == `BKWTheoremNine.audit_fallback) do", 1)
+    cases.append(("bkw9_wrapped_colouring", fallback, "BKW Theorem 9 uses a different colouring theorem:"))
     cases.append(("conjecture_dependency", final.replace("(`AlonFoundations.theorem_1_1, #[",
         "(`AlonQuestions.conjecture_8_4, #[", 1), "Alon route uses a conjecture:"))
     print("Final sections audit source SHA-256:", hashlib.sha256(final.encode()).hexdigest(), flush=True)

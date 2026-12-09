@@ -1,6 +1,6 @@
 {
   "status": "kernel_checked",
-  "started_at_utc": "2026-12-09T21:36:03.330312+00:00",
+  "started_at_utc": "2026-12-09T21:57:29.728720+00:00",
   "joint_kernel_checks": {
     "7.5": {
       "declaration": "MathPapers.Integrations.FourColor.corollary_7_5",
@@ -37,6 +37,38 @@
     "cost_model": "顺序列表扫描及向量随机访问，端点和标签的比较计一个基本操作。包括初始普通边着色、去重、匹配、删边及输出。",
     "upper_bound": "2000 * (m + 1)^4, m = number of edges",
     "source": "https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4"
+  },
+  "bkw_theorem_9": {
+    "status": "kernel_checked",
+    "source": "BKW (1997), section 6, printed pp. 201–202, Theorem 9",
+    "graph": "Finite simple loopless graph embedded in a closed surface of nonnegative Euler characteristic, with maximum degree at most D and D at least 12. Empty graphs and isolated vertices included.",
+    "surface_model": "The input drawing is an endpoint-preserving pair of injections into a finite cellular map. Compacting the surviving rows and their support preserves simplicity and the same drawing.",
+    "algorithms": "One recursive call per stage, lifting the local Theorem 8 search witness to original indices. Singletons are restored greedily. Cycle and 3-alternator blocks use the executable local Theorem 3 on their residual lists.",
+    "lists": "Arbitrary decidable colour equality, raw lists may repeat. D distinct colours per edge in edge mode, D+1 per vertex and per edge in total mode. The executable needs only the endpoints and lists.",
+    "exactness": "For actual maximum degree at least 12 the two list chromatic numbers equal the actual maximum degree and its successor.",
+    "edge_entry": "MathPapers.Combinatorics.BKWTheoremNine.edgeAlgorithm",
+    "total_entry": "MathPapers.Combinatorics.BKWTheoremNine.totalAlgorithm",
+    "cost_model": "Sequential table scans and unit word comparisons. N counts vertices, edge rows and all raw input list entries for the respective mode. Recursive structural and bipartite solvers use their verified clocks.",
+    "time_bound": "10^18*(N+1)^25",
+    "audited": {
+      "compact_simple": "MathPapers.Combinatorics.BKWNineRestriction.compact_simple",
+      "compact_degree": "MathPapers.Combinatorics.BKWNineRestriction.compact_degree",
+      "cycle_block": "MathPapers.Combinatorics.BKWNineBlocks.cycle_block",
+      "alternator_block": "MathPapers.Combinatorics.BKWNineBlocks.alternator_block",
+      "lift_block": "MathPapers.Combinatorics.BKWNineExtension.lift_block",
+      "single_edge": "MathPapers.Combinatorics.BKWNineExtension.single_edge",
+      "block_extension": "MathPapers.Combinatorics.BKWNineExtension.block_extension",
+      "structural_step": "MathPapers.Combinatorics.BKWNineSearch.structural_step",
+      "choose_correct": "MathPapers.Combinatorics.BKWNineSearch.choose_correct",
+      "run_correct": "MathPapers.Combinatorics.BKWTheoremNine.run_correct",
+      "theorem_9_edges": "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_edges",
+      "theorem_9_total": "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_total",
+      "exact_at_maximum": "MathPapers.Combinatorics.BKWTheoremNine.exact_at_maximum",
+      "edge_agrees": "MathPapers.Combinatorics.BKWNineTime.edge_agrees",
+      "total_agrees": "MathPapers.Combinatorics.BKWNineTime.total_agrees",
+      "edge_time": "MathPapers.Combinatorics.BKWNineTime.edge_time",
+      "total_time": "MathPapers.Combinatorics.BKWNineTime.total_time"
+    }
   },
   "bkw_theorem_8": {
     "status": "kernel_checked",
@@ -5453,6 +5485,536 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.BKWNineBlocks.ends",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineBlocks.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineBlocks.block",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineBlocks.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineBlocks.cycle_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineBlocks.cycle_block",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineBlocks.exceptional_supply",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineBlocks.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineBlocks.alternator_block",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineExtension.lift_block",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineExtension.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineExtension.smallVertex",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineExtension.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineExtension.vertex_gone",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineExtension.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineExtension.small_safe",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineExtension.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineExtension.single_edge",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineExtension.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineExtension.block_extension",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineExtension.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.ids",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.size",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.embed",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.member",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.index",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.embed_index",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.size_le",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.compact",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.first",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.second",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.incident_iff",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.mapped_rows",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.mapped_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.map_all",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.compact_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.compact_simple",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineRestriction.compact_drawing",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.leaf",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.unpack",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.choose",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.ready",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.leaf_safe",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.compact_minimum",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.cycle_heavy",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.structural_step",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineSearch.choose_correct",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.scanCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.witnessCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.selectCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.findRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.witnessM",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.chooseM",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.roundCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.totalCap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.runM",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.startM",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.edgeRun",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.totalRun",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.edge_agrees",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.total_agrees",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.polynomial",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.edge_time",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWNineTime.total_time",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWNineTime.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Combinatorics.BKWPaletteJoin.perm",
       "kind": "def",
       "source": "MathPapers/Combinatorics/BKWPaletteJoin.lean",
@@ -10659,6 +11221,76 @@
       "name": "MathPapers.Combinatorics.BKWTheoremEight.paper_theorem_8",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/BKWTheoremEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremNine.run",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremNine.run_correct",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremNine.edgeAlgorithm",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremNine.totalAlgorithm",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_edges",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_total",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTheoremNine.exact_at_maximum",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTheoremNine.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -19623,6 +20255,54 @@
       ]
     },
     {
+      "name": "MathPapers.Examples.BKWTheoremNine.palettes",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremNine.edgeState",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremNine.kind",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremNine.remainingAtZero",
+      "kind": "def",
+      "source": "MathPapers/Examples/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Examples.BKWTheoremNine.sphere_star_edges",
+      "kind": "theorem",
+      "source": "MathPapers/Examples/BKWTheoremNine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Examples.BKWTheoremSeven.checkEdges",
       "kind": "def",
       "source": "MathPapers/Examples/BKWTheoremSeven.lean",
@@ -21640,8 +22320,8 @@
       ]
     }
   ],
-  "theorem_count": 1326,
-  "definition_count": 915,
+  "theorem_count": 1361,
+  "definition_count": 947,
   "structure_count": 17,
   "allowed_axioms": [
     "Classical.choice",
@@ -21650,7 +22330,7 @@
   ],
   "alon_proof_route": {
     "status": "passed",
-    "negative_control_count": 174,
+    "negative_control_count": 192,
     "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
     "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
     "forbidden_nonlocal_dependency_substrings": [
@@ -22087,12 +22767,29 @@
       "MathPapers.Combinatorics.BKWTheoremEight.paper_theorem_8": 15897,
       "MathPapers.Combinatorics.BKWEightTime.agrees": 4182,
       "MathPapers.Combinatorics.BKWEightTime.time_bound": 4201,
+      "MathPapers.Combinatorics.BKWNineRestriction.compact_simple": 2235,
+      "MathPapers.Combinatorics.BKWNineRestriction.compact_degree": 2272,
+      "MathPapers.Combinatorics.BKWNineBlocks.cycle_block": 6295,
+      "MathPapers.Combinatorics.BKWNineBlocks.alternator_block": 2416,
+      "MathPapers.Combinatorics.BKWNineExtension.lift_block": 2308,
+      "MathPapers.Combinatorics.BKWNineExtension.single_edge": 2572,
+      "MathPapers.Combinatorics.BKWNineExtension.block_extension": 3139,
+      "MathPapers.Combinatorics.BKWNineSearch.structural_step": 16469,
+      "MathPapers.Combinatorics.BKWNineSearch.choose_correct": 16485,
+      "MathPapers.Combinatorics.BKWTheoremNine.run_correct": 17164,
+      "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_edges": 17185,
+      "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_total": 17196,
+      "MathPapers.Combinatorics.BKWTheoremNine.exact_at_maximum": 17215,
+      "MathPapers.Combinatorics.BKWNineTime.edge_agrees": 6232,
+      "MathPapers.Combinatorics.BKWNineTime.total_agrees": 6241,
+      "MathPapers.Combinatorics.BKWNineTime.edge_time": 6235,
+      "MathPapers.Combinatorics.BKWNineTime.total_time": 6244,
       "MathPapers.Combinatorics.AlonSearch.boolean_grid_length": 3292
     }
   },
   "lean_toolchain": "leanprover/lean4:v4.19.0",
   "sha256": {
-    "MathPapers.lean": "d609aa7e0de62bfa2b1ad24998d379dabfc3ce4036703e04778212e223317af7",
+    "MathPapers.lean": "68296f72fbe517d6c90bfbd22c39df86bc9d328c5b7a0d556ed7e738aace61cd",
     "MathPapers/Combinatorics/AlonConjectures.lean": "78a3c7c5448c15f1adf2f335f074f65047690b6688fe4774382f27ef25c0668f",
     "MathPapers/Combinatorics/AlonTarsi.lean": "b779ab2fbfb9cc94a01206fe030bfda7106271ed5f7f5ea73048b3125b955c2e",
     "MathPapers/Combinatorics/BKWAlgorithm.lean": "2e9858a92945d8631138984786db3d1fbd106247afecfae62b5970d8a13bf8e3",
@@ -22136,6 +22833,11 @@
     "MathPapers/Combinatorics/BKWMatchingWire.lean": "a4e4d1b174125d7d13078e7d22d2309d656e3002493bde95c7eba1ec6a742e86",
     "MathPapers/Combinatorics/BKWMultiple.lean": "2c73983d6424d799ee4e94beceb83e46a268af8a9f448879861a7bd57ec8b49a",
     "MathPapers/Combinatorics/BKWMultipleRounds.lean": "31b8b352fb62f39814f159aeba1698cc8fb31953ce8b3ccf1938e567fdc5b363",
+    "MathPapers/Combinatorics/BKWNineBlocks.lean": "56a0397d34e58d04a0b65a47363bb04031d54204256de23b18807565d95ce8b0",
+    "MathPapers/Combinatorics/BKWNineExtension.lean": "ebf6c0063c637130c0ff2eb56ac8f0fa4a88a415947fa015b18dbfb253c23c67",
+    "MathPapers/Combinatorics/BKWNineRestriction.lean": "08fa8e184dc36fd2215f0ff368c216c175627a27aad19d6ec364a5e876ad6b93",
+    "MathPapers/Combinatorics/BKWNineSearch.lean": "c6f23ba7cf01045a5520d9bd5d8746a1e1e7be8c1980a748436dc330c833cd8d",
+    "MathPapers/Combinatorics/BKWNineTime.lean": "424bdc1f9d6a1240b2b574637bd6618e65c23d266fd68cffa85ea3683493286c",
     "MathPapers/Combinatorics/BKWPaletteJoin.lean": "7d3482ee83be7042232779507009be5c02eabd30b361b3144be99dc8d482efc9",
     "MathPapers/Combinatorics/BKWPieceClock.lean": "da0e757f51cfe3a17744a0e8d3472e5a7678ea37e5a0cbeb1ad8d263edeec16a",
     "MathPapers/Combinatorics/BKWProtocolTime.lean": "5765b8f12d1d79dae82d47f8a422e5ddad6a5a089560a7a7bb9ef741a829a39d",
@@ -22187,6 +22889,7 @@
     "MathPapers/Combinatorics/BKWSixRemainder.lean": "1e367ecae9403c921ccbfa0d41c0afda6e06475c338f724de326af3cded410a5",
     "MathPapers/Combinatorics/BKWSixSubgraph.lean": "6ed041d34fa824146c3fe1e61569f49451933c58fcc5aa6c77cd1d055d0110ff",
     "MathPapers/Combinatorics/BKWTheoremEight.lean": "c00b508bf19759d700a6a80b512d3d9d0d894a681cc93a06c52fe7b6dd174672",
+    "MathPapers/Combinatorics/BKWTheoremNine.lean": "dce4249445548b26c17a48941a2ac45ee11c963b2a740486369176aaa5489dd9",
     "MathPapers/Combinatorics/BKWTheoremSeven.lean": "f9463b26fb91c8ee455131ed023bea0d279d5c5fabb1a791b7d5361dbbf035f6",
     "MathPapers/Combinatorics/BKWTheoremSix.lean": "b18d7512747e0cd74e569ac5466f75485fb5b9e6bcabeb68eaebf27f67457227",
     "MathPapers/Combinatorics/BKWTheoremThree.lean": "d66b4500434614614ecf76f2b5a34f6aa449bf9ce905ffd9f6077692f409330e",
@@ -22254,6 +22957,7 @@
     "MathPapers/Examples/BKWMultiple.lean": "a556ed8d8068abf96d35e8eb159e1a9bf311443188b69ca1bbcf43e0b80a53cf",
     "MathPapers/Examples/BKWShannon.lean": "fd6281c1911350b40d775c92dc880cc8cd2c77b39a16f157efe1289732f19793",
     "MathPapers/Examples/BKWTheoremEight.lean": "770d1e00908c109eb4c19e3c86bb2c05cdbfb10611aded9600ca95f0050c7b4d",
+    "MathPapers/Examples/BKWTheoremNine.lean": "508f37d4f4d56a2e284b9800088c78c737ee9ac5d7c410d7249faf6383978bbb",
     "MathPapers/Examples/BKWTheoremSeven.lean": "e50bff969c19d5f5ca155ae293c8265f1c4518f8e4970793ac447f3403c86d93",
     "MathPapers/Examples/BKWTheoremSix.lean": "a9ab8ddd292870b0a28d5e051f4ed247b92277161e64933fb55434751c9f76d5",
     "MathPapers/Examples/BKWTheoremThree.lean": "586503c1cbb25eb512c96bd756c7e5dfaa15d5ba0c9a72e9152c70c7c3f69ed6",
@@ -22282,17 +22986,17 @@
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "lakefile.toml": "83b6a8189ac6ae7a3aab104b70a6f696dde2a9db48f869d8757d1e7e8b067fc4",
     "lake-manifest.json": "e4e4a6dc4a6d25a6fe0c3c64018e3d8c9d582280eb5d00b0441cb4cc7e27e1fa",
-    "scripts/verify.py": "7f4f131b546b3e21562893afeb0bad63568c6f9251ac351bd928b3624a762904",
+    "scripts/verify.py": "c8cc9e4ffcf68cec1f90abd78765ccf1f19c962313600e873f6210cc0a59f3cb",
     "scripts/CheckAlonDependencies.lean": "c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea",
-    "scripts/check_alon_negative_controls.py": "5805fda0cef956f2c2b4c84ae1d74a2c70a14a50887ebfc9d93d1ef48a31216f",
+    "scripts/check_alon_negative_controls.py": "1d13d7dc267a0dd93d4b5573c919391801a56f9ed68f84b955165889f2dfa235",
     "scripts/CheckAlonGraphDependencies.lean": "1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc7814ef3d2bcf",
     "scripts/CheckAlonCliqueDependencies.lean": "8788d95716e1b16865f25b1dc76468d4e4a23997681151cf9b5236b19dcda065",
     "scripts/CheckAlonCubeDependencies.lean": "68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988",
     "scripts/CheckAlonTarsiDependencies.lean": "2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5",
     "scripts/lake.sh": "ea98ca49de3d9013a8f9fa9f0504f9cf6c07e5af52510c2d45b44d7a6482ddfb",
-    "scripts/cache.sh": "bc2fd297b059faecb86448bb763a7add4f904284e21ff343396fe1091a88a72d",
-    "papers/alon-1999-coverage.json": "eb8a8548927829a3d41b0d2f2d56b86694346bcf0298a6fa269d47525cb00934",
-    "scripts/CheckAlonFinalDependencies.lean": "a2d0d81f2573136d90759601845e96da2b4adf3c398ccaab6098edd29f655c80",
+    "scripts/cache.sh": "383e020d3b07ac92c3a58f6cf8f7eee8769de8c05720772d04371ffbf640e438",
+    "papers/alon-1999-coverage.json": "dafcb45b0b0e67bd419914c4072a886a7fe76e1e28a611eb5e554ada076f1f21",
+    "scripts/CheckAlonFinalDependencies.lean": "b66a3e3dc8824ab0635daa70ab8177c7aafa3d394fadfb68228e47b4c5a6002a",
     "papers/alon-1999-parity-port.json": "4abe01ab3287df68dca98fc8ecbc94109a532a1e59e27d7eddf632233e6dffa3",
     "scripts/prepare_alon_parity.py": "b011174bc97f42b1759588c4cc653c18771523d893857e77ace75a63eb846c78",
     ".github/workflows/bkw-matching.yml": "3b18d95d45d35509b548222b2cdd44a857cf3904b352ae599edbda6d2c578073",
@@ -22332,5 +23036,5 @@
     ".lake/alon-parity/ErdosProblems/Erdos842/TriangleToggle.lean": "0e08f5ceef8b32805fc35c4a8e79051f72abacf4aab3483d1508dcded9c98258"
   },
   "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. Paper-to-Lean correspondence is manually reviewed.",
-  "finished_at_utc": "2026-12-09T21:48:31.010536+00:00"
+  "finished_at_utc": "2026-12-09T22:12:31.126945+00:00"
 }

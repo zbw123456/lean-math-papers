@@ -197,6 +197,10 @@ def check_coverage(declarations, reachable):
     if eighth["status"] != "kernel_checked":
         raise RuntimeError("Missing BKW Theorem 8 verification scope")
     extra_roots.extend(eighth["audited"].values())
+    ninth = search["bkw_theorem_9"]
+    if ninth["status"] != "kernel_checked":
+        raise RuntimeError("Missing BKW Theorem 9 verification scope")
+    extra_roots.extend(ninth["audited"].values())
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -359,7 +363,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 174" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 192" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -377,6 +381,7 @@ def main() -> None:
             "actions_run": joint_evidence["actions_run"], "evidence": str(FOUR_COLOR_RECORD.relative_to(ROOT)),
         }
         report["bipartite_list_algorithm"] = json.loads(COVERAGE.read_text())["section_10"]["bipartite_list_algorithm"]
+        report["bkw_theorem_9"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_9"]
         report["bkw_theorem_8"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_8"]
         report["bkw_theorem_7"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_7"]
         report["bkw_theorem_6"] = json.loads(COVERAGE.read_text())["section_10"]["bkw_theorem_6"]
@@ -393,7 +398,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 174,
+                          "negative_control_count": 192,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

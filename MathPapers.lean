@@ -184,3 +184,10 @@ import MathPapers.Combinatorics.BKWEightReach
 import MathPapers.Combinatorics.BKWEightTime
 import MathPapers.Combinatorics.BKWTheoremEight
 import MathPapers.Examples.BKWTheoremEight
+import MathPapers.Combinatorics.BKWNineBlocks
+import MathPapers.Combinatorics.BKWNineExtension
+import MathPapers.Combinatorics.BKWNineRestriction
+import MathPapers.Combinatorics.BKWNineSearch
+import MathPapers.Combinatorics.BKWNineTime
+import MathPapers.Combinatorics.BKWTheoremNine
+import MathPapers.Examples.BKWTheoremNine

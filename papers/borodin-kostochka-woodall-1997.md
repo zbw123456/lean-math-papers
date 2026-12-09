@@ -244,3 +244,25 @@ $$
 程序先扫描轻边。若扫描失败，二度点独立，所有候选 2-交替圈都穿过它们确定的割。在割中逐条暂时删除边，检查其端点是否仍可达。再剔除删除后仍有圈的冗余边。若没有交替圈，就运行主点剥离。正确性定理还证明，在任意简单图上，只要三类见证中有其一，搜索就能找到一个。最小度和嵌入条件用于保证这种见证一定存在。[可达性](../MathPapers/Combinatorics/BKWEightReach.lean) · [精确圈边集的提取](../MathPapers/Combinatorics/BKWEightCycles.lean) · [总入口](../MathPapers/Combinatorics/BKWTheoremEight.lean)
 
 设 $N=n+m$。在项目的顺序字操作模型中，有限表的局部运算按矩形扫描额度计费。每次可达性搜索至多扩张 $n$ 轮，每次判圈至多试 $m$ 条边，缩圈至多尝试删除 $m$ 次，主点剥离至多 $n$ 轮。Lean 验证逐层组合的时钟与可执行搜索返回相同结果，并给出保守上界 $10^7(N+1)^{11}$。该界针对本项目的实现与计费模型。构建示例涵盖空图、三角形、四边形和 $K_{2,12}$ 的四圈。用 $K_{3,11}$ 单独检验无需嵌入的搜索分支，得到一个 3-交替子图。两个完全二部图的例子还分别检查 12、11 度高端恰有两个邻点的分支。[计时实现](../MathPapers/Combinatorics/BKWEightTime.lean) · [可执行实例](../MathPapers/Examples/BKWTheoremEight.lean)
+
+## 第 6 节定理 9
+
+期刊版第 201–202 页。设 $G$ 为嵌入非负欧拉特征曲面的有限简单图，$\Delta(G)\le D$ 且 $D\ge12$。每条边的列表至少含 $D$ 种不同颜色时，`edgeAlgorithm G E` 返回合法的列表边着色。顶点和边的列表各至少含 $D+1$ 种不同颜色时，`totalAlgorithm G V E` 返回合法的列表全着色。$D$ 可以严格大于实际最大度，原始列表可含重复项。运行只需要端点表及列表。$D$、嵌入证书及度数假设进入正确性定理。[期刊原文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=18) · [定理与算法](../MathPapers/Combinatorics/BKWTheoremNine.lean)
+
+| 当前图上的情形 | 递归后的补色 | Lean 证明 |
+| --- | --- | --- |
+| 轻边 $uw$，$d(u)\le d(w)$，$d(u)+d(w)\le13$ | $d(u)\le6$。给边选色时至多有 11 条已着色邻边。全着色模式多计高端 $w$ 的一种颜色。最后给 $u$ 恢复颜色时，至多有 $2d(u)\le12$ 个着色冲突项。 | `small_safe`、`single_edge`、`run_correct` |
+| 2-交替圈 | 在圈上的每个端点，圈内度数恰为 2。二度侧的全部现存边均在圈上。每条圈边还剩至少两种颜色，调用定理 3 一次补完整圈。 | `cycle_degree`、`cycle_block`、`batch_correct` |
+| 3-交替子图 $F$，低端为 $u$，高端为 $w$ | 保留低端的全部现存边给定理 3，证明每边剩余列表至少有 $\max(d_F(u),d_F(w))$ 种颜色。补完边后再恢复需要着色的低度顶点。 | `exceptional_supply`、`alternator_block`、`block_extension` |
+
+具体地，令 $\varepsilon=0,1$ 分别代表边着色、全着色。对上述二部构形，$uw$ 的外部冲突至多有 $d_G(w)-d_F(w)+\varepsilon$ 项，其中 $G$ 表示当前图。原列表含 $D+\varepsilon$ 种颜色，故至少留下 $D-d_G(w)+d_F(w)$ 种。这一定覆盖高端需求。若 $d_F(w)\ge3$，也覆盖低端需求。若 $d_F(w)=2$，两个低端邻点的度数都等于 $14-d_G(w)$。当高端度为 11 时剩余至少 3 色，当高端度为 12 时低端只需 2 色。此处“不同颜色”的计数通过实际删去冲突色后的剩余列表证明。[圈度数和两个邻点的例外](../MathPapers/Combinatorics/BKWNineBlocks.lean) · [剩余列表界](../MathPapers/Combinatorics/BKWNineExtension.lean) · [定理 3 的调用与拼接](../MathPapers/Combinatorics/BKWSevenBatch.lean)
+
+原文使用极小反例。程序将这个归纳改写成对尚待着色的顶点和边递归，每步只有一个严格更小的子问题。全着色时可预先移走当前度至多 6 的顶点，回溯时它至多受到 12 个限制。孤点、空图和叶边分别在调用定理 8 之前处理。其余情形把仍存在的边及其端点重新编号后调用定理 8 的构形搜索。`compact_drawing` 将两张编号表的嵌入与原证书复合，同一曲面上的简单性和逐点度数均得到保留。把圈或交替子图映回原编号后，边和顶点仍使用原列表。两个仍待着色的顶点之间的原边保持在当前状态中，确保回溯所得的全着色也满足原图的顶点相邻约束。[编号与嵌入证书](../MathPapers/Combinatorics/BKWNineRestriction.lean) · [构形选择及叶边边界](../MathPapers/Combinatorics/BKWNineSearch.lean)
+
+当实际最大度 $d=\Delta(G)\ge12$ 时，原文还给出列表边色数和列表全色数恰好为 $d$ 和 $d+1$。`exact_at_maximum` 将两个已构造的上界与最大度顶点处的星形下界合并。在边着色中，$d$ 条关联边颜色互异。在全着色中，该顶点还要再占一种颜色。[精确值](../MathPapers/Combinatorics/BKWTheoremNine.lean) · [星形下界](../MathPapers/Combinatorics/BKWSevenChoice.lean)
+
+### 顺序时间与运行实例
+
+令 $N=n+m+\sum |L|$，边着色只计边列表，全着色计所有顶点和边列表。重复项计入原始长度。两个公开算法在项目的顺序字操作和有限表扫描模型下各有上界 $10^{18}(N+1)^{25}$。证明分别计入低度点与叶边扫描、子图重编号、定理 8 的搜索、定理 3 的求解、递归回填和最终输出。递归深度最多 $n+m$。该指数是本实现的保守计时界。Lean 同时检验计时版本返回的颜色向量与正确性定理所用程序的输出相同。[计时实现与时间界](../MathPapers/Combinatorics/BKWNineTime.lean)
+
+构建实际运行含重复项、按行变化的列表。三角形走轻边分支，$K_{2,12}$ 找到四边的交替圈并完成全着色，$K_{3,11}$ 找到 33 条边的 3-交替子图并完成边着色。最后一个图用于单独检验无需嵌入输入的程序分支。独立检查器复核输出的表内性及冲突。两个局部列表实例在高端编号 0 处测得，11 度与 12 度例外分别只剩 3 色与 2 色。这个余量也能出现在合法的部分全着色中。将两岸分别编号为 $i,j$，保留低端 $j=0,1$ 的全部关联边待补，以 $(i+j)\bmod 12$ 着其余边，高端顶点均取色 12。对 $i=0$ 的待补边，从 $\{0,\ldots,12\}$ 删除冲突色即可复算上述两个数。带球面嵌入证书的星图另以 $D=12>\Delta(G)$ 调用正式定理。[运行示例与球面实例](../MathPapers/Examples/BKWTheoremNine.lean)

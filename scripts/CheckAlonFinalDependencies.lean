@@ -33,6 +33,7 @@ import MathPapers.Combinatorics.BKWSevenFaceWalks
 import MathPapers.Combinatorics.BKWSevenTime
 import MathPapers.Combinatorics.BKWSevenCycles
 import MathPapers.Combinatorics.BKWEightTime
+import MathPapers.Combinatorics.BKWNineTime
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -290,6 +291,23 @@ run_cmd do
     (`BKWTheoremEight.paper_theorem_8, #[localName `BKWTheoremEight.theorem_8, localName `BKWEightConfigurations.paper_iff, localName `BKWTheoremEight.search_complete]),
     (`BKWEightTime.agrees, #[localName `BKWEightTime.run, localName `BKWVertexClock.Meter.agrees]),
     (`BKWEightTime.time_bound, #[localName `BKWEightTime.polynomial, localName `BKWEightTime.fillM, localName `BKWEightTime.loopM, localName `BKWEightTime.anyM, localName `BKWEightTime.shrinkM, localName `BKWEightTime.peelM, localName `BKWEightTime.cycleM]),
+    (`BKWNineRestriction.compact_simple, #[localName `BKWNineRestriction.incident_iff, localName `BKWNineRestriction.first, localName `BKWNineRestriction.second]),
+    (`BKWNineRestriction.compact_degree, #[localName `BKWNineRestriction.mapped_degree, localName `BKWNineRestriction.map_all]),
+    (`BKWNineBlocks.cycle_block, #[localName `BKWNineBlocks.cycle_degree, localName `BKWEightConfigurations.heavy_adj, `SimpleGraph.Walk.IsCycle.ncard_neighborSet_toSubgraph_eq_two]),
+    (`BKWNineBlocks.alternator_block, #[localName `BKWNineBlocks.exceptional_supply, localName `BKWEightConfigurations.high_rows, localName `BKWEightConfigurations.all_low_rows]),
+    (`BKWNineExtension.lift_block, #[localName `BKWNineRestriction.mapped_degree, localName `BKWNineRestriction.compact_degree]),
+    (`BKWNineExtension.single_edge, #[localName `BKWSevenState.edge_neighbors, localName `BKWSevenState.held_edge, localName `BKWNineExtension.vertex_gone]),
+    (`BKWNineExtension.block_extension, #[localName `BKWSevenBlock.residual_count, localName `BKWNineExtension.vertex_gone]),
+    (`BKWNineSearch.structural_step, #[localName `BKWTheoremEight.search_complete, localName `BKWNineRestriction.compact_drawing, localName `BKWNineSearch.compact_minimum, localName `BKWNineBlocks.cycle_block, localName `BKWNineBlocks.alternator_block, localName `BKWNineExtension.lift_block, localName `BKWNineExtension.single_edge]),
+    (`BKWNineSearch.choose_correct, #[localName `BKWNineSearch.structural_step, localName `BKWNineExtension.small_safe, localName `BKWNineSearch.leaf_safe]),
+    (`BKWTheoremNine.run_correct, #[localName `BKWNineSearch.choose_correct, localName `BKWNineExtension.block_extension, localName `BKWSevenBatch.batch_correct, localName `BKWTheoremThree.theorem_3, localName `BKWSevenPaint.extend, localName `BKWSevenAlgorithm.smaller]),
+    (`BKWTheoremNine.theorem_9_edges, #[localName `BKWTheoremNine.run_correct, localName `BKWTheoremSeven.edge_result]),
+    (`BKWTheoremNine.theorem_9_total, #[localName `BKWTheoremNine.run_correct, localName `BKWTheoremSeven.total_result]),
+    (`BKWTheoremNine.exact_at_maximum, #[localName `BKWTheoremNine.theorem_9_edges, localName `BKWTheoremNine.theorem_9_total, localName `BKWSevenChoice.edge_lower, localName `BKWSevenChoice.total_lower]),
+    (`BKWNineTime.edge_agrees, #[localName `BKWNineTime.edgeRun, localName `BKWVertexClock.Meter.agrees]),
+    (`BKWNineTime.total_agrees, #[localName `BKWNineTime.totalRun, localName `BKWVertexClock.Meter.agrees]),
+    (`BKWNineTime.edge_time, #[localName `BKWNineTime.polynomial, localName `BKWNineTime.runM, localName `BKWNineTime.witnessM, localName `BKWEightTime.run, localName `BKWSevenSolverTime.batchM, localName `BKWTheoremThree.execute]),
+    (`BKWNineTime.total_time, #[localName `BKWNineTime.polynomial, localName `BKWNineTime.runM, localName `BKWNineTime.witnessM, localName `BKWEightTime.run, localName `BKWSevenSolverTime.batchM, localName `BKWTheoremThree.execute]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -303,6 +321,11 @@ run_cmd do
           ["AlonSearch", "AlonGraphSearch", "PlaneFourColorBridge", "AlonTarsi"].any
             (fun ns => dep.toString.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
         throwError "BKW uses an unrelated existence or exhaustive search: {root}, {dep}"
+      if (name.toString.startsWith "BKWNine" || name.toString.startsWith "BKWTheoremNine.") &&
+          (#[localName `BKWSevenAlgorithm.run_correct, localName `BKWShannon.theorem_4,
+             localName `BKWTheoremSeven.theorem_7a_edges, localName `BKWTheoremSeven.theorem_7a_total,
+             localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total].contains dep) then
+        throwError "BKW Theorem 9 uses a different colouring theorem: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
       if name.toString.startsWith "BKW" && modName.any (fun m =>
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.Coloring" ||

@@ -466,6 +466,38 @@
         "agrees": "MathPapers.Combinatorics.BKWEightTime.agrees",
         "time_bound": "MathPapers.Combinatorics.BKWEightTime.time_bound"
       }
+    },
+    "bkw_theorem_9": {
+      "status": "kernel_checked",
+      "source": "BKW (1997), section 6, printed pp. 201–202, Theorem 9",
+      "graph": "Finite simple loopless graph embedded in a closed surface of nonnegative Euler characteristic, with maximum degree at most D and D at least 12. Empty graphs and isolated vertices included.",
+      "surface_model": "The input drawing is an endpoint-preserving pair of injections into a finite cellular map. Compacting the surviving rows and their support preserves simplicity and the same drawing.",
+      "algorithms": "One recursive call per stage, lifting the local Theorem 8 search witness to original indices. Singletons are restored greedily. Cycle and 3-alternator blocks use the executable local Theorem 3 on their residual lists.",
+      "lists": "Arbitrary decidable colour equality, raw lists may repeat. D distinct colours per edge in edge mode, D+1 per vertex and per edge in total mode. The executable needs only the endpoints and lists.",
+      "exactness": "For actual maximum degree at least 12 the two list chromatic numbers equal the actual maximum degree and its successor.",
+      "edge_entry": "MathPapers.Combinatorics.BKWTheoremNine.edgeAlgorithm",
+      "total_entry": "MathPapers.Combinatorics.BKWTheoremNine.totalAlgorithm",
+      "cost_model": "Sequential table scans and unit word comparisons. N counts vertices, edge rows and all raw input list entries for the respective mode. Recursive structural and bipartite solvers use their verified clocks.",
+      "time_bound": "10^18*(N+1)^25",
+      "audited": {
+        "compact_simple": "MathPapers.Combinatorics.BKWNineRestriction.compact_simple",
+        "compact_degree": "MathPapers.Combinatorics.BKWNineRestriction.compact_degree",
+        "cycle_block": "MathPapers.Combinatorics.BKWNineBlocks.cycle_block",
+        "alternator_block": "MathPapers.Combinatorics.BKWNineBlocks.alternator_block",
+        "lift_block": "MathPapers.Combinatorics.BKWNineExtension.lift_block",
+        "single_edge": "MathPapers.Combinatorics.BKWNineExtension.single_edge",
+        "block_extension": "MathPapers.Combinatorics.BKWNineExtension.block_extension",
+        "structural_step": "MathPapers.Combinatorics.BKWNineSearch.structural_step",
+        "choose_correct": "MathPapers.Combinatorics.BKWNineSearch.choose_correct",
+        "run_correct": "MathPapers.Combinatorics.BKWTheoremNine.run_correct",
+        "theorem_9_edges": "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_edges",
+        "theorem_9_total": "MathPapers.Combinatorics.BKWTheoremNine.theorem_9_total",
+        "exact_at_maximum": "MathPapers.Combinatorics.BKWTheoremNine.exact_at_maximum",
+        "edge_agrees": "MathPapers.Combinatorics.BKWNineTime.edge_agrees",
+        "total_agrees": "MathPapers.Combinatorics.BKWNineTime.total_agrees",
+        "edge_time": "MathPapers.Combinatorics.BKWNineTime.edge_time",
+        "total_time": "MathPapers.Combinatorics.BKWNineTime.total_time"
+      }
     }
   },
   "references_pages": [
