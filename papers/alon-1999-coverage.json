@@ -400,6 +400,43 @@
       "algorithm_scope": "all finite labelled loopless multigraphs with actual maximum degree at least 2",
       "time_bound": "BKWProtocolTime.polynomial p at n+m, where p is the fixed deterministic matching-machine polynomial",
       "matching_implementation": "OAI.BinaryMatching.Raw.InputData.runInput, commit 231fff3d84657fd4e36282e32c099d048bbe6b68; adapter on Lean 4.34.1"
+    },
+    "bkw_theorem_7": {
+      "status": "kernel_checked",
+      "source": "BKW (1997), Section 5, printed pp. 192–198, Table I and (1)–(12)",
+      "graph": "finite loopless multigraph with labelled rows; arbitrary decidable colour equality, lists may repeat",
+      "conditions": "7(a): k-degenerate, D≥2. 7(b): k≥1, 2≤p≤D-k, mad≤q+r/q+k-1. Total additionally requires D-k>p or p∉{2,4} with (p,k)∉{(3,1),(3,2)}.",
+      "surface_model": "Vertex/edge injections into a connected cellular map with two sides per edge, closed mod-two face boundaries, connected dual and global Euler inequality. A cyclic face-walk constructor proves boundary closure, including on nonorientable surfaces. Girth uses binary cycle supports. A SimpleGraph.Walk.IsCycle interface proves the girth premise from ordinary simple cycles of a simple graph.",
+      "cost_model": "Sequential word comparisons and charged finite-table scans; N counts input vertices, edge rows and raw palette entries, including repeats. Both measured outputs equal the public algorithms.",
+      "edgelists": "MathPapers.Combinatorics.BKWTheoremSeven.edgeAlgorithm",
+      "totallists": "MathPapers.Combinatorics.BKWTheoremSeven.totalAlgorithm",
+      "audited": {
+        "half_bound": "MathPapers.Combinatorics.BKWSevenThreshold.half_bound",
+        "mad_degenerate": "MathPapers.Combinatorics.BKWSevenDensity.mad_degenerate",
+        "measure": "MathPapers.Combinatorics.BKWSevenBalance.measure",
+        "prune_correct": "MathPapers.Combinatorics.BKWSevenPrune.prune_correct",
+        "search_correct": "MathPapers.Combinatorics.BKWSevenSearch.search_correct",
+        "batch_correct": "MathPapers.Combinatorics.BKWSevenBatch.batch_correct",
+        "four_lists": "MathPapers.Combinatorics.BKWSevenFour.four_lists",
+        "theorem_7a_edges": "MathPapers.Combinatorics.BKWTheoremSeven.theorem_7a_edges",
+        "theorem_7a_total": "MathPapers.Combinatorics.BKWTheoremSeven.theorem_7a_total",
+        "theorem_7b_edges": "MathPapers.Combinatorics.BKWTheoremSeven.theorem_7b_edges",
+        "theorem_7b_total": "MathPapers.Combinatorics.BKWTheoremSeven.theorem_7b_total",
+        "theorem_7_table": "MathPapers.Combinatorics.BKWSevenChoice.theorem_7_table",
+        "walk_closed": "MathPapers.Combinatorics.BKWSevenFaceWalks.walk_closed",
+        "restricted_euler": "MathPapers.Combinatorics.BKWSevenEuler.restricted_euler",
+        "facial_bound": "MathPapers.Combinatorics.BKWSevenGirth.facial_bound",
+        "nonnegative_mad": "MathPapers.Combinatorics.BKWSevenSurface.nonnegative_mad",
+        "negative_mad": "MathPapers.Combinatorics.BKWSevenSurface.negative_mad",
+        "corollary_7_1": "MathPapers.Combinatorics.BKWSevenCorollaries.corollary_7_1",
+        "corollary_7_2": "MathPapers.Combinatorics.BKWSevenCorollaries.corollary_7_2",
+        "edge_time": "MathPapers.Combinatorics.BKWSevenTime.edge_time",
+        "total_time": "MathPapers.Combinatorics.BKWSevenTime.total_time",
+        "corollary_7_1_walks": "MathPapers.Combinatorics.BKWSevenCycles.corollary_7_1_walks",
+        "edge_agrees": "MathPapers.Combinatorics.BKWSevenTime.edge_agrees",
+        "total_agrees": "MathPapers.Combinatorics.BKWSevenTime.total_agrees"
+      },
+      "time_bound": "10^18*(N+7)^25"
     }
   },
   "references_pages": [

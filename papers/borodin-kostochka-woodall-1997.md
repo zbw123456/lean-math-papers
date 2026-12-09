@@ -6,7 +6,7 @@
 
 ## 原文与 Lean 的对应
 
-O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Colourings of Multigraphs* 发表于 1997 年的 *Journal of Combinatorial Theory, Series B* 71 卷，第 184–204 页。期刊首页记载 1996 年 6 月 5 日收稿，预印本年份未核实。查阅范围包括期刊正文第 187–192 页。第 187 页给出逐边需求定理及其统一需求推论，第 188–189 页用局部度数秩证明定理 3 的两种结论。[期刊正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4)
+O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Colourings of Multigraphs* 发表于 1997 年的 *Journal of Combinatorial Theory, Series B* 71 卷，第 184–204 页。期刊首页记载 1996 年 6 月 5 日收稿，预印本年份未核实。本次核对期刊第 192–198 页的定理 7、表 I、式 (1)–(12) 和推论 7.1、7.2。该节提及的 [7,9] 在本次仅核对 BKW 的引述与书目。此前查阅范围包括期刊正文第 187–192 页。第 187 页给出逐边需求定理及其统一需求推论，第 188–189 页用局部度数秩证明定理 3 的两种结论。[期刊正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=4)
 
 | 原文位置 | Lean 声明 | 验证内容 |
 | --- | --- | --- |
@@ -24,6 +24,8 @@ O. V. Borodin、A. V. Kostochka、D. R. Woodall 的 *List Edge and List Total Co
 | 第 191 页，推论 5.1 | `BKWTotalColoring.corollary_5_1`、`bipartite_uniform` | 自动构造二部划分，先给顶点着色，再调用定理 3。 |
 | 第 191 页，推论 5.2 | `BKWTotalColoring.corollary_5_2`、`shannon_uniform` | 从每条边的列表去掉端点颜色，调用定理 4，推出统一全着色界。 |
 | 两条推论的构造与计时 | `BKWTotalTime.execute_value`、`time_bound` | 计时程序与正确性定理中的求解器返回相同的顶点、边着色向量。 |
+| 第 192–196 页，表 I、定理 7(a)、7(b) 和式 (1)–(11) | `BKWTheoremSeven` 下的 `theorem_7a_edges`、`theorem_7a_total`、`theorem_7b_edges`、`theorem_7b_total` | 两种稀疏假设下的构造、三类全着色例外、正则等号及度二边界。 |
+| 第 197–198 页，推论 7.1、7.2 和式 (12) | `BKWSevenCorollaries.corollary_7_1`、`corollary_7_2`、`BKWSevenCycles.corollary_7_1_walks` | 五档围长门槛、负欧拉特征的整数阈值和两个列表色数的精确值。 |
 
 ## 每种颜色如何减少需求
 
@@ -174,3 +176,38 @@ BKW_MATCHING_DIR="$PWD/.tools/bkw-matching" bash scripts/bkw-total-six.sh graph.
 ```
 
 在上述例图上，程序返回顶点颜色 `[3,2,4,0,2,4]` 和边颜色 `[1,0,2,3,1,3,2]`。输出前会再次检查三种冲突。默认 Lean 构建还在三条平行边的例子上用独立的小图匹配检验器走完整查询路径。通过命令行管道连接独立小图检验器时，三条平行边触发 30 次判定，返回顶点颜色 `[3,2]` 和边颜色 `[1,0,4]`。正式匹配服务的四组线路测试及其步数证明见独立内核运行。[运行入口](../scripts/BKWTotalSix.lean) · [匹配内核运行](https://github.com/zbw123456/lean-math-papers/actions/runs/48395992815) · [本地公理与路线审计](../reports/verification.json)
+
+## 定理 7 与稀疏图的列表着色
+
+期刊第 192–196 页的表 I 和式 (1)–(11) 给出定理 7。设图有限、无自环，允许平行边，$D\ge2$ 是最大度的上界，$k\ge1$。以下列表大小均指不同颜色数。程序接受含重复颜色的列表，输出按输入顶点和边的顺序排列。[期刊正文](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=9) · [Lean 定理与程序入口](../MathPapers/Combinatorics/BKWTheoremSeven.lean)
+
+- **7(a)** 当图是 $k$-退化图时，每边 $D+k-1$ 色足以作列表边着色，每个顶点和每条边各有 $D+k$ 色足以作列表全着色。$\operatorname{mad}(G)<k+1$ 蕴含退化假设。Lean 对每个非空边集取其端点支撑并证明握手恒等式，孤立点可以单独着色。[退化与最大平均度](../MathPapers/Combinatorics/BKWSevenDensity.lean)
+- **7(b)** 给定 $2\le p\le D-k$，由 $p=\binom q2+r$ 和 $1\le r\le q$ 唯一确定 $q,r$。若 $\operatorname{mad}(G)\le q+r/q+k-1$，边着色仍用 $D+k-1$ 色。全着色用 $D+k$ 色还须满足以下两种情形之一，即 $D-k>p$，或 $p\notin\{2,4\}$ 且 $(p,k)\notin\{(3,1),(3,2)\}$。取 $k=1$ 时，Lean 也给出了原文第 193 页的列表色数等式，包括 $D=5,\operatorname{mad}\le3$ 与 $D=4,\operatorname{mad}\le5/2$ 两档全着色特例。[整数阈值](../MathPapers/Combinatorics/BKWSevenThreshold.lean) · [原文表格与必要下界](../MathPapers/Combinatorics/BKWSevenChoice.lean)
+
+**从极小反例到程序。** 程序优先删去可由原列表贪心补色的顶点或边，递归返回后逐项恢复颜色。全着色还保留一项约束，要求两个待着色顶点之间的原边必须仍在当前边集。没有可删单项时，程序按式 (5) 搜索交替子图。它依次尝试度数截点 $d$，从高侧集合 $W$ 删除不满足局部度数要求的顶点，在得到的二部边集上调用定理 3。每条边的剩余列表均达到两个当前端点度数的最大值。式 (7)–(11) 的加权计数保证能找到合适的截点，或进入可用定理 4、推论 5.2 着色的正则边界。原文第 194 页留作练习的最大度二四列表全着色，在饱和分量内删去并恢复一个四点菱形；双平行边另有单项可删。[式 (5) 的剪枝](../MathPapers/Combinatorics/BKWSevenPrune.lean) · [度数加权](../MathPapers/Combinatorics/BKWSevenBalance.lean) · [调用定理 3](../MathPapers/Combinatorics/BKWSevenBatch.lean) · [四列表边界](../MathPapers/Combinatorics/BKWSevenFour.lean)
+
+**平行边处的计数。** 第 195 页删去 $w$ 时，一个低侧顶点可能经多条边连接到 $w$。因此失去的低侧顶点数至多为 $d_F(w)$，这个方向已足以保持剪枝不变式。当 $W=\{w\}$ 时，每个留下的低侧顶点至少通过两条边连接到 $w$，从而 $d_F(w)\ge2|U(W)|$。这一步保证程序不会删掉最后一个高侧顶点，适用于邻点数小于度数的多重图。[原文式 (7) 的证明](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=12) · [两条计数引理](../MathPapers/Combinatorics/BKWSevenAlternator.lean)
+
+### 推论 7.1 和 7.2
+
+在欧拉特征 $\chi\ge0$ 的曲面上，包括平面、射影平面、环面与克莱因瓶，推论 7.1 给出的五档门槛如下。这里 $\Delta$ 是图的实际最大度。[期刊第 197 页](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=14) · [推论与五行阈值](../MathPapers/Combinatorics/BKWSevenCorollaries.lean)
+
+| 围长至少 | 导出的最大平均度上界 | 列表边色数等于 $\Delta$ 的门槛 | 列表全色数等于 $\Delta+1$ 的门槛 |
+| ---: | ---: | ---: | ---: |
+| 3 | 6 | 16 | 16 |
+| 4 | 4 | 7 | 7 |
+| 5 | $10/3$ | 5 | 6 |
+| 6 | 3 | 4 | 5 |
+| 10 | $5/2$ | 3 | 4 |
+
+对于 $\chi\le0$ 的曲面，推论 7.2 假设图是简单图。令 $t=\lceil2+\sqrt{16-6\chi}\rceil$。当 $\Delta\ge\binom t2+1$ 时，两个列表色数同时取上述值。Lean 用整数平方根刻画向上取整，证明简单子图的平均度至多为 $t$，再取 $p=\binom t2$、$q=r=t-1$。两条推论的反向下界都来自最大度顶点的星形子图。其关联边的颜色各异，全着色还需给中心顶点留一种颜色。[期刊第 197–198 页](https://kostochk.web.illinois.edu/docs/old/jctb97bw.pdf#page=15) · [式 (12) 与简单图界](../MathPapers/Combinatorics/BKWSevenSurface.lean) · [列表色数下界](../MathPapers/Combinatorics/BKWSevenChoice.lean)
+
+**嵌入与围长的输入。** 源码用有限胞腔数据表示给定的嵌入。输入图可嵌入更大的连通胞腔图，因此原图可不连通，面也可有桥。每条边有两个面侧，沿面的后继置换保证边界闭合。证明只需整张胞腔图的一条欧拉不等式，通过模二关联矩阵的秩与零化度推出每个子图的欧拉不等式。多个面合并、只剩一个面以及稀疏的无圈部分分别处理。在简单图上可直接给出普通圈的长度下界。每个非空模二圈支撑都包含长度不超过其边数的简单圈。曲面分类或从连续绘图提取胞腔数据属于此表示的外部输入。[面边界构造](../MathPapers/Combinatorics/BKWSevenFaceWalks.lean) · [子图欧拉界](../MathPapers/Combinatorics/BKWSevenEuler.lean) · [普通圈接口](../MathPapers/Combinatorics/BKWSevenCycles.lean)
+
+### 运行与计时
+
+边着色与全着色分别使用 `BKWTheoremSeven.edgeAlgorithm` 和 `totalAlgorithm`。首个布尔参数为 `false` 时按退化情形执行，为 `true` 时按密度情形执行。图类假设进入正确性定理。运行只需端点表、原始颜色列表及 $D,k$，无需提供 $p$、退化序、交替子图或曲面嵌入。
+
+设 $N$ 为顶点数加边数和所用列表原始长度之和，含重复项。两入口均有 $10^{18}(N+7)^{25}$ 的保守上界。成本模型按单位字操作计算端点、参数和颜色比较，有限表构造与检查按项目的矩形扫描额度计费。每次递归最多选一个子问题，深度至多 $n+m$。每轮最多试 $m+1$ 个度数截点，每个截点至多有 $n$ 轮删点。四列表边界最多试 $nm^2$ 个顶点与边行三元组。定理 3、一般图求解器和四点子程序均复用已有时钟。Lean 检查计时版本的输出等于正确性定理中的程序输出。这个显式指数对应本项目的计费规则。[搜索计时](../MathPapers/Combinatorics/BKWSevenSearchTime.lean) · [子程序计时](../MathPapers/Combinatorics/BKWSevenSolverTime.lean) · [全程序时间界](../MathPapers/Combinatorics/BKWSevenTime.lean)
+
+构建中的 $K_{2,3}$ 例使用不同的三色边列表，第一行还含重复颜色。单项删除失败后，程序在 $d=2$ 找到交替子图，按输入边序输出 `[1,3,2,3,1,0]`。例程还独立核对三角形和双平行边的四列表全着色，并对球面上的四叶星构造封闭面行走、证明任意有限围长下界和两个列表色数 $4,5$。[可执行实例与独立检查器](../MathPapers/Examples/BKWTheoremSeven.lean)

@@ -23,8 +23,8 @@
       "area": "组合数学",
       "priority": "P1",
       "status": "kernel_checked",
-      "source_review": "期刊正文第187–190页，引理1.1、逐边需求定理1、统一需求推论1.1、引理3.1、定理3两项结论及算法说明。另核对第189页引理4.1及第190页定理4、Shannon列表界和贪心割说明。 核对期刊第190–191页定理5及推论5.1、5.2和引用[10]正文的块判据。[3,4]仅核对书目。 核对第191–192页定理6及其引用的Tutte二因子判据。",
-      "target": "任意有限二部多重图的单色及 t 重列表边着色、引理3.1的可执行匹配构造和顺序时间界。 一般无自环多重图的引理4.1、定理4逐边界、Shannon列表界和全程序多项式时间界。 顶点列表的块条件、两条先顶点后边的全着色推论及其局部、统一和时间上界。 定理6的普通全着色、全部最大度边界与多项式时间构造。",
+      "source_review": "期刊正文第187–190页，引理1.1、逐边需求定理1、统一需求推论1.1、引理3.1、定理3两项结论及算法说明。另核对第189页引理4.1及第190页定理4、Shannon列表界和贪心割说明。 核对期刊第190–191页定理5及推论5.1、5.2和引用[10]正文的块判据。[3,4]仅核对书目。 核对第191–192页定理6及其引用的Tutte二因子判据。 核对期刊第192–198页表I、定理7、式(1)–(12)及推论7.1、7.2。",
+      "target": "任意有限二部多重图的单色及 t 重列表边着色、引理3.1的可执行匹配构造和顺序时间界。 一般无自环多重图的引理4.1、定理4逐边界、Shannon列表界和全程序多项式时间界。 顶点列表的块条件、两条先顶点后边的全着色推论及其局部、统一和时间上界。 定理6的普通全着色、全部最大度边界与多项式时间构造。 定理7的两种稀疏条件、全着色例外、两个曲面推论和顺序模型时间界。",
       "mapping": "papers/borodin-kostochka-woodall-1997.md",
       "declaration": "MathPapers.Combinatorics.BKWTheoremThree.theorem_3",
       "complexity": "MathPapers.Combinatorics.BKWTheoremThree.time_bound",
@@ -50,6 +50,27 @@
         "odd_polytime": "checked_via_matching_wire",
         "program": "MathPapers.Combinatorics.BKWQueryProgram.program_correct",
         "time": "MathPapers.Combinatorics.BKWProtocolTime.program_time"
+      },
+      "theorem_7": {
+        "audited_mapping": "papers/alon-1999-coverage.json#/section_10/bkw_theorem_7",
+        "source_pages": "192–198",
+        "degenerate": [
+          "BKWTheoremSeven.theorem_7a_edges",
+          "BKWTheoremSeven.theorem_7a_total"
+        ],
+        "density": [
+          "BKWTheoremSeven.theorem_7b_edges",
+          "BKWTheoremSeven.theorem_7b_total"
+        ],
+        "corollaries": [
+          "BKWSevenCorollaries.corollary_7_1",
+          "BKWSevenCorollaries.corollary_7_2"
+        ],
+        "ordinary_girth": "BKWSevenCycles.corollary_7_1_walks",
+        "time": [
+          "BKWSevenTime.edge_time",
+          "BKWSevenTime.total_time"
+        ]
       }
     },
     {

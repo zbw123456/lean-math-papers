@@ -28,6 +28,10 @@ import MathPapers.Combinatorics.BKWProtocolTime
 import MathPapers.Combinatorics.BKWTheoremSix
 import MathPapers.Combinatorics.BKWSixBoundary
 import MathPapers.Combinatorics.BKWSixEvenTime
+import MathPapers.Combinatorics.BKWSevenCorollaries
+import MathPapers.Combinatorics.BKWSevenFaceWalks
+import MathPapers.Combinatorics.BKWSevenTime
+import MathPapers.Combinatorics.BKWSevenCycles
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -244,6 +248,30 @@ run_cmd do
     (`BKWFullTime.end_to_end, #[localName `BKWFullTime.time_bound, localName `BKWTreeClock.mass_split, localName `BKWTreeClock.combineM, localName `BKWCoreClock.cubicM, localName `BKWQueryClock.pruningM, localName `BKWPieceClock.cutM, localName `BKWQueryBudget.fits_tree, localName `BKWQueryProgram.program_correct]),
     (`BKWProtocolTime.drive_correct, #[localName `BKWProtocolTime.drive_id, localName `BKWQueryProgram.program_correct]),
     (`BKWProtocolTime.program_time, #[localName `BKWProtocolTime.tree_visits, localName `BKWFullTime.time_bound, localName `BKWProtocolTime.seq_calls, localName `BKWProtocolTime.factor_calls]),
+    (`BKWSevenThreshold.half_bound, #[localName `BKWSevenThreshold.row_spec, localName `BKWSevenThreshold.twice_choose]),
+    (`BKWSevenDensity.mad_degenerate, #[localName `BKWSevenDensity.handshake]),
+    (`BKWSevenBalance.measure, #[localName `BKWSevenWeights.pointwise, localName `BKWSevenWeights.high_coefficient, localName `BKWSevenBalance.weighted_sum, localName `BKWSevenDensity.handshake]),
+    (`BKWSevenPrune.prune_correct, #[localName `BKWSevenAlternator.loss, localName `BKWSevenAlternator.singleton_rows]),
+    (`BKWSevenSearch.search_correct, #[localName `BKWSevenPrune.prune_correct, localName `BKWSevenBalance.measure, localName `BKWSevenBlock.certificate, localName `BKWSevenParameters.admissible_half, localName `BKWSevenParameters.regular_room]),
+    (`BKWSevenBatch.batch_correct, #[localName `BKWTheoremThree.theorem_3, localName `BKWSevenPaint.free_card]),
+    (`BKWSevenFour.four_lists, #[localName `BKWSevenDiamond.exists_tile, localName `BKWSevenFour.restore_correct, localName `BKWVertexTheorem.core_correct]),
+    (`BKWTheoremSeven.theorem_7a_edges, #[localName `BKWSevenPeel.greedy_correct, localName `BKWSevenPeel.degenerate_step, localName `BKWTheoremSeven.edge_result]),
+    (`BKWTheoremSeven.theorem_7a_total, #[localName `BKWSevenFour.four_lists, localName `BKWSevenRegular.fallback_correct, localName `BKWSevenPeel.greedy_correct, localName `BKWTheoremSeven.total_result]),
+    (`BKWTheoremSeven.theorem_7b_edges, #[localName `BKWSevenAlgorithm.run_correct, localName `BKWSevenSearch.search_correct, localName `BKWSevenBatch.batch_correct, localName `BKWTheoremThree.theorem_3]),
+    (`BKWTheoremSeven.theorem_7b_total, #[localName `BKWSevenAlgorithm.run_correct, localName `BKWSevenSearch.search_correct, localName `BKWSevenRegular.fallback_correct, localName `BKWTotalColoring.shannon_uniform, localName `BKWSevenBatch.batch_correct]),
+    (`BKWSevenChoice.theorem_7_table, #[localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total, localName `BKWSevenChoice.total_lower, localName `BKWSevenChoice.edge_lower]),
+    (`BKWSevenFaceWalks.walk_closed, #[localName `BKWSevenFaceWalks.flip_sign]),
+    (`BKWSevenEuler.restricted_euler, #[localName `BKWSevenEuler.deleted_injective, localName `BKWSevenEuler.deleted_cycle, localName `BKWSevenIncidence.rank_formula]),
+    (`BKWSevenGirth.facial_bound, #[localName `BKWSevenGirth.dense_cycle, localName `BKWSevenGirth.boundary_cycle, localName `BKWSevenGirth.boundary_nonempty, localName `BKWSevenGirth.boundary_sum]),
+    (`BKWSevenSurface.nonnegative_mad, #[localName `BKWSevenSurface.drawing_faces, localName `BKWSevenEuler.restricted_euler, localName `BKWSevenGirth.facial_bound, localName `BKWSevenDensity.euler_girth, localName `BKWSevenSurface.pull_cycle]),
+    (`BKWSevenSurface.negative_mad, #[localName `BKWSevenSurface.simple_count, localName `BKWSevenSurface.simple_girth, localName `BKWSevenSurface.drawing_faces, localName `BKWSevenDensity.euler_negative, localName `BKWSevenThreshold.surfaceT_spec]),
+    (`BKWSevenCorollaries.corollary_7_1, #[localName `BKWSevenSurface.nonnegative_mad, localName `BKWSevenCorollaries.row_mad, localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total, localName `BKWSevenChoice.edge_lower, localName `BKWSevenChoice.total_lower]),
+    (`BKWSevenCorollaries.corollary_7_2, #[localName `BKWSevenSurface.negative_mad, localName `BKWSevenThreshold.threshold_triangle, localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total, localName `BKWSevenChoice.edge_lower, localName `BKWSevenChoice.total_lower]),
+    (`BKWSevenTime.edge_time, #[localName `BKWSevenTime.polynomial, localName `BKWSevenSearchTime.searchM, localName `BKWSevenSearchTime.pruneM, localName `BKWSevenSolverTime.batchM, localName `BKWTheoremThree.time_bound, localName `BKWShannon.time_bound]),
+    (`BKWSevenTime.total_time, #[localName `BKWSevenTime.polynomial, localName `BKWSevenTime.fourM, localName `BKWSevenTime.greedyM, localName `BKWSevenTime.densityM, localName `BKWSevenSolverTime.restoreM, localName `BKWSevenSolverTime.fallbackM, localName `BKWTotalTime.cap_polynomial]),
+    (`BKWSevenCycles.corollary_7_1_walks, #[localName `BKWSevenCycles.support_cycle, localName `BKWSevenCycles.gradient_sum, localName `BKWSevenCorollaries.corollary_7_1]),
+    (`BKWSevenTime.edge_agrees, #[localName `BKWSevenTime.edgeRun, localName `BKWTheoremSeven.edgeAlgorithm]),
+    (`BKWSevenTime.total_agrees, #[localName `BKWSevenTime.totalRun, localName `BKWTheoremSeven.totalAlgorithm]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name

@@ -3,7 +3,7 @@ Graph audit source SHA-256: 1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc
 Audit source SHA-256: c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea
 Cube audit source SHA-256: 68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988
 Alon–Tarsi audit source SHA-256: 2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5
-Final sections audit source SHA-256: d1984fcb7b2ca0b248e7af485b2c48ff92ae6342b755040f385c5d0b5d898aea
+Final sections audit source SHA-256: f9c8d57ee8928f9f18030f99566b1611a680e28db92fa8d4a451f17f8584ea8a
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_expansion: Alon 7.2 omits signed expansion over edge subsets
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_balance: Alon 7.2 omits balanced flipped edges
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_coefficient: Alon 7.2 omits Eulerian parity coefficient
@@ -135,6 +135,30 @@ ALON_NEGATIVE_CONTROL_OK bkw6_query_width: Alon route omits required helper: Mat
 ALON_NEGATIVE_CONTROL_OK bkw6_clock: Alon route omits required helper: MathPapers.Combinatorics.BKWQueryProgram.program_correct, MathPapers.Combinatorics.BKWFullTime.time_bound
 ALON_NEGATIVE_CONTROL_OK bkw6_drive: Alon route omits required helper: MathPapers.Combinatorics.BKWQueryProgram.program_correct, MathPapers.Combinatorics.BKWProtocolTime.drive_id
 ALON_NEGATIVE_CONTROL_OK bkw6_time: Alon route omits required helper: MathPapers.Combinatorics.BKWFullTime.time_bound, MathPapers.Combinatorics.BKWProtocolTime.tree_visits
+ALON_NEGATIVE_CONTROL_OK bkw7_half_bound: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenThreshold.row_spec
+ALON_NEGATIVE_CONTROL_OK bkw7_mad_degenerate: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenDensity.handshake
+ALON_NEGATIVE_CONTROL_OK bkw7_measure: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenWeights.pointwise
+ALON_NEGATIVE_CONTROL_OK bkw7_prune_correct: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenAlternator.loss
+ALON_NEGATIVE_CONTROL_OK bkw7_search_correct: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenPrune.prune_correct
+ALON_NEGATIVE_CONTROL_OK bkw7_batch_correct: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWTheoremThree.theorem_3
+ALON_NEGATIVE_CONTROL_OK bkw7_four_lists: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenDiamond.exists_tile
+ALON_NEGATIVE_CONTROL_OK bkw7_theorem_7a_edges: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenPeel.greedy_correct
+ALON_NEGATIVE_CONTROL_OK bkw7_theorem_7a_total: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenFour.four_lists
+ALON_NEGATIVE_CONTROL_OK bkw7_theorem_7b_edges: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenAlgorithm.run_correct
+ALON_NEGATIVE_CONTROL_OK bkw7_theorem_7b_total: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenAlgorithm.run_correct
+ALON_NEGATIVE_CONTROL_OK bkw7_theorem_7_table: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWTheoremSeven.theorem_7b_edges
+ALON_NEGATIVE_CONTROL_OK bkw7_walk_closed: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenFaceWalks.flip_sign
+ALON_NEGATIVE_CONTROL_OK bkw7_restricted_euler: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenEuler.deleted_injective
+ALON_NEGATIVE_CONTROL_OK bkw7_facial_bound: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenGirth.dense_cycle
+ALON_NEGATIVE_CONTROL_OK bkw7_nonnegative_mad: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenSurface.drawing_faces
+ALON_NEGATIVE_CONTROL_OK bkw7_negative_mad: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenSurface.simple_count
+ALON_NEGATIVE_CONTROL_OK bkw7_corollary_7_1: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenSurface.nonnegative_mad
+ALON_NEGATIVE_CONTROL_OK bkw7_corollary_7_2: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenSurface.negative_mad
+ALON_NEGATIVE_CONTROL_OK bkw7_edge_time: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenTime.polynomial
+ALON_NEGATIVE_CONTROL_OK bkw7_total_time: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenTime.polynomial
+ALON_NEGATIVE_CONTROL_OK bkw7_corollary_7_1_walks: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenCycles.support_cycle
+ALON_NEGATIVE_CONTROL_OK bkw7_edge_agrees: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenTime.edgeRun
+ALON_NEGATIVE_CONTROL_OK bkw7_total_agrees: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWSevenTime.totalRun
 ALON_NEGATIVE_CONTROL_OK search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.mem_gridPoints, MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
 ALON_NEGATIVE_CONTROL_OK conjecture_dependency: Alon route uses a conjecture:
-ALON_NEGATIVE_CONTROLS_OK 133
+ALON_NEGATIVE_CONTROLS_OK 157
