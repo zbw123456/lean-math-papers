@@ -8,6 +8,31 @@
   "coverage_note": "首批人工筛选的候选年份为1999—2024，后续按定理依赖增列1993年的 Janssen、1997年的 BKW、2007年的 Matsuo–Zhou–Nishizeki 及2026年的 Cames van Batenburg 等。重复证明论文不重复计算数学主结果。",
   "papers": [
     {
+      "id": "erdos-rubin-taylor-1980",
+      "title": "Choosability in graphs",
+      "authors": [
+        "Paul Erdős",
+        "Arthur L. Rubin",
+        "Herbert Taylor"
+      ],
+      "year": 1980,
+      "conference_year": 1979,
+      "preprint_year": null,
+      "publication_year": 1980,
+      "journal": "Congressus Numerantium 26, 125–157 (1979 proceedings; printed 1980)",
+      "url": "https://www.renyi.hu/~p_erdos/1980-07.pdf",
+      "source_review": "核对公开扫描本印刷页 130–132，会议年份与印行年份分列。",
+      "result_scope": "剥叶等价与 θ(2,2,2m) 两色可选，核的充分条件和完全二部图应用。",
+      "target": "二色可选支撑图的 BKW 逐边预算",
+      "declaration": "MathPapers.Combinatorics.ERTTheta.ert_theta",
+      "area": "组合数学",
+      "priority": "P1",
+      "status": "kernel_checked",
+      "mapping": "papers/ert-two-choosability.md",
+      "verification": "reports/verification.json",
+      "source_reviewed_on": "2026-12-10"
+    },
+    {
       "id": "janssen-1993",
       "title": "The Dinitz problem solved for rectangles",
       "authors": [
@@ -198,7 +223,148 @@
           "MathPapers.Combinatorics.BKWRectangleComponents.single_rectangle",
           "MathPapers.Combinatorics.BKWRectangleComponents.punctured_case"
         ]
+      },
+      "bkw_forest_total": {
+        "mapping": "papers/bkw-forest.md",
+        "scope": "Loopless multigraphs with acyclic simple support. Leaf ranking and the order of vertices and edges give an executable local-list greedy solver and a measured polynomial bound. The ordinary and list total numbers coincide, including the empty and isolated-vertex cases.",
+        "audited": [
+          "MathPapers.Combinatorics.BKWForestLeaves.exists_leaf",
+          "MathPapers.Combinatorics.BKWForestRank.unique_parent",
+          "MathPapers.Combinatorics.BKWForestOrder.key_injective",
+          "MathPapers.Combinatorics.BKWForestOrder.key_lt",
+          "MathPapers.Combinatorics.BKWForestOrder.child_budget",
+          "MathPapers.Combinatorics.BKWForestOrder.edge_predecessors",
+          "MathPapers.Combinatorics.BKWForestOrder.vertex_predecessors",
+          "MathPapers.Combinatorics.BKWForestOrder.slack",
+          "MathPapers.Combinatorics.BKWForestColoring.solve_rooted",
+          "MathPapers.Combinatorics.BKWForestColoring.forest_conjecture_C",
+          "MathPapers.Combinatorics.BKWForestBipartite.forest_bipartite",
+          "MathPapers.Combinatorics.BKWForestTime.time_bound",
+          "MathPapers.Combinatorics.BKWForestTime.measured_agrees",
+          "MathPapers.Combinatorics.BKWForestBundles.component_iff",
+          "MathPapers.Combinatorics.BKWForestBundles.bundle_lower",
+          "MathPapers.Combinatorics.BKWForestSharp.solve_optimal",
+          "MathPapers.Combinatorics.BKWForestSharp.ordinary_lower",
+          "MathPapers.Combinatorics.BKWForestSharp.exact_numbers"
+        ]
+      },
+      "bkw_prescribed_shore": {
+        "mapping": "papers/bkw-shore-precolor.md",
+        "scope": "For a prescribed colouring of one shore the other shore has a budget controlled by its degree and the colours used by its distinct neighbours. A colour common to the selected shore lists in each component yields the Conjecture C budgets. This is a sufficient condition for arbitrary bipartite multigraphs.",
+        "audited": [
+          "MathPapers.Combinatorics.BKWShorePrecolor.local_edges",
+          "MathPapers.Combinatorics.BKWShorePrecolor.candidate_card",
+          "MathPapers.Combinatorics.BKWShorePrecolor.solve_correct",
+          "MathPapers.Combinatorics.BKWShorePrecolor.precolored_shore",
+          "MathPapers.Combinatorics.BKWShorePrecolor.component_picks",
+          "MathPapers.Combinatorics.BKWShorePrecolor.component_shore_local",
+          "MathPapers.Combinatorics.BKWShorePrecolor.conjecture_C_lists"
+        ]
+      },
+      "bkw_support_lists": {
+        "mapping": "papers/bkw-support-lists.md",
+        "scope": "On a bipartite multigraph, BKW Theorem 3 uses endpoint-maximum edge lists. The vertex budget is the multiplicity-degree plus the maximum of two and the distinct-neighbour count. It gives vertex Delta+2 and edge Delta for bipartite supports of maximum degree two, including even multicircuits.",
+        "audited": [
+          "MathPapers.Combinatorics.BKWSupportLists.good_block",
+          "MathPapers.Combinatorics.BKWSupportLists.support_vertices",
+          "MathPapers.Combinatorics.BKWSupportLists.solve_correct",
+          "MathPapers.Combinatorics.BKWSupportLists.mixed_budget",
+          "MathPapers.Combinatorics.BKWSupportLists.two_neighbours",
+          "MathPapers.Combinatorics.BKWEvenMulticircuit.even_multicircuit",
+          "MathPapers.Combinatorics.BKWSupportExamples.circuit_lists"
+        ]
+      },
+      "bkw_core_lift": {
+        "mapping": "papers/bkw-core-lift.md",
+        "scope": "For every finite loopless multigraph and every D at least its maximum degree, the mixed list property with D+2 vertex colours and D+1 edge colours is equivalent to that of its simple-support 2-core. A polynomial greedy extension preserves each core colour. Bipartite cores satisfying d_K(x)+|N_K(x)| ≤ D+2 admit a complete solver, including even circuit cores and arbitrary tree attachments of parallel bundles.",
+        "audited": [
+          "MathPapers.Combinatorics.BKWCoreSets.core_greatest",
+          "MathPapers.Combinatorics.BKWCoreSets.core_forest",
+          "MathPapers.Combinatorics.BKWCoreFill.addLeaf_correct",
+          "MathPapers.Combinatorics.BKWCoreInduced.seed_valid",
+          "MathPapers.Combinatorics.BKWCoreTransfer.solve_correct",
+          "MathPapers.Combinatorics.BKWCoreTransfer.mixed_iff_core",
+          "MathPapers.Combinatorics.BKWCoreCircuits.mixed",
+          "MathPapers.Combinatorics.BKWCoreSparse.obstructing_vertex",
+          "MathPapers.Combinatorics.BKWCoreReduction.conjecture_iff",
+          "MathPapers.Combinatorics.BKWCoreReduction.counterexample_core",
+          "MathPapers.Combinatorics.BKWCoreCircuitsTime.time_bound",
+          "MathPapers.Combinatorics.BKWCoreCircuitsTime.agrees",
+          "MathPapers.Combinatorics.BKWCoreLeaf.edge_room",
+          "MathPapers.Combinatorics.BKWCoreFill.restoreOn_correct",
+          "MathPapers.Combinatorics.BKWCoreTransfer.induced_mixed",
+          "MathPapers.Combinatorics.BKWCoreReduction.lift_at_core_degree",
+          "MathPapers.Combinatorics.BKWCoreCircuits.solve_correct",
+          "MathPapers.Combinatorics.BKWCoreSparse.solve_correct",
+          "MathPapers.Combinatorics.BKWCoreExamples.square_tail_mixed",
+          "MathPapers.Combinatorics.BKWCoreExamples.theta_leaf_mixed",
+          "MathPapers.Combinatorics.BKWCoreTime.restoreM",
+          "MathPapers.Combinatorics.BKWCoreCircuitsTime.supportM"
+        ]
+      },
+      "bkw_edge_palettes": {
+        "mapping": "papers/bkw-edge-palette.md",
+        "scope": "For every finite loopless bipartite multigraph, common or shore-local edge palettes give a constructive mixed total colouring. In the tight-edge solver each first-shore vertex only avoids the union of incident tight edge lists. Without any shared palette, the Conjecture C budgets suffice if each vertex on one shore is incident with at most one row touching a maximum-degree endpoint. This includes graphs with a unique maximum-degree vertex and no repeated neighbour at that vertex. Scan bounds cover choosing both shores and the verified BKW3 edge solver.",
+        "audited": [
+          "MathPapers.Combinatorics.BKWEdgePalette.trim_one",
+          "MathPapers.Combinatorics.BKWEdgePalette.edge_room",
+          "MathPapers.Combinatorics.BKWEdgePalette.solve_correct",
+          "MathPapers.Combinatorics.BKWEdgePaletteCommon.local_palettes",
+          "MathPapers.Combinatorics.BKWEdgePaletteCommon.common_palette",
+          "MathPapers.Combinatorics.BKWEdgePaletteRestrict.common_edges",
+          "MathPapers.Combinatorics.BKWEdgePaletteRestrict.local_edges",
+          "MathPapers.Combinatorics.BKWEdgePaletteStars.excluded_bound",
+          "MathPapers.Combinatorics.BKWEdgePaletteStars.solve_high",
+          "MathPapers.Combinatorics.BKWEdgePaletteStars.mixed",
+          "MathPapers.Combinatorics.BKWEdgePaletteMaximum.single_row",
+          "MathPapers.Combinatorics.BKWEdgePaletteMaximum.solve_maximum",
+          "MathPapers.Combinatorics.BKWEdgePaletteMaximum.simple_unique_maximum",
+          "MathPapers.Combinatorics.BKWEdgePaletteExamples.fork_colored",
+          "MathPapers.Combinatorics.BKWEdgePaletteExamples.parallel_restricted",
+          "MathPapers.Combinatorics.BKWEdgePaletteExamples.remote_double_mixed",
+          "MathPapers.Combinatorics.BKWEdgePaletteTime.agrees",
+          "MathPapers.Combinatorics.BKWEdgePaletteTime.time_bound",
+          "MathPapers.Combinatorics.BKWEdgePaletteTime.tight_time_bound",
+          "MathPapers.Combinatorics.BKWEdgePaletteTime.maximum_time_bound"
+        ]
+      },
+      "ert_theta_core": {
+        "mapping": "papers/ert-two-choosability.md",
+        "declaration": "MathPapers.Combinatorics.ERTTotal.theta_core",
+        "local": "MathPapers.Combinatorics.ERTTotal.local_lists",
+        "two_by_three": "MathPapers.Combinatorics.ERTTwoByMany.five_three"
+      },
+      "bkw_four_four": {
+        "mapping": "papers/bkw-four-four.md",
+        "declaration": "MathPapers.Combinatorics.BKWFourFour.conjecture_C_four_four",
+        "stronger": "MathPapers.Combinatorics.BKWFourFour.four_six_five",
+        "coefficient": "MathPapers.Combinatorics.BKWFourFour.key_coefficient",
+        "boundary": "MathPapers.Combinatorics.BKWFourFour.sharp_budgets"
       }
+    },
+    {
+      "id": "haggkvist-janssen-1997",
+      "title": "New Bounds on the List-Chromatic Index of the Complete Graph and Other Simple Graphs",
+      "authors": [
+        "Roland Häggkvist",
+        "Jeannette Janssen"
+      ],
+      "year": 1997,
+      "preprint_year": null,
+      "publication_year": 1997,
+      "journal": "Combinatorics, Probability and Computing 6(3), 295–313",
+      "url": "https://doi.org/10.1017/S0963548397002927",
+      "full_text": "https://www.sfu.ca/~goddyn/Courses/800/Resources/Nullstellensatz/HaggkvistJanssenKn.pdf",
+      "source_review": "核对期刊全文第 299–300 页引理 2.2 与命题 2.3。",
+      "result_scope": "局部出度序、非传递锦标赛换位配对、指定分团及任意参考方向的计数和唯一传递方向的列表着色推论。",
+      "target": "同出度方向的奇偶计数与分团抵消",
+      "declaration": "MathPapers.Combinatorics.CGMNCliqueParity.lemma_10",
+      "area": "组合数学",
+      "priority": "P1",
+      "status": "kernel_checked",
+      "mapping": "papers/cgmn-2026-orientation-parity.md",
+      "verification": "reports/verification.json",
+      "source_reviewed_on": "2026-12-10"
     },
     {
       "id": "alon-1999",
@@ -603,6 +769,21 @@
           "status": "open_question",
           "declaration": "MathPapers.Combinatorics.CGMNColorGap.gap_two_multigraph_question"
         }
+      },
+      "cgmn_nonregular_and_partial": {
+        "mapping": "papers/cgmn-2026-final-remarks.md",
+        "declaration": "MathPapers.Combinatorics.CGMNSubgraphGap.subgraph_gap",
+        "nonregular_family": "MathPapers.Combinatorics.CGMNNonregularExamples.nonregular_gap",
+        "partial_list_lower": "MathPapers.Combinatorics.CGMNPartialLower.subdivision_only",
+        "partial_ordinary_obstruction": "MathPapers.Combinatorics.CGMNPartialOrdinary.no_ordinary"
+      },
+      "cgmn_orientation_parity": {
+        "mapping": "papers/cgmn-2026-orientation-parity.md",
+        "declaration": "MathPapers.Combinatorics.CGMNCliqueParity.corollary_11",
+        "orientation_count": "MathPapers.Combinatorics.CGMNParity.lemma_10",
+        "single_clique": "MathPapers.Combinatorics.CGMNSingleClique.lemma_2_2",
+        "arbitrary_reference": "MathPapers.Combinatorics.CGMNCliqueParity.lemma_10",
+        "arbitrary_profile": "MathPapers.Combinatorics.CGMNOrientationParity.theorem_9"
       }
     }
   ],

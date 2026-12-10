@@ -49,6 +49,26 @@ import MathPapers.Combinatorics.BKWRectangleComponents
 import MathPapers.Combinatorics.CGMNColorGapBoundary
 import MathPapers.Combinatorics.CGMNBipartiteGap
 import MathPapers.Combinatorics.BKWThreeThree
+import MathPapers.Combinatorics.CGMNNonregularExamples
+import MathPapers.Combinatorics.CGMNPartialExample
+import MathPapers.Combinatorics.CGMNCliqueParity
+import MathPapers.Combinatorics.CGMNParityExamples
+import MathPapers.Combinatorics.BKWForestTime
+import MathPapers.Combinatorics.BKWForestBipartite
+import MathPapers.Combinatorics.BKWForestExamples
+import MathPapers.Combinatorics.BKWForestSharpExamples
+import MathPapers.Combinatorics.BKWSupportExamples
+import MathPapers.Combinatorics.BKWForestColoring
+import MathPapers.Combinatorics.BKWCoreExamples
+import MathPapers.Combinatorics.BKWCoreReduction
+import MathPapers.Combinatorics.BKWCoreCircuitsTime
+import MathPapers.Combinatorics.BKWEdgePaletteTime
+import MathPapers.Combinatorics.BKWEdgePaletteExamples
+import MathPapers.Combinatorics.BKWSupportLists
+import MathPapers.Combinatorics.ERTThetaParity
+import MathPapers.Combinatorics.ERTTwoByMany
+import MathPapers.Combinatorics.ERTThetaExamples
+import MathPapers.Combinatorics.BKWFourFour
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -452,13 +472,171 @@ run_cmd do
     (`BKWThreeThree.five_four, #[localName `BKWThreeThree.local_lists]),
     (`BKWThreeThree.conjecture_C_three_three, #[localName `BKWThreeThree.five_four, localName `CompleteTotalLists.to_totalLegal, localName `BKWThreeThreeCertificate.key_coefficient, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
     (`BKWThreeThree.sharp_budgets, #[localName `BKWTheoremCCounterexamples.uniform_failure, localName `BKWTheoremCCounterexamples.fixed_constant_witness]),
+    (`CGMNSubgraphColoring.choose_mono, #[localName `CGMNSubgraphColoring.restrict_legal, localName `CGMNSubgraphColoring.pull_fill, localName `CGMNSubgraphColoring.fill_size]),
+    (`CGMNSubgraphColoring.ordinary_mono, #[localName `CGMNSubgraphColoring.restrict_legal, localName `CGMNSubgraphColoring.pull_palette]),
+    (`CGMNPartialTrace.impossible, #[localName `CGMNPartialTrace.chain_ends, localName `CGMNPartialTrace.agreement, localName `CGMNBlockPalette.corollary_5, localName `CGMNFourLists.trace_impossible, localName `CGMNBadAssignment.path_rim]),
+    (`CGMNSubgraphRows.read_from, #[localName `CGMNSubgraphRows.first_row, localName `CGMNSubgraphRows.second_row, localName `CGMNSubgraphRows.id_inj]),
+    (`CGMNSubdivisionSupport.core, #[localName `CGMNSubdivisionSupport.connector_ends, localName `CGMNSubdivision.mem_steps_endpoints]),
+    (`CGMNSubgraphObstruction.trace, #[localName `CGMNSubgraphObstruction.fits, localName `CGMNSubdivisionSupport.row_along, localName `CGMNBadAssignment.edge_on, localName `CGMNSubgraphObstruction.keep_inner]),
+    (`CGMNSubgraphObstruction.bad_lists, #[localName `CGMNPartialTrace.impossible, localName `CGMNSubgraphRows.read, localName `CGMNSubgraphObstruction.trace, localName `CGMNSubgraphRows.list_size]),
+    (`CGMNSubgraphGap.ordinary_lower, #[localName `CGMNOrdinaryBlocks.private_star_lower, localName `CGMNSubgraphRows.read_from, localName `CGMNSubgraphObstruction.block]),
+    (`CGMNSubgraphGap.subgraph_gap, #[localName `CGMNSubgraphObstruction.bad_lists, localName `CGMNSubgraphGap.ordinary_lower, localName `CGMNSubgraphColoring.choose_mono, localName `CGMNSubgraphColoring.ordinary_mono, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7]),
+    (`CGMNSubgraphGap.support_gap, #[localName `CGMNSubgraphGap.subgraph_gap, localName `CGMNSubdivisionSupport.core_contains]),
+    (`CGMNSubgraphDegrees.maximum_degree, #[localName `CGMNSubgraphDegrees.private_degree, localName `CGMNSubgraphDegrees.row_degree, localName `CGMNReplacementDegrees.replacement_regular]),
+    (`CGMNSubgraphDegrees.missing_connector_degree, #[localName `CGMNBlockTransfer.terminal_incidence, localName `CGMNSubgraphDegrees.row_degree, localName `CGMNSubgraphObstruction.keep_inner]),
+    (`CGMNSubgraphDegrees.added_isolated, #[localName `CGMNSubgraphDegrees.row_degree, localName `CGMNSubgraphDegrees.addVertices]),
+    (`CGMNNonregularExamples.nonregular_gap, #[localName `CGMNNonregularExamples.unequal_degrees, localName `CGMNNonregularExamples.absent, localName `CGMNSubgraphDegrees.core_no_isolates, localName `CGMNSubgraphGap.support_gap, localName `CGMNSubgraphDegrees.maximum_degree]),
+    (`CGMNPartialLower.bad_lists, #[localName `CGMNPartialColors.read, localName `CGMNPartialColors.fits_edge, localName `CGMNPartialTrace.impossible, localName `CGMNBadAssignment.edge_on]),
+    (`CGMNPartialLower.subdivision_only, #[localName `CGMNPartialLower.list_lower, localName `CGMNPartialLower.bad_lists, localName `CGMNPartialLower.on_subdivision]),
+    (`CGMNPartialDegrees.partial_regular, #[localName `CGMNPartialDegrees.star_card, localName `CGMNPartialDegrees.private_star, localName `CGMNPartialDegrees.terminal_star, localName `CGMNPartialDegrees.unreplaced_star]),
+    (`CGMNPartialOrdinary.no_ordinary, #[localName `CGMNPartialOrdinary.boundary_collision, localName `CGMNPartialOrdinary.connected_labels, localName `CGMNPartialOrdinary.common_connector, localName `CGMNConnectivityCore.connected_iff_edges, localName `CGMNPartialColors.read, localName `CGMNBlockPalette.corollary_5]),
+    (`CGMNPartialExample.partial_k44, #[localName `CGMNPartialExample.contains_model, localName `CGMNPartialExample.replaced_connected, localName `CGMNPartialOrdinary.no_ordinary, localName `CGMNPartialLower.list_lower, localName `CGMNPartialDegrees.partial_regular]),
+    (`CGMNPartialExample.replacement_size, #[localName `CGMNPartialDegrees.vertex_count, localName `CGMNPartialDegrees.edge_count]),
+    (`CGMNTournament.swap_degrees, #[localName `CGMNTournament.degree_relabel, localName `CGMNTournament.relabel]),
+    (`CGMNTournament.sign_swap, #[localName `CGMNTournament.sign_relabel, localName `CGMNTournament.weight_swap, `Equiv.Perm.prod_Ioi_comp_eq_sign_mul_prod, `Equiv.Perm.sign_swap]),
+    (`CGMNTournament.sign_backwards, #[localName `CGMNTournament.weight, localName `CGMNTournament.backwards]),
+    (`CGMNTournament.ordered_of_distinct, #[localName `CGMNTournament.below_card, localName `CGMNTournament.degree_lt, `Finite.surjective_of_injective]),
+    (`CGMNTournament.ordered_iff_transitive, #[localName `CGMNTournament.ordered_of_distinct, localName `CGMNTournament.degree, `Finset.card_lt_card]),
+    (`CGMNTournament.ordered_unique, #[localName `CGMNTournament.ordered_of_distinct, localName `CGMNTournament.degree_ofOrder]),
+    (`CGMNParity.toggle_twice, #[localName `CGMNParity.flip_twice, localName `CGMNParity.toggle_profile, localName `CGMNTournament.swap_twice, localName `CGMNTournament.swap_degrees]),
+    (`CGMNParity.toggle_parity, #[localName `CGMNParity.sign_parity, localName `CGMNParity.toggle_sign, localName `CGMNParity.flip_sign, localName `CGMNTournament.sign_backwards, localName `CGMNTournament.sign_swap, localName `CGMNTournament.repeated_of_not_ordered]),
+    (`CGMNParity.lemma_10, #[localName `CGMNParity.toggle_twice, localName `CGMNParity.toggle_degree, localName `CGMNParity.toggle_parity, localName `CGMNParity.toggle_bad, `Finset.card_bij']),
+    (`CGMNParity.corollary_unique, #[localName `CGMNParity.lemma_10, localName `CGMNParity.conditioned_count]),
+    (`CGMNOrientationParity.coefficient, #[localName `AlonTarsi.orientation_expansion, localName `CGMNOrientationParity.score, localName `CGMNOrientationParity.fiber]),
+    (`CGMNOrientationParity.integer_lists, #[localName `CGMNOrientationParity.coefficient, localName `CGMNOrientationParity.score_degree, localName `AlonTarsi.orientation_degree_le, localName `AlonTarsi.eval_ne_zero_iff, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`CGMNOrientationParity.theorem_9, #[localName `CGMNOrientationParity.integer_lists, localName `CGMNOrientationParity.coefficient]),
+    (`CGMNCliqueDirections.directionEquiv, #[localName `CGMNCliqueDirections.fromFlips_flips, localName `CGMNCliqueDirections.flips_fromFlips]),
+    (`CGMNCliqueDirections.score_eq, #[localName `CGMNOrientationParity.score_eq_outdegree, localName `CGMNCliqueDirections.outgoing_card, localName `CGMNCliqueDirections.orderedPair]),
+    (`CGMNCliqueParity.reference_count, #[localName `CGMNCliqueParity.disagreement_parity, localName `CGMNCliqueParity.flips_card, localName `CGMNCliqueDirections.score_eq, localName `CGMNCliqueDirections.directionEquiv]),
+    (`CGMNCliqueParity.lemma_10, #[localName `CGMNParity.lemma_10, localName `CGMNCliqueParity.reference_count, localName `CGMNTournament.sign_swap]),
+    (`CGMNCliqueParity.orientation_gap, #[localName `CGMNParity.corollary_unique, localName `CGMNCliqueParity.reference_count]),
+    (`CGMNParityExamples.k3_nontransitive, #[localName `CGMNParityExamples.one_count, localName `CGMNParityExamples.k3_counts, localName `CGMNTournament.ordered_iff]),
+    (`CGMNParityExamples.k2_nontransitive, #[localName `CGMNParityExamples.k2_counts, localName `CGMNParity.lemma_10]),
+    (`CGMNCliqueParity.underlying_eq, #[localName `CGMNCliqueParity.Partition.label, localName `CGMNCliqueParity.Partition.endpoints, localName `CGMNCliqueDirections.reference]),
+    (`CGMNCliqueParity.corollary_11, #[localName `CGMNCliqueParity.orientation_gap, localName `CGMNCliqueParity.canonical_counts, localName `CGMNCliqueParity.underlying_eq, localName `CGMNOrientationParity.theorem_9]),
+    (`CGMNSingleClique.lemma_2_2, #[localName `CGMNSingleClique.all_bad, localName `CGMNSingleClique.unique_ranked, localName `CGMNSingleClique.rank_values, localName `CGMNParity.corollary_unique, localName `CGMNParity.lemma_10]),
+    (`CGMNParityExamples.k2_reversed, #[localName `CGMNCliqueParity.reference_count, localName `CGMNParityExamples.k2_counts]),
+    (`CGMNParityExamples.k3_any_reference, #[localName `CGMNCliqueParity.reference_count, localName `CGMNParityExamples.k3_nontransitive]),
+    (`BKWForestLeaves.exists_leaf, #[localName `BKWForestLeaves.sparse, localName `BKWForestLeaves.extend_path, `SimpleGraph.IsAcyclic.path_unique, `SimpleGraph.Walk.IsPath.length_lt]),
+    (`BKWForestRank.unique_parent, #[localName `BKWForestRank.ranked, localName `BKWForestRank.pick_exists, localName `BKWForestLeaves.exists_leaf]),
+    (`BKWForestOrder.key_injective, #[localName `BKWForestOrder.level_le, localName `BKWForestOrder.level_lt_key_lt]),
+    (`BKWForestOrder.key_lt, #[localName `BKWForestOrder.offset_le]),
+    (`BKWForestOrder.child_budget, #[localName `BKWForestOrder.parallel_at, localName `BKWForestOrder.parent_lt]),
+    (`BKWForestOrder.edge_predecessors, #[localName `BKWForestOrder.parent_of_earlier_edge, localName `BKWForestOrder.touch_iff]),
+    (`BKWForestOrder.vertex_predecessors, #[localName `BKWForestOrder.mem_older, localName `BKWForestOrder.linked_ends, localName `BKWForestOrder.parent_lt]),
+    (`BKWForestOrder.slack, #[localName `BKWForestOrder.edge_predecessors, localName `BKWForestOrder.vertex_predecessors]),
+    (`BKWForestColoring.solve_rooted, #[localName `BKWForestRank.rank_injective, localName `BKWForestRank.unique_parent, localName `BKWForestOrder.child_budget, localName `BKWForestOrder.root_budget, localName `BKWForestOrder.edge_predecessors, localName `BKWForestOrder.vertex_predecessors, localName `BKWForestFill.run_full, localName `BKWSevenPaint.extend, localName `BKWTheoremSeven.total_result]),
+    (`BKWForestColoring.forest_conjecture_C, #[localName `BKWForestColoring.solve_local, localName `BKWForestOrder.vertex_budget_le, localName `BKWForestLeaves.exists_leaf]),
+    (`BKWForestBipartite.forest_bipartite, #[localName `BKWForestBipartite.two_colour_on, localName `BKWForestLeaves.exists_leaf]),
+    (`BKWForestTime.time_bound, #[localName `BKWForestTime.polynomial, localName `BKWForestTime.measured, localName `BKWForestTime.rankM, localName `BKWForestTime.runM, localName `BKWVertexClock.rowMap]),
+    (`BKWForestTime.measured_agrees, #[localName `BKWForestTime.measured, localName `BKWForestColoring.solve]),
+    (`BKWShorePrecolor.local_edges, #[localName `BKWTheoremThree.theorem_3, localName `BKWTotalColoring.bip_demand, localName `BKWBipartitePart.bip_adj]),
+    (`BKWShorePrecolor.candidate_card, #[localName `BKWShorePrecolor.candidates_mem, localName `BKWShorePrecolor.neighborColors, localName `MZNCompleteBipartite.used]),
+    (`BKWShorePrecolor.solve_correct, #[localName `BKWShorePrecolor.local_edges, localName `BKWShorePrecolor.edge_palette, localName `BKWShorePrecolor.candidates_count, localName `MZNCompleteBipartite.pickRows_correct]),
+    (`BKWShorePrecolor.precolored_shore, #[localName `BKWShorePrecolor.solve_correct, localName `BKWShorePrecolor.neighborColors]),
+    (`BKWShorePrecolor.component_picks, #[localName `BKWShorePrecolor.options_nonempty, localName `BKWVertexGraph.component_eq_of_mem, localName `BKWTheoremSeven.decode_full]),
+    (`BKWShorePrecolor.component_shore_local, #[localName `BKWShorePrecolor.component_picks, localName `BKWShorePrecolor.precolored_shore, localName `BKWShorePrecolor.solveComponents]),
+    (`BKWShorePrecolor.conjecture_C_lists, #[localName `BKWShorePrecolor.component_shore, localName `BKWShorePrecolor.component_shore_local, localName `BKWSectionSeven.degree_le_max]),
+    (`BKWSupportLists.good_block, #[localName `BKWEndBlock.terminal_piece, localName `BKWEndBlock.terminal_block, localName `BKWSectionSeven.bipartite_nonclique]),
+    (`BKWSupportLists.support_vertices, #[localName `BKWSupportLists.good_block, localName `BKWVertexTheorem.vertex_correct]),
+    (`BKWSupportLists.solve_correct, #[localName `BKWShorePrecolor.local_edges, localName `BKWSupportLists.support_vertices, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges]),
+    (`BKWSupportLists.mixed_budget, #[localName `BKWSupportLists.solve_correct, localName `BKWSectionSeven.degree_le_max]),
+    (`BKWSupportLists.two_neighbours, #[localName `BKWSupportLists.mixed_budget]),
+    (`BKWEvenMulticircuit.even_multicircuit, #[localName `BKWEvenMulticircuit.two_shores, localName `BKWEvenMulticircuit.at_most_two, localName `BKWSupportLists.two_neighbours]),
+    (`BKWSupportExamples.circuit_lists, #[localName `BKWEvenMulticircuit.even_multicircuit, localName `BKWSupportExamples.rows]),
+    (`BKWForestBundles.component_iff, #[localName `BKWForestBundles.isolated_pair, localName `BKWForestBundles.full_stars]),
+    (`BKWForestBundles.bundle_lower, #[localName `BKWSevenChoice.star_injection]),
+    (`BKWForestSharp.solve_optimal, #[localName `BKWForestColoring.solve_local, localName `BKWForestOrder.child_budget, localName `BKWForestOrder.root_budget, localName `BKWForestSharp.budget_le_number, localName `BKWForestBundles.bundle_le]),
+    (`BKWForestSharp.ordinary_lower, #[localName `BKWForestBundles.star_lower, localName `BKWForestBundles.bundle_lower, localName `BKWForestBundles.isolated_pair]),
+    (`BKWForestSharp.exact_numbers, #[localName `BKWForestSharp.solve_optimal, localName `BKWForestSharp.ordinary_lower, localName `BKWForestBundles.ordinary_of_lists]),
+    (`BKWCoreSets.core_greatest, #[localName `BKWCoreSets.coreOn_minTwo, localName `BKWCoreSets.stable_subset, localName `BKWForestRank.picked]),
+    (`BKWCoreSets.core_forest, #[localName `BKWCoreSets.core_greatest, localName `BKWForestLeaves.exists_leaf]),
+    (`BKWCoreFill.addLeaf_correct, #[localName `BKWCoreFill.scan_correct, localName `BKWCoreLeaf.edge_room, localName `BKWCoreLeaf.vertex_room, localName `BKWCoreLeaf.step_stage, localName `BKWCoreLeaf.finish_stage, localName `BKWSevenPaint.extend]),
+    (`BKWCoreInduced.seed_valid, #[localName `BKWCoreInduced.conflict_equiv, localName `BKWCoreInduced.link_iff, localName `BKWCoreInduced.seed_get]),
+    (`BKWCoreTransfer.solve_correct, #[localName `BKWCoreFill.restoreOn_correct, localName `BKWCoreFill.addLeaf_correct, localName `BKWCoreInduced.seed_valid, localName `BKWTheoremSeven.total_result]),
+    (`BKWCoreTransfer.mixed_iff_core, #[localName `BKWCoreTransfer.legal_restrict, localName `BKWCoreTransfer.take_extend, localName `BKWCoreTransfer.lift_mixed, localName `BKWCoreTransfer.solve_correct]),
+    (`BKWCoreCircuits.mixed, #[localName `BKWCoreCircuits.solve_correct, localName `BKWCoreTransfer.solve_correct, localName `BKWSupportLists.solve_correct, localName `BKWTheoremThree.theorem_3, localName `BKWCoreCircuits.neighbors_size]),
+    (`BKWCoreSparse.obstructing_vertex, #[localName `BKWCoreSparse.solve_correct, localName `BKWCoreSparse.induced_count, localName `BKWCoreCircuits.solve_of_budget, localName `BKWCoreSets.core_greatest]),
+    (`BKWCoreReduction.conjecture_iff, #[localName `BKWCoreReduction.lift_at_core_degree, localName `BKWCoreReduction.core_minimum, localName `BKWCoreReduction.core_bipartite, localName `BKWCoreReduction.max_induced]),
+    (`BKWCoreReduction.counterexample_core, #[localName `BKWCoreCircuits.mixed, localName `BKWCoreReduction.lift_at_core_degree]),
+    (`BKWCoreCircuitsTime.time_bound, #[localName `BKWCoreCircuitsTime.measured, localName `BKWCoreCircuitsTime.supportM, localName `BKWCoreTime.findM, localName `BKWCoreTime.rowsM, localName `BKWCoreTime.addM, localName `BKWCoreTime.restoreM, localName `BKWCoreTime.afterM, localName `BKWCoreTime.overhead, localName `BKWTotalTime.edgesM, localName `BKWVertexTime.tableM, localName `BKWTotalTime.cap_polynomial]),
+    (`BKWCoreCircuitsTime.agrees, #[localName `BKWCoreCircuitsTime.measured, localName `BKWCoreCircuits.solve]),
+    (`BKWCoreLeaf.edge_room, #[localName `BKWCoreLeaf.other_mem, localName `BKWSevenAlternator.reverse_end]),
+    (`BKWCoreFill.restoreOn_correct, #[localName `BKWCoreFill.addLeaf_correct, localName `BKWCoreFill.scan_correct, localName `BKWCoreSets.coreOn_subset]),
+    (`BKWCoreTransfer.induced_mixed, #[localName `BKWCoreTransfer.legal_restrict, localName `BKWCoreTransfer.take_extend, localName `BKWCoreTransfer.extend_bound]),
+    (`BKWCoreReduction.lift_at_core_degree, #[localName `BKWCoreTransfer.lift_mixed, localName `BKWCoreReduction.monotone_lists, localName `BKWCoreReduction.max_induced]),
+    (`BKWCoreCircuits.solve_correct, #[localName `BKWCoreCircuits.solve_of_budget, localName `BKWCoreCircuits.neighbors_size, localName `BKWCoreTransfer.solve_correct, localName `BKWSupportLists.solve_correct]),
+    (`BKWCoreSparse.solve_correct, #[localName `BKWCoreSparse.induced_count, localName `BKWCoreCircuits.solve_of_budget, localName `BKWCoreSets.core_greatest]),
+    (`BKWCoreExamples.square_tail_mixed, #[localName `BKWCoreCircuits.mixed, localName `BKWTheoremThree.theorem_3]),
+    (`BKWCoreExamples.theta_leaf_mixed, #[localName `BKWCoreSparse.mixed, localName `BKWCoreSparse.induced_count]),
+    (`BKWCoreTime.restoreM, #[localName `BKWCoreTime.addM, localName `BKWCoreTime.rowsM, localName `BKWVertexClock.bindM]),
+    (`BKWCoreCircuitsTime.supportM, #[localName `BKWTotalTime.edgesM, localName `BKWVertexTime.tableM]),
+    (`BKWEdgePalette.trim_one, #[localName `BKWTotalColoring.trim_mem]),
+    (`BKWEdgePalette.edge_room, #[localName `BKWEdgePalette.reduced_mem, localName `BKWEdgePalette.excluded_iff, localName `BKWEdgePalette.trim_one, localName `BKWTotalColoring.trim_card]),
+    (`BKWEdgePalette.solve_correct, #[localName `BKWEdgePalette.edge_room, localName `BKWLocalShore.paint_correct, localName `BKWShorePrecolor.local_edges, localName `BKWTheoremThree.theorem_3, localName `BKWTotalColoring.assemble]),
+    (`BKWEdgePaletteCommon.local_palettes, #[localName `BKWEdgePalette.solve_correct, localName `BKWEdgePalette.excluded_iff, localName `BKWEdgePaletteCommon.false_end]),
+    (`BKWEdgePaletteCommon.common_palette, #[localName `BKWEdgePaletteCommon.local_palettes, localName `BKWEdgePaletteCommon.computed_shores, localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWEdgePaletteRestrict.common_edges, #[localName `BKWEdgePaletteCommon.common_palette, localName `BKWEdgePaletteRestrict.lift_result, localName `BKWEdgePaletteRestrict.row_mem]),
+    (`BKWEdgePaletteRestrict.local_edges, #[localName `BKWEdgePaletteCommon.local_palettes, localName `BKWEdgePaletteRestrict.owner_eq, localName `BKWEdgePaletteRestrict.lift_result]),
+    (`BKWEdgePaletteStars.excluded_bound, #[localName `BKWEdgePaletteStars.tight_subset]),
+    (`BKWEdgePaletteStars.solve_high, #[localName `BKWEdgePaletteStars.excluded_bound, localName `BKWEdgePalette.solve_correct, localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWEdgePaletteStars.mixed, #[localName `BKWEdgePaletteStars.solve_high, localName `BKWTheoremThree.theorem_3]),
+    (`BKWEdgePaletteMaximum.single_row, #[localName `BKWEdgePaletteMaximum.high_endpoint, localName `BKWSevenAlternator.ends]),
+    (`BKWEdgePaletteMaximum.solve_maximum, #[localName `BKWEdgePaletteMaximum.maximum_shore, localName `BKWEdgePaletteMaximum.single_row, localName `BKWEdgePaletteStars.solve_high]),
+    (`BKWEdgePaletteMaximum.simple_unique_maximum, #[localName `BKWEdgePaletteMaximum.unique_maximum, localName `BKWEdgePaletteMaximum.solve_maximum]),
+    (`BKWEdgePaletteExamples.fork_colored, #[localName `BKWEdgePalette.solve_correct]),
+    (`BKWEdgePaletteExamples.parallel_restricted, #[localName `BKWEdgePaletteRestrict.common_edges]),
+    (`BKWEdgePaletteExamples.remote_double_mixed, #[localName `BKWEdgePaletteMaximum.unique_maximum]),
+    (`BKWEdgePaletteTime.agrees, #[localName `BKWEdgePaletteTime.measured, localName `BKWEdgePaletteRestrict.solve]),
+    (`BKWEdgePaletteTime.time_bound, #[localName `BKWEdgePaletteTime.polynomial, localName `BKWEdgePaletteTime.fullM, localName `BKWEdgePaletteTime.localM, localName `BKWEdgePaletteTime.paintM, localName `BKWEdgePaletteTime.filterM, localName `BKWTotalTime.edgesM, localName `BKWTotalTime.partitionM]),
+    (`BKWEdgePaletteTime.tight_time_bound, #[localName `BKWEdgePaletteTime.measured_tight, localName `BKWEdgePaletteTime.localM, localName `BKWEdgePaletteTime.polynomial]),
+    (`BKWEdgePaletteTime.maximum_time_bound, #[localName `BKWEdgePaletteTime.measured_maximum, localName `BKWEdgePaletteTime.localM, localName `BKWTotalTime.partitionM, localName `BKWEdgePaletteTime.polynomial]),
+    (`ERTPathLists.path_wide_or_uniform, #[localName `ERTPathLists.step_wide, localName `ERTPathLists.wide_left, localName `ERTPathLists.wide_right, localName `ERTPathLists.step_matching]),
+    (`ERTThetaPairs.ends, #[localName `ERTThetaPairs.three_wide, localName `ERTPathLists.uniform_path, localName `ERTPathLists.path_wide_or_uniform, localName `ERTThetaPairs.short_same]),
+    (`ERTTheta.theta_two_choosable, #[localName `ERTThetaPairs.ends, localName `ERTThetaPairs.realize, localName `ERTTheta.spine_proper, localName `ERTTheta.palette_of_list]),
+    (`ERTTheta.ert_theta, #[localName `ERTTheta.theta_two_choosable]),
+    (`ERTThetaParity.iff_even, #[localName `ERTThetaParity.even_of_binary, localName `ERTTheta.theta_two_choosable]),
+    (`ERTCoreLists.core_iff, #[localName `ERTCoreLists.peel_iff, localName `ERTCoreLists.replace_leaf, localName `ERTCoreLists.restrict_lists]),
+    (`ERTCoreLists.theta_components, #[localName `ERTTheta.theta_two_choosable, localName `BKWRectangleRestriction.fill_at, localName `BKWRectangleRestriction.fill_large_at]),
+    (`ERTTotal.local_lists, #[localName `ERTTotal.bipartite, localName `BKWShorePrecolor.local_edges, localName `BKWTheoremThree.theorem_3, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges]),
+    (`ERTTotal.theta_core, #[localName `ERTTotal.core_budget, localName `ERTCoreLists.theta_components, localName `ERTCoreLists.core_iff, localName `ERTTotal.local_lists]),
+    (`ERTTwoByMany.four_obstruction, #[localName `ERTTwoByMany.lists_size, localName `BKWCompleteBipartite.cross_linked]),
+    (`ERTTwoByMany.iff_three, #[localName `ERTTwoByMany.four_obstruction, localName `ERTTwoByMany.two_small]),
+    (`ERTTwoByMany.five_three, #[localName `ERTTwoByMany.two_small, localName `ERTTotal.core_budget, localName `ERTTheta.theta_two_choosable]),
+    (`ERTThetaAlgorithm.solve_sound, #[localName `ERTThetaAlgorithm.fixed_sound, localName `ERTPathAlgorithm.table_sound, localName `ERTPathAlgorithm.advance_some]),
+    (`ERTThetaAlgorithm.solve_complete, #[localName `ERTThetaPairs.ends, localName `ERTThetaAlgorithm.fixed_complete, localName `ERTPathAlgorithm.table_complete, localName `ERTThetaAlgorithm.solve_sound]),
+    (`ERTThetaAlgorithm.solve_tests, #[localName `ERTThetaAlgorithm.fixed_tests, localName `ERTPathAlgorithm.table_tests, localName `ERTPathAlgorithm.advance_tests]),
+    (`BKWTensorDifference.coefficient, #[localName `BKWTensorDifference.grid_moment]),
+    (`BKWFourWeights.cubic_quotient, #[localName `BKWFourWeights.quotient_moments]),
+    (`BKWFourWeights.column_value, #[localName `BKWFourWeights.product_five, localName `BKWFourWeights.cubic_quotient]),
+    (`BKWFourMissing.forced_of_nonzero, #[localName `BKWFourMissing.missing_in_row, localName `BKWFourWeights.column_value]),
+    (`BKWFourMissing.product_columns, #[localName `BKWFourMissing.forced_of_nonzero, localName `BKWFourMissing.erased_product]),
+    (`BKWFourPolynomial.moments, #[localName `BKWFourWeights.moments, localName `BKWGridDifference.moments]),
+    (`BKWFourPolynomial.split_grid, #[localName `BKWFourPolynomial.eval_eq, localName `BKWFourPolynomial.coreScore]),
+    (`BKWFourGuards.admissible, #[localName `BKWFourGuards.links, localName `BKWFourPolynomial.coreScore]),
+    (`BKWFourGuards.guard_square, #[localName `BKWFourGuards.admissible, localName `BKWFourGuards.left_square, localName `BKWFourGuards.single_column]),
+    (`BKWFourGuards.scalar_identity, #[localName `BKWFourGuards.guard_square, localName `BKWFourMissing.product_columns]),
+    (`BKWFourTrace.sample_eq, #[localName `BKWFourTrace.trace_permutation, localName `BKWGridDifference.trace_correct, localName `BKWFourTrace.guard_value]),
+    (`BKWFourTrace.folded_eq, #[localName `BKWFourTrace.sample_eq, localName `BKWGridDifference.scan_eq_sum]),
+    (`BKWScanBlocks.cut, #[localName `BKWScanBlocks.frontier, localName `BKWGridDifference.foldFive_eq_sum]),
+    (`BKWScanBlocks.assemble, #[localName `BKWScanBlocks.cut, localName `BKWScanBlocks.Entry.checked]),
+    (`BKWFourScan.numerical, #[localName `BKWScanBlocks.assemble, localName `BKWFourSchedule.firstRow, localName `BKWFourSchedule.suffix]),
+    (`BKWFourCoefficient.coefficient_of_scan, #[localName `BKWTensorDifference.coefficient, localName `BKWFourGuards.scalar_identity, localName `BKWFourTrace.folded_eq, localName `BKWFourPolynomial.moments, localName `BKWFourPolynomial.split_grid]),
+    (`BKWFourLists.sufficient, #[`MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero, localName `BKWFourGuards.links, localName `BKWFourPolynomial.degree_bound, localName `BKWFourPolynomial.eval_eq]),
+    (`BKWFourFour.key_coefficient, #[localName `BKWFourCoefficient.coefficient_of_scan, localName `BKWFourScan.numerical]),
+    (`BKWFourFour.four_six_five, #[localName `BKWFourFour.key_coefficient, localName `BKWFourLists.sufficient]),
+    (`BKWFourFour.conjecture_C_four_four, #[localName `BKWFourFour.four_six_five, localName `CompleteTotalLists.to_totalLegal, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWFourBoundary.edge_floor, #[localName `BKWFourBoundary.impossible_codes, localName `BKWFourBoundary.extras, localName `BKWTheoremCCounterexamples.outside_base]),
+    (`BKWFourBoundary.vertex_floor, #[localName `BKWTheoremCCounterexamples.uniform_failure]),
+    (`BKWFourFour.sharp_budgets, #[localName `BKWFourBoundary.vertex_floor, localName `BKWFourBoundary.edge_floor]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
     let (_, st) := ((CollectAxioms.collect root).run env).run {}
     for dep in st.visited.toList do
       if (#[localName `BKWSectionSevenQuestions.conjecture_C,
-             localName `BKWSectionSevenQuestions.conjecture_D].contains dep) then
+             localName `BKWSectionSevenQuestions.conjecture_D].contains dep) &&
+          !(name == `BKWCoreReduction.conjecture_iff && dep == localName `BKWSectionSevenQuestions.conjecture_C) then
         throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
       if (#[localName `CGMNColorGap.gap_two_question, localName `CGMNColorGap.gap_two_multigraph_question].contains dep) then
         throwError "Colour comparison uses an open gap question: {root}, {dep}"
@@ -494,6 +672,35 @@ run_cmd do
       if blockUpper && (#[localName `BKWTheoremThree.theorem_3, localName `CGMNOrdinaryBlocks.proposition_3_upper,
                           localName `BKWSectionSeven.theorem_C, localName `AlonSearch.findWitness].contains dep) then
         throwError "CGMN list upper proof uses a different colouring route: {root}, {dep}"
+      let remarksLower := ["CGMNSubgraphObstruction.", "CGMNPartialTrace.", "CGMNPartialLower.", "CGMNPartialOrdinary."].any (fun n => name.toString.startsWith n)
+      if remarksLower && (#[localName `CGMNBadAssignment.bad_lists, localName `CGMNTheoremTwo.theorem_2, localName `CGMNTheoremTwo.proposition_6, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7, localName `CGMNSubdivisionDirac.dirac_subdivision].contains dep) then
+        throwError "CGMN local obstruction uses a whole-graph bound: {root}, {dep}"
+      let orientation := ["CGMNTournament.", "CGMNParity.", "CGMNCliqueDirections.", "CGMNCliqueParity.", "CGMNOrientationParity.", "CGMNParityExamples.", "CGMNSingleClique."].any (fun n => name.toString.startsWith n)
+      if orientation && (["MathPapers.Combinatorics.CliqueRankPolynomial.","MathPapers.Combinatorics.CGMNUniqueOrder.","MathPapers.Combinatorics.CGMNLemmaEight."].any (fun n => dep.toString.startsWith n)) then
+        throwError "CGMN orientation counting uses a rank determinant or colouring shortcut: {root}, {dep}"
+      if orientation && dep == localName `AlonTarsi.list_coloring then
+        throwError "CGMN arbitrary degree-vector proof uses a fixed-reference colouring conclusion: {root}, {dep}"
+      if (name.toString.startsWith "BKWForest") &&
+          (#[localName `BKWSectionSeven.theorem_C, localName `BKWTheoremThree.theorem_3, localName `CGMNLemmaEight.lemma_8, localName `BKWSevenAlgorithm.run_correct, localName `BKWTotalColoring.solve, localName `CGMNTheoremTwo.theorem_2, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7].contains dep) then
+        throwError "Forest proof uses a different colouring algorithm: {root}, {dep}"
+      if (name.toString.startsWith "BKWShorePrecolor." || name.toString.startsWith "BKWSupportLists." || name.toString.startsWith "BKWEvenMulticircuit." || name.toString.startsWith "BKWSupportExamples.") &&
+          (#[localName `MZNCompleteBipartite.edgeStage_correct, localName `BKWLocalShore.solve_correct, localName `BKWTotalColoring.solve, localName `BKWSectionSeven.theorem_C].contains dep) then
+        throwError "Shore or support proof uses a different list budget or solver: {root}, {dep}"
+      if name.toString.startsWith "BKWCore" &&
+          (#[localName `BKWSectionSeven.theorem_C, localName `BKWForestColoring.forest_conjecture_C,
+             localName `CGMNLemmaEight.lemma_8].contains dep) then
+        throwError "Core reduction uses an alternative colouring result: {root}, {dep}"
+      if name.toString.startsWith "BKWEdgePalette" &&
+          (#[localName `BKWLocalShore.solve_correct, localName `BKWShorePrecolor.solve_correct,
+             localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.lemma_8].contains dep) then
+        throwError "Edge palette route uses an alternative colouring result: {root}, {dep}"
+      if name.toString.startsWith "ERT" && (#[localName `BKWSupportLists.mixed_budget, localName `BKWCoreTransfer.lift_mixed, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWThreeThree.five_four].contains dep) then
+        throwError "ERT two-list proof uses a different colouring conclusion: {root}, {dep}"
+      if name.toString.startsWith "BKWFourFour." && name != `BKWFourFour.sharp_budgets &&
+          (#[localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.lemma_8,
+             localName `CGMNLemmaEight.padded_rectangle, localName `AlonSearch.findWitness,
+             localName `BKWTotalColoring.solve, localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
+        throwError "Balanced K4,4 positivity uses a different colouring route: {root}, {dep}"
       let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
           "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => name.toString.startsWith n)
       if obstruction && (#[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7,

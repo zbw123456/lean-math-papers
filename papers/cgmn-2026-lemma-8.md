@@ -39,3 +39,5 @@ Lean 的 `lemma_8_total` 给出仓库标准多重图表示下的结论。它同�
 在仓库根目录运行 `bash scripts/lake.sh build MathPapers.Examples.CGMNLemmaEight` 可检查特例和边界，`python3 scripts/verify.py` 会重做全项目的公理、依赖和拒绝对照审计。17 个新增依赖入口检查行列式、网格定理、循环唯一性、引理 8、原图全着色以及补点与限制。18 项新增拒绝对照包括把旧的两行特例包装起来替代一般矩形的测试。BKW 猜想 C 的一般二部多重图陈述继续单独登记。[审计源码](../scripts/CheckAlonFinalDependencies.lean) · [机器报告](../reports/verification.json)
 
 把引理 8 用于正则图替换构造时，先给连接边取色，再依次处理各块，得到命题 7 的全图列表上界。[构造与逐块扩展](cgmn-2026-replacement.md)
+
+在由边不相交的团组成的图上，给定全图出度，非分团传递的偶方向与奇方向可以逐一配对。唯一分团传递方向使两种计数恰差一，从而由 Alon–Tarsi 定理得到列表着色。[实际方向的奇偶抵消](cgmn-2026-orientation-parity.md)

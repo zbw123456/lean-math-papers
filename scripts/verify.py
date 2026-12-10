@@ -263,6 +263,232 @@ def check_coverage(declarations, reachable):
         if (gap_questions[key] != {"status": "open_question", "declaration": name}
                 or names.get(name) != "def" or name in reachable):
             raise RuntimeError(f"Open total-gap question must stay a statement: {name}")
+    remarks = search["cgmn_nonregular_and_partial"]
+    if remarks["status"] != "kernel_checked" or set(remarks["audited"]) != {
+            "CGMNSubgraphColoring.choose_mono",
+            "CGMNSubgraphColoring.ordinary_mono",
+            "CGMNPartialTrace.impossible",
+            "CGMNSubgraphRows.read_from",
+            "CGMNSubdivisionSupport.core",
+            "CGMNSubgraphObstruction.trace",
+            "CGMNSubgraphObstruction.bad_lists",
+            "CGMNSubgraphGap.ordinary_lower",
+            "CGMNSubgraphGap.subgraph_gap",
+            "CGMNSubgraphGap.support_gap",
+            "CGMNSubgraphDegrees.maximum_degree",
+            "CGMNSubgraphDegrees.missing_connector_degree",
+            "CGMNSubgraphDegrees.added_isolated",
+            "CGMNNonregularExamples.nonregular_gap",
+            "CGMNPartialLower.bad_lists",
+            "CGMNPartialLower.subdivision_only",
+            "CGMNPartialDegrees.partial_regular",
+            "CGMNPartialOrdinary.no_ordinary",
+            "CGMNPartialExample.partial_k44",
+            "CGMNPartialExample.replacement_size",
+        }:
+        raise RuntimeError("Incomplete CGMN final-remarks construction or colouring audit")
+    implementation_roots = ("CGMNSubdivisionSupport.core",)
+    for suffix, full_name in remarks["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect audit registration for {suffix}")
+        if suffix in implementation_roots:
+            if names.get(full_name) != "def" or full_name not in reachable:
+                raise RuntimeError(f"Missing audited construction {full_name}")
+        else:
+            extra_roots.append(full_name)
+    counted = search["cgmn_orientation_parity"]
+    if counted["status"] != "kernel_checked" or set(counted["audited"]) != {
+            "CGMNTournament.swap_degrees",
+            "CGMNTournament.sign_swap",
+            "CGMNTournament.sign_backwards",
+            "CGMNTournament.ordered_of_distinct",
+            "CGMNTournament.ordered_iff_transitive",
+            "CGMNTournament.ordered_unique",
+            "CGMNParity.toggle_twice",
+            "CGMNParity.toggle_parity",
+            "CGMNParity.lemma_10",
+            "CGMNParity.corollary_unique",
+            "CGMNOrientationParity.coefficient",
+            "CGMNOrientationParity.integer_lists",
+            "CGMNOrientationParity.theorem_9",
+            "CGMNCliqueDirections.directionEquiv",
+            "CGMNCliqueDirections.score_eq",
+            "CGMNCliqueParity.reference_count",
+            "CGMNCliqueParity.lemma_10",
+            "CGMNCliqueParity.orientation_gap",
+            "CGMNParityExamples.k3_nontransitive",
+            "CGMNParityExamples.k2_nontransitive",
+            "CGMNCliqueParity.underlying_eq",
+            "CGMNCliqueParity.corollary_11",
+            "CGMNSingleClique.lemma_2_2",
+            "CGMNParityExamples.k2_reversed",
+            "CGMNParityExamples.k3_any_reference",
+        }:
+        raise RuntimeError("Incomplete orientation-parity proof registration")
+    implementation_roots = ("CGMNCliqueDirections.directionEquiv",)
+    for suffix, full_name in counted["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect audit registration for {suffix}")
+        if suffix in implementation_roots:
+            if names.get(full_name) != "def" or full_name not in reachable:
+                raise RuntimeError(f"Missing audited construction {full_name}")
+        else:
+            extra_roots.append(full_name)
+    parts = search["bkw_forest_total"]
+    if parts["status"] != "kernel_checked" or set(parts["audited"]) != {
+            "BKWForestLeaves.exists_leaf",
+            "BKWForestRank.unique_parent",
+            "BKWForestOrder.key_injective",
+            "BKWForestOrder.key_lt",
+            "BKWForestOrder.child_budget",
+            "BKWForestOrder.edge_predecessors",
+            "BKWForestOrder.vertex_predecessors",
+            "BKWForestOrder.slack",
+            "BKWForestColoring.solve_rooted",
+            "BKWForestColoring.forest_conjecture_C",
+            "BKWForestBipartite.forest_bipartite",
+            "BKWForestTime.time_bound",
+            "BKWForestTime.measured_agrees",
+            "BKWForestBundles.component_iff",
+            "BKWForestBundles.bundle_lower",
+            "BKWForestSharp.solve_optimal",
+            "BKWForestSharp.ordinary_lower",
+            "BKWForestSharp.exact_numbers",
+        }:
+        raise RuntimeError("Incomplete BKW forest proof registration")
+    extra_roots.extend(parts["audited"].values())
+    parts = search["bkw_prescribed_shore"]
+    if parts["status"] != "kernel_checked" or set(parts["audited"]) != {
+            "BKWShorePrecolor.local_edges",
+            "BKWShorePrecolor.candidate_card",
+            "BKWShorePrecolor.solve_correct",
+            "BKWShorePrecolor.precolored_shore",
+            "BKWShorePrecolor.component_picks",
+            "BKWShorePrecolor.component_shore_local",
+            "BKWShorePrecolor.conjecture_C_lists",
+        }:
+        raise RuntimeError("Incomplete BKW shore proof registration")
+    extra_roots.extend(parts["audited"].values())
+    parts = search["bkw_support_lists"]
+    if parts["status"] != "kernel_checked" or set(parts["audited"]) != {
+            "BKWSupportLists.good_block",
+            "BKWSupportLists.support_vertices",
+            "BKWSupportLists.solve_correct",
+            "BKWSupportLists.mixed_budget",
+            "BKWSupportLists.two_neighbours",
+            "BKWEvenMulticircuit.even_multicircuit",
+            "BKWSupportExamples.circuit_lists",
+        }:
+        raise RuntimeError("Incomplete BKW support proof registration")
+    extra_roots.extend(parts["audited"].values())
+    parts = search["bkw_core_lift"]
+    if parts["status"] != "kernel_checked" or set(parts["audited"]) != {
+            "BKWCoreSets.core_greatest",
+            "BKWCoreSets.core_forest",
+            "BKWCoreFill.addLeaf_correct",
+            "BKWCoreInduced.seed_valid",
+            "BKWCoreTransfer.solve_correct",
+            "BKWCoreTransfer.mixed_iff_core",
+            "BKWCoreCircuits.mixed",
+            "BKWCoreSparse.obstructing_vertex",
+            "BKWCoreReduction.conjecture_iff",
+            "BKWCoreReduction.counterexample_core",
+            "BKWCoreCircuitsTime.time_bound",
+            "BKWCoreCircuitsTime.agrees",
+            "BKWCoreLeaf.edge_room",
+            "BKWCoreFill.restoreOn_correct",
+            "BKWCoreTransfer.induced_mixed",
+            "BKWCoreReduction.lift_at_core_degree",
+            "BKWCoreCircuits.solve_correct",
+            "BKWCoreSparse.solve_correct",
+            "BKWCoreExamples.square_tail_mixed",
+            "BKWCoreExamples.theta_leaf_mixed",
+            "BKWCoreTime.restoreM",
+            "BKWCoreCircuitsTime.supportM",
+        }:
+        raise RuntimeError("Incomplete BKW core proof registration")
+    implementation_roots = ("BKWCoreTime.restoreM", "BKWCoreCircuitsTime.supportM")
+    for suffix, full_name in parts["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect audit registration for {suffix}")
+        if suffix in implementation_roots:
+            if names.get(full_name) != "def" or full_name not in reachable:
+                raise RuntimeError(f"Missing audited construction {full_name}")
+        else:
+            extra_roots.append(full_name)
+    parts = search["bkw_edge_palettes"]
+    if parts["status"] != "kernel_checked" or set(parts["audited"]) != {
+            "BKWEdgePalette.trim_one",
+            "BKWEdgePalette.edge_room",
+            "BKWEdgePalette.solve_correct",
+            "BKWEdgePaletteCommon.local_palettes",
+            "BKWEdgePaletteCommon.common_palette",
+            "BKWEdgePaletteRestrict.common_edges",
+            "BKWEdgePaletteRestrict.local_edges",
+            "BKWEdgePaletteStars.excluded_bound",
+            "BKWEdgePaletteStars.solve_high",
+            "BKWEdgePaletteStars.mixed",
+            "BKWEdgePaletteMaximum.single_row",
+            "BKWEdgePaletteMaximum.solve_maximum",
+            "BKWEdgePaletteMaximum.simple_unique_maximum",
+            "BKWEdgePaletteExamples.fork_colored",
+            "BKWEdgePaletteExamples.parallel_restricted",
+            "BKWEdgePaletteExamples.remote_double_mixed",
+            "BKWEdgePaletteTime.agrees",
+            "BKWEdgePaletteTime.time_bound",
+            "BKWEdgePaletteTime.tight_time_bound",
+            "BKWEdgePaletteTime.maximum_time_bound",
+        }:
+        raise RuntimeError("Incomplete BKW palettes proof registration")
+    extra_roots.extend(parts["audited"].values())
+    counted = search["ert_theta_core"]
+    if counted["status"] != "kernel_checked" or set(counted["audited"]) != {
+            "ERTPathLists.path_wide_or_uniform",
+            "ERTThetaPairs.ends",
+            "ERTTheta.theta_two_choosable",
+            "ERTTheta.ert_theta",
+            "ERTThetaParity.iff_even",
+            "ERTCoreLists.core_iff",
+            "ERTCoreLists.theta_components",
+            "ERTTotal.local_lists",
+            "ERTTotal.theta_core",
+            "ERTTwoByMany.four_obstruction",
+            "ERTTwoByMany.iff_three",
+            "ERTTwoByMany.five_three",
+            "ERTThetaAlgorithm.solve_sound",
+            "ERTThetaAlgorithm.solve_complete",
+            "ERTThetaAlgorithm.solve_tests",
+        }:
+        raise RuntimeError("Incomplete two-choosability and local total-list proof registration")
+    extra_roots.extend(counted["audited"].values())
+    counted = search["bkw_four_four"]
+    if counted["status"] != "kernel_checked" or set(counted["audited"]) != {
+            "BKWTensorDifference.coefficient",
+            "BKWFourWeights.cubic_quotient",
+            "BKWFourWeights.column_value",
+            "BKWFourMissing.forced_of_nonzero",
+            "BKWFourMissing.product_columns",
+            "BKWFourPolynomial.moments",
+            "BKWFourPolynomial.split_grid",
+            "BKWFourGuards.admissible",
+            "BKWFourGuards.guard_square",
+            "BKWFourGuards.scalar_identity",
+            "BKWFourTrace.sample_eq",
+            "BKWFourTrace.folded_eq",
+            "BKWScanBlocks.cut",
+            "BKWScanBlocks.assemble",
+            "BKWFourScan.numerical",
+            "BKWFourCoefficient.coefficient_of_scan",
+            "BKWFourLists.sufficient",
+            "BKWFourFour.key_coefficient",
+            "BKWFourFour.four_six_five",
+            "BKWFourFour.conjecture_C_four_four",
+            "BKWFourBoundary.edge_floor",
+            "BKWFourBoundary.vertex_floor",
+            "BKWFourFour.sharp_budgets",
+        }:
+        raise RuntimeError("Incomplete balanced K4,4 proof registration")
+    extra_roots.extend(counted["audited"].values())
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -341,6 +567,7 @@ def main() -> None:
                                           "scripts/CheckAlonTarsiDependencies.lean", "scripts/lake.sh", "scripts/cache.sh")]
         config_files.extend([COVERAGE, FINAL_AUDIT, ROOT / "papers/alon-1999-parity-port.json",
                              ROOT / "scripts/prepare_alon_parity.py"])
+        config_files.append(ROOT / "scripts/replay_bkw_four_certificate.py")
         config_files.extend(ROOT / path for path in matching_audit.INPUTS)
         config_files.extend(ROOT / path for path in ("scripts/bkw_matching_evidence.py", "scripts/BKWTotalSix.lean",
             "scripts/bkw-total-six.sh", "integrations/bkw-matching/serve.sh", "integrations/bkw-matching/build-service.sh"))
@@ -376,6 +603,10 @@ def main() -> None:
                                      "source": str(path.relative_to(ROOT))})
         if not declarations:
             raise RuntimeError("No declarations found")
+        square_run = run([sys.executable, "scripts/replay_bkw_four_certificate.py"], "bkw-four-numerical.log")
+        square_source = "MathPapers/Combinatorics/BKWFourScan.lean"
+        if f"K4_NUMERIC_OK {reviewed_hashes[square_source]} " not in square_run:
+            raise RuntimeError("Missing balanced K4,4 numerical certificate receipt")
         run(["bash", "scripts/lake.sh", "build"], "build.log")
         run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
              "scripts/BKWTotalSix.lean"], "bkw-total-six-cli.log")
@@ -425,7 +656,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 337" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 519" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -448,6 +679,15 @@ def main() -> None:
         report["bkw_section_7_conjectures"] = bkw_scope["bkw_section_7_conjectures"]
         report["cgmn_replacement_bounds"] = bkw_scope["cgmn_replacement_bounds"]
         report["cgmn_exact_gap"] = bkw_scope["cgmn_exact_gap"]
+        report["bkw_four_four"] = bkw_scope["bkw_four_four"]
+        report["ert_theta_core"] = bkw_scope["ert_theta_core"]
+        report["bkw_edge_palettes"] = bkw_scope["bkw_edge_palettes"]
+        report["bkw_core_lift"] = bkw_scope["bkw_core_lift"]
+        report["bkw_support_lists"] = bkw_scope["bkw_support_lists"]
+        report["bkw_prescribed_shore"] = bkw_scope["bkw_prescribed_shore"]
+        report["bkw_forest_total"] = bkw_scope["bkw_forest_total"]
+        report["cgmn_orientation_parity"] = bkw_scope["cgmn_orientation_parity"]
+        report["cgmn_nonregular_and_partial"] = bkw_scope["cgmn_nonregular_and_partial"]
         report["bkw_balanced_three"] = bkw_scope["bkw_balanced_three"]
         report["bkw_local_shore"] = bkw_scope["bkw_local_shore"]
         report["bkw_rectangle_components"] = bkw_scope["bkw_rectangle_components"]
@@ -471,7 +711,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 337,
+                          "negative_control_count": 519,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [
@@ -609,7 +849,7 @@ def main() -> None:
                       },
                       lean_toolchain=(ROOT / "lean-toolchain").read_text().strip(),
                       sha256=reviewed_hashes,
-                      scope="Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. CGMN Propositions 3 and 7, Lemma 4 and Corollary 5 are also checked for the replacement construction. The Dirac subdivision and bad lists establish Proposition 6, closing both equalities in Theorem 2. BKW Conjecture C is also verified on K_(3,3) via an exact coefficient of minus one, under a one-shore degree condition and for components fitting a degree-preserving rectangle. The general colour comparison gives an edge-list counterexample from a total gap of three; the bipartite total gap is at most one and is attained by the CGMN family. Paper-to-Lean correspondence is manually reviewed.")
+                      scope="Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. CGMN Propositions 3 and 7, Lemma 4 and Corollary 5 are also checked for the replacement construction. The Dirac subdivision and bad lists establish Proposition 6, closing both equalities in Theorem 2. BKW Conjecture C is also verified on K_(3,3) via an exact coefficient of minus one, under a one-shore degree condition and for components fitting a degree-preserving rectangle. The general colour comparison gives an edge-list counterexample from a total gap of three; the bipartite total gap is at most one and is attained by the CGMN family. The nonregular CGMN support subgraphs have exact total parameters; partial replacements have a list lower bound and a conditional ordinary colouring obstruction. Clique orientations with repeated local degrees cancel in opposite-parity pairs; a unique transitive orientation gives list colouring. Forest support, precoloured shores and bipartite support-degree budgets provide sufficient special cases of BKW Conjecture C. The mixed list property reduces to the simple-support 2-core. Bipartite cores satisfying the local degree-plus-neighbour bound have a verified polynomial solver. Common or shore-local edge palettes and the graph-only maximum-degree condition give verified polynomial special cases of BKW Conjecture C. Two-choosability of the simple support gives the BKW endpoint edge budget and a vertex budget of degree plus two. Balanced K4,4 has arbitrary shore and edge budgets 4/6/5 via a checked coefficient of 576 and the mixed 6/5 boundary is sharp. Paper-to-Lean correspondence is manually reviewed.")
     except Exception as exc:
         report.update(status="failed", error=str(exc))
         raise

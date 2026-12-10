@@ -33,3 +33,5 @@ Cames van Batenburg、Goedgebeur、Mazzuoccolo 和 Negrini 在 2026 年 11 月 2
 运行 `python3 scripts/verify.py` 可复核主定理与所用引理。此批新增 23 个正向依赖入口及 25 个拒绝对照，检查六条路径、Dirac 归纳、实际列表的矛盾、两项最小值和二部例。拒绝对照还检查由上界代替坏列表构造，以及在提供显式细分的分支绕用 Dirac 定理。[实图实例](../MathPapers/Examples/CGMNGap.lean) · [机器报告](../reports/verification.json)
 
 第 5 节末段关于普通、列表边色数和全色数的[比较与二部等号族](cgmn-color-gap.md)另有独立验证。
+
+包含指定支撑的非正则子图同样达到这两个精确色数。只替换部分顶点时，列表下界仍然成立，普通着色另有条件。[第 5 节开头两段](cgmn-2026-final-remarks.md)
