@@ -38,6 +38,9 @@ import MathPapers.Combinatorics.BKWSectionSevenQuestions
 import MathPapers.Combinatorics.BKWTheoremCCounterexamples
 import MathPapers.Combinatorics.MZNCompleteBipartite
 import MathPapers.Combinatorics.CGMNLemmaEight
+import MathPapers.Combinatorics.CGMNReplacementBounds
+import MathPapers.Combinatorics.CGMNReplacementDegrees
+import MathPapers.Combinatorics.CGMNBlockPalette
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -361,6 +364,21 @@ run_cmd do
     (`CompleteTotalLists.restrict_coloring, #[localName `CompleteTotalLists.pad_old]),
     (`CGMNLemmaEight.padded_rectangle, #[localName `CGMNLemmaEight.lemma_8, localName `CompleteTotalLists.restrict_coloring, localName `CompleteTotalLists.pad_large, localName `CGMNLemmaEight.rectangle_coloring]),
     (`CGMNLemmaEight.conjecture_C_rectangular, #[localName `CGMNLemmaEight.padded_rectangle, localName `CGMNLemmaEight.maximum, localName `CompleteTotalLists.to_totalLegal]),
+    (`CGMNReplacement.mate_involution, #[localName `CGMNReplacement.port_cases, localName `CGMNReplacement.mate_first, localName `CGMNReplacement.mate_second]),
+    (`CGMNReplacementDegrees.replacement_regular, #[localName `CGMNReplacementDegrees.star_card, localName `CGMNReplacementDegrees.private_star, localName `CGMNReplacementDegrees.terminal_star]),
+    (`CGMNBlockTransfer.assemble, #[localName `CGMNBlockTransfer.private_incidence, localName `CGMNBlockTransfer.terminal_incidence, localName `CGMNReplacement.mate_first]),
+    (`CGMNBlockPalette.terminal_injective, #[localName `CGMNBlockPalette.row_saturation, `Finset.card_image_of_injective]),
+    (`CGMNBlockPalette.lemma_4, #[localName `CGMNBlockPalette.private_color, localName `CGMNBlockPalette.terminal_injective, localName `CGMNBlockPalette.terminal_palette]),
+    (`CGMNBlockPalette.corollary_5, #[localName `CGMNBlockPalette.terminal_palette, localName `CGMNBlockPalette.compatible]),
+    (`CGMNOrdinaryBlocks.terminal_coloring, #[localName `BKWTheoremThree.theorem_3, localName `CGMNOrdinaryBlocks.block_degree, localName `CGMNOrdinaryBlocks.connector_degree, localName `CGMNOrdinaryBlocks.same_connector]),
+    (`CGMNOrdinaryBlocks.proposition_3_upper, #[localName `CGMNOrdinaryBlocks.terminal_coloring, localName `CGMNOrdinaryBlocks.latin_block, localName `CGMNOrdinaryBlocks.shift_injective]),
+    (`CGMNReplacementBounds.uniform_iff, #[localName `CGMNBlockTransfer.from_totalLegal, localName `CGMNBlockTransfer.to_totalLegal, localName `BKWSevenChoice.palette_get]),
+    (`CGMNReplacementBounds.proposition_3, #[localName `CGMNOrdinaryBlocks.proposition_3_upper, localName `CGMNOrdinaryBlocks.private_star_lower, localName `CGMNReplacementBounds.uniform_iff, localName `CGMNBlockTransfer.localBlock, localName `CGMNBlockTransfer.assemble]),
+    (`CGMNBlockUpper.colour_block, #[localName `CGMNLemmaEight.lemma_8, `Finset.pred_card_le_card_erase]),
+    (`CGMNBlockUpper.join_blocks, #[`WellFounded.fix_eq]),
+    (`CGMNBlockUpper.proposition_7, #[localName `CGMNBlockUpper.colour_connectors, localName `CGMNBlockUpper.join_blocks, localName `CGMNBlockUpper.colour_block]),
+    (`CGMNReplacementBounds.proposition_7, #[localName `CGMNBlockUpper.proposition_7, localName `CGMNReplacement.mate_involution, localName `CGMNReplacement.mate_cross, localName `CGMNReplacement.mate_edge, localName `CGMNBlockTransfer.assemble, localName `CGMNBlockTransfer.to_totalLegal]),
+    (`CGMNReplacementBounds.regular_replacement_bounds, #[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7, localName `CGMNReplacement.number]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -369,12 +387,20 @@ run_cmd do
       if (#[localName `BKWSectionSevenQuestions.conjecture_C,
              localName `BKWSectionSevenQuestions.conjecture_D].contains dep) then
         throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
-      let rectangle := ["CliqueRankPolynomial.", "JanssenRectangle.", "CGMN", "CompleteTotalLists."].any
+      let rectangle := ["CliqueRankPolynomial.", "JanssenRectangle.", "CGMNRankProfile.", "CGMNUniqueOrder.", "CGMNLemmaEight.", "CompleteTotalLists."].any
         (fun ns => name.toString.startsWith ns)
       if rectangle && (#[localName `MZNCompleteBipartite.k_two_n, localName `MZNCompleteBipartite.solve,
           localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
           localName `BKWTheoremThree.theorem_3, localName `AlonSearch.findWitness].contains dep) then
         throwError "CGMN rectangular route uses a different colouring result: {root}, {dep}"
+      let ordinary := name.toString.startsWith "CGMNOrdinaryBlocks." || name == `CGMNReplacementBounds.proposition_3
+      let blockUpper := name.toString.startsWith "CGMNBlockUpper." || name == `CGMNReplacementBounds.proposition_7
+      if ordinary && (#[localName `CGMNLemmaEight.lemma_8, localName `CGMNBlockUpper.proposition_7,
+                        localName `AlonSearch.findWitness].contains dep) then
+        throwError "CGMN ordinary proof uses a list upper bound: {root}, {dep}"
+      if blockUpper && (#[localName `BKWTheoremThree.theorem_3, localName `CGMNOrdinaryBlocks.proposition_3_upper,
+                          localName `BKWSectionSeven.theorem_C, localName `AlonSearch.findWitness].contains dep) then
+        throwError "CGMN list upper proof uses a different colouring route: {root}, {dep}"
       let mixed := name.toString.startsWith "MZNCompleteBipartite."
       if mixed && (#[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
                     localName `BKWTotalColoring.corollary_5_1].contains dep) then

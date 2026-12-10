@@ -492,8 +492,8 @@
       "preprint_year": 2026,
       "publication_year": null,
       "url": "https://arxiv.org/abs/2611.37707v1",
-      "source_review": "2026-11-27 v1；核对正文第6–9页引理8、推论11、命题12及证明。",
-      "result_scope": "引理8、命题12的团出度编码和补点推论；主文的反例族未在本条目形式化。",
+      "source_review": "2026-11-27 v1；核对正文第 2–4 页构造、命题 3、引理 4、推论 5，第 6 页命题 7 及第 6–9 页引理 8、推论 11、命题 12 的证明。",
+      "result_scope": "引理 8、命题 12 的团出度证明及非方形完全二部图补点推论；替换图普通全色数、块的共同列表刚性及列表全色数上界。",
       "target": "K_{t−1,t} 的三种列表大小及所有正的非方形完全二部图的猜想 C 特例",
       "declaration": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total",
       "area": "组合数学",
@@ -501,7 +501,14 @@
       "status": "kernel_checked",
       "mapping": "papers/cgmn-2026-lemma-8.md",
       "verification": "reports/verification.json",
-      "source_reviewed_on": "2026-12-10"
+      "source_reviewed_on": "2026-12-10",
+      "replacement_results": {
+        "proposition_3": "MathPapers.Combinatorics.CGMNReplacementBounds.proposition_3",
+        "lemma_4": "MathPapers.Combinatorics.CGMNBlockPalette.lemma_4",
+        "corollary_5": "MathPapers.Combinatorics.CGMNBlockPalette.corollary_5",
+        "proposition_7": "MathPapers.Combinatorics.CGMNReplacementBounds.proposition_7",
+        "mapping": "papers/cgmn-2026-replacement.md"
+      }
     }
   ],
   "user_confirmed_priorities": [

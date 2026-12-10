@@ -123,8 +123,15 @@ import MathPapers.Combinatorics.BKWVertexPaint
 import MathPapers.Combinatorics.BKWVertexTheorem
 import MathPapers.Combinatorics.BKWVertexTime
 import MathPapers.Combinatorics.BipartiteSharpness
+import MathPapers.Combinatorics.CGMNBlockPalette
+import MathPapers.Combinatorics.CGMNBlockTransfer
+import MathPapers.Combinatorics.CGMNBlockUpper
 import MathPapers.Combinatorics.CGMNLemmaEight
+import MathPapers.Combinatorics.CGMNOrdinaryBlocks
 import MathPapers.Combinatorics.CGMNRankProfile
+import MathPapers.Combinatorics.CGMNReplacement
+import MathPapers.Combinatorics.CGMNReplacementBounds
+import MathPapers.Combinatorics.CGMNReplacementDegrees
 import MathPapers.Combinatorics.CGMNUniqueOrder
 import MathPapers.Combinatorics.CauchyDavenport
 import MathPapers.Combinatorics.CauchyDavenportPolynomial
@@ -187,6 +194,7 @@ import MathPapers.Examples.BKWTheoremThree
 import MathPapers.Examples.BKWTotalColoring
 import MathPapers.Examples.BhatiaDavis
 import MathPapers.Examples.CGMNLemmaEight
+import MathPapers.Examples.CGMNReplacement
 import MathPapers.Examples.CauchyDavenport
 import MathPapers.Examples.CliqueDivisibility
 import MathPapers.Examples.DigitInitialSegments
@@ -1728,6 +1736,27 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonBipartiteSharp.obstruction_size
 #print axioms MathPapers.Combinatorics.AlonBipartiteSharp.no_two_lists
 #print axioms MathPapers.Combinatorics.AlonBipartiteSharp.choice_number_K24
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.terminalColors
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.row_saturation
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.terminal_injective
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.private_color
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.terminal_palette
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.lemma_4
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.compatible
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.corollary_5
+#print axioms MathPapers.Combinatorics.CGMNBlockPalette.cyclic_common
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.atVertex
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.Colors
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.private_incidence
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.terminal_incidence
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.to_totalLegal
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.from_totalLegal
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.assemble
+#print axioms MathPapers.Combinatorics.CGMNBlockTransfer.localBlock
+#print axioms MathPapers.Combinatorics.CGMNBlockUpper.colour_block
+#print axioms MathPapers.Combinatorics.CGMNBlockUpper.colour_connectors
+#print axioms MathPapers.Combinatorics.CGMNBlockUpper.join_blocks
+#print axioms MathPapers.Combinatorics.CGMNBlockUpper.proposition_7
 #print axioms MathPapers.Combinatorics.CGMNLemmaEight.augmentedLists
 #print axioms MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring
 #print axioms MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring
@@ -1736,6 +1765,20 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle
 #print axioms MathPapers.Combinatorics.CGMNLemmaEight.maximum
 #print axioms MathPapers.Combinatorics.CGMNLemmaEight.conjecture_C_rectangular
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.representative
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.representative_pair
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.same_connector
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.incidence
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.block_label
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.connector_label
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.block_degree
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.connector_degree
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.terminal_coloring
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.shift
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.shift_injective
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.latin_block
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.proposition_3_upper
+#print axioms MathPapers.Combinatorics.CGMNOrdinaryBlocks.private_star_lower
 #print axioms MathPapers.Combinatorics.CGMNRankProfile.Slot
 #print axioms MathPapers.Combinatorics.CGMNRankProfile.node
 #print axioms MathPapers.Combinatorics.CGMNRankProfile.rank
@@ -1747,6 +1790,38 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.CGMNRankProfile.score_u
 #print axioms MathPapers.Combinatorics.CGMNRankProfile.score_b
 #print axioms MathPapers.Combinatorics.CGMNRankProfile.score_e
+#print axioms MathPapers.Combinatorics.CGMNReplacement.number
+#print axioms MathPapers.Combinatorics.CGMNReplacement.portEdge
+#print axioms MathPapers.Combinatorics.CGMNReplacement.firstPort
+#print axioms MathPapers.Combinatorics.CGMNReplacement.secondPort
+#print axioms MathPapers.Combinatorics.CGMNReplacement.port_first
+#print axioms MathPapers.Combinatorics.CGMNReplacement.port_second
+#print axioms MathPapers.Combinatorics.CGMNReplacement.ports_differ
+#print axioms MathPapers.Combinatorics.CGMNReplacement.port_ext
+#print axioms MathPapers.Combinatorics.CGMNReplacement.port_cases
+#print axioms MathPapers.Combinatorics.CGMNReplacement.mate
+#print axioms MathPapers.Combinatorics.CGMNReplacement.mate_first
+#print axioms MathPapers.Combinatorics.CGMNReplacement.mate_second
+#print axioms MathPapers.Combinatorics.CGMNReplacement.mate_involution
+#print axioms MathPapers.Combinatorics.CGMNReplacement.mate_cross
+#print axioms MathPapers.Combinatorics.CGMNReplacement.mate_edge
+#print axioms MathPapers.Combinatorics.CGMNReplacement.start
+#print axioms MathPapers.Combinatorics.CGMNReplacement.stop
+#print axioms MathPapers.Combinatorics.CGMNReplacement.graph
+#print axioms MathPapers.Combinatorics.CGMNReplacement.first_edge
+#print axioms MathPapers.Combinatorics.CGMNReplacement.second_edge
+#print axioms MathPapers.Combinatorics.CGMNReplacementBounds.ordinaryColorable
+#print axioms MathPapers.Combinatorics.CGMNReplacementBounds.uniform_iff
+#print axioms MathPapers.Combinatorics.CGMNReplacementBounds.proposition_3
+#print axioms MathPapers.Combinatorics.CGMNReplacementBounds.proposition_7
+#print axioms MathPapers.Combinatorics.CGMNReplacementBounds.regular_replacement_bounds
+#print axioms MathPapers.Combinatorics.CGMNReplacementDegrees.vertex_count
+#print axioms MathPapers.Combinatorics.CGMNReplacementDegrees.edge_count
+#print axioms MathPapers.Combinatorics.CGMNReplacementDegrees.localStar
+#print axioms MathPapers.Combinatorics.CGMNReplacementDegrees.star_card
+#print axioms MathPapers.Combinatorics.CGMNReplacementDegrees.private_star
+#print axioms MathPapers.Combinatorics.CGMNReplacementDegrees.terminal_star
+#print axioms MathPapers.Combinatorics.CGMNReplacementDegrees.replacement_regular
 #print axioms MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores
 #print axioms MathPapers.Combinatorics.CGMNUniqueOrder.forced
 #print axioms MathPapers.Combinatorics.CGMNUniqueOrder.row_moment
@@ -2504,6 +2579,10 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Examples.empty_not_normalized
 #print axioms MathPapers.Examples.endpoints_variance
 #print axioms MathPapers.Examples.zero_weight_variance
+#print axioms MathPapers.Examples.CGMNReplacement.k4
+#print axioms MathPapers.Examples.CGMNReplacement.k4_regular
+#print axioms MathPapers.Examples.CGMNReplacement.parallelBase
+#print axioms MathPapers.Examples.CGMNReplacement.parallel_regular
 #print axioms MathPapers.Examples.sumset_bound_sharp_mod_seven
 #print axioms MathPapers.Examples.sumset_bound_fails_for_empty
 #print axioms MathPapers.Examples.sumset_bound_fails_for_composite

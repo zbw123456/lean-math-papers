@@ -600,6 +600,29 @@
         "source": "BKW (1997), section 7, printed p. 202",
         "statement": "Maximum degree d >= 4; uniform floor(3d/2), and vertex budget d with edge budget floor(3d/2) for connected non-complete graphs."
       }
+    },
+    "cgmn_replacement_bounds": {
+      "status": "kernel_checked",
+      "source": "arXiv:2611.37707v1, pp. 2–6, Propositions 3 and 7, Lemma 4 and Corollary 5",
+      "scope": "Actual R_t(G) for any numbered finite loopless t-regular base, including parallel base edges. For t >= 3, ordinary least t+1 on nonempty bases; lists of t+2 colours suffice uniformly. Rigidity for a single common palette of exactly t+1 colours is verified separately.",
+      "audited": {
+        "CGMNReplacement.mate_involution": "MathPapers.Combinatorics.CGMNReplacement.mate_involution",
+        "CGMNReplacementDegrees.replacement_regular": "MathPapers.Combinatorics.CGMNReplacementDegrees.replacement_regular",
+        "CGMNBlockTransfer.assemble": "MathPapers.Combinatorics.CGMNBlockTransfer.assemble",
+        "CGMNBlockPalette.terminal_injective": "MathPapers.Combinatorics.CGMNBlockPalette.terminal_injective",
+        "CGMNBlockPalette.lemma_4": "MathPapers.Combinatorics.CGMNBlockPalette.lemma_4",
+        "CGMNBlockPalette.corollary_5": "MathPapers.Combinatorics.CGMNBlockPalette.corollary_5",
+        "CGMNOrdinaryBlocks.terminal_coloring": "MathPapers.Combinatorics.CGMNOrdinaryBlocks.terminal_coloring",
+        "CGMNOrdinaryBlocks.proposition_3_upper": "MathPapers.Combinatorics.CGMNOrdinaryBlocks.proposition_3_upper",
+        "CGMNReplacementBounds.uniform_iff": "MathPapers.Combinatorics.CGMNReplacementBounds.uniform_iff",
+        "CGMNReplacementBounds.proposition_3": "MathPapers.Combinatorics.CGMNReplacementBounds.proposition_3",
+        "CGMNBlockUpper.colour_block": "MathPapers.Combinatorics.CGMNBlockUpper.colour_block",
+        "CGMNBlockUpper.join_blocks": "MathPapers.Combinatorics.CGMNBlockUpper.join_blocks",
+        "CGMNBlockUpper.proposition_7": "MathPapers.Combinatorics.CGMNBlockUpper.proposition_7",
+        "CGMNReplacementBounds.proposition_7": "MathPapers.Combinatorics.CGMNReplacementBounds.proposition_7",
+        "CGMNReplacementBounds.regular_replacement_bounds": "MathPapers.Combinatorics.CGMNReplacementBounds.regular_replacement_bounds"
+      },
+      "notes": "papers/cgmn-2026-replacement.md"
     }
   },
   "references_pages": [

@@ -207,3 +207,11 @@ import MathPapers.Combinatorics.CGMNUniqueOrder
 import MathPapers.Combinatorics.CompleteTotalLists
 import MathPapers.Combinatorics.CGMNLemmaEight
 import MathPapers.Examples.CGMNLemmaEight
+import MathPapers.Combinatorics.CGMNReplacement
+import MathPapers.Combinatorics.CGMNBlockTransfer
+import MathPapers.Combinatorics.CGMNReplacementDegrees
+import MathPapers.Combinatorics.CGMNBlockPalette
+import MathPapers.Combinatorics.CGMNOrdinaryBlocks
+import MathPapers.Combinatorics.CGMNBlockUpper
+import MathPapers.Combinatorics.CGMNReplacementBounds
+import MathPapers.Examples.CGMNReplacement

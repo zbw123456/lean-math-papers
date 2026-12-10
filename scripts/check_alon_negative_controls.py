@@ -567,6 +567,36 @@ def main() -> None:
          "CGMNLemmaEight.lemma_8"),
         ("cgmn_conjecture_C_rectangular", "CGMNLemmaEight.conjecture_C_rectangular", "BKWSevenThreshold.q",
          "CGMNLemmaEight.padded_rectangle"),
+        ("replacement_CGMNReplacement_mate_involution", "CGMNReplacement.mate_involution", "BKWSevenThreshold.q",
+         "CGMNReplacement.port_cases"),
+        ("replacement_CGMNReplacementDegrees_replacement_regular", "CGMNReplacementDegrees.replacement_regular", "BKWSevenThreshold.q",
+         "CGMNReplacementDegrees.star_card"),
+        ("replacement_CGMNBlockTransfer_assemble", "CGMNBlockTransfer.assemble", "BKWSevenThreshold.q",
+         "CGMNBlockTransfer.private_incidence"),
+        ("replacement_CGMNBlockPalette_terminal_injective", "CGMNBlockPalette.terminal_injective", "BKWSevenThreshold.q",
+         "CGMNBlockPalette.row_saturation"),
+        ("replacement_CGMNBlockPalette_lemma_4", "CGMNBlockPalette.lemma_4", "BKWSevenThreshold.q",
+         "CGMNBlockPalette.private_color"),
+        ("replacement_CGMNBlockPalette_corollary_5", "CGMNBlockPalette.corollary_5", "BKWSevenThreshold.q",
+         "CGMNBlockPalette.terminal_palette"),
+        ("replacement_CGMNOrdinaryBlocks_terminal_coloring", "CGMNOrdinaryBlocks.terminal_coloring", "BKWSevenThreshold.q",
+         "BKWTheoremThree.theorem_3"),
+        ("replacement_CGMNOrdinaryBlocks_proposition_3_upper", "CGMNOrdinaryBlocks.proposition_3_upper", "BKWSevenThreshold.q",
+         "CGMNOrdinaryBlocks.terminal_coloring"),
+        ("replacement_CGMNReplacementBounds_uniform_iff", "CGMNReplacementBounds.uniform_iff", "BKWSevenThreshold.q",
+         "CGMNBlockTransfer.from_totalLegal"),
+        ("replacement_CGMNReplacementBounds_proposition_3", "CGMNReplacementBounds.proposition_3", "BKWSevenThreshold.q",
+         "CGMNOrdinaryBlocks.proposition_3_upper"),
+        ("replacement_CGMNBlockUpper_colour_block", "CGMNBlockUpper.colour_block", "BKWSevenThreshold.q",
+         "CGMNLemmaEight.lemma_8"),
+        ("replacement_CGMNBlockUpper_join_blocks", "CGMNBlockUpper.join_blocks", "BKWSevenThreshold.q",
+         "WellFounded.fix_eq"),
+        ("replacement_CGMNBlockUpper_proposition_7", "CGMNBlockUpper.proposition_7", "BKWSevenThreshold.q",
+         "CGMNBlockUpper.colour_connectors"),
+        ("replacement_CGMNReplacementBounds_proposition_7", "CGMNReplacementBounds.proposition_7", "BKWSevenThreshold.q",
+         "CGMNBlockUpper.proposition_7"),
+        ("replacement_CGMNReplacementBounds_regular_replacement_bounds", "CGMNReplacementBounds.regular_replacement_bounds", "BKWSevenThreshold.q",
+         "CGMNReplacementBounds.proposition_3"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -574,7 +604,7 @@ def main() -> None:
         # The positive run traverses every root. Each rejection needs only its mutated row.
         modified = modified.replace("for (name, required) in routes do",
                                     f"for (name, required) in routes.filter (fun row => row.1 == `{weaker}) do", 1)
-        helper = missing if missing.startswith(("MonomialOrder.", "MvPolynomial.")) else "MathPapers.Combinatorics." + missing
+        helper = missing if missing.startswith(("MonomialOrder.", "MvPolynomial.", "WellFounded.")) else "MathPapers.Combinatorics." + missing
         expected = f"Alon route omits required helper: MathPapers.Combinatorics.{weaker}, {helper}"
         cases.append((label, modified, expected))
     # The acceptance audit must reject a wrapper around a previous colouring theorem.
@@ -609,6 +639,17 @@ def main() -> None:
     rectangle_wrapper = rectangle_wrapper.replace("for (name, required) in routes do",
         "for (name, required) in routes.filter (fun row => row.1 == `CGMNLemmaEight.audit_two_rows) do", 1)
     cases.append(("cgmn_wrapped_two_rows", rectangle_wrapper, "CGMN rectangular route uses a different colouring result:"))
+    for root, weak, wrong, expected in (
+            ("CGMNOrdinaryBlocks.proposition_3_upper", "CGMNOrdinaryBlocks.audit_list",
+             "CGMNBlockUpper.proposition_7", "CGMN ordinary proof uses a list upper bound:"),
+            ("CGMNBlockUpper.proposition_7", "CGMNBlockUpper.audit_ordinary",
+             "CGMNOrdinaryBlocks.proposition_3_upper", "CGMN list upper proof uses a different colouring route:")):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(("replacement_" + weak.split(".")[-1], wrapper, expected))
     for letter in ("C", "D"):
         # A wrapper tests transitive reachability of each registered statement.
         root = f"BKWSectionSeven.audit_question_{letter}"
