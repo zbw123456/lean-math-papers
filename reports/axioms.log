@@ -1617,6 +1617,33 @@
 'MathPapers.Combinatorics.AlonBipartiteSharp.choice_number_K24' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.augmentedLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.lemma_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.conjecture_C_rectangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNRankProfile.Slot' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNRankProfile.node' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNRankProfile.rank' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNRankProfile.canonical' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNRankProfile.rank_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNRankProfile.rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNRankProfile.rank_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNRankProfile.score_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNRankProfile.score_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNRankProfile.score_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNRankProfile.score_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNUniqueOrder.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNUniqueOrder.row_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNUniqueOrder.col_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNUniqueOrder.coefficient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.cauchy_davenport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.sumset_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.sumset_eq_univ_of_card_sum_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1701,6 +1728,15 @@
  Classical.choice,
  Quot.sound]
 'MathPapers.Combinatorics.AlonClique.proposition_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CliqueRankPolynomial.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CliqueRankPolynomial.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CliqueRankPolynomial.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CliqueRankPolynomial.powers_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CliqueRankPolynomial.unique_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CliqueRankPolynomial.eval_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CliqueRankPolynomial.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.ColoringApplications.bipartite_balance_even' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -1735,6 +1771,12 @@
 'MathPapers.Combinatorics.AlonCommonZero.indicator_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonCommonZero.indicator_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonCommonZero.theorem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CompleteTotalLists.Coloring' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CompleteTotalLists.pad' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CompleteTotalLists.pad_old' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CompleteTotalLists.pad_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CompleteTotalLists.restrict_coloring' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.AlonCompositeZeroSum.SequenceLength' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.AlonCompositeZeroSum.LatticeLength' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.AlonCompositeZeroSum.prime_sequence' depends on axioms: [propext,
@@ -2186,6 +2228,17 @@
 'MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1_exact' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MathPapers.Combinatorics.JanssenRectangle.rowRank' does not depend on any axioms
+'MathPapers.Combinatorics.JanssenRectangle.high' does not depend on any axioms
+'MathPapers.Combinatorics.JanssenRectangle.colRank' does not depend on any axioms
+'MathPapers.Combinatorics.JanssenRectangle.row_le' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.JanssenRectangle.col_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.JanssenRectangle.row_injective' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.JanssenRectangle.col_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.JanssenRectangle.edge_profile' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.JanssenRectangle.offset' does not depend on any axioms
+'MathPapers.Combinatorics.JanssenRectangle.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.JanssenRectangle.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonGraphSearch.findColor' depends on axioms: [propext]
 'MathPapers.Combinatorics.AlonGraphSearch.findColor_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges' depends on axioms: [propext, Classical.choice, Quot.sound]

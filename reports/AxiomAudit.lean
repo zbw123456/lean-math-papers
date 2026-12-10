@@ -123,12 +123,17 @@ import MathPapers.Combinatorics.BKWVertexPaint
 import MathPapers.Combinatorics.BKWVertexTheorem
 import MathPapers.Combinatorics.BKWVertexTime
 import MathPapers.Combinatorics.BipartiteSharpness
+import MathPapers.Combinatorics.CGMNLemmaEight
+import MathPapers.Combinatorics.CGMNRankProfile
+import MathPapers.Combinatorics.CGMNUniqueOrder
 import MathPapers.Combinatorics.CauchyDavenport
 import MathPapers.Combinatorics.CauchyDavenportPolynomial
 import MathPapers.Combinatorics.CliqueColorIdeal
 import MathPapers.Combinatorics.CliqueDivisibility
+import MathPapers.Combinatorics.CliqueRankPolynomial
 import MathPapers.Combinatorics.ColoringApplications
 import MathPapers.Combinatorics.CommonZero
+import MathPapers.Combinatorics.CompleteTotalLists
 import MathPapers.Combinatorics.CompositeZeroSum
 import MathPapers.Combinatorics.CubicEdgeColoring
 import MathPapers.Combinatorics.CycleTriangleColoring
@@ -150,6 +155,7 @@ import MathPapers.Combinatorics.HypercubeCover
 import MathPapers.Combinatorics.HypergraphIdeal
 import MathPapers.Combinatorics.IdealCoefficientRings
 import MathPapers.Combinatorics.IndependentSetIdeal
+import MathPapers.Combinatorics.JanssenRectangle
 import MathPapers.Combinatorics.ListColorSearch
 import MathPapers.Combinatorics.MZNCompleteBipartite
 import MathPapers.Combinatorics.NullstellensatzFoundations
@@ -180,6 +186,7 @@ import MathPapers.Examples.BKWTheoremSix
 import MathPapers.Examples.BKWTheoremThree
 import MathPapers.Examples.BKWTotalColoring
 import MathPapers.Examples.BhatiaDavis
+import MathPapers.Examples.CGMNLemmaEight
 import MathPapers.Examples.CauchyDavenport
 import MathPapers.Examples.CliqueDivisibility
 import MathPapers.Examples.DigitInitialSegments
@@ -1721,6 +1728,31 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonBipartiteSharp.obstruction_size
 #print axioms MathPapers.Combinatorics.AlonBipartiteSharp.no_two_lists
 #print axioms MathPapers.Combinatorics.AlonBipartiteSharp.choice_number_K24
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.augmentedLists
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.lemma_8
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.maximum
+#print axioms MathPapers.Combinatorics.CGMNLemmaEight.conjecture_C_rectangular
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.Slot
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.node
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.rank
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.canonical
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.rank_injective
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.rank_lt
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.rank_bijective
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.score_a
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.score_u
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.score_b
+#print axioms MathPapers.Combinatorics.CGMNRankProfile.score_e
+#print axioms MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores
+#print axioms MathPapers.Combinatorics.CGMNUniqueOrder.forced
+#print axioms MathPapers.Combinatorics.CGMNUniqueOrder.row_moment
+#print axioms MathPapers.Combinatorics.CGMNUniqueOrder.col_moment
+#print axioms MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12
+#print axioms MathPapers.Combinatorics.CGMNUniqueOrder.coefficient_one
 #print axioms MathPapers.Combinatorics.cauchy_davenport
 #print axioms MathPapers.Combinatorics.sumset_card_ge
 #print axioms MathPapers.Combinatorics.sumset_eq_univ_of_card_sum_gt
@@ -1779,6 +1811,13 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonClique.boolean_nonzero
 #print axioms MathPapers.Combinatorics.AlonClique.cliquePolynomial_eval_ne_zero_iff
 #print axioms MathPapers.Combinatorics.AlonClique.proposition_6_2
+#print axioms MathPapers.Combinatorics.CliqueRankPolynomial.powers
+#print axioms MathPapers.Combinatorics.CliqueRankPolynomial.signs
+#print axioms MathPapers.Combinatorics.CliqueRankPolynomial.polynomial
+#print axioms MathPapers.Combinatorics.CliqueRankPolynomial.powers_degree
+#print axioms MathPapers.Combinatorics.CliqueRankPolynomial.unique_coefficient
+#print axioms MathPapers.Combinatorics.CliqueRankPolynomial.eval_factors
+#print axioms MathPapers.Combinatorics.CliqueRankPolynomial.choose
 #print axioms MathPapers.Combinatorics.ColoringApplications.bipartite_balance_even
 #print axioms MathPapers.Combinatorics.ColoringApplications.bipartite_parity
 #print axioms MathPapers.Combinatorics.ColoringApplications.ends
@@ -1797,6 +1836,12 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonCommonZero.indicator_at_zero
 #print axioms MathPapers.Combinatorics.AlonCommonZero.indicator_nonzero
 #print axioms MathPapers.Combinatorics.AlonCommonZero.theorem_3_1
+#print axioms MathPapers.Combinatorics.CompleteTotalLists.Coloring
+#print axioms MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal
+#print axioms MathPapers.Combinatorics.CompleteTotalLists.pad
+#print axioms MathPapers.Combinatorics.CompleteTotalLists.pad_old
+#print axioms MathPapers.Combinatorics.CompleteTotalLists.pad_large
+#print axioms MathPapers.Combinatorics.CompleteTotalLists.restrict_coloring
 #print axioms MathPapers.Combinatorics.AlonCompositeZeroSum.SequenceLength
 #print axioms MathPapers.Combinatorics.AlonCompositeZeroSum.LatticeLength
 #print axioms MathPapers.Combinatorics.AlonCompositeZeroSum.prime_sequence
@@ -2094,6 +2139,17 @@ import MathPapers.Probability.BhatiaDavis
 #print axioms MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1
 #print axioms MathPapers.Combinatorics.AlonIndependentIdeal.noLargeIndependentSet_iff
 #print axioms MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1_exact
+#print axioms MathPapers.Combinatorics.JanssenRectangle.rowRank
+#print axioms MathPapers.Combinatorics.JanssenRectangle.high
+#print axioms MathPapers.Combinatorics.JanssenRectangle.colRank
+#print axioms MathPapers.Combinatorics.JanssenRectangle.row_le
+#print axioms MathPapers.Combinatorics.JanssenRectangle.col_bounds
+#print axioms MathPapers.Combinatorics.JanssenRectangle.row_injective
+#print axioms MathPapers.Combinatorics.JanssenRectangle.col_injective
+#print axioms MathPapers.Combinatorics.JanssenRectangle.edge_profile
+#print axioms MathPapers.Combinatorics.JanssenRectangle.offset
+#print axioms MathPapers.Combinatorics.JanssenRectangle.potential
+#print axioms MathPapers.Combinatorics.JanssenRectangle.rigidity
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findColor
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findColor_correct
 #print axioms MathPapers.Combinatorics.AlonGraphSearch.findPlaneEdges

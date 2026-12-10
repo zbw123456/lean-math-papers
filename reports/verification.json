@@ -1,6 +1,6 @@
 {
   "status": "kernel_checked",
-  "started_at_utc": "2026-12-09T23:24:47.250447+00:00",
+  "started_at_utc": "2026-12-10T00:15:45.105149+00:00",
   "joint_kernel_checks": {
     "7.5": {
       "declaration": "MathPapers.Integrations.FourColor.corollary_7_5",
@@ -97,6 +97,32 @@
         "k_two_n": "MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n"
       },
       "notes": "papers/matsuo-zhou-nishizeki-2007.md"
+    },
+    "conjecture_C_rectangles": {
+      "status": "kernel_checked",
+      "source": "Cames van Batenburg, Goedgebeur, Mazzuoccolo & Negrini, arXiv:2611.37707v1, Lemma 8 (p. 6), Proposition 12 (pp. 7–9).",
+      "scope": "K_(t-1,t), t >= 3, with t+2, t, t+1 distinct colours for small-shore vertices, large-shore vertices and edges, respectively. Padding the smaller shore and restricting proves the same bounds on K_(a,t) for 1 <= a < t; includes K_(1,2).",
+      "route": "Clique determinants and a unique rank profile on the augmented total graph. Row and column moments prove the near-square instance of Janssen's circulant uniqueness. Finite lists are arbitrary and independent.",
+      "audited": {
+        "unique_coefficient": "MathPapers.Combinatorics.CliqueRankPolynomial.unique_coefficient",
+        "eval_factors": "MathPapers.Combinatorics.CliqueRankPolynomial.eval_factors",
+        "choose": "MathPapers.Combinatorics.CliqueRankPolynomial.choose",
+        "rigidity": "MathPapers.Combinatorics.JanssenRectangle.rigidity",
+        "rank_bijective": "MathPapers.Combinatorics.CGMNRankProfile.rank_bijective",
+        "canonical_scores": "MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores",
+        "forced": "MathPapers.Combinatorics.CGMNUniqueOrder.forced",
+        "proposition_12": "MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12",
+        "coefficient_one": "MathPapers.Combinatorics.CGMNUniqueOrder.coefficient_one",
+        "augmented_coloring": "MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring",
+        "rectangle_coloring": "MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring",
+        "lemma_8": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8",
+        "to_totalLegal": "MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal",
+        "lemma_8_total": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total",
+        "restrict_coloring": "MathPapers.Combinatorics.CompleteTotalLists.restrict_coloring",
+        "padded_rectangle": "MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle",
+        "conjecture_C_rectangular": "MathPapers.Combinatorics.CGMNLemmaEight.conjecture_C_rectangular"
+      },
+      "notes": "papers/cgmn-2026-lemma-8.md"
     }
   },
   "bkw_section_7_conjectures": {
@@ -105,7 +131,7 @@
       "declaration": "MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_C",
       "source": "BKW (1997), section 7, printed p. 202",
       "statement": "Bipartite multigraph; vertex budget d+2, edge budget d+1.",
-      "literature_review": "2026-12-10: no general proof or counterexample located for the mixed budgets. The simple K_{2,n} family is verified separately. arXiv:2611.37707v1, Lemma 8, also proves the literature case K_{t-1,t} for t >= 3."
+      "literature_review": "2026-12-10: no general proof or counterexample located for the mixed budgets. The simple K_{2,n} family and all K_{a,t} with 1 <= a < t are kernel-checked special cases. The latter follows from arXiv:2611.37707v1 Lemma 8."
     },
     "D": {
       "status": "stated_conjecture",
@@ -14602,6 +14628,240 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.augmentedLists",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.maximum",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNLemmaEight.conjecture_C_rectangular",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNLemmaEight.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.Slot",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.node",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.rank",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.canonical",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.rank_injective",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.rank_lt",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.rank_bijective",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.score_a",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.score_u",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.score_b",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNRankProfile.score_e",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNRankProfile.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNUniqueOrder.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNUniqueOrder.forced",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNUniqueOrder.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNUniqueOrder.row_moment",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNUniqueOrder.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNUniqueOrder.col_moment",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNUniqueOrder.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNUniqueOrder.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNUniqueOrder.coefficient_one",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNUniqueOrder.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Combinatorics.cauchy_davenport",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/CauchyDavenport.lean",
@@ -15178,6 +15438,76 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.CliqueRankPolynomial.powers",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CliqueRankPolynomial.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CliqueRankPolynomial.signs",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CliqueRankPolynomial.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CliqueRankPolynomial.polynomial",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CliqueRankPolynomial.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CliqueRankPolynomial.powers_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CliqueRankPolynomial.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CliqueRankPolynomial.unique_coefficient",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CliqueRankPolynomial.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CliqueRankPolynomial.eval_factors",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CliqueRankPolynomial.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CliqueRankPolynomial.choose",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CliqueRankPolynomial.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Combinatorics.ColoringApplications.bipartite_balance_even",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/ColoringApplications.lean",
@@ -15354,6 +15684,62 @@
       "axioms": [
         "propext",
         "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CompleteTotalLists.Coloring",
+      "kind": "structure",
+      "source": "MathPapers/Combinatorics/CompleteTotalLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CompleteTotalLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CompleteTotalLists.pad",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CompleteTotalLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CompleteTotalLists.pad_old",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CompleteTotalLists.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CompleteTotalLists.pad_large",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CompleteTotalLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CompleteTotalLists.restrict_coloring",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CompleteTotalLists.lean",
+      "axioms": [
+        "propext",
         "Quot.sound"
       ]
     },
@@ -18234,6 +18620,97 @@
       "name": "MathPapers.Combinatorics.AlonIndependentIdeal.theorem_9_1_exact",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/IndependentSetIdeal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.rowRank",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.high",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.colRank",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.row_le",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.col_bounds",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.row_injective",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.col_injective",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.edge_profile",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.offset",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.potential",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.JanssenRectangle.rigidity",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/JanssenRectangle.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -23236,9 +23713,9 @@
       ]
     }
   ],
-  "theorem_count": 1422,
-  "definition_count": 975,
-  "structure_count": 17,
+  "theorem_count": 1457,
+  "definition_count": 988,
+  "structure_count": 18,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -23246,7 +23723,7 @@
   ],
   "alon_proof_route": {
     "status": "passed",
-    "negative_control_count": 228,
+    "negative_control_count": 246,
     "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
     "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
     "forbidden_nonlocal_dependency_substrings": [
@@ -23732,12 +24209,29 @@
       "MathPapers.Combinatorics.MZNCompleteBipartite.shoreVertices_correct": 2758,
       "MathPapers.Combinatorics.MZNCompleteBipartite.solve_correct": 5675,
       "MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n": 5677,
+      "MathPapers.Combinatorics.CliqueRankPolynomial.unique_coefficient": 5972,
+      "MathPapers.Combinatorics.CliqueRankPolynomial.eval_factors": 6597,
+      "MathPapers.Combinatorics.CliqueRankPolynomial.choose": 11275,
+      "MathPapers.Combinatorics.JanssenRectangle.rigidity": 3845,
+      "MathPapers.Combinatorics.CGMNRankProfile.rank_bijective": 3176,
+      "MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores": 3670,
+      "MathPapers.Combinatorics.CGMNUniqueOrder.forced": 3874,
+      "MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12": 4760,
+      "MathPapers.Combinatorics.CGMNUniqueOrder.coefficient_one": 6590,
+      "MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring": 11644,
+      "MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring": 11647,
+      "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8": 11649,
+      "MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal": 2207,
+      "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total": 11793,
+      "MathPapers.Combinatorics.CompleteTotalLists.restrict_coloring": 353,
+      "MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle": 11669,
+      "MathPapers.Combinatorics.CGMNLemmaEight.conjecture_C_rectangular": 11818,
       "MathPapers.Combinatorics.AlonSearch.boolean_grid_length": 3292
     }
   },
   "lean_toolchain": "leanprover/lean4:v4.19.0",
   "sha256": {
-    "MathPapers.lean": "dc8a64b1d6133a37a56f143e81af92687b751e8b36923839283cdd820192b50d",
+    "MathPapers.lean": "8f5f3dc5cc8d2c09babfe2eb22ca713bbc452eb12c1b1689450ec5bb876859e5",
     "MathPapers/Combinatorics/AlonConjectures.lean": "78a3c7c5448c15f1adf2f335f074f65047690b6688fe4774382f27ef25c0668f",
     "MathPapers/Combinatorics/AlonTarsi.lean": "b779ab2fbfb9cc94a01206fe030bfda7106271ed5f7f5ea73048b3125b955c2e",
     "MathPapers/Combinatorics/BKWAlgorithm.lean": "2e9858a92945d8631138984786db3d1fbd106247afecfae62b5970d8a13bf8e3",
@@ -23862,12 +24356,17 @@
     "MathPapers/Combinatorics/BKWVertexTheorem.lean": "ac37e08f67361993e5a42a6fdcabe081d41c337adda857dd15b953fd2ce181bc",
     "MathPapers/Combinatorics/BKWVertexTime.lean": "c7b90a8074e7234a70a8c4c27b4ecaee448a89883fd1d44dbe92b6fa37d905de",
     "MathPapers/Combinatorics/BipartiteSharpness.lean": "1368c15e957ec465393904ef387c1544bbffbdfb8f504cb0694abfdef7c4fa68",
+    "MathPapers/Combinatorics/CGMNLemmaEight.lean": "31899563223c99c6c16e4858b35a4987791bafb6204e01176d43b942e08ede99",
+    "MathPapers/Combinatorics/CGMNRankProfile.lean": "13c054f02e02c7ba8f894b532f37a94999b97761b0c77c95ff5e3ec703914f50",
+    "MathPapers/Combinatorics/CGMNUniqueOrder.lean": "8b2da00fe411f7b322ed6109ba6fbebc611fc5b1fd8326999c697e279a446489",
     "MathPapers/Combinatorics/CauchyDavenport.lean": "93c9b6c9856d3bdefa895513ca5e7eae6a1efff15b862fb53d470e74319f7c1f",
     "MathPapers/Combinatorics/CauchyDavenportPolynomial.lean": "23d7f97d066a4bba2522326a858ed6f7a69337c9c8ed9547467f006ce9268a8f",
     "MathPapers/Combinatorics/CliqueColorIdeal.lean": "8d173fd21a87cfb013aae6469e6f04afc5cb007d87cbe30c761fc3e465e8e374",
     "MathPapers/Combinatorics/CliqueDivisibility.lean": "ad7443edb04977ed82d614862680263eafad1bf2aadf5bb2456b45a6b49b6f81",
+    "MathPapers/Combinatorics/CliqueRankPolynomial.lean": "588f48cdf8ac74a7902ebc0475e416029402ccf61043e1f65a205e297e3a6831",
     "MathPapers/Combinatorics/ColoringApplications.lean": "a2fb8f886b1e334ee4fcdec2e8de60142784537defecb6bc56bf4fe7150784e4",
     "MathPapers/Combinatorics/CommonZero.lean": "d92259bab25ad16e91dc97874a128563ccf224ee3f077adfa5188c76c4967125",
+    "MathPapers/Combinatorics/CompleteTotalLists.lean": "ae09e2a5c2eec62e16bef9405825e45048b393caf54a66c43546119bf0074da6",
     "MathPapers/Combinatorics/CompositeZeroSum.lean": "6794db603ec2aa16a92614dc1066f5b1ea74c3180bb3449cc4e4a8a5309f6836",
     "MathPapers/Combinatorics/CubicEdgeColoring.lean": "48ca26039e95531077aecadf21237e4bede267f45e5a8299c7a6ae5fca399b8b",
     "MathPapers/Combinatorics/CycleTriangleColoring.lean": "e4fccbc9ba936487b8446dbcc4814713722c7e267dd5d5cbfa3477fdefe0b456",
@@ -23889,6 +24388,7 @@
     "MathPapers/Combinatorics/HypergraphIdeal.lean": "d136f00dabd9f882afa9c6f12600aef4070df069619887618c4277290e95e077",
     "MathPapers/Combinatorics/IdealCoefficientRings.lean": "658609e29d95409694d2439e40c224e84a9565f1af4a9aaf9a0b9e59501d0807",
     "MathPapers/Combinatorics/IndependentSetIdeal.lean": "74aa150a956616669cdb5ef6f60e53e76257b552cc9a4c9aca1a5b13935d3955",
+    "MathPapers/Combinatorics/JanssenRectangle.lean": "9c5bb99f09a9d9c80d57b5b6858ce49913c1d10d8af311fe38dca45c8f4faf11",
     "MathPapers/Combinatorics/ListColorSearch.lean": "1b46d9513a7839d6eedac14c8fc489d6d017047d27d4dda9c280f02a2b7b5e8d",
     "MathPapers/Combinatorics/MZNCompleteBipartite.lean": "d2274ac29ecc38c639bb75f96256acdefed14484c9ca641dec33573681bb186f",
     "MathPapers/Combinatorics/NullstellensatzFoundations.lean": "be23abb0ef7f1085b93b5369fdb150e8279a0969a4a76b75f7c172c04106c2d2",
@@ -23919,6 +24419,7 @@
     "MathPapers/Examples/BKWTheoremThree.lean": "586503c1cbb25eb512c96bd756c7e5dfaa15d5ba0c9a72e9152c70c7c3f69ed6",
     "MathPapers/Examples/BKWTotalColoring.lean": "d1c9c1dafbf1e12e208a41f4b6720a5daa35fcb48cae310926dd6e14eba653e4",
     "MathPapers/Examples/BhatiaDavis.lean": "513ee21a6a6602ecfe6ff40af898c057f411ca6aa4b0f61221437d8cf598397d",
+    "MathPapers/Examples/CGMNLemmaEight.lean": "2db144bd2b9c39e93f8e45458b918c1fdf7d32787fc326a58963e13b1fa620d7",
     "MathPapers/Examples/CauchyDavenport.lean": "ee80d1cd5c9ee1b67605d5b65371d092a278bdf824a390cc2abd6d15b2fb1d1b",
     "MathPapers/Examples/CliqueDivisibility.lean": "ba2f24fb78dc4e5db954b17d4ce9e4a2ab4c865e25c50b938a20633ed50bc218",
     "MathPapers/Examples/DigitInitialSegments.lean": "800d81c27f888012b0f53b4c76820d6ac107c122ded5044a55e44870fab2fa6d",
@@ -23943,17 +24444,17 @@
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "lakefile.toml": "83b6a8189ac6ae7a3aab104b70a6f696dde2a9db48f869d8757d1e7e8b067fc4",
     "lake-manifest.json": "e4e4a6dc4a6d25a6fe0c3c64018e3d8c9d582280eb5d00b0441cb4cc7e27e1fa",
-    "scripts/verify.py": "1f79975ea4787e37a129cb9fefc1174815130654dbd3811cd68a07c7ebbb1bcb",
+    "scripts/verify.py": "0901922a618fafd49734568bf71e58c419f3c5890dc6426f18ede679489f0af7",
     "scripts/CheckAlonDependencies.lean": "c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea",
-    "scripts/check_alon_negative_controls.py": "3cf046a5de845388c5aa7cf8feb05844e6ad856f4cac38bc2a431d1a4f800e67",
+    "scripts/check_alon_negative_controls.py": "79052424f0461d2e07b24833a8c3ecfdf5f7c0425178d80291afe907e4c8f753",
     "scripts/CheckAlonGraphDependencies.lean": "1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc7814ef3d2bcf",
     "scripts/CheckAlonCliqueDependencies.lean": "8788d95716e1b16865f25b1dc76468d4e4a23997681151cf9b5236b19dcda065",
     "scripts/CheckAlonCubeDependencies.lean": "68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988",
     "scripts/CheckAlonTarsiDependencies.lean": "2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5",
     "scripts/lake.sh": "ea98ca49de3d9013a8f9fa9f0504f9cf6c07e5af52510c2d45b44d7a6482ddfb",
     "scripts/cache.sh": "8e69f5d59eb8bc12de9f54012bdd0f7191e645b724fff55b1240f451882c2472",
-    "papers/alon-1999-coverage.json": "814e3b95f139355ac80b7a5374e70b2db830ad3fb353c5dc02e9e179005bfb15",
-    "scripts/CheckAlonFinalDependencies.lean": "998db6cfbda6add966c0a485c253be1afd0f19aba5093409ea60a21195f24225",
+    "papers/alon-1999-coverage.json": "9cf891b0e7ab16666efcde202443bf1705fda091e87699ff1790934225aca81e",
+    "scripts/CheckAlonFinalDependencies.lean": "1b9c31cb9511004b7879e582bcf6688ea5398f01ae220efb9fe6c5ffe748f190",
     "papers/alon-1999-parity-port.json": "4abe01ab3287df68dca98fc8ecbc94109a532a1e59e27d7eddf632233e6dffa3",
     "scripts/prepare_alon_parity.py": "b011174bc97f42b1759588c4cc653c18771523d893857e77ace75a63eb846c78",
     ".github/workflows/bkw-matching.yml": "3b18d95d45d35509b548222b2cdd44a857cf3904b352ae599edbda6d2c578073",
@@ -23992,6 +24493,6 @@
     ".lake/alon-parity/ErdosProblems/Erdos842/SurvivorFibres.lean": "ad94a46ef8ff40ba10738e5b6a1455caaf0972840111c5d1c3d2c82b1df9d986",
     ".lake/alon-parity/ErdosProblems/Erdos842/TriangleToggle.lean": "0e08f5ceef8b32805fc35c4a8e79051f72abacf4aab3483d1508dcded9c98258"
   },
-  "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. The general bipartite multigraph statement remains registered as a conjecture. Paper-to-Lean correspondence is manually reviewed.",
-  "finished_at_utc": "2026-12-09T23:54:58.095615+00:00"
+  "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. Paper-to-Lean correspondence is manually reviewed.",
+  "finished_at_utc": "2026-12-10T00:32:47.737815+00:00"
 }

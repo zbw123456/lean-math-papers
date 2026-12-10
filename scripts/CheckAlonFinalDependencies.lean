@@ -37,6 +37,7 @@ import MathPapers.Combinatorics.BKWNineTime
 import MathPapers.Combinatorics.BKWSectionSevenQuestions
 import MathPapers.Combinatorics.BKWTheoremCCounterexamples
 import MathPapers.Combinatorics.MZNCompleteBipartite
+import MathPapers.Combinatorics.CGMNLemmaEight
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -343,6 +344,23 @@ run_cmd do
     (`MZNCompleteBipartite.shoreVertices_correct, #[localName `MZNCompleteBipartite.pickRows_correct, localName `BKWCompleteBipartite.first_edge, localName `BKWCompleteBipartite.second_edge]),
     (`MZNCompleteBipartite.solve_correct, #[localName `MZNCompleteBipartite.edgeStage_correct, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.maximum_two, localName `MZNCompleteBipartite.small_vertices, localName `MZNCompleteBipartite.shoreVertices_correct, localName `MZNCompleteBipartite.extend_edges]),
     (`MZNCompleteBipartite.k_two_n, #[localName `MZNCompleteBipartite.solve_correct, localName `BKWTheoremThree.theorem_3]),
+    (`CliqueRankPolynomial.unique_coefficient, #[localName `CliqueRankPolynomial.powers, `MvPolynomial.coeff_monomial]),
+    (`CliqueRankPolynomial.eval_factors, #[localName `CliqueRankPolynomial.polynomial, `Matrix.det_apply', `Fintype.prod_sum]),
+    (`CliqueRankPolynomial.choose, #[localName `CliqueRankPolynomial.unique_coefficient, localName `CliqueRankPolynomial.eval_factors, localName `CliqueRankPolynomial.powers_degree, `Matrix.det_zero_of_column_eq, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`JanssenRectangle.rigidity, #[localName `JanssenRectangle.potential, `Finset.sum_eq_zero_iff_of_nonneg]),
+    (`CGMNRankProfile.rank_bijective, #[localName `CGMNRankProfile.rank_injective, localName `CGMNRankProfile.rank_lt]),
+    (`CGMNUniqueOrder.canonical_scores, #[localName `CGMNRankProfile.score_a, localName `CGMNRankProfile.score_u, localName `CGMNRankProfile.score_b, localName `CGMNRankProfile.score_e, localName `JanssenRectangle.edge_profile]),
+    (`CGMNUniqueOrder.forced, #[localName `CGMNUniqueOrder.canonical_scores, localName `CGMNRankProfile.rank_injective]),
+    (`CGMNUniqueOrder.proposition_12, #[localName `JanssenRectangle.rigidity, localName `CGMNUniqueOrder.forced, localName `CGMNUniqueOrder.row_moment, localName `CGMNUniqueOrder.col_moment]),
+    (`CGMNUniqueOrder.coefficient_one, #[localName `CGMNUniqueOrder.proposition_12, localName `CliqueRankPolynomial.unique_coefficient]),
+    (`CGMNLemmaEight.augmented_coloring, #[localName `CGMNUniqueOrder.proposition_12, localName `CliqueRankPolynomial.choose, localName `CGMNUniqueOrder.canonical_scores]),
+    (`CGMNLemmaEight.rectangle_coloring, #[localName `CGMNLemmaEight.augmented_coloring, localName `CompleteTotalLists.Coloring]),
+    (`CGMNLemmaEight.lemma_8, #[localName `CGMNLemmaEight.rectangle_coloring, localName `CGMNUniqueOrder.proposition_12]),
+    (`CompleteTotalLists.to_totalLegal, #[localName `BKWCompleteBipartite.first_edge, localName `BKWCompleteBipartite.second_edge, localName `BKWCompleteBipartite.shores_distinct]),
+    (`CGMNLemmaEight.lemma_8_total, #[localName `CGMNLemmaEight.lemma_8, localName `CompleteTotalLists.to_totalLegal]),
+    (`CompleteTotalLists.restrict_coloring, #[localName `CompleteTotalLists.pad_old]),
+    (`CGMNLemmaEight.padded_rectangle, #[localName `CGMNLemmaEight.lemma_8, localName `CompleteTotalLists.restrict_coloring, localName `CompleteTotalLists.pad_large, localName `CGMNLemmaEight.rectangle_coloring]),
+    (`CGMNLemmaEight.conjecture_C_rectangular, #[localName `CGMNLemmaEight.padded_rectangle, localName `CGMNLemmaEight.maximum, localName `CompleteTotalLists.to_totalLegal]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -351,6 +369,12 @@ run_cmd do
       if (#[localName `BKWSectionSevenQuestions.conjecture_C,
              localName `BKWSectionSevenQuestions.conjecture_D].contains dep) then
         throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
+      let rectangle := ["CliqueRankPolynomial.", "JanssenRectangle.", "CGMN", "CompleteTotalLists."].any
+        (fun ns => name.toString.startsWith ns)
+      if rectangle && (#[localName `MZNCompleteBipartite.k_two_n, localName `MZNCompleteBipartite.solve,
+          localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
+          localName `BKWTheoremThree.theorem_3, localName `AlonSearch.findWitness].contains dep) then
+        throwError "CGMN rectangular route uses a different colouring result: {root}, {dep}"
       let mixed := name.toString.startsWith "MZNCompleteBipartite."
       if mixed && (#[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
                     localName `BKWTotalColoring.corollary_5_1].contains dep) then
@@ -372,7 +396,7 @@ run_cmd do
              localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total].contains dep) then
         throwError "BKW Theorem 9 uses a different colouring theorem: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
-      if (name.toString.startsWith "BKW" || mixed) && modName.any (fun m =>
+      if (name.toString.startsWith "BKW" || mixed || rectangle) && modName.any (fun m =>
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.Coloring" ||
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.EdgeColoring" ||
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.TotalColoring") then

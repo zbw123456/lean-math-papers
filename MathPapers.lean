@@ -200,3 +200,10 @@ import MathPapers.Combinatorics.BKWCounterPalettes
 import MathPapers.Combinatorics.BKWTheoremCCounterexamples
 import MathPapers.Combinatorics.MZNCompleteBipartite
 import MathPapers.Examples.MZNCompleteBipartite
+import MathPapers.Combinatorics.CliqueRankPolynomial
+import MathPapers.Combinatorics.JanssenRectangle
+import MathPapers.Combinatorics.CGMNRankProfile
+import MathPapers.Combinatorics.CGMNUniqueOrder
+import MathPapers.Combinatorics.CompleteTotalLists
+import MathPapers.Combinatorics.CGMNLemmaEight
+import MathPapers.Examples.CGMNLemmaEight

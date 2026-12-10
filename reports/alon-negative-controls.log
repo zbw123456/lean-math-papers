@@ -3,7 +3,7 @@ Graph audit source SHA-256: 1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc
 Audit source SHA-256: c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea
 Cube audit source SHA-256: 68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988
 Alon–Tarsi audit source SHA-256: 2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5
-Final sections audit source SHA-256: 998db6cfbda6add966c0a485c253be1afd0f19aba5093409ea60a21195f24225
+Final sections audit source SHA-256: 1b9c31cb9511004b7879e582bcf6688ea5398f01ae220efb9fe6c5ffe748f190
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_expansion: Alon 7.2 omits signed expansion over edge subsets
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_balance: Alon 7.2 omits balanced flipped edges
 ALON_NEGATIVE_CONTROL_OK missing_tarsi_coefficient: Alon 7.2 omits Eulerian parity coefficient
@@ -225,11 +225,29 @@ ALON_NEGATIVE_CONTROL_OK mzn_pickRows_correct: Alon route omits required helper:
 ALON_NEGATIVE_CONTROL_OK mzn_shoreVertices_correct: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.MZNCompleteBipartite.pickRows_correct
 ALON_NEGATIVE_CONTROL_OK mzn_solve_correct: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.MZNCompleteBipartite.edgeStage_correct
 ALON_NEGATIVE_CONTROL_OK mzn_k_two_n: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.MZNCompleteBipartite.solve_correct
+ALON_NEGATIVE_CONTROL_OK cgmn_unique_coefficient: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CliqueRankPolynomial.powers
+ALON_NEGATIVE_CONTROL_OK cgmn_eval_factors: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CliqueRankPolynomial.polynomial
+ALON_NEGATIVE_CONTROL_OK cgmn_choose: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CliqueRankPolynomial.unique_coefficient
+ALON_NEGATIVE_CONTROL_OK cgmn_rigidity: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.JanssenRectangle.potential
+ALON_NEGATIVE_CONTROL_OK cgmn_rank_bijective: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNRankProfile.rank_injective
+ALON_NEGATIVE_CONTROL_OK cgmn_canonical_scores: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNRankProfile.score_a
+ALON_NEGATIVE_CONTROL_OK cgmn_forced: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores
+ALON_NEGATIVE_CONTROL_OK cgmn_proposition_12: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.JanssenRectangle.rigidity
+ALON_NEGATIVE_CONTROL_OK cgmn_coefficient_one: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12
+ALON_NEGATIVE_CONTROL_OK cgmn_augmented_coloring: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12
+ALON_NEGATIVE_CONTROL_OK cgmn_rectangle_coloring: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring
+ALON_NEGATIVE_CONTROL_OK cgmn_lemma_8: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring
+ALON_NEGATIVE_CONTROL_OK cgmn_to_totalLegal: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.BKWCompleteBipartite.first_edge
+ALON_NEGATIVE_CONTROL_OK cgmn_lemma_8_total: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNLemmaEight.lemma_8
+ALON_NEGATIVE_CONTROL_OK cgmn_restrict_coloring: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CompleteTotalLists.pad_old
+ALON_NEGATIVE_CONTROL_OK cgmn_padded_rectangle: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNLemmaEight.lemma_8
+ALON_NEGATIVE_CONTROL_OK cgmn_conjecture_C_rectangular: Alon route omits required helper: MathPapers.Combinatorics.BKWSevenThreshold.q, MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle
 ALON_NEGATIVE_CONTROL_OK search_completeness: Alon route omits required helper: MathPapers.Combinatorics.AlonSearch.mem_gridPoints, MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
 ALON_NEGATIVE_CONTROL_OK bkw9_wrapped_colouring: BKW Theorem 9 uses a different colouring theorem:
 ALON_NEGATIVE_CONTROL_OK bkw_counter_wrapped_solver: BKW counterexample uses a colouring solver:
 ALON_NEGATIVE_CONTROL_OK mzn_wrapped_old_budget: Mixed K2n route uses a vertex-first total-colouring theorem:
+ALON_NEGATIVE_CONTROL_OK cgmn_wrapped_two_rows: CGMN rectangular route uses a different colouring result:
 ALON_NEGATIVE_CONTROL_OK bkw_wrapped_conjecture_C: BKW route uses a section 7 conjecture:
 ALON_NEGATIVE_CONTROL_OK bkw_wrapped_conjecture_D: BKW route uses a section 7 conjecture:
 ALON_NEGATIVE_CONTROL_OK conjecture_dependency: Alon route uses a conjecture:
-ALON_NEGATIVE_CONTROLS_OK 228
+ALON_NEGATIVE_CONTROLS_OK 246

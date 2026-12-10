@@ -533,6 +533,40 @@ def main() -> None:
          "MZNCompleteBipartite.edgeStage_correct"),
         ("mzn_k_two_n", "MZNCompleteBipartite.k_two_n", "BKWSevenThreshold.q",
          "MZNCompleteBipartite.solve_correct"),
+        ("cgmn_unique_coefficient", "CliqueRankPolynomial.unique_coefficient", "BKWSevenThreshold.q",
+         "CliqueRankPolynomial.powers"),
+        ("cgmn_eval_factors", "CliqueRankPolynomial.eval_factors", "BKWSevenThreshold.q",
+         "CliqueRankPolynomial.polynomial"),
+        ("cgmn_choose", "CliqueRankPolynomial.choose", "BKWSevenThreshold.q",
+         "CliqueRankPolynomial.unique_coefficient"),
+        ("cgmn_rigidity", "JanssenRectangle.rigidity", "BKWSevenThreshold.q",
+         "JanssenRectangle.potential"),
+        ("cgmn_rank_bijective", "CGMNRankProfile.rank_bijective", "BKWSevenThreshold.q",
+         "CGMNRankProfile.rank_injective"),
+        ("cgmn_canonical_scores", "CGMNUniqueOrder.canonical_scores", "BKWSevenThreshold.q",
+         "CGMNRankProfile.score_a"),
+        ("cgmn_forced", "CGMNUniqueOrder.forced", "BKWSevenThreshold.q",
+         "CGMNUniqueOrder.canonical_scores"),
+        ("cgmn_proposition_12", "CGMNUniqueOrder.proposition_12", "BKWSevenThreshold.q",
+         "JanssenRectangle.rigidity"),
+        ("cgmn_coefficient_one", "CGMNUniqueOrder.coefficient_one", "BKWSevenThreshold.q",
+         "CGMNUniqueOrder.proposition_12"),
+        ("cgmn_augmented_coloring", "CGMNLemmaEight.augmented_coloring", "BKWSevenThreshold.q",
+         "CGMNUniqueOrder.proposition_12"),
+        ("cgmn_rectangle_coloring", "CGMNLemmaEight.rectangle_coloring", "BKWSevenThreshold.q",
+         "CGMNLemmaEight.augmented_coloring"),
+        ("cgmn_lemma_8", "CGMNLemmaEight.lemma_8", "BKWSevenThreshold.q",
+         "CGMNLemmaEight.rectangle_coloring"),
+        ("cgmn_to_totalLegal", "CompleteTotalLists.to_totalLegal", "BKWSevenThreshold.q",
+         "BKWCompleteBipartite.first_edge"),
+        ("cgmn_lemma_8_total", "CGMNLemmaEight.lemma_8_total", "BKWSevenThreshold.q",
+         "CGMNLemmaEight.lemma_8"),
+        ("cgmn_restrict_coloring", "CompleteTotalLists.restrict_coloring", "BKWSevenThreshold.q",
+         "CompleteTotalLists.pad_old"),
+        ("cgmn_padded_rectangle", "CGMNLemmaEight.padded_rectangle", "BKWSevenThreshold.q",
+         "CGMNLemmaEight.lemma_8"),
+        ("cgmn_conjecture_C_rectangular", "CGMNLemmaEight.conjecture_C_rectangular", "BKWSevenThreshold.q",
+         "CGMNLemmaEight.padded_rectangle"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -567,6 +601,14 @@ def main() -> None:
     mixed_wrapper = mixed_wrapper.replace("for (name, required) in routes do",
         "for (name, required) in routes.filter (fun row => row.1 == `MZNCompleteBipartite.audit_old_budget) do", 1)
     cases.append(("mzn_wrapped_old_budget", mixed_wrapper, "Mixed K2n route uses a vertex-first total-colouring theorem:"))
+    rectangle_wrapper = final.replace("open Lean in\nrun_cmd do",
+        "def MathPapers.Combinatorics.CGMNLemmaEight.audit_two_rows := "
+        "@MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n\n\nopen Lean in\nrun_cmd do", 1)
+    rectangle_wrapper = rectangle_wrapper.replace("(`CGMNLemmaEight.conjecture_C_rectangular, #[",
+        "(`CGMNLemmaEight.audit_two_rows, #[", 1)
+    rectangle_wrapper = rectangle_wrapper.replace("for (name, required) in routes do",
+        "for (name, required) in routes.filter (fun row => row.1 == `CGMNLemmaEight.audit_two_rows) do", 1)
+    cases.append(("cgmn_wrapped_two_rows", rectangle_wrapper, "CGMN rectangular route uses a different colouring result:"))
     for letter in ("C", "D"):
         # A wrapper tests transitive reachability of each registered statement.
         root = f"BKWSectionSeven.audit_question_{letter}"

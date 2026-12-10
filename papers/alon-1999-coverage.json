@@ -558,6 +558,32 @@
           "k_two_n": "MathPapers.Combinatorics.MZNCompleteBipartite.k_two_n"
         },
         "notes": "papers/matsuo-zhou-nishizeki-2007.md"
+      },
+      "conjecture_C_rectangles": {
+        "status": "kernel_checked",
+        "source": "Cames van Batenburg, Goedgebeur, Mazzuoccolo & Negrini, arXiv:2611.37707v1, Lemma 8 (p. 6), Proposition 12 (pp. 7–9).",
+        "scope": "K_(t-1,t), t >= 3, with t+2, t, t+1 distinct colours for small-shore vertices, large-shore vertices and edges, respectively. Padding the smaller shore and restricting proves the same bounds on K_(a,t) for 1 <= a < t; includes K_(1,2).",
+        "route": "Clique determinants and a unique rank profile on the augmented total graph. Row and column moments prove the near-square instance of Janssen's circulant uniqueness. Finite lists are arbitrary and independent.",
+        "audited": {
+          "unique_coefficient": "MathPapers.Combinatorics.CliqueRankPolynomial.unique_coefficient",
+          "eval_factors": "MathPapers.Combinatorics.CliqueRankPolynomial.eval_factors",
+          "choose": "MathPapers.Combinatorics.CliqueRankPolynomial.choose",
+          "rigidity": "MathPapers.Combinatorics.JanssenRectangle.rigidity",
+          "rank_bijective": "MathPapers.Combinatorics.CGMNRankProfile.rank_bijective",
+          "canonical_scores": "MathPapers.Combinatorics.CGMNUniqueOrder.canonical_scores",
+          "forced": "MathPapers.Combinatorics.CGMNUniqueOrder.forced",
+          "proposition_12": "MathPapers.Combinatorics.CGMNUniqueOrder.proposition_12",
+          "coefficient_one": "MathPapers.Combinatorics.CGMNUniqueOrder.coefficient_one",
+          "augmented_coloring": "MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring",
+          "rectangle_coloring": "MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring",
+          "lemma_8": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8",
+          "to_totalLegal": "MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal",
+          "lemma_8_total": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total",
+          "restrict_coloring": "MathPapers.Combinatorics.CompleteTotalLists.restrict_coloring",
+          "padded_rectangle": "MathPapers.Combinatorics.CGMNLemmaEight.padded_rectangle",
+          "conjecture_C_rectangular": "MathPapers.Combinatorics.CGMNLemmaEight.conjecture_C_rectangular"
+        },
+        "notes": "papers/cgmn-2026-lemma-8.md"
       }
     },
     "bkw_section_7_conjectures": {
@@ -566,7 +592,7 @@
         "declaration": "MathPapers.Combinatorics.BKWSectionSevenQuestions.conjecture_C",
         "source": "BKW (1997), section 7, printed p. 202",
         "statement": "Bipartite multigraph; vertex budget d+2, edge budget d+1.",
-        "literature_review": "2026-12-10: no general proof or counterexample located for the mixed budgets. The simple K_{2,n} family is verified separately. arXiv:2611.37707v1, Lemma 8, also proves the literature case K_{t-1,t} for t >= 3."
+        "literature_review": "2026-12-10: no general proof or counterexample located for the mixed budgets. The simple K_{2,n} family and all K_{a,t} with 1 <= a < t are kernel-checked special cases. The latter follows from arXiv:2611.37707v1 Lemma 8."
       },
       "D": {
         "status": "stated_conjecture",
