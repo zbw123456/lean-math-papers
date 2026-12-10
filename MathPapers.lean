@@ -235,3 +235,13 @@ import MathPapers.Combinatorics.CGMNConnectivityPorts
 import MathPapers.Combinatorics.CGMNConnectivityBlocks
 import MathPapers.Combinatorics.CGMNConnectivityRemark
 import MathPapers.Examples.CGMNGap
+import MathPapers.Combinatorics.BKWLocalShore
+import MathPapers.Combinatorics.BKWRectangleRestriction
+import MathPapers.Combinatorics.BKWRectangleSubgraphs
+import MathPapers.Combinatorics.BKWRectangleComponents
+import MathPapers.Combinatorics.BKWGridDifference
+import MathPapers.Combinatorics.BKWThreeThreeCertificate
+import MathPapers.Combinatorics.BKWThreeThree
+import MathPapers.Combinatorics.CGMNColorGap
+import MathPapers.Combinatorics.CGMNColorGapBoundary
+import MathPapers.Combinatorics.CGMNBipartiteGap

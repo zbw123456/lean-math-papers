@@ -654,6 +654,98 @@
         "CGMNConnectivityRemark.replacement_connectivity": "MathPapers.Combinatorics.CGMNConnectivityRemark.replacement_connectivity"
       },
       "notes": "papers/cgmn-2026-exact-gap.md"
+    },
+    "bkw_balanced_three": {
+      "status": "kernel_checked",
+      "source": "BKW §7 conjecture C, p. 202; comparison with CGMN §4, Lemma 8 for K_(t-1,t).",
+      "scope": "Arbitrary vertex lists of size at least 5 and arbitrary edge lists of size at least 4 on the balanced K_(3,3). A kernel-computed integer coefficient is −1; both common budget reductions (4,4) and (5,3) can fail.",
+      "audited": {
+        "BKWGridDifference.coefficient": "MathPapers.Combinatorics.BKWGridDifference.coefficient",
+        "BKWGridDifference.scan_eq_sum": "MathPapers.Combinatorics.BKWGridDifference.scan_eq_sum",
+        "BKWGridDifference.trace_correct": "MathPapers.Combinatorics.BKWGridDifference.trace_correct",
+        "BKWThreeThreeCertificate.trace_permutation": "MathPapers.Combinatorics.BKWThreeThreeCertificate.trace_permutation",
+        "BKWThreeThreeCertificate.sample_eq": "MathPapers.Combinatorics.BKWThreeThreeCertificate.sample_eq",
+        "BKWThreeThreeCertificate.certificate_value": "MathPapers.Combinatorics.BKWThreeThreeCertificate.certificate_value",
+        "BKWThreeThreeCertificate.key_coefficient": "MathPapers.Combinatorics.BKWThreeThreeCertificate.key_coefficient",
+        "BKWThreeThree.all_conflicts": "MathPapers.Combinatorics.BKWThreeThree.all_conflicts",
+        "BKWThreeThree.choose_slots": "MathPapers.Combinatorics.BKWThreeThree.choose_slots",
+        "BKWThreeThree.local_lists": "MathPapers.Combinatorics.BKWThreeThree.local_lists",
+        "BKWThreeThree.five_four": "MathPapers.Combinatorics.BKWThreeThree.five_four",
+        "BKWThreeThree.conjecture_C_three_three": "MathPapers.Combinatorics.BKWThreeThree.conjecture_C_three_three",
+        "BKWThreeThree.sharp_budgets": "MathPapers.Combinatorics.BKWThreeThree.sharp_budgets"
+      },
+      "notes": "papers/bkw-three-three.md"
+    },
+    "bkw_local_shore": {
+      "status": "kernel_checked",
+      "source": "BKW §7 conjecture C, p. 202; local deduction from Theorem 3",
+      "scope": "One shore has multiplicity degree plus distinct-neighbour count at most D+1. Vertices D+2 and edges D suffice. Edge deletion retains the original vertex budget.",
+      "audited": {
+        "BKWLocalShore.remaining_nonempty": "MathPapers.Combinatorics.BKWLocalShore.remaining_nonempty",
+        "BKWLocalShore.paint_correct": "MathPapers.Combinatorics.BKWLocalShore.paint_correct",
+        "BKWLocalShore.solve_correct": "MathPapers.Combinatorics.BKWLocalShore.solve_correct",
+        "BKWLocalShore.local_shore": "MathPapers.Combinatorics.BKWLocalShore.local_shore",
+        "BKWLocalShore.conjecture_C": "MathPapers.Combinatorics.BKWLocalShore.conjecture_C",
+        "BKWLocalShore.restriction_bounds": "MathPapers.Combinatorics.BKWLocalShore.restriction_bounds",
+        "BKWLocalShore.delete_edges": "MathPapers.Combinatorics.BKWLocalShore.delete_edges"
+      },
+      "notes": "papers/bkw-local-shore.md"
+    },
+    "bkw_rectangle_components": {
+      "status": "kernel_checked",
+      "source": "CGMN Lemma 8, p. 6; local restriction. MZN Theorem 1 (2007), pp. 907–908, for comparison.",
+      "scope": "For D≥3 each nontrivial simple bipartite component fits K_(D-1,D); isolated vertices are unrestricted. For D≤2 the list proof also allows parallel edges.",
+      "audited": {
+        "BKWRectangleRestriction.pullback_lists": "MathPapers.Combinatorics.BKWRectangleRestriction.pullback_lists",
+        "BKWRectangleSubgraphs.rectangles": "MathPapers.Combinatorics.BKWRectangleSubgraphs.rectangles",
+        "BKWRectangleComponents.small_degree": "MathPapers.Combinatorics.BKWRectangleComponents.small_degree",
+        "BKWRectangleComponents.isolated_component": "MathPapers.Combinatorics.BKWRectangleComponents.isolated_component",
+        "BKWRectangleComponents.componentwise": "MathPapers.Combinatorics.BKWRectangleComponents.componentwise",
+        "BKWRectangleComponents.single_rectangle": "MathPapers.Combinatorics.BKWRectangleComponents.single_rectangle",
+        "BKWRectangleComponents.punctured_case": "MathPapers.Combinatorics.BKWRectangleComponents.punctured_case"
+      },
+      "notes": "papers/bkw-rectangle-subgraphs.md"
+    },
+    "cgmn_color_gap": {
+      "status": "kernel_checked",
+      "source": "CGMN §5 p. 10; Noel v2 p. 5",
+      "scope": "A total gap of at least three implies bad edge lists of exactly the ordinary chromatic index. Edgeless and parallel-edge parameter values are included.",
+      "audited": {
+        "CGMNColorGap.greedy_vertices": "MathPapers.Combinatorics.CGMNColorGap.greedy_vertices",
+        "CGMNColorGap.trimmed_extension": "MathPapers.Combinatorics.CGMNColorGap.trimmed_extension",
+        "CGMNColorGap.list_total_le": "MathPapers.Combinatorics.CGMNColorGap.list_total_le",
+        "CGMNColorGap.edge_le_total": "MathPapers.Combinatorics.CGMNColorGap.edge_le_total",
+        "CGMNColorGap.gap_three": "MathPapers.Combinatorics.CGMNColorGap.gap_three",
+        "CGMNColorGap.bad_edge_lists": "MathPapers.Combinatorics.CGMNColorGap.bad_edge_lists",
+        "CGMNColorGap.gap_at_most_two_of_edge_equality": "MathPapers.Combinatorics.CGMNColorGap.gap_at_most_two_of_edge_equality",
+        "CGMNColorGapBoundary.edgeless_parameters": "MathPapers.Combinatorics.CGMNColorGapBoundary.edgeless_parameters",
+        "CGMNColorGapBoundary.bundle_parameters": "MathPapers.Combinatorics.CGMNColorGapBoundary.bundle_parameters"
+      },
+      "notes": "papers/cgmn-color-gap.md"
+    },
+    "cgmn_bipartite_gap": {
+      "status": "kernel_checked",
+      "source": "Local corollary of BKW Theorem 3 and CGMN Theorem 2",
+      "scope": "The total gap is at most one for every finite loopless bipartite multigraph; the K_(t,t) replacement family attains one for every t≥3.",
+      "audited": {
+        "CGMNBipartiteGap.point_lower": "MathPapers.Combinatorics.CGMNBipartiteGap.point_lower",
+        "CGMNBipartiteGap.degree_plus_one": "MathPapers.Combinatorics.CGMNBipartiteGap.degree_plus_one",
+        "CGMNBipartiteGap.edge_list_eq_degree": "MathPapers.Combinatorics.CGMNBipartiteGap.edge_list_eq_degree",
+        "CGMNBipartiteGap.no_vertices": "MathPapers.Combinatorics.CGMNBipartiteGap.no_vertices",
+        "CGMNBipartiteGap.bipartite_gap_le_one": "MathPapers.Combinatorics.CGMNBipartiteGap.bipartite_gap_le_one",
+        "CGMNBipartiteGap.replacement_attains": "MathPapers.Combinatorics.CGMNBipartiteGap.replacement_attains"
+      },
+      "notes": "papers/cgmn-color-gap.md"
+    },
+    "cgmn_total_gap_questions": {
+      "simple": {
+        "status": "open_question",
+        "declaration": "MathPapers.Combinatorics.CGMNColorGap.gap_two_question"
+      },
+      "loopless_multigraph": {
+        "status": "open_question",
+        "declaration": "MathPapers.Combinatorics.CGMNColorGap.gap_two_multigraph_question"
+      }
     }
   },
   "references_pages": [

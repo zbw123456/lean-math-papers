@@ -44,6 +44,11 @@ import MathPapers.Combinatorics.CGMNTheoremTwo
 import MathPapers.Combinatorics.CGMNCompleteBase
 import MathPapers.Combinatorics.CGMNReplacementDegrees
 import MathPapers.Combinatorics.CGMNBlockPalette
+import MathPapers.Combinatorics.BKWLocalShore
+import MathPapers.Combinatorics.BKWRectangleComponents
+import MathPapers.Combinatorics.CGMNColorGapBoundary
+import MathPapers.Combinatorics.CGMNBipartiteGap
+import MathPapers.Combinatorics.BKWThreeThree
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -405,6 +410,48 @@ run_cmd do
     (`CGMNTheoremTwo.multigraph_extension, #[localName `CGMNBadAssignment.bad_lists, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7]),
     (`CGMNConnectivityBlocks.surviving_constant, #[localName `CGMNConnectivityBlocks.reaches_clean, localName `CGMNConnectivityBlocks.clean_label, localName `CGMNConnectivityPorts.private_deletion, localName `CGMNConnectivityPorts.surviving_exit, localName `CGMNConnectivityPorts.distinct_neighbours]),
     (`CGMNConnectivityRemark.replacement_connectivity, #[localName `CGMNConnectivityBlocks.surviving_constant, localName `CGMNConnectivityCore.connected_iff_edges, localName `CGMNReplacementDegrees.vertex_count]),
+    (`BKWLocalShore.remaining_nonempty, #[localName `BKWLocalShore.remaining, localName `BKWLocalShore.banned]),
+    (`BKWLocalShore.paint_correct, #[localName `BKWLocalShore.remaining_nonempty, localName `MZNCompleteBipartite.pickRows_correct]),
+    (`BKWLocalShore.solve_correct, #[localName `BKWLocalShore.paint_correct, localName `MZNCompleteBipartite.edgeStage_correct, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges, localName `BKWTheoremThree.theorem_3]),
+    (`BKWLocalShore.local_shore, #[localName `BKWLocalShore.solve_correct]),
+    (`BKWLocalShore.conjecture_C, #[localName `BKWLocalShore.local_shore]),
+    (`BKWLocalShore.restriction_bounds, #[localName `BKWVertexGraph.linked, localName `BKWCut.star]),
+    (`BKWLocalShore.delete_edges, #[localName `BKWLocalShore.restriction_bounds, localName `BKWLocalShore.solve_correct]),
+    (`BKWRectangleRestriction.pullback_lists, #[localName `BKWRectangleRestriction.fill_at, localName `BKWRectangleRestriction.fill_large_at, localName `BKWRectangleRestriction.conflicts, localName `CGMNLemmaEight.padded_rectangle]),
+    (`BKWRectangleSubgraphs.rectangles, #[localName `BKWRectangleRestriction.pullback_lists, localName `BKWRectangleSubgraphs.layoutOf, localName `BKWRectangleSubgraphs.same_cell, localName `BKWRectangleSubgraphs.slot_injective, localName `BKWRectangleSubgraphs.index_inj]),
+    (`BKWRectangleComponents.small_degree, #[localName `BKWTheoremThree.theorem_3, localName `MZNCompleteBipartite.edgeStage_correct, localName `MZNCompleteBipartite.small_vertices, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges]),
+    (`BKWRectangleComponents.isolated_component, #[localName `BKWVertexGraph.connected_subset, localName `BKWVertexGraph.component_spec]),
+    (`BKWRectangleComponents.componentwise, #[localName `BKWRectangleSubgraphs.rectangles, localName `BKWRectangleComponents.small_degree, localName `BKWRectangleComponents.isolated_component, localName `BKWRectangleComponents.shore_bound, localName `BKWRectangleComponents.component_edges]),
+    (`BKWRectangleComponents.single_rectangle, #[localName `BKWRectangleComponents.componentwise]),
+    (`BKWRectangleComponents.punctured_case, #[localName `BKWRectangleComponents.single_rectangle]),
+    (`CGMNColorGap.greedy_vertices, #[localName `BKWVertexPaint.drain_correct, localName `BKWTotalColoring.neighbor_degree, localName `BKWTotalColoring.decode_valid]),
+    (`CGMNColorGap.trimmed_extension, #[localName `CGMNColorGap.greedy_vertices, localName `BKWTotalColoring.trim_card, localName `BKWTotalColoring.assemble]),
+    (`CGMNColorGap.list_total_le, #[localName `CGMNColorGap.trimmed_extension, localName `BKWSevenChoice.edge_lower, localName `CGMNColorGap.parameters]),
+    (`CGMNColorGap.edge_le_total, #[localName `CGMNColorGap.restrict_edges, localName `CGMNColorGap.parameters]),
+    (`CGMNColorGap.gap_three, #[localName `CGMNColorGap.list_total_le, localName `CGMNColorGap.edge_le_total]),
+    (`CGMNColorGap.bad_edge_lists, #[localName `CGMNColorGap.gap_three, localName `CGMNColorGap.parameters]),
+    (`CGMNColorGap.gap_at_most_two_of_edge_equality, #[localName `CGMNColorGap.list_total_le, localName `CGMNColorGap.edge_le_total]),
+    (`CGMNColorGapBoundary.edgeless_parameters, #[localName `MZNCompleteBipartite.pickRows_correct]),
+    (`CGMNColorGapBoundary.bundle_parameters, #[localName `CGMNColorGapBoundary.bundle_edges, localName `CGMNColorGapBoundary.bundle_lower, localName `CGMNColorGap.list_total_le]),
+    (`CGMNBipartiteGap.point_lower, #[localName `BKWSevenChoice.star_injection]),
+    (`CGMNBipartiteGap.degree_plus_one, #[localName `CGMNBipartiteGap.point_lower]),
+    (`CGMNBipartiteGap.edge_list_eq_degree, #[localName `MZNCompleteBipartite.edgeStage_correct, localName `BKWTheoremThree.theorem_3, localName `BKWSevenChoice.edge_lower]),
+    (`CGMNBipartiteGap.no_vertices, #[localName `CGMNColorGap.parameters]),
+    (`CGMNBipartiteGap.bipartite_gap_le_one, #[localName `CGMNBipartiteGap.no_vertices, localName `CGMNBipartiteGap.degree_plus_one, localName `CGMNBipartiteGap.edge_list_eq_degree, localName `CGMNColorGap.list_total_le]),
+    (`CGMNBipartiteGap.replacement_attains, #[localName `CGMNCompleteBase.bipartite_gap, localName `CGMNColorGap.parameters]),
+    (`BKWGridDifference.coefficient, #[localName `BKWGridDifference.grid_moment, localName `BKWGridDifference.moments]),
+    (`BKWGridDifference.scan_eq_sum, #[localName `BKWGridDifference.foldFive_eq_sum, localName `BKWGridDifference.scan, localName `BKWGridDifference.sample]),
+    (`BKWGridDifference.trace_correct, #[localName `BKWGridDifference.trace, localName `BKWGridDifference.sample]),
+    (`BKWThreeThreeCertificate.trace_permutation, #[localName `BKWThreeThreeCertificate.expected, localName `BKWGridDifference.trace, localName `BKWThreeThreeCertificate.rows]),
+    (`BKWThreeThreeCertificate.sample_eq, #[localName `BKWThreeThreeCertificate.trace_permutation, localName `BKWGridDifference.trace_correct, localName `BKWThreeThreeCertificate.eval_eq]),
+    (`BKWThreeThreeCertificate.certificate_value, #[localName `BKWGridDifference.scan, localName `BKWThreeThreeCertificate.rows]),
+    (`BKWThreeThreeCertificate.key_coefficient, #[localName `BKWThreeThreeCertificate.certificate_value, localName `BKWThreeThreeCertificate.sample_eq, localName `BKWGridDifference.coefficient, localName `BKWGridDifference.scan_eq_sum, localName `BKWThreeThreeCertificate.degree_bound]),
+    (`BKWThreeThree.all_conflicts, #[localName `BKWThreeThree.Clash, localName `BKWThreeThreeCertificate.conflicts]),
+    (`BKWThreeThree.choose_slots, #[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWThreeThreeCertificate.eval_eq, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWThreeThree.local_lists, #[localName `BKWThreeThree.choose_slots, localName `BKWThreeThree.all_conflicts, localName `BKWThreeThree.slots_edge]),
+    (`BKWThreeThree.five_four, #[localName `BKWThreeThree.local_lists]),
+    (`BKWThreeThree.conjecture_C_three_three, #[localName `BKWThreeThree.five_four, localName `CompleteTotalLists.to_totalLegal, localName `BKWThreeThreeCertificate.key_coefficient, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWThreeThree.sharp_budgets, #[localName `BKWTheoremCCounterexamples.uniform_failure, localName `BKWTheoremCCounterexamples.fixed_constant_witness]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -413,6 +460,26 @@ run_cmd do
       if (#[localName `BKWSectionSevenQuestions.conjecture_C,
              localName `BKWSectionSevenQuestions.conjecture_D].contains dep) then
         throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
+      if (#[localName `CGMNColorGap.gap_two_question, localName `CGMNColorGap.gap_two_multigraph_question].contains dep) then
+        throwError "Colour comparison uses an open gap question: {root}, {dep}"
+      let balanced := name.toString.startsWith "BKWThreeThree." && name != `BKWThreeThree.sharp_budgets
+      if balanced && (#[localName `CGMNLemmaEight.padded_rectangle, localName `CGMNLemmaEight.lemma_8,
+             localName `BKWTotalColoring.solve, localName `BKWTheoremCCounterexamples.uniform_failure,
+             localName `MZNCompleteBipartite.k_two_n, localName `AlonSearch.findWitness].contains dep) then
+        throwError "Balanced K3,3 positivity uses a different colouring route: {root}, {dep}"
+      let shoreRoute := name.toString.startsWith "BKWLocalShore."
+      let subgraphRoute := name.toString.startsWith "BKWRectangle"
+      let comparison := name.toString.startsWith "CGMNColorGap"
+      let bipGap := name.toString.startsWith "CGMNBipartiteGap."
+      if (shoreRoute || subgraphRoute || comparison || bipGap) &&
+          (#[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
+             localName `MZNCompleteBipartite.k_two_n].contains dep) then
+        throwError "Local list-colouring lemma uses a different total-colouring theorem: {root}, {dep}"
+      if shoreRoute && dep == localName `CGMNLemmaEight.padded_rectangle then
+        throwError "Single-shore proof uses a rectangle: {root}, {dep}"
+      if comparison && (#[localName `CGMNReplacementBounds.proposition_3,
+                           localName `CGMNReplacementBounds.proposition_7].contains dep) then
+        throwError "General list comparison uses a replacement result: {root}, {dep}"
       let rectangle := ["CliqueRankPolynomial.", "JanssenRectangle.", "CGMNRankProfile.", "CGMNUniqueOrder.", "CGMNLemmaEight.", "CompleteTotalLists."].any
         (fun ns => name.toString.startsWith ns)
       if rectangle && (#[localName `MZNCompleteBipartite.k_two_n, localName `MZNCompleteBipartite.solve,

@@ -24,6 +24,7 @@ bash scripts/lake.sh env lean --run .lake/packages/mathlib/Cache/Main.lean get \
   Mathlib.RingTheory.Localization.FractionRing Mathlib.LinearAlgebra.Dimension.Constructions \
   Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Nat.Choose.Basic Mathlib.Data.Nat.Sqrt Mathlib.Tactic.NormNum \
   Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.List.Chain Mathlib.Data.Fin.VecNotation \
+  Mathlib.Data.Finset.Sort \
   Mathlib.Combinatorics.Additive.CauchyDavenport
 # The last module is only for the audit's deliberate forbidden-import negative control.
 # No accepted MathPapers proof imports it; the control must fail with the audit diagnostic.

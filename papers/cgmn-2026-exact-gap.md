@@ -31,3 +31,5 @@ Cames van Batenburg、Goedgebeur、Mazzuoccolo 和 Negrini 在 2026 年 11 月 2
 原文第 3 页还指出，当 $k\le t$，若基图是 $k$ 点连通的，替换图也如此。Lean 采用图阶大于 $k$ 且删去任意少于 $k$ 个顶点仍连通的定义。若替换图删点集合为 $D$，受损的原块至多有 $|D|$ 个，完好块由基图的连通性连在一起。若一块还有私有点，块内幸存顶点相互可达，且至少一个端口连到完好块。否则每个被封死的端口都要耗用一个不同的删点，这用到基图简单。若某块的 $t-1$ 个私有点全删了，所有其余块都完好，剩余端点可各沿自己的连接边离开。证明覆盖 $t\ge2$；$k=0$ 和 $k=1$ 的接口分别明确了非空和图阶条件。[预印本第 3 页](https://arxiv.org/pdf/2611.37707v1#page=3) · [幸存端口](../MathPapers/Combinatorics/CGMNConnectivityPorts.lean) · [图级表述](../MathPapers/Combinatorics/CGMNConnectivityRemark.lean)
 
 运行 `python3 scripts/verify.py` 可复核主定理与所用引理。此批新增 23 个正向依赖入口及 25 个拒绝对照，检查六条路径、Dirac 归纳、实际列表的矛盾、两项最小值和二部例。拒绝对照还检查由上界代替坏列表构造，以及在提供显式细分的分支绕用 Dirac 定理。[实图实例](../MathPapers/Examples/CGMNGap.lean) · [机器报告](../reports/verification.json)
+
+第 5 节末段关于普通、列表边色数和全色数的[比较与二部等号族](cgmn-color-gap.md)另有独立验证。
