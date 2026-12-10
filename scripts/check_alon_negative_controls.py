@@ -597,6 +597,52 @@ def main() -> None:
          "CGMNBlockUpper.proposition_7"),
         ("replacement_CGMNReplacementBounds_regular_replacement_bounds", "CGMNReplacementBounds.regular_replacement_bounds", "BKWSevenThreshold.q",
          "CGMNReplacementBounds.proposition_3"),
+        ("cgmn_gap_CGMNSubdivision_edgeSet_disjoint", "CGMNSubdivision.edgeSet_disjoint", "BKWSevenThreshold.q",
+         "CGMNSubdivision.common_node"),
+        ("cgmn_gap_CGMNSubdivisionLift_restore_link", "CGMNSubdivisionLift.restore_link", "BKWSevenThreshold.q",
+         "CGMNSubdivisionLift.chain_stretch"),
+        ("cgmn_gap_CGMNSubdivisionLow_low_step", "CGMNSubdivisionLow.low_step", "BKWSevenThreshold.q",
+         "CGMNSubdivisionTriangle.triangle_reduce"),
+        ("cgmn_gap_CGMNSubdivisionHigh_high_step", "CGMNSubdivisionHigh.high_step", "BKWSevenThreshold.q",
+         "CGMNSubdivisionReduction.clique_witness"),
+        ("cgmn_gap_CGMNSubdivisionDirac_min_degree_three_subdivision", "CGMNSubdivisionDirac.min_degree_three_subdivision", "BKWSevenThreshold.q",
+         "CGMNSubdivisionDirac.dirac_subdivision"),
+        ("cgmn_gap_CGMNFourLists_trace_impossible", "CGMNFourLists.trace_impossible", "BKWSevenThreshold.q",
+         "CGMNBlockPalette.corollary_5"),
+        ("cgmn_gap_CGMNChainPropagation_read_total", "CGMNChainPropagation.read_total", "BKWSevenThreshold.q",
+         "CGMNBlockTransfer.from_totalLegal"),
+        ("cgmn_gap_CGMNChainPropagation_chain_ends", "CGMNChainPropagation.chain_ends", "BKWSevenThreshold.q",
+         "CGMNBlockPalette.corollary_5"),
+        ("cgmn_gap_CGMNBadAssignment_path_ends", "CGMNBadAssignment.path_ends", "BKWSevenThreshold.q",
+         "CGMNChainPropagation.chain_ends"),
+        ("cgmn_gap_CGMNBadAssignment_incompatible", "CGMNBadAssignment.incompatible", "BKWSevenThreshold.q",
+         "CGMNBadAssignment.ends"),
+        ("cgmn_gap_CGMNBadAssignment_bad_lists", "CGMNBadAssignment.bad_lists", "BKWSevenThreshold.q",
+         "CGMNBadAssignment.incompatible"),
+        ("cgmn_gap_CGMNBipartiteReplacement_bipartite_iff_all", "CGMNBipartiteReplacement.bipartite_iff_all", "BKWSevenThreshold.q",
+         "CGMNBipartiteReplacement.bipartite_iff"),
+        ("cgmn_gap_CGMNCompleteBase_complete_model", "CGMNCompleteBase.complete_model", "BKWSevenThreshold.q",
+         "CGMNCompleteBase.six_vertex_model"),
+        ("cgmn_gap_CGMNCompleteBase_bad_lists", "CGMNCompleteBase.bad_lists", "BKWSevenThreshold.q",
+         "CGMNCompleteBase.complete_model"),
+        ("cgmn_gap_CGMNCompleteBase_bipartite_gap", "CGMNCompleteBase.bipartite_gap", "BKWSevenThreshold.q",
+         "CGMNCompleteBase.bad_lists"),
+        ("cgmn_gap_CGMNReplacementSimple_replacement_simple", "CGMNReplacementSimple.replacement_simple", "BKWSevenThreshold.q",
+         "CGMNReplacementSimple.row_injective"),
+        ("cgmn_gap_CGMNTheoremTwo_base_subdivision", "CGMNTheoremTwo.base_subdivision", "BKWSevenThreshold.q",
+         "CGMNSubdivisionDirac.dirac_subdivision"),
+        ("cgmn_gap_CGMNTheoremTwo_proposition_6_bad_lists", "CGMNTheoremTwo.proposition_6_bad_lists", "BKWSevenThreshold.q",
+         "CGMNTheoremTwo.base_subdivision"),
+        ("cgmn_gap_CGMNTheoremTwo_proposition_6", "CGMNTheoremTwo.proposition_6", "BKWSevenThreshold.q",
+         "CGMNTheoremTwo.proposition_6_bad_lists"),
+        ("cgmn_gap_CGMNTheoremTwo_theorem_2", "CGMNTheoremTwo.theorem_2", "BKWSevenThreshold.q",
+         "CGMNTheoremTwo.theorem_2_numbered"),
+        ("cgmn_gap_CGMNTheoremTwo_multigraph_extension", "CGMNTheoremTwo.multigraph_extension", "BKWSevenThreshold.q",
+         "CGMNBadAssignment.bad_lists"),
+        ("cgmn_gap_CGMNConnectivityBlocks_surviving_constant", "CGMNConnectivityBlocks.surviving_constant", "BKWSevenThreshold.q",
+         "CGMNConnectivityBlocks.reaches_clean"),
+        ("cgmn_gap_CGMNConnectivityRemark_replacement_connectivity", "CGMNConnectivityRemark.replacement_connectivity", "BKWSevenThreshold.q",
+         "CGMNConnectivityBlocks.surviving_constant"),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -650,6 +696,17 @@ def main() -> None:
         wrapper = wrapper.replace("for (name, required) in routes do",
             f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
         cases.append(("replacement_" + weak.split(".")[-1], wrapper, expected))
+    for root, weak, wrong, expected in (
+            ("CGMNBadAssignment.bad_lists", "CGMNBadAssignment.audit_upper",
+             "CGMNReplacementBounds.proposition_7", "CGMN bad lists use a colouring upper bound:"),
+            ("CGMNCompleteBase.complete_model", "CGMNCompleteBase.audit_dirac",
+             "CGMNTheoremTwo.base_subdivision", "CGMN proof with a supplied subdivision depends on Dirac:")):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(("cgmn_gap_" + weak.split(".")[-1], wrapper, expected))
     for letter in ("C", "D"):
         # A wrapper tests transitive reachability of each registered statement.
         root = f"BKWSectionSeven.audit_question_{letter}"

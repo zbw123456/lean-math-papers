@@ -623,6 +623,37 @@
         "CGMNReplacementBounds.regular_replacement_bounds": "MathPapers.Combinatorics.CGMNReplacementBounds.regular_replacement_bounds"
       },
       "notes": "papers/cgmn-2026-replacement.md"
+    },
+    "cgmn_exact_gap": {
+      "status": "kernel_checked",
+      "source": "arXiv:2611.37707v1, Theorem 2 pp. 2–3, Proposition 6 pp. 4–5 and the multigraph extension p. 10",
+      "scope": "Nonempty finite simple regular base graphs of degree t ≥ 3 have a replacement with exact ordinary and list total chromatic numbers t+1 and t+2. The loopless multigraph extension requires an explicit K4 subdivision. Bipartiteness equivalence and the K_{t,t} base family are checked, as is preservation of vertex k-connectivity for k ≤ t.",
+      "audited": {
+        "CGMNSubdivision.edgeSet_disjoint": "MathPapers.Combinatorics.CGMNSubdivision.edgeSet_disjoint",
+        "CGMNSubdivisionLift.restore_link": "MathPapers.Combinatorics.CGMNSubdivisionLift.restore_link",
+        "CGMNSubdivisionLow.low_step": "MathPapers.Combinatorics.CGMNSubdivisionLow.low_step",
+        "CGMNSubdivisionHigh.high_step": "MathPapers.Combinatorics.CGMNSubdivisionHigh.high_step",
+        "CGMNSubdivisionDirac.min_degree_three_subdivision": "MathPapers.Combinatorics.CGMNSubdivisionDirac.min_degree_three_subdivision",
+        "CGMNFourLists.trace_impossible": "MathPapers.Combinatorics.CGMNFourLists.trace_impossible",
+        "CGMNChainPropagation.read_total": "MathPapers.Combinatorics.CGMNChainPropagation.read_total",
+        "CGMNChainPropagation.chain_ends": "MathPapers.Combinatorics.CGMNChainPropagation.chain_ends",
+        "CGMNBadAssignment.path_ends": "MathPapers.Combinatorics.CGMNBadAssignment.path_ends",
+        "CGMNBadAssignment.incompatible": "MathPapers.Combinatorics.CGMNBadAssignment.incompatible",
+        "CGMNBadAssignment.bad_lists": "MathPapers.Combinatorics.CGMNBadAssignment.bad_lists",
+        "CGMNBipartiteReplacement.bipartite_iff_all": "MathPapers.Combinatorics.CGMNBipartiteReplacement.bipartite_iff_all",
+        "CGMNCompleteBase.complete_model": "MathPapers.Combinatorics.CGMNCompleteBase.complete_model",
+        "CGMNCompleteBase.bad_lists": "MathPapers.Combinatorics.CGMNCompleteBase.bad_lists",
+        "CGMNCompleteBase.bipartite_gap": "MathPapers.Combinatorics.CGMNCompleteBase.bipartite_gap",
+        "CGMNReplacementSimple.replacement_simple": "MathPapers.Combinatorics.CGMNReplacementSimple.replacement_simple",
+        "CGMNTheoremTwo.base_subdivision": "MathPapers.Combinatorics.CGMNTheoremTwo.base_subdivision",
+        "CGMNTheoremTwo.proposition_6_bad_lists": "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6_bad_lists",
+        "CGMNTheoremTwo.proposition_6": "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6",
+        "CGMNTheoremTwo.theorem_2": "MathPapers.Combinatorics.CGMNTheoremTwo.theorem_2",
+        "CGMNTheoremTwo.multigraph_extension": "MathPapers.Combinatorics.CGMNTheoremTwo.multigraph_extension",
+        "CGMNConnectivityBlocks.surviving_constant": "MathPapers.Combinatorics.CGMNConnectivityBlocks.surviving_constant",
+        "CGMNConnectivityRemark.replacement_connectivity": "MathPapers.Combinatorics.CGMNConnectivityRemark.replacement_connectivity"
+      },
+      "notes": "papers/cgmn-2026-exact-gap.md"
     }
   },
   "references_pages": [

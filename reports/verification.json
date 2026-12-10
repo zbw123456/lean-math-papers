@@ -1,6 +1,6 @@
 {
   "status": "kernel_checked",
-  "started_at_utc": "2026-12-10T00:37:19.843805+00:00",
+  "started_at_utc": "2026-12-10T03:32:37.849720+00:00",
   "joint_kernel_checks": {
     "7.5": {
       "declaration": "MathPapers.Integrations.FourColor.corollary_7_5",
@@ -162,6 +162,37 @@
       "CGMNReplacementBounds.regular_replacement_bounds": "MathPapers.Combinatorics.CGMNReplacementBounds.regular_replacement_bounds"
     },
     "notes": "papers/cgmn-2026-replacement.md"
+  },
+  "cgmn_exact_gap": {
+    "status": "kernel_checked",
+    "source": "arXiv:2611.37707v1, Theorem 2 pp. 2–3, Proposition 6 pp. 4–5 and the multigraph extension p. 10",
+    "scope": "Nonempty finite simple regular base graphs of degree t ≥ 3 have a replacement with exact ordinary and list total chromatic numbers t+1 and t+2. The loopless multigraph extension requires an explicit K4 subdivision. Bipartiteness equivalence and the K_{t,t} base family are checked, as is preservation of vertex k-connectivity for k ≤ t.",
+    "audited": {
+      "CGMNSubdivision.edgeSet_disjoint": "MathPapers.Combinatorics.CGMNSubdivision.edgeSet_disjoint",
+      "CGMNSubdivisionLift.restore_link": "MathPapers.Combinatorics.CGMNSubdivisionLift.restore_link",
+      "CGMNSubdivisionLow.low_step": "MathPapers.Combinatorics.CGMNSubdivisionLow.low_step",
+      "CGMNSubdivisionHigh.high_step": "MathPapers.Combinatorics.CGMNSubdivisionHigh.high_step",
+      "CGMNSubdivisionDirac.min_degree_three_subdivision": "MathPapers.Combinatorics.CGMNSubdivisionDirac.min_degree_three_subdivision",
+      "CGMNFourLists.trace_impossible": "MathPapers.Combinatorics.CGMNFourLists.trace_impossible",
+      "CGMNChainPropagation.read_total": "MathPapers.Combinatorics.CGMNChainPropagation.read_total",
+      "CGMNChainPropagation.chain_ends": "MathPapers.Combinatorics.CGMNChainPropagation.chain_ends",
+      "CGMNBadAssignment.path_ends": "MathPapers.Combinatorics.CGMNBadAssignment.path_ends",
+      "CGMNBadAssignment.incompatible": "MathPapers.Combinatorics.CGMNBadAssignment.incompatible",
+      "CGMNBadAssignment.bad_lists": "MathPapers.Combinatorics.CGMNBadAssignment.bad_lists",
+      "CGMNBipartiteReplacement.bipartite_iff_all": "MathPapers.Combinatorics.CGMNBipartiteReplacement.bipartite_iff_all",
+      "CGMNCompleteBase.complete_model": "MathPapers.Combinatorics.CGMNCompleteBase.complete_model",
+      "CGMNCompleteBase.bad_lists": "MathPapers.Combinatorics.CGMNCompleteBase.bad_lists",
+      "CGMNCompleteBase.bipartite_gap": "MathPapers.Combinatorics.CGMNCompleteBase.bipartite_gap",
+      "CGMNReplacementSimple.replacement_simple": "MathPapers.Combinatorics.CGMNReplacementSimple.replacement_simple",
+      "CGMNTheoremTwo.base_subdivision": "MathPapers.Combinatorics.CGMNTheoremTwo.base_subdivision",
+      "CGMNTheoremTwo.proposition_6_bad_lists": "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6_bad_lists",
+      "CGMNTheoremTwo.proposition_6": "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6",
+      "CGMNTheoremTwo.theorem_2": "MathPapers.Combinatorics.CGMNTheoremTwo.theorem_2",
+      "CGMNTheoremTwo.multigraph_extension": "MathPapers.Combinatorics.CGMNTheoremTwo.multigraph_extension",
+      "CGMNConnectivityBlocks.surviving_constant": "MathPapers.Combinatorics.CGMNConnectivityBlocks.surviving_constant",
+      "CGMNConnectivityRemark.replacement_connectivity": "MathPapers.Combinatorics.CGMNConnectivityRemark.replacement_connectivity"
+    },
+    "notes": "papers/cgmn-2026-exact-gap.md"
   },
   "bkw_theorem_9": {
     "status": "kernel_checked",
@@ -14651,6 +14682,271 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.branchPalette",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.pathPalette",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.path_swap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.branch_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.path_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.path_spoke",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.path_rim",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.blockP",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.edgeP",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.block_branch",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.block_inside",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.edge_on",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.block_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.edge_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.step_swap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.path_ends",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.ends",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.retag",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.incompatible",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBadAssignment.bad_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBadAssignment.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBipartiteReplacement.endpoint_iff",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBipartiteReplacement.liftSide",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBipartiteReplacement.lift_bipartite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBipartiteReplacement.terminals_equal",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBipartiteReplacement.descend_bipartite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBipartiteReplacement.bipartite_iff",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNBipartiteReplacement.bipartite_iff_all",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Combinatorics.CGMNBlockPalette.terminalColors",
       "kind": "def",
       "source": "MathPapers/Combinatorics/CGMNBlockPalette.lean",
@@ -14853,6 +15149,579 @@
       "name": "MathPapers.Combinatorics.CGMNBlockUpper.proposition_7",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/CGMNBlockUpper.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.vertexLists",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.edgeList",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.edgeLists",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.vertex_list",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.edge_list",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.sizes",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.BlockTrace",
+      "kind": "structure",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.read_total",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.allowed",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.step",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.edge_step",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNChainPropagation.chain_ends",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNChainPropagation.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.branches",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.internal",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.six_vertex_model",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.includeVertex",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.underlying",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.include_adj",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.complete_model",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.bipartite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.regular",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.bad_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNCompleteBase.bipartite_gap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNCompleteBase.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityBlocks.Along",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityBlocks.connector_label",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityBlocks.block_label",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityBlocks.clean_label",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityBlocks.reaches_clean",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityBlocks.surviving_constant",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityBlocks.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityCore.IsConstant",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityCore.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityCore.connected_iff",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityCore.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityCore.connected_iff_edges",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityCore.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityPorts.damaged",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityPorts.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityPorts.clean_vertex",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityPorts.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityPorts.mate_opposite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityPorts.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityPorts.distinct_neighbours",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityPorts.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityPorts.surviving_exit",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityPorts.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityPorts.private_deletion",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityPorts.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityRemark.VertexConnected",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityRemark.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityRemark.zero_connected",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityRemark.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityRemark.one_connected",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityRemark.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNConnectivityRemark.replacement_connectivity",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNConnectivityRemark.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.width",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.extra",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.group",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.allColors",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.outerPalette",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.centerPalette",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.next",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.other",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.group_subset",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.group_unique",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.outer_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.center_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.center_group",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.other_contains",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.rim_covered",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.Trace",
+      "kind": "structure",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNFourLists.trace_impossible",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNFourLists.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -15483,6 +16352,607 @@
       "name": "MathPapers.Combinatorics.CGMNReplacementDegrees.replacement_regular",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/CGMNReplacementDegrees.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNReplacementSimple.terminal_inj",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNReplacementSimple.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNReplacementSimple.endpoint_injective",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNReplacementSimple.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNReplacementSimple.row_injective",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNReplacementSimple.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNReplacementSimple.key_of_incident",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNReplacementSimple.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNReplacementSimple.replacement_simple",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNReplacementSimple.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.Model",
+      "kind": "structure",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.nodes",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.nodes_nodup",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.steps",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.edgeSet",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.mem_steps_of_split",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.mem_edgeSet_of_split",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.mem_steps_endpoints",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.mem_steps_adj",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.common_node",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivision.edgeSet_disjoint",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivision.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionCases.smooth_pair",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionCases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionCases.few_neighbours",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionCases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionCases.erase_high_neighbour",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionCases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionDirac.subdivision_with_exception",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionDirac.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionDirac.degree_on_univ",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionDirac.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionDirac.dirac_subdivision",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionDirac.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionDirac.min_degree_three_subdivision",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionDirac.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionHigh.high_step",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionHigh.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.Within",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.Witness",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.enlarge",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.link",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.link_adj",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.stretch",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.mem_stretch",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.chain_stretch",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.nodup_stretch",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLift.restore_link",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionLow.low_step",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionLow.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.near",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.OneLow",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.Smaller",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.one_exception",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.neighbours_symm",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.near_other",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.near_mono_graph",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.retain",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.lose_one",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.erase_non_neighbour",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.restore_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.link_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.enough",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.smaller_erase",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.smaller_link",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.no_loss_except",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionReduction.clique_witness",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionTriangle.third_neighbour",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionTriangle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNSubdivisionTriangle.triangle_reduce",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNSubdivisionTriangle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.underlying",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.underlying_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.numbered_degree",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.base_subdivision",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6_bad_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.theorem_2_numbered",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.theorem_2",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.CGMNTheoremTwo.multigraph_extension",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/CGMNTheoremTwo.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -22745,6 +24215,16 @@
       ]
     },
     {
+      "name": "MathPapers.Examples.CGMNGap.k4_simple",
+      "kind": "theorem",
+      "source": "MathPapers/Examples/CGMNGap.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Examples.CGMNReplacement.k4",
       "kind": "def",
       "source": "MathPapers/Examples/CGMNReplacement.lean",
@@ -24437,9 +25917,9 @@
       ]
     }
   ],
-  "theorem_count": 1506,
-  "definition_count": 1009,
-  "structure_count": 19,
+  "theorem_count": 1613,
+  "definition_count": 1049,
+  "structure_count": 22,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -24447,7 +25927,7 @@
   ],
   "alon_proof_route": {
     "status": "passed",
-    "negative_control_count": 263,
+    "negative_control_count": 288,
     "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
     "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
     "forbidden_nonlocal_dependency_substrings": [
@@ -24965,12 +26445,35 @@
       "MathPapers.Combinatorics.CGMNBlockUpper.proposition_7": 11682,
       "MathPapers.Combinatorics.CGMNReplacementBounds.proposition_7": 11792,
       "MathPapers.Combinatorics.CGMNReplacementBounds.regular_replacement_bounds": 12644,
+      "MathPapers.Combinatorics.CGMNSubdivision.edgeSet_disjoint": 2129,
+      "MathPapers.Combinatorics.CGMNSubdivisionLift.restore_link": 2419,
+      "MathPapers.Combinatorics.CGMNSubdivisionLow.low_step": 3650,
+      "MathPapers.Combinatorics.CGMNSubdivisionHigh.high_step": 3597,
+      "MathPapers.Combinatorics.CGMNSubdivisionDirac.min_degree_three_subdivision": 4133,
+      "MathPapers.Combinatorics.CGMNFourLists.trace_impossible": 3203,
+      "MathPapers.Combinatorics.CGMNChainPropagation.read_total": 2848,
+      "MathPapers.Combinatorics.CGMNChainPropagation.chain_ends": 2568,
+      "MathPapers.Combinatorics.CGMNBadAssignment.path_ends": 3522,
+      "MathPapers.Combinatorics.CGMNBadAssignment.incompatible": 3704,
+      "MathPapers.Combinatorics.CGMNBadAssignment.bad_lists": 4017,
+      "MathPapers.Combinatorics.CGMNBipartiteReplacement.bipartite_iff_all": 2678,
+      "MathPapers.Combinatorics.CGMNCompleteBase.complete_model": 2675,
+      "MathPapers.Combinatorics.CGMNCompleteBase.bad_lists": 4265,
+      "MathPapers.Combinatorics.CGMNCompleteBase.bipartite_gap": 13088,
+      "MathPapers.Combinatorics.CGMNReplacementSimple.replacement_simple": 2683,
+      "MathPapers.Combinatorics.CGMNTheoremTwo.base_subdivision": 4103,
+      "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6_bad_lists": 4931,
+      "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6": 4936,
+      "MathPapers.Combinatorics.CGMNTheoremTwo.theorem_2": 13278,
+      "MathPapers.Combinatorics.CGMNTheoremTwo.multigraph_extension": 12930,
+      "MathPapers.Combinatorics.CGMNConnectivityBlocks.surviving_constant": 2635,
+      "MathPapers.Combinatorics.CGMNConnectivityRemark.replacement_connectivity": 3142,
       "MathPapers.Combinatorics.AlonSearch.boolean_grid_length": 3292
     }
   },
   "lean_toolchain": "leanprover/lean4:v4.19.0",
   "sha256": {
-    "MathPapers.lean": "c57918ed0b719fc9c5a67184e9b174d078de0c107871dd913f8eae5e596fdc03",
+    "MathPapers.lean": "dd24c43c8358cad16069f80da18376befeceede187797c78a13f92427b7d3e74",
     "MathPapers/Combinatorics/AlonConjectures.lean": "78a3c7c5448c15f1adf2f335f074f65047690b6688fe4774382f27ef25c0668f",
     "MathPapers/Combinatorics/AlonTarsi.lean": "b779ab2fbfb9cc94a01206fe030bfda7106271ed5f7f5ea73048b3125b955c2e",
     "MathPapers/Combinatorics/BKWAlgorithm.lean": "2e9858a92945d8631138984786db3d1fbd106247afecfae62b5970d8a13bf8e3",
@@ -25095,15 +26598,34 @@
     "MathPapers/Combinatorics/BKWVertexTheorem.lean": "ac37e08f67361993e5a42a6fdcabe081d41c337adda857dd15b953fd2ce181bc",
     "MathPapers/Combinatorics/BKWVertexTime.lean": "c7b90a8074e7234a70a8c4c27b4ecaee448a89883fd1d44dbe92b6fa37d905de",
     "MathPapers/Combinatorics/BipartiteSharpness.lean": "1368c15e957ec465393904ef387c1544bbffbdfb8f504cb0694abfdef7c4fa68",
+    "MathPapers/Combinatorics/CGMNBadAssignment.lean": "41c966ef30e566bff93c8d33a3c0ad86159d01037e5f81e6f711b55a614f175b",
+    "MathPapers/Combinatorics/CGMNBipartiteReplacement.lean": "03d88c97dd1249e7ea76af911ea0118d3d477868219a11e9cb8dd99ce5768e85",
     "MathPapers/Combinatorics/CGMNBlockPalette.lean": "fbf6162cf33cac49adde5bd1e0c0de1188ad6fd3f51bffd6afd7b3c9dcfd4663",
     "MathPapers/Combinatorics/CGMNBlockTransfer.lean": "7e276a60cd89116f81288619059ac115f7c4d01dae70484d4be9ead4c11a0e11",
     "MathPapers/Combinatorics/CGMNBlockUpper.lean": "006ac36453a7459dadf3d79cd1ffe8030adf72a7a9259f16e4684c1259a03f9f",
+    "MathPapers/Combinatorics/CGMNChainPropagation.lean": "5c4d8ce8fedb08e4d772f27524261ab4e42aeb1f6a2b23f4764665753deb888b",
+    "MathPapers/Combinatorics/CGMNCompleteBase.lean": "6e2f77d6998bb1f042bb3dc8ec4f7c38888bb991838a46fb3fab6521b36c68e6",
+    "MathPapers/Combinatorics/CGMNConnectivityBlocks.lean": "c98c2ba56be434b4f53e69b26fc92e6ab9dea99633d0531913313090fe998038",
+    "MathPapers/Combinatorics/CGMNConnectivityCore.lean": "2012c1a06e66cffe8ab0f2417ec6572f2e396bde101421aee969989a50fe7ee6",
+    "MathPapers/Combinatorics/CGMNConnectivityPorts.lean": "47f5b8358461b9eb9bb3c14fb85a241ac3347ed25e19b8209efbd0a8bca7f12f",
+    "MathPapers/Combinatorics/CGMNConnectivityRemark.lean": "cc5ffea3868d6563c590a52db4441b6cb5c017e16f88308fd2743003807702f0",
+    "MathPapers/Combinatorics/CGMNFourLists.lean": "b2c464f9a339f55b4493d315eda84165111530677eb0668dffcc551d3bd6ff68",
     "MathPapers/Combinatorics/CGMNLemmaEight.lean": "31899563223c99c6c16e4858b35a4987791bafb6204e01176d43b942e08ede99",
     "MathPapers/Combinatorics/CGMNOrdinaryBlocks.lean": "44e661e9f43f1444829c2831b9c49dac9376fd2a446464329177d89e30cb5af5",
     "MathPapers/Combinatorics/CGMNRankProfile.lean": "13c054f02e02c7ba8f894b532f37a94999b97761b0c77c95ff5e3ec703914f50",
     "MathPapers/Combinatorics/CGMNReplacement.lean": "7de6afb714a7289cfbda9c7aa5308b84464880f84bee553f871a25658e87890d",
     "MathPapers/Combinatorics/CGMNReplacementBounds.lean": "657e95bf09b749ce400698c314e945b40506626c9bb52e5301ad8a5d1b8aeba7",
     "MathPapers/Combinatorics/CGMNReplacementDegrees.lean": "373670734b7d11900581b3e3e7df60efbebf550b96d5c4f0ad8ec10344de74d4",
+    "MathPapers/Combinatorics/CGMNReplacementSimple.lean": "cf6828fbd83da7cc7641f913d467923c0680925827d3d3e15efd15045c0f430e",
+    "MathPapers/Combinatorics/CGMNSubdivision.lean": "a0b4fd7e2b8fe4a6f1acbd587c5ee039fc82ee810948c7b5aa599ef66918b8eb",
+    "MathPapers/Combinatorics/CGMNSubdivisionCases.lean": "f2aaee036d775ce79cd28a7a34a7c61ba7f71249b307b63cf6fe177bc097a918",
+    "MathPapers/Combinatorics/CGMNSubdivisionDirac.lean": "da29761a57939b13673a3258775d1d49554e829430cc5274240efb239b512fb0",
+    "MathPapers/Combinatorics/CGMNSubdivisionHigh.lean": "fbc2850b40ebbebd2a9555007a7bafdf100866adac8e4516a9d0dbfcf413c1b2",
+    "MathPapers/Combinatorics/CGMNSubdivisionLift.lean": "5033a131e388ef31cd8d3cf1e3e8021a97dd4cfe34b549740ba9b7942c19636e",
+    "MathPapers/Combinatorics/CGMNSubdivisionLow.lean": "0e3fc3c9ecaf54d5d41730cd83c81dcc05f9afe13b2ed8da34465fd8e419b8e4",
+    "MathPapers/Combinatorics/CGMNSubdivisionReduction.lean": "a4608939f524fa4b0a33185506dab87563560608f8257af8439c212188d2a2ba",
+    "MathPapers/Combinatorics/CGMNSubdivisionTriangle.lean": "7a87482b5bd7bd6beca040435b6bef7eb5a7904f6354b621aa7c72e9fa5a95cd",
+    "MathPapers/Combinatorics/CGMNTheoremTwo.lean": "13f4231141d00fe62d361448a04db4e36b6391cef7807b653759b87b019fd261",
     "MathPapers/Combinatorics/CGMNUniqueOrder.lean": "8b2da00fe411f7b322ed6109ba6fbebc611fc5b1fd8326999c697e279a446489",
     "MathPapers/Combinatorics/CauchyDavenport.lean": "93c9b6c9856d3bdefa895513ca5e7eae6a1efff15b862fb53d470e74319f7c1f",
     "MathPapers/Combinatorics/CauchyDavenportPolynomial.lean": "23d7f97d066a4bba2522326a858ed6f7a69337c9c8ed9547467f006ce9268a8f",
@@ -25165,6 +26687,7 @@
     "MathPapers/Examples/BKWTheoremThree.lean": "586503c1cbb25eb512c96bd756c7e5dfaa15d5ba0c9a72e9152c70c7c3f69ed6",
     "MathPapers/Examples/BKWTotalColoring.lean": "d1c9c1dafbf1e12e208a41f4b6720a5daa35fcb48cae310926dd6e14eba653e4",
     "MathPapers/Examples/BhatiaDavis.lean": "513ee21a6a6602ecfe6ff40af898c057f411ca6aa4b0f61221437d8cf598397d",
+    "MathPapers/Examples/CGMNGap.lean": "e68d1675ec413fb6e4369bd6e06a9b8e59976ae5473c76500cb7202c7289ec0c",
     "MathPapers/Examples/CGMNLemmaEight.lean": "2db144bd2b9c39e93f8e45458b918c1fdf7d32787fc326a58963e13b1fa620d7",
     "MathPapers/Examples/CGMNReplacement.lean": "e0574ae45c1475f51c19f0ac33fb520e7b54e192fdf810a56a99ca29bf9cbd78",
     "MathPapers/Examples/CauchyDavenport.lean": "ee80d1cd5c9ee1b67605d5b65371d092a278bdf824a390cc2abd6d15b2fb1d1b",
@@ -25191,17 +26714,17 @@
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "lakefile.toml": "83b6a8189ac6ae7a3aab104b70a6f696dde2a9db48f869d8757d1e7e8b067fc4",
     "lake-manifest.json": "e4e4a6dc4a6d25a6fe0c3c64018e3d8c9d582280eb5d00b0441cb4cc7e27e1fa",
-    "scripts/verify.py": "a86fab91d1611c0867258da47708d5a89ff2adcd266bf5a2c854ed5191fccc55",
+    "scripts/verify.py": "4a95c78638a526d3b088f01973374ea1d508894f2d6f5698f256ba15aac9c1ca",
     "scripts/CheckAlonDependencies.lean": "c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea",
-    "scripts/check_alon_negative_controls.py": "4abd215b72cbb0ea2838e730ce6c6063253827bb77c0b05c715e96a135759a13",
+    "scripts/check_alon_negative_controls.py": "800ad5b740a4dceea534c7ae2fbda9dfc185d85caf942378ad84bda11ae95c31",
     "scripts/CheckAlonGraphDependencies.lean": "1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc7814ef3d2bcf",
     "scripts/CheckAlonCliqueDependencies.lean": "8788d95716e1b16865f25b1dc76468d4e4a23997681151cf9b5236b19dcda065",
     "scripts/CheckAlonCubeDependencies.lean": "68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988",
     "scripts/CheckAlonTarsiDependencies.lean": "2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5",
     "scripts/lake.sh": "ea98ca49de3d9013a8f9fa9f0504f9cf6c07e5af52510c2d45b44d7a6482ddfb",
-    "scripts/cache.sh": "8e69f5d59eb8bc12de9f54012bdd0f7191e645b724fff55b1240f451882c2472",
-    "papers/alon-1999-coverage.json": "ca23f698cca151ad420de85ac440b06adafe9a460522bc647d03f13f13396824",
-    "scripts/CheckAlonFinalDependencies.lean": "ead35cb4defc313438c6db4ac6dd79133f60277d48d292db60cbb2fc21992048",
+    "scripts/cache.sh": "9d08f4d1cc6d628a40dc5875266b3c7f1b336614246328c22d18d957830a4214",
+    "papers/alon-1999-coverage.json": "6d0069b0c2805a87afeb5ec024855328f273d4f5b4957370cd4fc9b9b20424b5",
+    "scripts/CheckAlonFinalDependencies.lean": "3e9654342e5fe91f3f7e45993c8101460b3a6a7274d675c1969481c3e83dd9bc",
     "papers/alon-1999-parity-port.json": "4abe01ab3287df68dca98fc8ecbc94109a532a1e59e27d7eddf632233e6dffa3",
     "scripts/prepare_alon_parity.py": "b011174bc97f42b1759588c4cc653c18771523d893857e77ace75a63eb846c78",
     ".github/workflows/bkw-matching.yml": "3b18d95d45d35509b548222b2cdd44a857cf3904b352ae599edbda6d2c578073",
@@ -25240,6 +26763,6 @@
     ".lake/alon-parity/ErdosProblems/Erdos842/SurvivorFibres.lean": "ad94a46ef8ff40ba10738e5b6a1455caaf0972840111c5d1c3d2c82b1df9d986",
     ".lake/alon-parity/ErdosProblems/Erdos842/TriangleToggle.lean": "0e08f5ceef8b32805fc35c4a8e79051f72abacf4aab3483d1508dcded9c98258"
   },
-  "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. CGMN Propositions 3 and 7, Lemma 4 and Corollary 5 are also checked for the replacement construction. Paper-to-Lean correspondence is manually reviewed.",
-  "finished_at_utc": "2026-12-10T02:31:34.376670+00:00"
+  "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. CGMN Propositions 3 and 7, Lemma 4 and Corollary 5 are also checked for the replacement construction. The Dirac subdivision and bad lists establish Proposition 6, closing both equalities in Theorem 2. Paper-to-Lean correspondence is manually reviewed.",
+  "finished_at_utc": "2026-12-10T04:10:15.582426+00:00"
 }

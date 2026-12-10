@@ -39,6 +39,9 @@ import MathPapers.Combinatorics.BKWTheoremCCounterexamples
 import MathPapers.Combinatorics.MZNCompleteBipartite
 import MathPapers.Combinatorics.CGMNLemmaEight
 import MathPapers.Combinatorics.CGMNReplacementBounds
+import MathPapers.Combinatorics.CGMNConnectivityRemark
+import MathPapers.Combinatorics.CGMNTheoremTwo
+import MathPapers.Combinatorics.CGMNCompleteBase
 import MathPapers.Combinatorics.CGMNReplacementDegrees
 import MathPapers.Combinatorics.CGMNBlockPalette
 import Lean.Util.CollectAxioms
@@ -379,6 +382,29 @@ run_cmd do
     (`CGMNBlockUpper.proposition_7, #[localName `CGMNBlockUpper.colour_connectors, localName `CGMNBlockUpper.join_blocks, localName `CGMNBlockUpper.colour_block]),
     (`CGMNReplacementBounds.proposition_7, #[localName `CGMNBlockUpper.proposition_7, localName `CGMNReplacement.mate_involution, localName `CGMNReplacement.mate_cross, localName `CGMNReplacement.mate_edge, localName `CGMNBlockTransfer.assemble, localName `CGMNBlockTransfer.to_totalLegal]),
     (`CGMNReplacementBounds.regular_replacement_bounds, #[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7, localName `CGMNReplacement.number]),
+    (`CGMNSubdivision.edgeSet_disjoint, #[localName `CGMNSubdivision.common_node, localName `CGMNSubdivision.mem_steps_endpoints]),
+    (`CGMNSubdivisionLift.restore_link, #[localName `CGMNSubdivisionLift.chain_stretch, localName `CGMNSubdivisionLift.nodup_stretch, localName `CGMNSubdivision.edgeSet_disjoint]),
+    (`CGMNSubdivisionLow.low_step, #[localName `CGMNSubdivisionTriangle.triangle_reduce, localName `CGMNSubdivisionCases.smooth_pair, localName `CGMNSubdivisionCases.few_neighbours, localName `CGMNSubdivisionCases.erase_high_neighbour]),
+    (`CGMNSubdivisionHigh.high_step, #[localName `CGMNSubdivisionReduction.clique_witness, localName `CGMNSubdivisionCases.smooth_pair, localName `CGMNSubdivisionReduction.lose_one]),
+    (`CGMNSubdivisionDirac.min_degree_three_subdivision, #[localName `CGMNSubdivisionDirac.dirac_subdivision, localName `CGMNSubdivisionDirac.subdivision_with_exception, localName `CGMNSubdivisionLow.low_step, localName `CGMNSubdivisionHigh.high_step, localName `CGMNSubdivisionLift.restore_link]),
+    (`CGMNFourLists.trace_impossible, #[localName `CGMNBlockPalette.corollary_5, localName `CGMNBlockPalette.lemma_4, localName `CGMNFourLists.center_group, localName `CGMNFourLists.rim_covered, localName `CGMNFourLists.outer_size]),
+    (`CGMNChainPropagation.read_total, #[localName `CGMNBlockTransfer.from_totalLegal, localName `CGMNBlockTransfer.localBlock]),
+    (`CGMNChainPropagation.chain_ends, #[localName `CGMNBlockPalette.corollary_5, localName `CGMNBlockPalette.lemma_4]),
+    (`CGMNBadAssignment.path_ends, #[localName `CGMNChainPropagation.chain_ends, localName `CGMNBadAssignment.edge_on, localName `CGMNBadAssignment.block_inside, localName `CGMNSubdivision.mem_edgeSet_of_split]),
+    (`CGMNBadAssignment.incompatible, #[localName `CGMNBadAssignment.ends, localName `CGMNFourLists.trace_impossible, localName `CGMNBadAssignment.path_spoke, localName `CGMNBadAssignment.path_rim]),
+    (`CGMNBadAssignment.bad_lists, #[localName `CGMNBadAssignment.incompatible, localName `CGMNChainPropagation.read_total, localName `CGMNChainPropagation.sizes, localName `CGMNBadAssignment.block_size, localName `CGMNBadAssignment.edge_size]),
+    (`CGMNBipartiteReplacement.bipartite_iff_all, #[localName `CGMNBipartiteReplacement.bipartite_iff, localName `CGMNBipartiteReplacement.lift_bipartite, localName `CGMNBipartiteReplacement.descend_bipartite, localName `CGMNBipartiteReplacement.terminals_equal]),
+    (`CGMNCompleteBase.complete_model, #[localName `CGMNCompleteBase.six_vertex_model, localName `CGMNCompleteBase.include_adj, localName `BKWCompleteBipartite.cross_linked]),
+    (`CGMNCompleteBase.bad_lists, #[localName `CGMNCompleteBase.complete_model, localName `CGMNBadAssignment.bad_lists, localName `CGMNFourLists.trace_impossible, localName `CGMNBlockPalette.corollary_5]),
+    (`CGMNCompleteBase.bipartite_gap, #[localName `CGMNCompleteBase.bad_lists, localName `CGMNCompleteBase.bipartite, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7]),
+    (`CGMNReplacementSimple.replacement_simple, #[localName `CGMNReplacementSimple.row_injective, localName `CGMNReplacementSimple.endpoint_injective, localName `CGMNReplacement.port_first, localName `CGMNReplacement.port_second]),
+    (`CGMNTheoremTwo.base_subdivision, #[localName `CGMNSubdivisionDirac.dirac_subdivision, localName `CGMNTheoremTwo.underlying_degree, localName `CGMNTheoremTwo.numbered_degree]),
+    (`CGMNTheoremTwo.proposition_6_bad_lists, #[localName `CGMNTheoremTwo.base_subdivision, localName `CGMNBadAssignment.bad_lists]),
+    (`CGMNTheoremTwo.proposition_6, #[localName `CGMNTheoremTwo.proposition_6_bad_lists, localName `CGMNChainPropagation.sizes]),
+    (`CGMNTheoremTwo.theorem_2, #[localName `CGMNTheoremTwo.theorem_2_numbered, localName `CGMNReplacementBounds.proposition_3, localName `CGMNTheoremTwo.proposition_6, localName `CGMNReplacementBounds.proposition_7, localName `CGMNReplacement.number]),
+    (`CGMNTheoremTwo.multigraph_extension, #[localName `CGMNBadAssignment.bad_lists, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7]),
+    (`CGMNConnectivityBlocks.surviving_constant, #[localName `CGMNConnectivityBlocks.reaches_clean, localName `CGMNConnectivityBlocks.clean_label, localName `CGMNConnectivityPorts.private_deletion, localName `CGMNConnectivityPorts.surviving_exit, localName `CGMNConnectivityPorts.distinct_neighbours]),
+    (`CGMNConnectivityRemark.replacement_connectivity, #[localName `CGMNConnectivityBlocks.surviving_constant, localName `CGMNConnectivityCore.connected_iff_edges, localName `CGMNReplacementDegrees.vertex_count]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -401,6 +427,15 @@ run_cmd do
       if blockUpper && (#[localName `BKWTheoremThree.theorem_3, localName `CGMNOrdinaryBlocks.proposition_3_upper,
                           localName `BKWSectionSeven.theorem_C, localName `AlonSearch.findWitness].contains dep) then
         throwError "CGMN list upper proof uses a different colouring route: {root}, {dep}"
+      let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
+          "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => name.toString.startsWith n)
+      if obstruction && (#[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7,
+                          localName `BKWTotalColoring.solve].contains dep) then
+        throwError "CGMN bad lists use a colouring upper bound: {root}, {dep}"
+      let explicitModel := ["CGMNBadAssignment.", "CGMNCompleteBase.", "CGMNTheoremTwo.multigraph_extension"].any
+        (fun n => name.toString.startsWith n)
+      if explicitModel && dep == localName `CGMNSubdivisionDirac.dirac_subdivision then
+        throwError "CGMN proof with a supplied subdivision depends on Dirac: {root}, {dep}"
       let mixed := name.toString.startsWith "MZNCompleteBipartite."
       if mixed && (#[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
                     localName `BKWTotalColoring.corollary_5_1].contains dep) then
@@ -422,7 +457,7 @@ run_cmd do
              localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total].contains dep) then
         throwError "BKW Theorem 9 uses a different colouring theorem: {root}, {dep}"
       let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
-      if (name.toString.startsWith "BKW" || mixed || rectangle) && modName.any (fun m =>
+      if (name.toString.startsWith "BKW" || name.toString.startsWith "CGMN" || mixed || rectangle) && modName.any (fun m =>
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.Coloring" ||
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.EdgeColoring" ||
           m.startsWith "Mathlib.Combinatorics.SimpleGraph.TotalColoring") then

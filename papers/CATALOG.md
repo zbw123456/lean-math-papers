@@ -18,7 +18,7 @@
 | 2020 | [Geometrical bounds for the variance and recentered moments](https://arxiv.org/abs/2001.11851) | 概率与凸几何 | P2 | 先形式化一个明确的有限维、有限支持特例 |
 | 2023 | [Strong Bounds for 3-Progressions](https://arxiv.org/abs/2302.05537) | 加性组合 | P3 | 依赖与工作量评估，选独立可核对的引理 |
 | 2024 | [Combinatorial Nullstellensatz and Turán numbers of complete r-partite r-uniform hypergraphs](https://doi.org/10.1016/j.disc.2024.114037) | 极值组合 | P3 | 取得公开全文后决定是否进入证明阶段 |
-| 2026 预印本 | [Counterexamples to the List Total Colouring Conjecture from any regular graph](https://arxiv.org/abs/2611.37707v1) | 组合数学 | P1 | [引理 8、命题 12 的团出度及非方形完全二部图推论](cgmn-2026-lemma-8.md)；[替换图命题 3、7、引理 4 和推论 5](cgmn-2026-replacement.md) |
+| 2026 预印本 | [Counterexamples to the List Total Colouring Conjecture from any regular graph](https://arxiv.org/abs/2611.37707v1) | 组合数学 | P1 | [引理 8、命题 12 的团出度及非方形完全二部图推论](cgmn-2026-lemma-8.md)；[替换图命题 3、7、引理 4 和推论 5](cgmn-2026-replacement.md)；[命题 6、定理 2 及二部反例族](cgmn-2026-exact-gap.md) |
 
 机器可读条目见 [catalog.json](catalog.json)，其中分别记录来源阅读程度、已有 Lean 证据和未完成工作。
 

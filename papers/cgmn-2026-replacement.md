@@ -31,3 +31,5 @@ Cames van Batenburg、Goedgebeur、Mazzuoccolo 和 Negrini 的预印本于 2026 
 上述普通全色数和列表上界覆盖非空的有限无自环正则多重基图。对命题 7 可去掉非空条件。实例包括 $K_4$ 基图产生的 20 点、30 边三正则图，两点间三条平行边的基图，以及空图。命题 6 的坏列表构造是确定最小列表全色数所需的另一项结论。[边界实例](../MathPapers/Examples/CGMNReplacement.lean) · [机器报告](../reports/verification.json)
 
 运行 `python3 scripts/verify.py` 可以重做全项目的公理检查和依赖审计。此批的 15 个入口覆盖端点配对、度数、全图拼装、共同列表、两个图级命题及其合取。17 个拒绝对照检查必要步骤的遗漏，以及把普通着色与列表着色两条证明相互替代的尝试。[依赖审计](../scripts/CheckAlonFinalDependencies.lean) · [拒绝对照](../scripts/check_alon_negative_controls.py)
+
+命题 6 补上统一列表下界后，得到非空简单基图的两种精确色数与二部反例族。[定理 2 与坏列表](cgmn-2026-exact-gap.md)

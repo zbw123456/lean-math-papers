@@ -492,8 +492,8 @@
       "preprint_year": 2026,
       "publication_year": null,
       "url": "https://arxiv.org/abs/2611.37707v1",
-      "source_review": "2026-11-27 v1；核对正文第 2–4 页构造、命题 3、引理 4、推论 5，第 6 页命题 7 及第 6–9 页引理 8、推论 11、命题 12 的证明。",
-      "result_scope": "引理 8、命题 12 的团出度证明及非方形完全二部图补点推论；替换图普通全色数、块的共同列表刚性及列表全色数上界。",
+      "source_review": "已核对 2026-11-27 的 v1 全文。第 2–3 页为替换图、定理 2 及其二部性、点连通性说明，第 3–6 页为命题 3、引理 4、推论 5、命题 6 和命题 7，第 6–9 页为引理 8、推论 11 与命题 12，第 10 页给出多重图推广。",
+      "result_scope": "引理 8、命题 12 的团出度证明及非方形完全二部图补点推论；替换图普通全色数、块的共同列表刚性及列表全色数上界。 定理 2 的两项精确最小值、命题 6 及其 Dirac 细分引理、多重图的条件推广、二部性等价与一个显式二部族。",
       "target": "K_{t−1,t} 的三种列表大小及所有正的非方形完全二部图的猜想 C 特例",
       "declaration": "MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total",
       "area": "组合数学",
@@ -508,6 +508,14 @@
         "corollary_5": "MathPapers.Combinatorics.CGMNBlockPalette.corollary_5",
         "proposition_7": "MathPapers.Combinatorics.CGMNReplacementBounds.proposition_7",
         "mapping": "papers/cgmn-2026-replacement.md"
+      },
+      "exact_gap": {
+        "declaration": "MathPapers.Combinatorics.CGMNTheoremTwo.theorem_2",
+        "bad_lists": "MathPapers.Combinatorics.CGMNTheoremTwo.proposition_6_bad_lists",
+        "dirac": "MathPapers.Combinatorics.CGMNSubdivisionDirac.min_degree_three_subdivision",
+        "bipartite_family": "MathPapers.Combinatorics.CGMNCompleteBase.bipartite_gap",
+        "mapping": "papers/cgmn-2026-exact-gap.md",
+        "connectivity": "MathPapers.Combinatorics.CGMNConnectivityRemark.replacement_connectivity"
       }
     }
   ],
