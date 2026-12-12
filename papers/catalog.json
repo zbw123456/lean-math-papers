@@ -5,7 +5,7 @@
     1990,
     2026
   ],
-  "coverage_note": "首批人工筛选的候选年份为1999—2024，后续按定理依赖增列1993年的 Janssen、1997年的 BKW、2007年的 Matsuo–Zhou–Nishizeki 及2026年的 Cames van Batenburg 等。重复证明论文不重复计算数学主结果。",
+  "coverage_note": "首批人工筛选的候选年份为1999—2024，后续按定理依赖增列1993年的 Janssen、1997年的 BKW、2007年的 Matsuo–Zhou–Nishizeki 及2026年的 Cames van Batenburg 等。重复证明论文不重复计算数学主结果。六阶图证书另核对 Cavenagh–Greenhill–Wanless（2008）与 Stones–Wanless（2012）的两个七阶拉丁方计数。",
   "papers": [
     {
       "id": "erdos-rubin-taylor-1980",
@@ -462,6 +462,13 @@
           "MathPapers.Combinatorics.BKWMatchingExamples.seven_of_nine"
         ],
         "scope": "Local extension of the prime square list theorem to any prescribed matching and either shore, plus explicit lists on the union of three stars showing failure without the matching restriction. BKW (1997) §7 p.202 supplies Conjecture C."
+      },
+      "bkw_six_square": {
+        "mapping": "papers/bkw-six-square.md",
+        "declaration": "MathPapers.Combinatorics.BKWSixSix.conjecture_C_six_six",
+        "stronger": "MathPapers.Combinatorics.BKWSixSix.side_lists",
+        "coefficient": "MathPapers.Combinatorics.BKWSixSix.coefficient",
+        "boundary": "MathPapers.Combinatorics.BKWSixSix.sharp_budgets"
       }
     },
     {
@@ -667,6 +674,33 @@
       "source_reviewed_on": "2026-12-10"
     },
     {
+      "id": "cavenagh-greenhill-wanless-2008",
+      "title": "The cycle structure of two rows in a random Latin square",
+      "authors": [
+        "Nicholas J. Cavenagh",
+        "Catherine Greenhill",
+        "Ian M. Wanless"
+      ],
+      "year": 2008,
+      "preprint_year": null,
+      "received_year": 2006,
+      "publication_year": 2008,
+      "journal": "Random Structures & Algorithms 33(3), 286–309",
+      "url": "https://doi.org/10.1002/rsa.20216",
+      "source_review": "核对期刊第 304 页的补全等价定义与第 305 页表 1 的 (7) 条目。",
+      "result_scope": "七阶恒等首行与固定七循环次行的 54720 个补全，以首列固定后五行的次序。",
+      "target": "两个已指定的七阶拉丁行的补全数",
+      "declaration": "MathPapers.Combinatorics.BKWLatinSevenValue.fiber_card",
+      "positive_subclass": "MathPapers.Combinatorics.BKWLatinSevenValue.positive_card",
+      "negative_subclass": "MathPapers.Combinatorics.BKWLatinSevenValue.negative_card",
+      "area": "组合数学",
+      "priority": "P1",
+      "status": "kernel_checked",
+      "mapping": "papers/bkw-six-square.md",
+      "verification": "reports/verification.json",
+      "source_reviewed_on": "2026-12-10"
+    },
+    {
       "id": "michalek-2009",
       "title": "A short proof of Combinatorial Nullstellensatz",
       "authors": [
@@ -701,6 +735,30 @@
       "target": "极大支撑单项式版本及系数公式",
       "existing_lean": "待调查；不能由 Alon 定理存在推断推广已形式化",
       "next_step": "核对定理2、3的准确假设，再检查库接口"
+    },
+    {
+      "id": "stones-wanless-2012",
+      "title": "How not to prove the Alon-Tarsi conjecture",
+      "authors": [
+        "Douglas S. Stones",
+        "Ian M. Wanless"
+      ],
+      "year": 2012,
+      "preprint_year": null,
+      "received_year": 2010,
+      "publication_year": 2012,
+      "journal": "Nagoya Mathematical Journal 205, 1–24",
+      "url": "https://doi.org/10.1215/00277630-1543769",
+      "source_review": "核对期刊正文第 2 页的边框与符号定义、第 7 页表 1–2 附近的具体差值及第 19 页模 7 核对。",
+      "result_scope": "七阶归约拉丁方的偶数张数减奇数张数为 276480；独立的固定第二行计数与消去证明。",
+      "target": "七阶归约拉丁方的有符号差",
+      "declaration": "MathPapers.Combinatorics.BKWSixSix.reduced_excess",
+      "area": "组合数学",
+      "priority": "P1",
+      "status": "kernel_checked",
+      "mapping": "papers/bkw-six-square.md",
+      "verification": "reports/verification.json",
+      "source_reviewed_on": "2026-12-10"
     },
     {
       "id": "clp-2016",

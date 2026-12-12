@@ -84,6 +84,7 @@ import MathPapers.Combinatorics.BKWFiveFive
 import MathPapers.Combinatorics.BKWPrimeFoldedExamples
 import MathPapers.Combinatorics.BKWPrimeSquare
 import MathPapers.Combinatorics.BKWMatchingExamples
+import MathPapers.Combinatorics.BKWSixSix
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -777,6 +778,67 @@ run_cmd do
     (`BKWMatchingExamples.one, #[localName `BKWMatchingBudget.Diagonal, `Finset.pred_card_le_card_erase]),
     (`BKWMatchingExamples.saving_five, #[localName `BKWPrimeMatchingLists.prescribed, localName `BKWMatchingExamples.small_matching]),
     (`BKWMatchingExamples.seven_of_nine, #[localName `BKWMatchingObstruction.impossible, localName `BKWMatchingObstruction.stars_card]),
+    (`BKWLatinBorder.restore, #[`MathPapers.Combinatorics.BKWLatinBorder.normalize, `MathPapers.Combinatorics.BKWLatinBorder.unnormalize]),
+    (`BKWLatinSign.normalize_sign, #[`MathPapers.Combinatorics.BKWLatinSign.sign_with_border, `MathPapers.Combinatorics.BKWLatinSign.permute_sign]),
+    (`BKWLatinSign.signed_sum, #[`MathPapers.Combinatorics.BKWLatinSign.normalize_sign, `MathPapers.Combinatorics.BKWLatinBorder.borderEquiv, `MathPapers.Combinatorics.BKWLatinBorder.fixEquiv, `MathPapers.Combinatorics.BKWLatinBorder.first_restore, `MathPapers.Combinatorics.BKWLatinBorder.restore]),
+    (`BKWLatinRelabel.conjugate_sum, #[`MathPapers.Combinatorics.BKWLatinRelabel.fiberIso, `MathPapers.Combinatorics.BKWLatinRelabel.relabel_sign]),
+    (`BKWLatinTrade.flips, #[`MathPapers.Combinatorics.BKWLatinTrade.transformed, `MathPapers.Combinatorics.BKWLatinTrade.read_zero, `MathPapers.Combinatorics.BKWLatinTrade.read_one]),
+    (`BKWLatinTrade.vanishes, #[`MathPapers.Combinatorics.BKWLatinTrade.involution, `MathPapers.Combinatorics.BKWLatinTrade.flips, `MathPapers.Combinatorics.BKWLatinTrade.twice]),
+    (`BKWLatinTypes.short_vanishes, #[`MathPapers.Combinatorics.BKWLatinTrade.vanishes, `MathPapers.Combinatorics.BKWLatinTypes.trade, `MathPapers.Combinatorics.BKWLatinTypes.word_sign]),
+    (`BKWLatinIndex.pack_correct, #[`MathPapers.Combinatorics.BKWLatinIndex.read_correct, `MathPapers.Combinatorics.BKWLatinIndex.index]),
+    (`BKWLatinClassify.block, #[`MathPapers.Combinatorics.BKWLatinRowCert0.block_0, `MathPapers.Combinatorics.BKWLatinRowCert0.block_1, `MathPapers.Combinatorics.BKWLatinRowCert0.block_2, `MathPapers.Combinatorics.BKWLatinRowCert0.block_3, `MathPapers.Combinatorics.BKWLatinRowCert1.block_4, `MathPapers.Combinatorics.BKWLatinRowCert1.block_5, `MathPapers.Combinatorics.BKWLatinRowCert1.block_6, `MathPapers.Combinatorics.BKWLatinRowCert1.block_7, `MathPapers.Combinatorics.BKWLatinRowCert2.block_8, `MathPapers.Combinatorics.BKWLatinRowCert2.block_9, `MathPapers.Combinatorics.BKWLatinRowCert2.block_10, `MathPapers.Combinatorics.BKWLatinRowCert2.block_11, `MathPapers.Combinatorics.BKWLatinRowCert3.block_12, `MathPapers.Combinatorics.BKWLatinRowCert3.block_13, `MathPapers.Combinatorics.BKWLatinRowCert3.block_14, `MathPapers.Combinatorics.BKWLatinRowCert3.block_15, `MathPapers.Combinatorics.BKWLatinRowCert4.block_16, `MathPapers.Combinatorics.BKWLatinRowCert4.block_17, `MathPapers.Combinatorics.BKWLatinRowCert4.block_18, `MathPapers.Combinatorics.BKWLatinRowCert4.block_19, `MathPapers.Combinatorics.BKWLatinRowCert5.block_20, `MathPapers.Combinatorics.BKWLatinRowCert5.block_21, `MathPapers.Combinatorics.BKWLatinRowCert5.block_22, `MathPapers.Combinatorics.BKWLatinRowCert5.block_23]),
+    (`BKWLatinClassify.classified, #[`MathPapers.Combinatorics.BKWLatinClassify.block, `MathPapers.Combinatorics.BKWLatinIndex.codes, `MathPapers.Combinatorics.BKWLatinIndex.symmetryWords, `MathPapers.Combinatorics.BKWLatinIndex.readPack]),
+    (`BKWLatinClassify.long_count, #[`MathPapers.Combinatorics.BKWLatinClassify.block, `MathPapers.Combinatorics.BKWLatinIndex.codes, `MathPapers.Combinatorics.BKWLatinIndex.long]),
+    (`BKWLatinSixReduction.index_sum, #[`MathPapers.Combinatorics.BKWLatinSixReduction.wrong_first, `MathPapers.Combinatorics.BKWLatinIndex.index]),
+    (`BKWLatinSixReduction.compare_rows, #[`MathPapers.Combinatorics.BKWLatinRelabel.conjugate_sum]),
+    (`BKWLatinSixReduction.classified_sum, #[`MathPapers.Combinatorics.BKWLatinSixReduction.fixed_vanishes, `MathPapers.Combinatorics.BKWLatinSixReduction.compare_rows, `MathPapers.Combinatorics.BKWLatinClassify.classified, `MathPapers.Combinatorics.BKWLatinIndex.pack_correct, `MathPapers.Combinatorics.BKWLatinRelabel.conjugate_sum, `MathPapers.Combinatorics.BKWLatinTypes.short_vanishes]),
+    (`BKWLatinSixReduction.reduced_sum, #[`MathPapers.Combinatorics.BKWLatinSixReduction.index_sum, `MathPapers.Combinatorics.BKWLatinSixReduction.cast_count, `MathPapers.Combinatorics.BKWLatinSixReduction.classified_sum, `MathPapers.Combinatorics.BKWLatinClassify.long_count, `MathPapers.Combinatorics.BKWLatinTypes.long_is_shift, `Fintype.sum_fiberwise]),
+    (`BKWLatinSixReduction.shift_sum, #[`MathPapers.Combinatorics.BKWLatinSixReduction.shiftEquiv, `MathPapers.Combinatorics.BKWLatinRelabel.fiberSum]),
+    (`BKWSquareSixWeights.divided_eval, #[`MathPapers.Combinatorics.BKWSquareSixWeights.divided_moment, `Polynomial.eval_eq_sum]),
+    (`BKWSquareSixColumns.column_value, #[`MathPapers.Combinatorics.BKWSquareSixWeights.divided_eval, `MathPapers.Combinatorics.BKWSquareSixColumns.column, `MathPapers.Combinatorics.BKWSquareSixWeights.base]),
+    (`BKWSquareSixColumns.forced_of_nonzero, #[`MathPapers.Combinatorics.BKWSquareSixColumns.column_value, `MathPapers.Combinatorics.BKWFourMissing.missing_in_row]),
+    (`BKWSquareSixColumns.forced_column, #[`MathPapers.Combinatorics.BKWSquareSixColumns.column_value, `MathPapers.Combinatorics.BKWSquareSixColumns.erased_product]),
+    (`BKWSquareSixBorder.read_ready, #[`MathPapers.Combinatorics.BKWSquareSixBorder.advance_nonzero, `MathPapers.Combinatorics.BKWSquareSixBorder.read_row, `MathPapers.Combinatorics.BKWSquareSixBorder.read_col]),
+    (`BKWSquareSixBorder.interior_value, #[`MathPapers.Combinatorics.BKWSquareSixBorder.advance_sign, `MathPapers.Combinatorics.BKWSquareSixBorder.bordered_col]),
+    (`BKWSquareSixPolynomial.degree_bound, #[`MathPapers.Combinatorics.BKWSquareSixPolynomial.corePoly, `MathPapers.Combinatorics.BKWSquareSixPolynomial.vand, `MvPolynomial.totalDegree_finset_prod]),
+    (`BKWSquareSixPolynomial.moments, #[`MathPapers.Combinatorics.BKWSquareSixWeights.left_moment, `MathPapers.Combinatorics.BKWSquareSixWeights.edge_moment, `MathPapers.Combinatorics.BKWSquareSixWeights.right_moment]),
+    (`BKWSquareSixPolynomial.grid_extraction, #[`MathPapers.Combinatorics.BKWTensorDifference.coefficient, `MathPapers.Combinatorics.BKWSquareSixPolynomial.eval_pair, `MathPapers.Combinatorics.BKWSquareSixPolynomial.moments, `MathPapers.Combinatorics.BKWSquareSixPolynomial.degree_bound, `MathPapers.Combinatorics.BKWSquareSixPolynomial.target_sum]),
+    (`BKWSquareSixValue.vand_sign, #[`MathPapers.Combinatorics.BKWSquareSixValue.vand_permute, `MathPapers.Combinatorics.BKWSquareSixValue.det_vand, `MathPapers.Combinatorics.BKWSquareSixPolynomial.vand, `Matrix.det_permute, `Matrix.det_vandermonde]),
+    (`BKWSquareSixValue.column_weight, #[`MathPapers.Combinatorics.BKWSquareSixValue.vand_sign, `MathPapers.Combinatorics.BKWSquareSixValue.vand_cons]),
+    (`BKWSquareSixValue.ready_score, #[`MathPapers.Combinatorics.BKWSquareSixValue.column_weight, `MathPapers.Combinatorics.BKWSquareSixColumns.forced_column, `MathPapers.Combinatorics.BKWSquareSixValue.left_product, `MathPapers.Combinatorics.BKWSquareSixBorder.interior_value]),
+    (`BKWSquareSixValue.nonzero_ready, #[`MathPapers.Combinatorics.BKWSquareSixColumns.forced_of_nonzero, `MathPapers.Combinatorics.BKWSquareSixValue.nonzero_injective]),
+    (`BKWSquareSixValue.coefficient_sum, #[`MathPapers.Combinatorics.BKWSquareSixPolynomial.grid_extraction, `MathPapers.Combinatorics.BKWSquareSixValue.ready_score, `MathPapers.Combinatorics.BKWSquareSixValue.nonzero_ready, `MathPapers.Combinatorics.BKWSquareSixBorder.liveEquiv, `MathPapers.Combinatorics.BKWSquareSixBorder.complete, `MathPapers.Combinatorics.BKWSquareSixBorder.read_ready, `MathPapers.Combinatorics.BKWSquareSixValue.scalar_identity]),
+    (`BKWSquareSixLists.output, #[`MathPapers.Combinatorics.BKWSquareSixPolynomial.polynomial, `Matrix.det_vandermonde_ne_zero_iff]),
+    (`BKWSquareSixLists.local_lists, #[`MathPapers.Combinatorics.BKWSquareSixLists.output, `MathPapers.Combinatorics.BKWSquareSixPolynomial.degree_bound, `MathPapers.Combinatorics.BKWSquareSixPolynomial.target_sum, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWSquareSixConditional.coefficient_formula, #[`MathPapers.Combinatorics.BKWSquareSixValue.coefficient_sum, `MathPapers.Combinatorics.BKWLatinSign.signed_sum, `MathPapers.Combinatorics.BKWLatinSixReduction.reduced_sum, `MathPapers.Combinatorics.BKWLatinSixReduction.shift_sum]),
+    (`BKWSquareSixConditional.coefficient_of_count, #[`MathPapers.Combinatorics.BKWSquareSixConditional.coefficient_formula]),
+    (`BKWSquareSixConditional.mixed_of_nonzero, #[`MathPapers.Combinatorics.BKWSquareSixLists.local_lists, `MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal]),
+    (`BKWSquareSixConditional.sharp_budgets, #[`MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure, `MathPapers.Combinatorics.BKWSquareBadLists.padded_failure]),
+    (`BKWLatinSevenFiber.weight_correct, #[`Equiv.Perm.sign_eq_prod_prod_Iio, `MathPapers.Combinatorics.BKWLatinSevenFiber.rowsWeight]),
+    (`BKWLatinSevenRows.sum_choices, #[`MathPapers.Combinatorics.BKWLatinSevenRows.choicesEquiv, `MathPapers.Combinatorics.BKWLatinSevenFiber.sum_rows]),
+    (`BKWLatinSevenCatalogue.quick_perm, #[`MathPapers.Combinatorics.BKWLatinSevenCatalogue.quick_nodup, `MathPapers.Combinatorics.BKWLatinSevenCatalogue.mem_catalogue]),
+    (`BKWLatinSevenCover.row_parity, #[`MathPapers.Combinatorics.BKWLatinSevenCover.parity_grid, `MathPapers.Combinatorics.BKWLatinSevenCover.inversions_at]),
+    (`BKWLatinSevenMatch.hit_iff, #[`MathPapers.Combinatorics.BKWLatinSevenMatch.complete_xor, `MathPapers.Combinatorics.BKWLatinSevenXor.xor_iff, `MathPapers.Combinatorics.BKWLatinSevenMasks.apart_mask]),
+    (`BKWLatinSevenWeight.joined_weight, #[`MathPapers.Combinatorics.BKWLatinSevenMatch.hit_iff, `MathPapers.Combinatorics.BKWLatinSevenFactors.triangular, `MathPapers.Combinatorics.BKWLatinSevenFactors.sign_interaction, `MathPapers.Combinatorics.BKWLatinSevenWeight.fixed_sign]),
+    (`BKWLatinSevenJoinSum.counts_expanded, #[`MathPapers.Combinatorics.BKWLatinSevenJoin.histogram_spec, `MathPapers.Combinatorics.BKWLatinSevenJoinSum.total_pairs, `MathPapers.Combinatorics.BKWLatinSevenJoinSum.lookup_raw]),
+    (`BKWLatinSevenCorrect.fiber_tally, #[`MathPapers.Combinatorics.BKWLatinSevenCorrect.score_transform, `MathPapers.Combinatorics.BKWLatinSevenWeight.joined_weight, `MathPapers.Combinatorics.BKWLatinSevenMatch.hit_iff, `MathPapers.Combinatorics.BKWLatinSevenJoinSum.counts_expanded, `MathPapers.Combinatorics.BKWLatinSevenSum.sum_catalogue]),
+    (`BKWLatinSevenLookup.certified_lookup, #[`MathPapers.Combinatorics.BKWLatinSevenCertificate.certificate_perm, `MathPapers.Combinatorics.BKWLatinSevenCertificate.labelled_nodup, `MathPapers.Combinatorics.BKWLatinSevenLookup.lookup_items, `MathPapers.Combinatorics.BKWLatinSevenLookup.observed_labelled]),
+    (`BKWLatinSevenLastTable.checked, #[`MathPapers.Combinatorics.BKWLatinSevenLast0.witness_0, `MathPapers.Combinatorics.BKWLatinSevenLast7.witness_115, `MathPapers.Combinatorics.BKWLatinSevenChunks.pass_cons, `MathPapers.Combinatorics.BKWLatinSevenChunks.pass_pairs_append]),
+    (`BKWLatinSevenLastTable.certified, #[`MathPapers.Combinatorics.BKWLatinSevenChunks.chunk_from_table, `MathPapers.Combinatorics.BKWLatinSevenLastTable.checked, `MathPapers.Combinatorics.BKWLatinSevenLookup.certified_lookup, `MathPapers.Combinatorics.BKWLatinSevenTree.sorted, `MathPapers.Combinatorics.BKWLatinSevenTree.size]),
+    (`BKWLatinSevenFirstTable.checked, #[`MathPapers.Combinatorics.BKWLatinSevenData0.checked, `MathPapers.Combinatorics.BKWLatinSevenData1.checked, `MathPapers.Combinatorics.BKWLatinSevenChunks.early_append, `MathPapers.Combinatorics.BKWLatinSevenEarly0.row_0, `MathPapers.Combinatorics.BKWLatinSevenEarly7.row_114]),
+    (`BKWLatinSevenCount0.group_0, #[`MathPapers.Combinatorics.BKWLatinSevenFirstTable.certify_row, `MathPapers.Combinatorics.BKWLatinSevenFirstTable.combine_entries, `MathPapers.Combinatorics.BKWLatinSevenFirstTable.total_step, `MathPapers.Combinatorics.BKWLatinSevenCount0.row_0, `MathPapers.Combinatorics.BKWLatinSevenCount0.row_7]),
+    (`BKWLatinSevenValue.tally, #[`MathPapers.Combinatorics.BKWLatinSevenLastTable.certified, `MathPapers.Combinatorics.BKWLatinSevenFirstTable.checked, `MathPapers.Combinatorics.BKWLatinSevenData2.checked, `MathPapers.Combinatorics.BKWLatinSevenCount0.group_0, `MathPapers.Combinatorics.BKWLatinSevenCount1.group_1, `MathPapers.Combinatorics.BKWLatinSevenCount2.group_2, `MathPapers.Combinatorics.BKWLatinSevenCount3.group_3, `MathPapers.Combinatorics.BKWLatinSevenCount4.group_4, `MathPapers.Combinatorics.BKWLatinSevenCount5.group_5, `MathPapers.Combinatorics.BKWLatinSevenCount6.group_6, `MathPapers.Combinatorics.BKWLatinSevenCount7.group_7, `MathPapers.Combinatorics.BKWLatinSevenCount8.group_8, `MathPapers.Combinatorics.BKWLatinSevenCount9.group_9, `MathPapers.Combinatorics.BKWLatinSevenCount10.group_10, `MathPapers.Combinatorics.BKWLatinSevenCount11.group_11, `MathPapers.Combinatorics.BKWLatinSevenCount12.group_12, `MathPapers.Combinatorics.BKWLatinSevenCount13.group_13, `MathPapers.Combinatorics.BKWLatinSevenCount14.group_14]),
+    (`BKWLatinSevenValue.signed_count, #[`MathPapers.Combinatorics.BKWLatinSevenCorrect.signed_correct, `MathPapers.Combinatorics.BKWLatinSevenValue.tally, `MathPapers.Combinatorics.BKWLatinSevenCorrect.fiber_tally, `MathPapers.Combinatorics.BKWLatinSevenLookup.certified_lookup]),
+    (`BKWLatinSevenValue.populations, #[`MathPapers.Combinatorics.BKWLatinSevenCorrect.fiber_tally, `MathPapers.Combinatorics.BKWLatinSevenValue.tally]),
+    (`BKWLatinSevenValue.fiber_card, #[`MathPapers.Combinatorics.BKWLatinSevenValue.populations, `MathPapers.Combinatorics.BKWLatinSevenCorrect.card_from_counts]),
+    (`BKWLatinSevenValue.positive_card, #[`MathPapers.Combinatorics.BKWLatinSevenValue.tally, `MathPapers.Combinatorics.BKWLatinSevenCorrect.positive_card_eq]),
+    (`BKWLatinSevenValue.negative_card, #[`MathPapers.Combinatorics.BKWLatinSevenValue.tally, `MathPapers.Combinatorics.BKWLatinSevenCorrect.negative_card_eq]),
+    (`BKWSixSix.reduced_excess, #[`MathPapers.Combinatorics.BKWLatinSevenValue.signed_count, `MathPapers.Combinatorics.BKWLatinSixReduction.reduced_sum, `MathPapers.Combinatorics.BKWLatinSixReduction.shift_sum]),
+    (`BKWSixSix.coefficient, #[`MathPapers.Combinatorics.BKWSquareSixConditional.coefficient_of_count, `MathPapers.Combinatorics.BKWLatinSevenValue.signed_count, `MathPapers.Combinatorics.BKWSquareSixValue.coefficient_sum, `MathPapers.Combinatorics.BKWLatinSign.signed_sum, `MathPapers.Combinatorics.BKWLatinSevenCorrect.signed_correct]),
+    (`BKWSixSix.side_lists, #[`MathPapers.Combinatorics.BKWSixSix.coefficient, `MathPapers.Combinatorics.BKWSquareSixLists.local_lists, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWSixSix.other_side_lists, #[`MathPapers.Combinatorics.BKWSixSix.side_lists]),
+    (`BKWSixSix.conjecture_C_six_six, #[`MathPapers.Combinatorics.BKWSixSix.coefficient, `MathPapers.Combinatorics.BKWSquareSixConditional.mixed_of_nonzero, `MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWSixSix.sharp_budgets, #[`MathPapers.Combinatorics.BKWSquareSixConditional.sharp_budgets, `MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure, `MathPapers.Combinatorics.BKWSquareBadLists.padded_failure]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -876,6 +938,13 @@ run_cmd do
         throwError "Prime square positivity uses an unrelated colouring route: {root}, {dep}"
       if (name.toString.startsWith "BKWMatchingExtension" || name.toString.startsWith "BKWMatchingBudget" || name.toString.startsWith "BKWMatchingObstruction" || name.toString.startsWith "BKWMatchingTables" || name.toString.startsWith "BKWPrimeMatchingLists" || name.toString.startsWith "BKWMatchingExamples") && (#[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWFourFour.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C].contains dep) then
         throwError "bkw_arbitrary_matching_lists uses a different colouring route: {root}, {dep}"
+      if name.toString.startsWith "BKWSixSix." && name != `BKWSixSix.sharp_budgets &&
+          (#[localName `BKWPrimeSquare.conjecture_C_prime_square, localName `BKWFiveFive.conjecture_C_five_five, localName `BKWFourFour.conjecture_C_four_four,
+             localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.padded_rectangle,
+             localName `AlonSearch.findWitness, localName `BKWSectionSevenQuestions.conjecture_C,
+             localName `BKWTotalColoring.solve, localName `BKWSquareBadLists.padded_failure,
+             localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
+        throwError "Six-square positivity uses an unrelated colouring route: {root}, {dep}"
       let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
           "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => name.toString.startsWith n)
       if obstruction && (#[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7,

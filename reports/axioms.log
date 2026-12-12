@@ -1045,6 +1045,1288 @@
 'MathPapers.Combinatorics.BKWKernelTime.matchRows_step' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWKernelTime.min_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWKernelTime.matchRows_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.rowPerm' depends on axioms: [Classical.choice]
+'MathPapers.Combinatorics.BKWLatinBorder.colPerm' depends on axioms: [Classical.choice]
+'MathPapers.Combinatorics.BKWLatinBorder.firstCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.inverse' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.permute' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.unnormalize' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.first_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.borderEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinBorder.fixEquiv' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinClassify.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinClassify.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinClassify.long_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.readIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.read_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.readPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.pack_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.symmetryWords' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinIndex.codes' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinIndex.tag' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinIndex.kind' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinIndex.symmetry' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.fixedAt' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinIndex.Verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinIndex.long' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinRelabel.relabel' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.relabel_inv' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.iso' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.conjugate' depends on axioms: [Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.row_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.col_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.conjugate_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.relabel_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.fiberSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.conjugate_inverse' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.fiberIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRelabel.conjugate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowBlocks.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowBlocks.count' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinRowBlocks.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert0.block_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert0.block_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert0.block_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert0.block_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert1.block_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert1.block_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert1.block_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert1.block_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert2.block_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert2.block_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert2.block_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert2.block_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert3.block_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert3.block_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert3.block_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert3.block_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert4.block_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert4.block_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert4.block_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert4.block_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert5.block_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert5.block_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert5.block_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinRowCert5.block_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.readRow' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.catalogue' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.read_ofFn' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.ofFn_read' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.catalogue_nodup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.mem_catalogue' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.ofFn_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.perm_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.catalogueEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.borderOK' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.borderOK_iff' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.quick' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.quick_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCatalogue.quick_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.Witness' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.Bucket' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.bucketItems' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.bucketMass' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.bucketHas' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.bucket_has_iff' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.treeFind' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.treeItems' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.treeSize' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.treeSorted' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.treeAccepts' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.tree_accepts_mem' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.tree_length_items' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.labelled' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.labelled_nodup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.verifies' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.certificate_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.verifies_cons' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCertificate.verifies_append' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.partners' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.Pass' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.pass_nil' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.pass_append' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.pass_cons' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.pass_pairs_append' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.Early' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenChunks.compress' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenChunks.rowEarly' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.early_cons' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.early_append' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.score' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenChunks.chunk_from_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.total_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.total_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.move_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.contribution_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.unitTally' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.unitTally_negUnit' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.contribution_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.score_transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.fiber_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.difference' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.unitTally_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.signed_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.population' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.unitTally_population' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.unitTally_positive' depends on axioms: [propext, Classical.choice]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.unitTally_negative' depends on axioms: [propext, Classical.choice]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.indicator_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.population_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.positive_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.negative_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.card_from_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.fiber_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.positive_card_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCorrect.negative_card_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_0' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_1' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_2' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_3' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_4' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_5' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_6' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.row_7' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount0.group_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_8' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_9' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_10' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_11' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_12' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_13' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_14' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.row_15' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount1.group_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_80' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_81' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_82' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_83' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_84' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_85' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_86' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.row_87' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount10.group_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_88' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_89' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_90' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_91' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_92' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_93' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_94' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.row_95' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount11.group_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_96' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_97' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_98' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_99' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_100' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_101' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_102' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.row_103' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount12.group_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_104' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_105' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_106' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_107' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_108' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_109' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_110' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.row_111' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount13.group_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount14.row_112' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount14.row_113' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount14.row_114' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount14.row_115' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount14.row_116' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount14.group_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_16' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_17' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_18' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_19' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_20' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_21' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_22' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.row_23' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount2.group_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_24' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_25' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_26' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_27' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_28' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_29' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_30' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.row_31' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount3.group_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_32' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_33' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_34' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_35' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_36' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_37' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_38' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.row_39' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount4.group_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_40' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_41' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_42' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_43' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_44' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_45' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_46' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.row_47' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount5.group_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_48' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_49' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_50' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_51' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_52' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_53' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_54' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.row_55' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount6.group_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_56' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_57' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_58' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_59' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_60' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_61' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_62' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.row_63' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount7.group_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_64' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_65' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_66' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_67' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_68' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_69' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_70' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.row_71' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount8.group_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_72' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_73' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_74' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_75' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_76' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_77' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_78' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.row_79' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCount9.group_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.Clean' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCover.clean_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.clean_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.clean_and' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.clean_or' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.clean_xor' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.parity_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.collect' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCover.collect_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.collect_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.inversions' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenCover.inversions_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.inversions_clean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.inversions_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenCover.row_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms0' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms1' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms2' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms3' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms4' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms5' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms6' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms7' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms8' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms9' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms10' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms11' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms12' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms13' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.terms14' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.block_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.labels' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.rows' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData0.listed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData0.checked' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms0' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms1' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms2' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms3' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms4' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms5' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms6' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms7' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms8' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms9' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms10' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms11' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms12' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms13' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.terms14' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.block_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.labels' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.rows' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData1.listed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData1.checked' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms0' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms1' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms2' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms3' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms4' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms5' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms6' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms7' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms8' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms9' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms10' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms11' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms12' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms13' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.terms14' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.block_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.labels' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.rows' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData2.listed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData2.checked' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms0' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms1' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms2' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms3' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms4' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms5' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms6' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms7' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms8' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms9' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms10' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms11' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms12' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms13' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.terms14' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.block_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.labels' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.rows' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData3.listed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData3.checked' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms0' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms1' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms2' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms3' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms4' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms5' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms6' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms7' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms8' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms9' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms10' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms11' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms12' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms13' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.terms14' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.block_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.labels' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.rows' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenData4.listed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenData4.checked' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries0' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries1' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries2' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries3' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries4' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries5' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries6' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries7' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entriesGroup0' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.group_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries8' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries9' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries10' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries11' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries12' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries13' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries14' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entries15' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.row_15' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.entriesGroup1' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly0.group_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries16' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_16' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries17' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_17' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries18' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_18' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries19' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_19' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries20' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_20' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries21' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_21' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries22' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_22' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries23' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_23' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entriesGroup2' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.group_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries24' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_24' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries25' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_25' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries26' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_26' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries27' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_27' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries28' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_28' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries29' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_29' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries30' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_30' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entries31' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.row_31' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.entriesGroup3' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly1.group_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries32' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_32' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries33' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_33' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries34' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_34' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries35' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_35' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries36' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_36' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries37' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_37' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries38' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_38' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries39' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_39' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entriesGroup4' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.group_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries40' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_40' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries41' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_41' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries42' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_42' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries43' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_43' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries44' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_44' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries45' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_45' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries46' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_46' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entries47' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.row_47' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.entriesGroup5' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly2.group_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries48' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_48' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries49' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_49' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries50' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_50' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries51' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_51' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries52' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_52' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries53' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_53' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries54' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_54' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries55' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_55' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entriesGroup6' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.group_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries56' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_56' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries57' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_57' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries58' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_58' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries59' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_59' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries60' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_60' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries61' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_61' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries62' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_62' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entries63' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.row_63' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.entriesGroup7' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly3.group_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries64' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_64' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries65' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_65' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries66' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_66' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries67' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_67' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries68' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_68' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries69' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_69' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries70' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_70' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries71' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_71' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entriesGroup8' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.group_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries72' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_72' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries73' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_73' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries74' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_74' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries75' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_75' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries76' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_76' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries77' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_77' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries78' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_78' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entries79' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.row_79' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.entriesGroup9' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly4.group_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries80' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_80' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries81' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_81' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries82' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_82' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries83' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_83' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries84' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_84' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries85' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_85' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries86' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_86' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries87' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_87' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entriesGroup10' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.group_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries88' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_88' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries89' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_89' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries90' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_90' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries91' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_91' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries92' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_92' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries93' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_93' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries94' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_94' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entries95' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.row_95' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.entriesGroup11' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly5.group_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries96' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_96' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries97' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_97' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries98' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_98' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries99' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_99' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries100' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_100' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries101' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_101' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries102' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_102' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries103' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_103' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entriesGroup12' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.group_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries104' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_104' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries105' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_105' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries106' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_106' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries107' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_107' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries108' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_108' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries109' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_109' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries110' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_110' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entries111' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.row_111' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.entriesGroup13' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly6.group_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.entries112' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.row_112' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.entries113' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.row_113' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.entries114' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.row_114' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.entriesGroup14' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenEarly7.group_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.prod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.interaction_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.interaction_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.sign_interaction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.fixed_apart' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.fixed_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.fixed_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.available_clean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.rowTerm_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.pairTerm_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.end_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFactors.all_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.signRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.signPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.rowsWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.weight_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.decode' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.tailRows' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenFiber.tail_decode' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.decode_tail' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.Good' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.pack' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.fiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFiber.sum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFirstTable.entries' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenFirstTable.checked' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenFirstTable.total_glue' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFirstTable.total_step' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFirstTable.total_done' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFirstTable.certify_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenFirstTable.combine_entries' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.singleton' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenJoin.twist' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenJoin.balance' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenJoin.balance_twist' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.twist_add' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenJoin.twist_singleton' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenJoin.Term' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenJoin.fixed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.available' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.rowTerm' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.rowTerms' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.pairTerm' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.pairs' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.lateSign' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.histogram_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.lookupJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.firstPairs' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.lastPairs' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.lastTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoin.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.total' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.total_congr' depends on axioms: [Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.total_ite' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.total_map' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.total_pairs' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.twist_total' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.lookup_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.contribution' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenJoinSum.counts_expanded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.group_0' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.witness_15' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast0.group_1' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_16' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_17' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_18' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_19' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_20' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_21' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_22' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_23' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.group_2' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_24' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_25' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_26' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_27' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_28' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_29' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_30' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.witness_31' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast1.group_3' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_32' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_33' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_34' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_35' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_36' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_37' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_38' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_39' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.group_4' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_40' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_41' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_42' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_43' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_44' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_45' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_46' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.witness_47' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast2.group_5' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_48' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_49' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_50' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_51' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_52' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_53' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_54' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_55' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.group_6' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_56' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_57' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_58' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_59' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_60' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_61' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_62' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.witness_63' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast3.group_7' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_64' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_65' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_66' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_67' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_68' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_69' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_70' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_71' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.group_8' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_72' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_73' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_74' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_75' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_76' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_77' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_78' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.witness_79' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast4.group_9' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_80' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_81' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_82' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_83' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_84' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_85' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_86' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_87' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.group_10' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_88' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_89' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_90' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_91' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_92' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_93' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_94' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.witness_95' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast5.group_11' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_96' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_97' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_98' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_99' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_100' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_101' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_102' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_103' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.group_12' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_104' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_105' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_106' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_107' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_108' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_109' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_110' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.witness_111' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast6.group_13' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast7.witness_112' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast7.witness_113' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast7.witness_114' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast7.witness_115' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLast7.group_14' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLastTable.checked' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLastTable.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.observed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.observed_append' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.observed_absent' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.Bucket_in_key' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.bucket_observed' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.lookup' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.lookup_items' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.observed_labelled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenLookup.certified_lookup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.bits' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.bits_test' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.address' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenMasks.address_inj' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.address_lt' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.mask' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.above' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.mask_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.above_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.mask_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.above_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.apart_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.negUnit' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.negUnit_xor' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.mix' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.mix_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.parity' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.gridSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.grid_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMasks.pair_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.packed' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.packed_used' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.packed_greater' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.packed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.Hit' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.xor_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.xor_solve' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.complete_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenMatch.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.Apart' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenRows.tail' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.Compatible' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.diff_first' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenRows.toChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.zero_ne_rot' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.injective_cons' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenRows.col_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.fromChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.choicesEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenRows.sum_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenSum.assemble' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenSum.parts' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenSum.sum_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenSum.sum_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellllll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellllrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellllrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrlll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrlrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrlrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablellr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablell' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrllll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrllrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrllrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrlll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrlrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrlrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablelr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablel' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlllll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlllrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlllrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrlll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrlrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrlrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrllll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrllrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrllrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrlll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrllr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrlrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrlrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrrll' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrrlr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrrrl' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerrr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tablerr' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.tabler' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.table' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenTree.sorted' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenTree.size' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenValue.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenValue.signed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenValue.populations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenValue.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenValue.positive_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenValue.negative_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenWeight.joined' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenWeight.fixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenWeight.parity_as_interaction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenWeight.joined_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenXor.xorRows' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinSevenXor.xor_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenXor.xor_test' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenXor.xor_witness' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenXor.single_xor' does not depend on any axioms
+'MathPapers.Combinatorics.BKWLatinSevenXor.xor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSevenXor.or_eq_xor' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSign.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSign.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSign.sign_with_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSign.permute_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSign.normalize_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSign.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.fixed_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.wrong_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.index_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.compare_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.classified_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.cast_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.reduced_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.shiftEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinSixReduction.shift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.Trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.read_zero' depends on axioms: [propext, Classical.choice]
+'MathPapers.Combinatorics.BKWLatinTrade.read_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.table_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.transformed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTrade.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTypes.word' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTypes.parity' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinTypes.word_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTypes.representativeWords' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinTypes.rep' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTypes.symbolWords' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinTypes.columnWords' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinTypes.tailWords' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinTypes.rowWords' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWLatinTypes.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTypes.short_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWLatinTypes.long_is_shift' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWListColoring.vector_entries' does not depend on any axioms
 'MathPapers.Combinatorics.BKWListColoring.list_entries' does not depend on any axioms
 'MathPapers.Combinatorics.BKWListColoring.palette' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2112,6 +3394,12 @@
 'MathPapers.Combinatorics.BKWSixRemainder.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSixRemainder.ordinary' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWSixRemainder.finish_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSixSix.reduced_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSixSix.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSixSix.side_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSixSix.other_side_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSixSix.conjecture_C_six_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSixSix.sharp_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSixSubgraph.edgesAt' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWSixSubgraph.degree' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWSixSubgraph.degree_mono' depends on axioms: [propext, Quot.sound]
@@ -2154,6 +3442,110 @@
 'MathPapers.Combinatorics.BKWSquareBadLists.padded_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSquareBadLists.surplus_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSquareBadLists.vertex_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.left' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixBorder.edge' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixBorder.row' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixBorder.col' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixBorder.Ready' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixBorder.advance' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.advance_succ' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.advance_nonzero' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.advance_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.borderedTable' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.bordered_col' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.bordered_left' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.readBorder' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.read_row' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.read_col' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.read_ready' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.liveEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixBorder.rowPerm0' depends on axioms: [propext, Classical.choice]
+'MathPapers.Combinatorics.BKWSquareSixBorder.colPerm0' depends on axioms: [propext, Classical.choice]
+'MathPapers.Combinatorics.BKWSquareSixBorder.interior_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixColumns.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixColumns.column_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixColumns.Forced' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixColumns.forced_of_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixColumns.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixColumns.erased_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixColumns.forced_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixConditional.coefficient_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixConditional.coefficient_of_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixConditional.mixed_of_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixConditional.sharp_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixLists.lists' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixLists.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixLists.local_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.l' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.e' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.r' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.vand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.corePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.degreeAt' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.target_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.target_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.degree_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.options' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.point' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.wtCore' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.weightAt' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.leading' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.assignments' depends on axioms: [Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.rowV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.colV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.at_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.eval_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixPolynomial.grid_extraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.det_vand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.vand_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.vand_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.nonzero_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.vand_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.vand_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.left_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.column_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.ready_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.nonzero_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.scalar_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixValue.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixWeights.leftWeight' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixWeights.edgeWeight' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixWeights.scale' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareSixWeights.rightWeight' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareSixWeights.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixWeights.left_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixWeights.edge_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixWeights.right_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixWeights.divided_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareSixWeights.divided_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSupportExamples.circuit' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWSupportExamples.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSupportExamples.circuit_lists' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -680,6 +680,72 @@ def check_coverage(declarations, reachable):
         if full_name != "MathPapers.Combinatorics." + suffix:
             raise RuntimeError(f"Incorrect declaration for {suffix}")
         extra_roots.append(full_name)
+    counted = search["bkw_six_square"]
+    if counted["status"] != "kernel_checked" or set(counted["audited"]) != {
+            "BKWLatinBorder.restore",
+            "BKWLatinSign.normalize_sign",
+            "BKWLatinSign.signed_sum",
+            "BKWLatinRelabel.conjugate_sum",
+            "BKWLatinTrade.flips",
+            "BKWLatinTrade.vanishes",
+            "BKWLatinTypes.short_vanishes",
+            "BKWLatinIndex.pack_correct",
+            "BKWLatinClassify.block",
+            "BKWLatinClassify.classified",
+            "BKWLatinClassify.long_count",
+            "BKWLatinSixReduction.index_sum",
+            "BKWLatinSixReduction.compare_rows",
+            "BKWLatinSixReduction.classified_sum",
+            "BKWLatinSixReduction.reduced_sum",
+            "BKWLatinSixReduction.shift_sum",
+            "BKWSquareSixWeights.divided_eval",
+            "BKWSquareSixColumns.column_value",
+            "BKWSquareSixColumns.forced_of_nonzero",
+            "BKWSquareSixColumns.forced_column",
+            "BKWSquareSixBorder.read_ready",
+            "BKWSquareSixBorder.interior_value",
+            "BKWSquareSixPolynomial.degree_bound",
+            "BKWSquareSixPolynomial.moments",
+            "BKWSquareSixPolynomial.grid_extraction",
+            "BKWSquareSixValue.vand_sign",
+            "BKWSquareSixValue.column_weight",
+            "BKWSquareSixValue.ready_score",
+            "BKWSquareSixValue.nonzero_ready",
+            "BKWSquareSixValue.coefficient_sum",
+            "BKWSquareSixLists.output",
+            "BKWSquareSixLists.local_lists",
+            "BKWSquareSixConditional.coefficient_formula",
+            "BKWSquareSixConditional.coefficient_of_count",
+            "BKWSquareSixConditional.mixed_of_nonzero",
+            "BKWSquareSixConditional.sharp_budgets",
+            "BKWLatinSevenFiber.weight_correct",
+            "BKWLatinSevenRows.sum_choices",
+            "BKWLatinSevenCatalogue.quick_perm",
+            "BKWLatinSevenCover.row_parity",
+            "BKWLatinSevenMatch.hit_iff",
+            "BKWLatinSevenWeight.joined_weight",
+            "BKWLatinSevenJoinSum.counts_expanded",
+            "BKWLatinSevenCorrect.fiber_tally",
+            "BKWLatinSevenLookup.certified_lookup",
+            "BKWLatinSevenLastTable.checked",
+            "BKWLatinSevenLastTable.certified",
+            "BKWLatinSevenFirstTable.checked",
+            "BKWLatinSevenCount0.group_0",
+            "BKWLatinSevenValue.tally",
+            "BKWLatinSevenValue.signed_count",
+            "BKWLatinSevenValue.populations",
+            "BKWLatinSevenValue.fiber_card",
+            "BKWLatinSevenValue.positive_card",
+            "BKWLatinSevenValue.negative_card",
+            "BKWSixSix.reduced_excess",
+            "BKWSixSix.coefficient",
+            "BKWSixSix.side_lists",
+            "BKWSixSix.other_side_lists",
+            "BKWSixSix.conjecture_C_six_six",
+            "BKWSixSix.sharp_budgets",
+        }:
+        raise RuntimeError("Incomplete balanced six-square proof registration")
+    extra_roots.extend(counted["audited"].values())
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -759,6 +825,7 @@ def main() -> None:
         config_files.extend([COVERAGE, FINAL_AUDIT, ROOT / "papers/alon-1999-parity-port.json",
                              ROOT / "scripts/prepare_alon_parity.py"])
         config_files.append(ROOT / "scripts/replay_bkw_four_certificate.py")
+        config_files.extend(ROOT / path for path in ['scripts/replay_bkw_six_certificate.py', 'scripts/bkw_six_replay.json', 'scripts/bkw_six_data/chunks.py', 'scripts/bkw_six_data/generate_join_data.py', 'scripts/bkw_six_data/generate_rows.py', 'scripts/bkw_six_data/generate_tree.py', 'scripts/bkw_six_data/independent.py', 'scripts/bkw_six_data/middle-row-counts.json', 'scripts/bkw_six_data/partition_counts.py', 'scripts/bkw_six_data/replay_data.py', 'scripts/bkw_six_data/residual_cycles.py'])
         config_files.extend(ROOT / path for path in matching_audit.INPUTS)
         config_files.extend(ROOT / path for path in ("scripts/bkw_matching_evidence.py", "scripts/BKWTotalSix.lean",
             "scripts/bkw-total-six.sh", "integrations/bkw-matching/serve.sh", "integrations/bkw-matching/build-service.sh"))
@@ -798,6 +865,27 @@ def main() -> None:
         square_source = "MathPapers/Combinatorics/BKWFourScan.lean"
         if f"K4_NUMERIC_OK {reviewed_hashes[square_source]} " not in square_run:
             raise RuntimeError("Missing balanced K4,4 numerical certificate receipt")
+        from replay_bkw_six_certificate import checked_plan
+        six_digest, six_modules = checked_plan(ROOT, reviewed_hashes)
+        six_marginals = "scripts/bkw_six_data/middle-row-counts.json"
+        generator_out = run([sys.executable, "scripts/bkw_six_data/replay_data.py", "MathPapers/Combinatorics"],
+                            "bkw-six-generation.log")
+        expected_generation = f"40 generated Lean sources match byte-for-byte; certificate SHA-256 {reviewed_hashes[six_marginals]}"
+        if generator_out.splitlines().count(expected_generation) != 1:
+            raise RuntimeError("Six-square generator receipt did not match the reviewed data")
+        six_run = run([sys.executable, "scripts/replay_bkw_six_certificate.py"], "bkw-six-numerical.log")
+        six_rows = re.findall(r"^K6_MODULE_OK (BKWLatin\w+) mode=lake wall_seconds=([0-9.]+) sampled_peak_MiB=([0-9.]+)$", six_run, re.M)
+        six_total = re.findall(rf"^K6_CERTIFICATES_OK {six_digest} modules={len(six_modules)} mode=lake wall_seconds=([0-9.]+) sampled_peak_MiB=([0-9.]+)$", six_run, re.M)
+        if [row[0] for row in six_rows] != six_modules or len(six_total) != 1:
+            raise RuntimeError("Missing or mismatched six-square kernel replay receipt")
+        six_receipt = {
+            "manifest": "scripts/bkw_six_replay.json", "manifest_sha256": six_digest, "mode": "lake",
+            "module_count": len(six_modules), "wall_seconds": float(six_total[0][0]),
+            "regenerated_source_count": 40, "middle_row_counts_sha256": reviewed_hashes[six_marginals],
+            "sampled_peak_rss_mib": float(six_total[0][1]),
+            "modules": [{"name": name, "wall_seconds": float(seconds), "sampled_peak_rss_mib": float(peak)}
+                        for name, seconds, peak in six_rows],
+        }
         run(["bash", "scripts/lake.sh", "build"], "build.log")
         run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
              "scripts/BKWTotalSix.lean"], "bkw-total-six-cli.log")
@@ -847,7 +935,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 675" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 748" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -876,6 +964,8 @@ def main() -> None:
         report["bkw_prime_folded_coefficient"] = bkw_scope["bkw_prime_folded_coefficient"]
         report["bkw_arbitrary_matching_lists"] = bkw_scope["bkw_arbitrary_matching_lists"]
         report["cgmn_exact_gap"] = bkw_scope["cgmn_exact_gap"]
+        report["bkw_six_square"] = bkw_scope["bkw_six_square"]
+        report["bkw_six_numerical_replay"] = six_receipt
         report["bkw_prime_square"] = bkw_scope["bkw_prime_square"]
         report["bkw_five_five"] = bkw_scope["bkw_five_five"]
         report["bkw_four_four"] = bkw_scope["bkw_four_four"]
@@ -910,7 +1000,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 675,
+                          "negative_control_count": 748,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [
@@ -1048,7 +1138,7 @@ def main() -> None:
                       },
                       lean_toolchain=(ROOT / "lean-toolchain").read_text().strip(),
                       sha256=reviewed_hashes,
-                      scope="Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. CGMN Propositions 3 and 7, Lemma 4 and Corollary 5 are also checked for the replacement construction. The Dirac subdivision and bad lists establish Proposition 6, closing both equalities in Theorem 2. BKW Conjecture C is also verified on K_(3,3) via an exact coefficient of minus one, under a one-shore degree condition and for components fitting a degree-preserving rectangle. The general colour comparison gives an edge-list counterexample from a total gap of three; the bipartite total gap is at most one and is attained by the CGMN family. The nonregular CGMN support subgraphs have exact total parameters; partial replacements have a list lower bound and a conditional ordinary colouring obstruction. Clique orientations with repeated local degrees cancel in opposite-parity pairs; a unique transitive orientation gives list colouring. Forest support, precoloured shores and bipartite support-degree budgets provide sufficient special cases of BKW Conjecture C. The mixed list property reduces to the simple-support 2-core. Bipartite cores satisfying the local degree-plus-neighbour bound have a verified polynomial solver. Common or shore-local edge palettes and the graph-only maximum-degree condition give verified polynomial special cases of BKW Conjecture C. Two-choosability of the simple support gives the BKW endpoint edge budget and a vertex budget of degree plus two. Balanced K4,4 has arbitrary shore and edge budgets 4/6/5 via a checked coefficient of 576 and the mixed 6/5 boundary is sharp. Balanced K5,5 has arbitrary mixed 7/6 lists, even with left vertices at six and matching edges at five, by a cyclic norm and an exact coefficient congruence modulo five; both uniform budgets are sharp. For every prime p, the balanced graph K(p,p) admits arbitrary mixed vertex/edge lists p+2/p+1 via a p-group fixed point count, the signed folded coefficient and the integer Nullstellensatz. Paper-to-Lean correspondence is manually reviewed.")
+                      scope="Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. CGMN Propositions 3 and 7, Lemma 4 and Corollary 5 are also checked for the replacement construction. The Dirac subdivision and bad lists establish Proposition 6, closing both equalities in Theorem 2. BKW Conjecture C is also verified on K_(3,3) via an exact coefficient of minus one, under a one-shore degree condition and for components fitting a degree-preserving rectangle. The general colour comparison gives an edge-list counterexample from a total gap of three; the bipartite total gap is at most one and is attained by the CGMN family. The nonregular CGMN support subgraphs have exact total parameters; partial replacements have a list lower bound and a conditional ordinary colouring obstruction. Clique orientations with repeated local degrees cancel in opposite-parity pairs; a unique transitive orientation gives list colouring. Forest support, precoloured shores and bipartite support-degree budgets provide sufficient special cases of BKW Conjecture C. The mixed list property reduces to the simple-support 2-core. Bipartite cores satisfying the local degree-plus-neighbour bound have a verified polynomial solver. Common or shore-local edge palettes and the graph-only maximum-degree condition give verified polynomial special cases of BKW Conjecture C. Two-choosability of the simple support gives the BKW endpoint edge budget and a vertex budget of degree plus two. Balanced K4,4 has arbitrary shore and edge budgets 4/6/5 via a checked coefficient of 576 and the mixed 6/5 boundary is sharp. Balanced K5,5 has arbitrary mixed 7/6 lists, even with left vertices at six and matching edges at five, by a cyclic norm and an exact coefficient congruence modulo five; both uniform budgets are sharp. For every prime p, the balanced graph K(p,p) admits arbitrary mixed vertex/edge lists p+2/p+1 via a p-group fixed point count, the signed folded coefficient and the integer Nullstellensatz. For K(6,6), the integer graph coefficient 199065600 yields arbitrary 8/7 total lists. The count of reduced order-seven Latin squares is verified via signed cancellation and a finite exact-cover count. Paper-to-Lean correspondence is manually reviewed.")
     except Exception as exc:
         report.update(status="failed", error=str(exc))
         raise

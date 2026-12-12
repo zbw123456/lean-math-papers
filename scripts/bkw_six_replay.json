@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "targets": [
+    "BKWLatinClassify",
+    "BKWLatinSevenValue"
+  ],
+  "sources": [
+    {
+      "module": "BKWLatinBorder",
+      "sha256": "612a43cbd9ed23800ce51c23193b788972226123da5e5c2fd4c45992208d9f42"
+    },
+    {
+      "module": "BKWLatinSign",
+      "sha256": "feb782dd635f91d61f301372c5ad2550a9a206e39a1745c72039cb7dca8f8030"
+    },
+    {
+      "module": "BKWLatinRelabel",
+      "sha256": "0436f05dc9a8b0361d12fb131af79a9695582192a7d2d8f81c810e16e8c4d3a6"
+    },
+    {
+      "module": "BKWLatinTrade",
+      "sha256": "44440f98145d95e16e584f8bbd21b2db5be9cc15a19573d96e32b8d642da4d09"
+    },
+    {
+      "module": "BKWLatinTypes",
+      "sha256": "8314aaefa822b0db4fd1cd596d12bf6d2d987f4903072153d3e852f8da556089"
+    },
+    {
+      "module": "BKWLatinIndex",
+      "sha256": "0a183f9c8d0b88ce0ffe5411da98a763cd1ccfa45599632d36e85a867326548c"
+    },
+    {
+      "module": "BKWLatinRowBlocks",
+      "sha256": "1069d2fa2b1646b67e81e4cba2e7833e2570d179004f90ef2f50076aa7e3a45e"
+    },
+    {
+      "module": "BKWLatinRowCert0",
+      "sha256": "49f94226b28781bfe0debd4b5100bc8f4d6dd092f8e07a840127e094c925499d"
+    },
+    {
+      "module": "BKWLatinRowCert1",
+      "sha256": "a6ec9b997771aae78552a50ba2a7570c902e51745b05ba719f47feb755b61541"
+    },
+    {
+      "module": "BKWLatinRowCert2",
+      "sha256": "dc4bf6cc7de7bf08eb611da2b86c046f873942f8a0e5fa84036c5adc709a71bd"
+    },
+    {
+      "module": "BKWLatinRowCert3",
+      "sha256": "29cb6262358508b9fa6ded4284e02b4c8028e81d506aaec87e7cab6f5bc33306"
+    },
+    {
+      "module": "BKWLatinRowCert4",
+      "sha256": "8f3842859db1541c836f9266c8323fadac17ab60e4dc17f7ce971213192194a8"
+    },
+    {
+      "module": "BKWLatinRowCert5",
+      "sha256": "3b67fc089fce0004b75454acbaf9d3ea0236c27cc8c4940b6107318e25a95a22"
+    },
+    {
+      "module": "BKWLatinClassify",
+      "sha256": "98a08d3b021b0cb9c4b4f8fd04765fb4cc3a9f37b974a3186b0dbf0c3d35546d"
+    },
+    {
+      "module": "BKWLatinSevenFiber",
+      "sha256": "86fef2efd7faedc4e877f236ec5ec1b7ba44a8937f8f494988aa6969d8021f9c"
+    },
+    {
+      "module": "BKWLatinSevenRows",
+      "sha256": "d971b42428e748c02190bf972b3cc413da0aac7b9fcf4ad11e94fa99cfff000f"
+    },
+    {
+      "module": "BKWLatinSevenMasks",
+      "sha256": "df1bcb19736091fe805781d4c4b11345368a887d7449f78002a33ab3ce1b432b"
+    },
+    {
+      "module": "BKWLatinSevenCover",
+      "sha256": "5bd069b2ffbc8d258b8d34f6359f9845463f1e97483f1fd2f56dcadf91d546e7"
+    },
+    {
+      "module": "BKWLatinSevenCatalogue",
+      "sha256": "c648af0111b7b31bdf6c9f2cd2eef66fed4ec38d571bd6e16860512bd72ef549"
+    },
+    {
+      "module": "BKWLatinSevenJoin",
+      "sha256": "fa33983ed73dfe2c8071f58d1f549612918c95093e6901045faba7123a90aa97"
+    },
+    {
+      "module": "BKWLatinSevenCertificate",
+      "sha256": "cfb4cbbb470c5259dc4a24a47fe2dc0b5f5dc1241fb551f86d80b04a2af7d98a"
+    },
+    {
+      "module": "BKWLatinSevenLookup",
+      "sha256": "d1e4dfa63fbd4b4a3aae0567dd7a26dbde6c466c0676821465c2edee529bff7b"
+    },
+    {
+      "module": "BKWLatinSevenData0",
+      "sha256": "b692aa4cf7147ebccd537cda3c4d11059e98b87d596d9078e994721f9a57011a"
+    },
+    {
+      "module": "BKWLatinSevenData1",
+      "sha256": "28b849d4c7ee60ea3212fb5e753c1156229fbb4eb9c7f4bf7e2fb8c712839936"
+    },
+    {
+      "module": "BKWLatinSevenData2",
+      "sha256": "a52765265faa4e2f08e7a31bd351f01e54b8bf260bfafa83d09855b9a6367338"
+    },
+    {
+      "module": "BKWLatinSevenData3",
+      "sha256": "a45d789aa9e30e2b70c4f3a3f6dd81f4a7e9f22c4042047ac4ff35674a74192e"
+    },
+    {
+      "module": "BKWLatinSevenData4",
+      "sha256": "6dc1f64c061261472a47f38a198756e1aa84c801a17429043e9d196a18bd5a76"
+    },
+    {
+      "module": "BKWLatinSevenTree",
+      "sha256": "b3c77355ae77c79e3da228b1066778405dd7d7dd4f5385b563aa935565a4eaca"
+    },
+    {
+      "module": "BKWLatinSevenXor",
+      "sha256": "0a71e39d724755924461ad2a00780d1afd343bd9e19483fac70ef64290e07fb9"
+    },
+    {
+      "module": "BKWLatinSevenFactors",
+      "sha256": "8bbfe7fedf3b4acaf5a308c6235b9cf7dbeab305518d38940784e08e030ca37a"
+    },
+    {
+      "module": "BKWLatinSevenMatch",
+      "sha256": "ffbed0c846bae4fa95d6d68f45214e5c75bd062c7c522ef0f84ce4c0f0890448"
+    },
+    {
+      "module": "BKWLatinSevenWeight",
+      "sha256": "f3b45333fa7ea924f4ba21f2f4eb69f35a9bc678b6c9dd12e5205a35806a0087"
+    },
+    {
+      "module": "BKWLatinSevenJoinSum",
+      "sha256": "83f623fb003d4f9d59841b32b91fe719caf2150048d8102b1813b38457ac8e93"
+    },
+    {
+      "module": "BKWLatinSevenSum",
+      "sha256": "669b3621d32c587eb96f364a71cd49c12b052832f1fedf9e163d31ae586f28e8"
+    },
+    {
+      "module": "BKWLatinSevenCorrect",
+      "sha256": "8be6bab7bca8ed3da51d884fb8920d6dc7ba404df5e5ef9fb17dddb34de48d86"
+    },
+    {
+      "module": "BKWLatinSevenChunks",
+      "sha256": "264305e890a1e72ad3aebcd3abd254a6eb7c37b5d9f579dc792903d7c4b24b5d"
+    },
+    {
+      "module": "BKWLatinSevenLast0",
+      "sha256": "eb6ad47f51eb1c0d8d8b4e4fb8e541febf721f019c81d8ad5c52df08f8914b59"
+    },
+    {
+      "module": "BKWLatinSevenLast1",
+      "sha256": "a3b9ef66a761deb89c7dd919c0e63f4ca876b1152c908717dd4c1ff3bd3bdf0f"
+    },
+    {
+      "module": "BKWLatinSevenLast2",
+      "sha256": "b7039df14f32634d9614807f04998598feaca684bb899441419a8ffebdad15a6"
+    },
+    {
+      "module": "BKWLatinSevenLast3",
+      "sha256": "5f973fd9dc6efe8c8812f315b5469a7324560bcfe892b1737ec662871e9a0b3f"
+    },
+    {
+      "module": "BKWLatinSevenLast4",
+      "sha256": "cdeaac749896ce5fb55ea400dc2b38121af543cc80ab267157f363452f525346"
+    },
+    {
+      "module": "BKWLatinSevenLast5",
+      "sha256": "f190da09834fd22988f3ebdfc4f4b97f5b188de078cddee6ad7d0605325ef2cf"
+    },
+    {
+      "module": "BKWLatinSevenLast6",
+      "sha256": "b676186eaf0eca3549e390e2411a6f4316bd760cc2105b913df2073e00b9fe79"
+    },
+    {
+      "module": "BKWLatinSevenLast7",
+      "sha256": "e6ab8dae28a3b7de9d792ba44e1fec29a4589eefccec18c783915b19c276a95f"
+    },
+    {
+      "module": "BKWLatinSevenLastTable",
+      "sha256": "d5cf2fc32758f8c69a2b4f3093a595e19740f6e4aa9456008fca9af5e8be65c7"
+    },
+    {
+      "module": "BKWLatinSevenEarly0",
+      "sha256": "5816bec4a799b815188b03615b4edf567f332437f2b20b3d09332db252129ee9"
+    },
+    {
+      "module": "BKWLatinSevenEarly1",
+      "sha256": "ca9a868069f1255e30a53cd571f756185ea8597db0718c8646c8a9c287d8ac8c"
+    },
+    {
+      "module": "BKWLatinSevenEarly2",
+      "sha256": "e701b77df1f0cea6578f0d114d7071eec52afd4f3740dbeaaa71e547e7271366"
+    },
+    {
+      "module": "BKWLatinSevenEarly3",
+      "sha256": "6ccbc6e4dc84aebb75b87efb4173fbee0f87ca63d99d1bd020074dd30596f969"
+    },
+    {
+      "module": "BKWLatinSevenEarly4",
+      "sha256": "126771a60ac3a39977342c506dea7329099a9a226ae86a6cb70b63e3a89e3fe9"
+    },
+    {
+      "module": "BKWLatinSevenEarly5",
+      "sha256": "cc52befb6d89a34017530e9f92f21eb0d88dd9cc204d5fcf895dc9eff1fc8e16"
+    },
+    {
+      "module": "BKWLatinSevenEarly6",
+      "sha256": "dffe38c2787984653e393a96578d9230c8b3b9edff1bda4217f1d16be38aa592"
+    },
+    {
+      "module": "BKWLatinSevenEarly7",
+      "sha256": "10f52b22abfb323dd99ccc1b6f4a2902f85a88a0e843b87a3bd8c7763b074984"
+    },
+    {
+      "module": "BKWLatinSevenFirstTable",
+      "sha256": "364e5b5454dfb455071319f7b4e48e46794efe64662366c0fff6b33dc1d61e43"
+    },
+    {
+      "module": "BKWLatinSevenCount0",
+      "sha256": "7998fe78893bb1fe53d33e8dbcfc2bf6f4fdb7a797e654d3eea1d3086f4ff9cd"
+    },
+    {
+      "module": "BKWLatinSevenCount1",
+      "sha256": "c381721acca2ff505043c06eeb9b96571d04ca8b13511638e38204da0ee87b04"
+    },
+    {
+      "module": "BKWLatinSevenCount2",
+      "sha256": "bf14a4ce0926cb2afcea1412a7cf077b6de88ccb7d8d9ca677d76abb0bba75f6"
+    },
+    {
+      "module": "BKWLatinSevenCount3",
+      "sha256": "d2f6bbf4b981f7f2077b957a500d83ca6d0b96cd93505a3b5cba12902ec85f62"
+    },
+    {
+      "module": "BKWLatinSevenCount4",
+      "sha256": "ceb19cb39cdce99a589a6e1c064f4fa9bbc3a646aa3c1ee348ad65313d5d2787"
+    },
+    {
+      "module": "BKWLatinSevenCount5",
+      "sha256": "6694b87d8e5d2c990154312a9b270583c122618ee41bb801134652e81ef1c6b7"
+    },
+    {
+      "module": "BKWLatinSevenCount6",
+      "sha256": "0442a6efe0672a8834d270813b11632b55a6f0c658f7a8ba2e2f3d5fbd10cba0"
+    },
+    {
+      "module": "BKWLatinSevenCount7",
+      "sha256": "f98f74762dc4c8730a01c120264dfbe15db2744b0eebd12159674a7008bc03b7"
+    },
+    {
+      "module": "BKWLatinSevenCount8",
+      "sha256": "42003f2194384ce2053df9ba476ce2db045d245948a7fc9511cf28254e93787a"
+    },
+    {
+      "module": "BKWLatinSevenCount9",
+      "sha256": "a88763b9fa48f9c9f3d14e368ec6661671a9774fceb258fd2a539b6951f65cb8"
+    },
+    {
+      "module": "BKWLatinSevenCount10",
+      "sha256": "8d4a7d1303ed2bfb5e7e7f2cc58449fa62e4670e19fb3c283e503439b282fe54"
+    },
+    {
+      "module": "BKWLatinSevenCount11",
+      "sha256": "ea34dd9055a96151e24c83174a2b7a0c83d85bebf396ba0074ac96225dd40214"
+    },
+    {
+      "module": "BKWLatinSevenCount12",
+      "sha256": "ce1c8f210a4e61d75b527b0e09bc0211167f478b2a06a37951da79c2b8a6d38f"
+    },
+    {
+      "module": "BKWLatinSevenCount13",
+      "sha256": "5f56b629254f89774d755ce3c71d837920d8d6f398a047bf002e3f6bc95fdbab"
+    },
+    {
+      "module": "BKWLatinSevenCount14",
+      "sha256": "bdf518e8b9233092f85e1085ff7c87fac6d5819e04e9439853dc6c3bdc43a8eb"
+    },
+    {
+      "module": "BKWLatinSevenValue",
+      "sha256": "0d7b9ad0d953f786e6dafc174cea59047a01a4612d0eb35c8a7115c444aa0564"
+    }
+  ]
+}
