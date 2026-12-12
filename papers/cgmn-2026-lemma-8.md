@@ -41,3 +41,7 @@ Lean 的 `lemma_8_total` 给出仓库标准多重图表示下的结论。它同�
 把引理 8 用于正则图替换构造时，先给连接边取色，再依次处理各块，得到命题 7 的全图列表上界。[构造与逐块扩展](cgmn-2026-replacement.md)
 
 在由边不相交的团组成的图上，给定全图出度，非分团传递的偶方向与奇方向可以逐一配对。唯一分团传递方向使两种计数恰差一，从而由 Alon–Tarsi 定理得到列表着色。[实际方向的奇偶抵消](cgmn-2026-orientation-parity.md)
+
+[方形图的 Hall 扩展与逐格预算](cgmn-2026-square-extension.md)
+
+[由推论 11 与命题 12 直接推出引理 8](cgmn-2026-augmented-directions.md)

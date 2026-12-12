@@ -63,22 +63,30 @@ theorem conflicts (w : ∀ c, Coloring (L c) (R c) (N c)) (p q : Cell I a t)
   · rw [show j = l from (w c).inRow i eq]
   · rw [show i = k from (w c).inColumn j eq]
 
-theorem pullback_lists (G : Multi n m) (P : Layout G I a t) (ha : 1 ≤ a) (hat : a < t)
+/-- A host may prescribe different budgets at individual vertices and edges.
+All components are allowed their own host lists and padding colors. -/
+theorem pullback_profile (G : Multi n m) (P : Layout G I a t)
+    (vl : Fin a → ℕ) (vr : Fin t → ℕ) (ve : Fin a → Fin t → ℕ)
+    (host : ∀ (L : Fin a → Finset ℕ) (R : Fin t → Finset ℕ) (N : Fin a → Fin t → Finset ℕ),
+      (∀ i, vl i ≤ (L i).card) → (∀ j, vr j ≤ (R j).card) →
+      (∀ i j, ve i j ≤ (N i j).card) → Nonempty (Coloring L R N))
     (V : Input n ℕ) (E : Input m ℕ)
-    (hv : ∀ x, budget (P.vertex x) ≤ (V.get x).toFinset.card)
-    (he : ∀ e, t+1 ≤ (E.get e).toFinset.card) : ∃ w, totalLegal G V E w := by
+    (hv : ∀ x, (P.vertex x).2.elim vl vr ≤ (V.get x).toFinset.card)
+    (he : ∀ e, ve (P.edge e).2.1 (P.edge e).2.2 ≤ (E.get e).toFinset.card) : ∃ w, totalLegal G V E w := by
   classical
-  let row := fill P.vertex (fun x => (V.get x).toFinset) (t+2)
-  let cell := fill P.edge (fun e => (E.get e).toFinset) (t+1)
+  let row (p : Position I a t) := fill P.vertex (fun x => (V.get x).toFinset) (p.2.elim vl vr) p
+  let cell (p : Cell I a t) := fill P.edge (fun e => (E.get e).toFinset) (ve p.2.1 p.2.2) p
   let L := fun (c : I) (i : Fin a) => row (c,.inl i)
   let R := fun (c : I) (j : Fin t) => row (c,.inr j)
   let N := fun (c : I) (i : Fin a) (j : Fin t) => cell (c,i,j)
   have get (c : I) : Nonempty (Coloring (L c) (R c) (N c)) :=
-    CGMNLemmaEight.padded_rectangle ha hat _ _ _
-      (fun i => fill_large_at P.vertex (fun x => (V.get x).toFinset) (t+2) (c,.inl i) _ le_rfl (fun x hx => by simpa only [hx,budget] using hv x))
-      (fun j => fill_large_at P.vertex (fun x => (V.get x).toFinset) (t+2) (c,.inr j) _ (Nat.le_add_right t 2)
-        (fun x hx => by simpa only [hx,budget] using hv x))
-      (fun i j => fill_large_at P.edge (fun e => (E.get e).toFinset) (t+1) (c,i,j) _ le_rfl (fun e _ => he e))
+    host _ _ _
+      (fun i => fill_large_at P.vertex (fun x => (V.get x).toFinset) _ (c,.inl i) _ le_rfl
+        (fun x hx => by simpa only [hx,Sum.elim_inl] using hv x))
+      (fun j => fill_large_at P.vertex (fun x => (V.get x).toFinset) _ (c,.inr j) _ le_rfl
+        (fun x hx => by simpa only [hx,Sum.elim_inr] using hv x))
+      (fun i j => fill_large_at P.edge (fun e => (E.get e).toFinset) _ (c,i,j) _ le_rfl
+        (fun e h => by simpa only [h] using he e))
   let w := fun c => (get c).some
   let v := Vector.ofFn (fun x => vertexColor w (P.vertex x))
   let e := Vector.ofFn (fun f => edgeColor w (P.edge f))
@@ -108,6 +116,13 @@ theorem pullback_lists (G : Multi n m) (P : Layout G I a t) (ha : 1 ≤ a) (hat 
     unfold touch incident at meet
     rcases P.ends f with ⟨fx,fy⟩ | ⟨fx,fy⟩ <;> rcases P.ends g with ⟨gx,gy⟩ | ⟨gx,gy⟩ <;>
       rcases meet with (h|h)|(h|h) <;> have mapped := congrArg P.vertex h <;> simp_all
+
+theorem pullback_lists (G : Multi n m) (P : Layout G I a t) (ha : 1 ≤ a) (hat : a < t)
+    (V : Input n ℕ) (E : Input m ℕ)
+    (hv : ∀ x, budget (P.vertex x) ≤ (V.get x).toFinset.card)
+    (he : ∀ e, t+1 ≤ (E.get e).toFinset.card) : ∃ w, totalLegal G V E w := by
+  exact pullback_profile G P (fun _ => t+2) (fun _ => t) (fun _ _ => t+1)
+    (CGMNLemmaEight.padded_rectangle ha hat) V E hv he
 
 theorem pullback (G : Multi n m) (P : Layout G I a t) (ha : 1 ≤ a) (hat : a < t) :
     BKWSectionSevenQuestions.mixedChoosable G (t+2) (t+1) := by

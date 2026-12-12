@@ -8,10 +8,141 @@ message must also occur (missing imports or syntax errors do not count).
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import hashlib
+import json
+import re
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def single_route(code: str) -> str:
+    """Prune literal table rows only when the Lean code already selects a single name.
+
+    The filter and all matching entries, including repeated names, stay in the
+    generated test. Unknown Lean syntax falls back to the full input verbatim.
+    """
+    start = "  let routes : Array (Name × Array Name) := #[\n"
+    if code.count(start) != 1:
+        return code
+    head, tail = code.split(start)
+    selector = re.search(r"(?m)^  for \(name, required\) in routes\.filter \(fun row => row\.1 == `([\w.']+)\) do$", tail)
+    if selector is None or tail[:selector.start()].count("]\n  for ") or not tail[:selector.start()].endswith("]\n"):
+        return code
+    table = tail[:selector.start()-2]
+    # Recognise only names, literal name quotations and the six local name aliases.
+    ident = r"[\w.?!']+"
+    entry = rf"(?:localName )?`{ident}|cn|grid|euler|lists|per|gi"
+    row = re.compile(rf"    \(`({ident}), #\[(?:(?:{entry})(?:,\s*(?:{entry}))*)?\]\)")
+    matches = list(row.finditer(table))
+    if not matches or ",\n".join(x[0] for x in matches) != table:
+        return code
+    kept = [x[0] for x in matches if x[1] == selector[1]]
+    if not kept:
+        return code
+    return head + start + ",\n".join(kept) + "]\n" + tail[selector.start():]
+
+
+class SharedRouteChecks:
+    """Compile the identical collector once and run each literal mutation separately."""
+
+    command = "open Lean in\nrun_cmd do\n"
+    table = "  let routes : Array (Name × Array Name) := #["
+    loop = "  for (name, required) in routes do\n"
+    filtered = re.compile(r"\n  for \(name, required\) in routes\.filter \(fun row => row\.1 == `([\w.']+)\) do\n")
+
+    def __init__(self, final):
+        self.prefix = None
+        if any(final.count(marker) != 1 for marker in (self.command, self.table, self.loop)):
+            return
+        imports, rest = final.split(self.command)
+        intro, rest = rest.split(self.table)
+        _, self.body = rest.split(self.loop)
+        env = "  let env ← getEnv\n"
+        name = "  let localName := fun n : Name => `MathPapers.Combinatorics ++ n\n"
+        if not intro.startswith(env + name):
+            return
+        # The remaining local aliases only build the literal dependency rows.
+        if not all(re.fullmatch(r"  let \w+ := (?:localName )?`[\w.']+", line)
+                   for line in intro[len(env + name):].splitlines()):
+            return
+        self.declare = imports + ("open Lean in\nprivate def checkFixture (target : Name) "
+            "(routes : Array (Name × Array Name)) : Elab.Command.CommandElabM Unit := do\n") + env + name
+        self.declare += self.loop.replace("in routes do", "in routes.filter (fun row => row.1 == target) do") + self.body
+        self.prefix = imports + self.command + intro + self.table
+        self.names = intro[len(env):]
+
+    def command_for(self, case):
+        label, code, expected = case
+        if self.prefix is None or not expected.startswith("Alon route omits required helper: "):
+            return None
+        focused = single_route(code)
+        if focused == code or not focused.startswith(self.prefix) or not focused.endswith(self.body):
+            return None
+        middle = focused[len(self.prefix):-len(self.body)]
+        match = self.filtered.search(middle)
+        if match is None or match.end() != len(middle) or not middle[:match.start()].endswith("]"):
+            return None
+        rows = self.table + middle[:match.start()]
+        bindings = []
+        needed = rows
+        for line in reversed(self.names.splitlines()):
+            name = line.split()[1]
+            if re.search(r"(?<![`\w.])" + name + r"\b", needed):
+                bindings.append(line)
+                needed += "\n" + line.split(":=", 1)[1]
+        return self.command + "".join(line + "\n" for line in reversed(bindings)) + rows + "\n  checkFixture `" + match[1] + " routes\n"
+
+    def groups(self, cases, original):
+        group = []
+        for case in cases:
+            if case[1] in original:
+                raise RuntimeError(f"Control {case[0]} did not change the audit")
+            command = self.command_for(case)
+            if command is None or len(group) == 16:
+                if group:
+                    yield group
+                    group = []
+            if command is None:
+                yield [(case, None)]
+            else:
+                group.append((case, command))
+        if group:
+            yield group
+
+    @staticmethod
+    def results(proc, path, markers):
+        errors = {}
+        for line in proc.stdout.splitlines():
+            record = json.loads(line)
+            if record["severity"] != "error":
+                continue
+            pos = record["pos"]
+            if Path(record["fileName"]).resolve() != path.resolve() or pos["column"] != 0:
+                raise RuntimeError(f"Unexpected Lean diagnostic in {path.name}: {line}")
+            errors.setdefault(pos["line"], []).append(record["data"])
+        expected = {line: [case[2]] for line, case in markers.items()}
+        if proc.returncode != 1 or errors != expected:
+            raise RuntimeError(f"Incorrect individual rejections in {path.name}:\n{proc.stdout}")
+        return [f"ALON_NEGATIVE_CONTROL_OK {case[0]}: {case[2]}" for case in markers.values()]
+
+    def reject(self, group, temp, single):
+        if len(group) == 1:
+            return [single(group[0][0])]
+        path = Path(temp) / ("group_" + group[0][0][0] + ".lean")
+        pieces = [self.declare.rstrip() + "\n\n"]
+        line = pieces[0].count("\n") + 1
+        markers = {}
+        for case, command in group:
+            # Lean attaches a run_cmd exception to the keyword at column zero.
+            markers[line+1] = case
+            pieces.append(command + "\n")
+            line += pieces[-1].count("\n")
+        path.write_text("".join(pieces))
+        proc = subprocess.run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
+                               "--json", str(path)], cwd=ROOT, text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        return self.results(proc, path, markers)
 
 
 def main() -> None:
@@ -1041,6 +1172,193 @@ def main() -> None:
          "BKWTheoremCCounterexamples.uniform_failure"),
         ("four_square_batch_BKWFourFour_sharp_budgets", "BKWFourFour.sharp_budgets", "BKWSevenThreshold.q",
          "BKWFourBoundary.vertex_floor"),
+        ('cgmn_square_lists_CGMNLemmaEight_augmented_profile', 'CGMNLemmaEight.augmented_profile', "BKWSevenThreshold.q", 'CGMNUniqueOrder.canonical_scores'),
+        ('cgmn_square_lists_CGMNLemmaEight_profile_coloring', 'CGMNLemmaEight.profile_coloring', "BKWSevenThreshold.q", 'CGMNLemmaEight.augmented_profile'),
+        ('cgmn_square_lists_CGMNSquareExtension_extend_star', 'CGMNSquareExtension.extend_star', "BKWSevenThreshold.q", 'CGMNLemmaEight.profile_coloring'),
+        ('cgmn_square_lists_CGMNSquareExtension_hall_extension', 'CGMNSquareExtension.hall_extension', "BKWSevenThreshold.q", 'CGMNSquareExtension.extend_star'),
+        ('cgmn_square_lists_CGMNSquareExtension_triangular_square', 'CGMNSquareExtension.triangular_square', "BKWSevenThreshold.q", 'CGMNSquareExtension.large_star_extension'),
+        ('cgmn_square_lists_CGMNSquareExtension_separated_square', 'CGMNSquareExtension.separated_square', "BKWSevenThreshold.q", 'CGMNSquareExtension.large_star_extension'),
+        ('cgmn_square_lists_CGMNSquareExtension_separated_square_total', 'CGMNSquareExtension.separated_square_total', "BKWSevenThreshold.q", 'CGMNSquareExtension.separated_square'),
+        ('cgmn_square_lists_CGMNSquareExtension_high_total', 'CGMNSquareExtension.high_total', "BKWSevenThreshold.q", 'CGMNSquareExtension.high_count'),
+        ('cgmn_augmented_directions_CGMNCliqueRankTransport_unique_orientation', 'CGMNCliqueRankTransport.unique_orientation', "BKWSevenThreshold.q", 'CGMNCliqueRankTransport.all_ordered'),
+        ('cgmn_augmented_directions_CGMNCliqueRankTransport_edge_bijective', 'CGMNCliqueRankTransport.edge_bijective', "BKWSevenThreshold.q", 'CGMNCliqueRankTransport.edgeLabel'),
+        ('cgmn_augmented_directions_CGMNCliqueRankTransport_choose', 'CGMNCliqueRankTransport.choose', "BKWSevenThreshold.q", 'CGMNCliqueParity.corollary_11'),
+        ('cgmn_augmented_directions_CGMNAugmentedDirections_clique_partition', 'CGMNAugmentedDirections.clique_partition', "BKWSevenThreshold.q", 'CGMNAugmentedDirections.owner_nodes'),
+        ('cgmn_augmented_directions_CGMNAugmentedDirections_canonical_outdegrees', 'CGMNAugmentedDirections.canonical_outdegrees', "BKWSevenThreshold.q", 'CGMNCliqueRankTransport.draw_total'),
+        ('cgmn_augmented_directions_CGMNAugmentedDirections_proposition_12', 'CGMNAugmentedDirections.proposition_12', "BKWSevenThreshold.q", 'CGMNAugmentedDirections.canonical_outdegrees'),
+        ('cgmn_augmented_directions_CGMNAugmentedDirections_profile_coloring', 'CGMNAugmentedDirections.profile_coloring', "BKWSevenThreshold.q", 'CGMNAugmentedDirections.proposition_12'),
+        ('cgmn_augmented_directions_CGMNAugmentedDirections_lemma_8', 'CGMNAugmentedDirections.lemma_8', "BKWSevenThreshold.q", 'CGMNAugmentedDirections.profile_coloring'),
+        ('bkw_small_bipartite_BKWRectangleRestriction_pullback_profile', 'BKWRectangleRestriction.pullback_profile', "BKWSevenThreshold.q", 'BKWRectangleRestriction.fill_large_at'),
+        ('bkw_small_bipartite_BKWBalancedSubgraphs_pullback_uniform', 'BKWBalancedSubgraphs.pullback_uniform', "BKWSevenThreshold.q", 'BKWRectangleRestriction.pullback_profile'),
+        ('bkw_small_bipartite_BKWBalancedSubgraphs_components', 'BKWBalancedSubgraphs.components', "BKWSevenThreshold.q", 'BKWBalancedSubgraphs.pullback_uniform'),
+        ('bkw_small_bipartite_BKWBalancedSubgraphs_three_profile', 'BKWBalancedSubgraphs.three_profile', "BKWSevenThreshold.q", 'BKWRectangleRestriction.pullback_profile'),
+        ('bkw_small_bipartite_BKWBalancedSubgraphs_three_components', 'BKWBalancedSubgraphs.three_components', "BKWSevenThreshold.q", 'BKWBalancedSubgraphs.components'),
+        ('bkw_small_bipartite_BKWBalancedSubgraphs_core_components', 'BKWBalancedSubgraphs.core_components', "BKWSevenThreshold.q", 'BKWCoreTransfer.lift_mixed'),
+        ('bkw_small_bipartite_BKWBalancedExamples_punctured_leaf_mixed', 'BKWBalancedExamples.punctured_leaf_mixed', "BKWSevenThreshold.q", 'BKWCoreTransfer.lift_mixed'),
+        ('bkw_small_bipartite_BKWBalancedOrder_degree_le_opposite', 'BKWBalancedOrder.degree_le_opposite', "BKWSevenThreshold.q", 'BKWEightConfigurations.neighbor_count'),
+        ('bkw_small_bipartite_BKWBalancedOrder_thin_shore', 'BKWBalancedOrder.thin_shore', "BKWSevenThreshold.q", 'BKWBalancedOrder.degree_le_opposite'),
+        ('bkw_small_bipartite_BKWBalancedOrder_either_shore', 'BKWBalancedOrder.either_shore', "BKWSevenThreshold.q", 'BKWBalancedOrder.thin_shore'),
+        ('bkw_small_bipartite_BKWBalancedOrder_order_bound', 'BKWBalancedOrder.order_bound', "BKWSevenThreshold.q", 'BKWBalancedOrder.either_shore'),
+        ('bkw_small_bipartite_BKWBalancedOrder_six_vertices', 'BKWBalancedOrder.six_vertices', "BKWSevenThreshold.q", 'BKWBalancedOrder.either_shore'),
+        ('bkw_small_bipartite_BKWThinRectangles_solve_local', 'BKWThinRectangles.solve_local', "BKWSevenThreshold.q", 'BKWShorePrecolor.local_edges'),
+        ('bkw_small_bipartite_BKWThinRectangles_rectangle', 'BKWThinRectangles.rectangle', "BKWSevenThreshold.q", 'BKWThinRectangles.solve_local'),
+        ('bkw_small_bipartite_BKWThinRectangles_mixed', 'BKWThinRectangles.mixed', "BKWSevenThreshold.q", 'BKWThinRectangles.rectangle'),
+        ('bkw_regular_residual_BKWRegularLists_used_all', 'BKWRegularLists.used_all', "BKWSevenThreshold.q", 'BKWSevenChoice.star_injection'),
+        ('bkw_regular_residual_BKWRegularLists_fixed_iff', 'BKWRegularLists.fixed_iff', "BKWSevenThreshold.q", 'BKWRegularLists.used_all'),
+        ('bkw_regular_residual_BKWRegularLists_from_vertex', 'BKWRegularLists.from_vertex', "BKWSevenThreshold.q", 'MZNCompleteBipartite.edgeStage_correct'),
+        ('bkw_regular_residual_BKWRegularLists_recover_vertex', 'BKWRegularLists.recover_vertex', "BKWSevenThreshold.q", 'BKWRegularLists.rest_mem'),
+        ('bkw_regular_residual_BKWRegularLists_regular_iff', 'BKWRegularLists.regular_iff', "BKWSevenThreshold.q", 'BKWRegularLists.fixed_iff'),
+        ('bkw_regular_residual_BKWSquareBadLists_split_iff', 'BKWSquareBadLists.split_iff', "BKWSevenThreshold.q", 'BKWCompleteBipartite.cross_linked'),
+        ('bkw_regular_residual_BKWSquareBadLists_cannot_split', 'BKWSquareBadLists.cannot_split', "BKWSevenThreshold.q", 'BKWSquareBadLists.split_iff'),
+        ('bkw_regular_residual_BKWSquareBadLists_explicit_bad', 'BKWSquareBadLists.explicit_bad', "BKWSevenThreshold.q", 'BKWSquareBadLists.cannot_split'),
+        ('bkw_regular_residual_BKWSquareBadLists_surplus_two_iff', 'BKWSquareBadLists.surplus_two_iff', "BKWSevenThreshold.q", 'BKWSquareBadLists.padded_failure'),
+        ('bkw_regular_residual_BKWSquareBadLists_vertex_two_iff', 'BKWSquareBadLists.vertex_two_iff', "BKWSevenThreshold.q", 'BKWRegularLists.regular_iff'),
+        ('bkw_regular_residual_ATColorPartitions_partition', 'ATColorPartitions.partition', "BKWSevenThreshold.q", 'ATColorPartitions.missing_bound'),
+        ('bkw_regular_residual_ATColorPartitions_equal_shores', 'ATColorPartitions.equal_shores', "BKWSevenThreshold.q", 'ATColorPartitions.partition'),
+        ('bkw_regular_residual_ATColorPartitions_square_total', 'ATColorPartitions.square_total', "BKWSevenThreshold.q", 'BKWRegularLists.regular_iff'),
+        ('bkw_regular_residual_ERTSevenTriples_row_obstruction', 'ERTSevenTriples.row_obstruction', "BKWSevenThreshold.q", 'ERTSevenTriples.monochrome'),
+        ('bkw_regular_residual_ERTSevenTriples_nonchoosable', 'ERTSevenTriples.nonchoosable', "BKWSevenThreshold.q", 'ERTSevenTriples.row_obstruction'),
+        ('bkw_regular_residual_ERTSevenTriples_total_obstruction', 'ERTSevenTriples.total_obstruction', "BKWSevenThreshold.q", 'ERTSevenTriples.nonchoosable'),
+        ('bkw_regular_residual_ERTSevenTriples_exact_three_four', 'ERTSevenTriples.exact_three_four', "BKWSevenThreshold.q", 'ATColorPartitions.square_total'),
+        ('bkw_regular_residual_ERTSevenTriples_exact_seven_eight', 'ERTSevenTriples.exact_seven_eight', "BKWSevenThreshold.q", 'ATColorPartitions.square_total'),
+        ("five_square_batch_BKWFiveOrbit_sum_cyclic", "BKWFiveOrbit.sum_cyclic", "BKWSevenThreshold.q",
+         "BKWFiveOrbit.index_bijective"),
+        ("five_square_batch_BKWFiveNorm_exponent_sum", "BKWFiveNorm.exponent_sum", "BKWSevenThreshold.q",
+         "BKWFiveNorm.difference"),
+        ("five_square_batch_BKWFiveNorm_coeff_mono", "BKWFiveNorm.coeff_mono", "BKWSevenThreshold.q",
+         "BKWFiveNorm.prod_monomials"),
+        ("five_square_batch_BKWFiveNorm_mixed_sum", "BKWFiveNorm.mixed_sum", "BKWSevenThreshold.q",
+         "BKWFiveNorm.mixed"),
+        ("five_square_batch_BKWFiveNorm_mixed_move", "BKWFiveNorm.mixed_move", "BKWSevenThreshold.q",
+         "BKWFiveNorm.plus"),
+        ("five_square_batch_BKWFiveNorm_invariant", "BKWFiveNorm.invariant", "BKWSevenThreshold.q",
+         "BKWFiveNorm.lift_apply"),
+        ("five_square_batch_BKWFiveNorm_coeff_additive", "BKWFiveNorm.coeff_additive", "BKWSevenThreshold.q",
+         "BKWFiveNorm.mixed_sum"),
+        ("five_square_batch_BKWFiveNorm_coeff_fold", "BKWFiveNorm.coeff_fold", "BKWSevenThreshold.q",
+         "BKWFiveNorm.coeff_additive"),
+        ("five_square_batch_BKWFiveGraph_fold_block", "BKWFiveGraph.fold_block", "BKWSevenThreshold.q",
+         "BKWFiveGraph.rowNodes"),
+        ("five_square_batch_BKWFiveGraph_reduce_mod_five", "BKWFiveGraph.reduce_mod_five", "BKWSevenThreshold.q",
+         "BKWFiveGraph.fold_block"),
+        ("five_square_batch_BKWFiveGraph_degree_bound", "BKWFiveGraph.degree_bound", "BKWSevenThreshold.q",
+         "@MvPolynomial.totalDegree_rename_le"),
+        ("five_square_batch_BKWFiveGraph_all_conflicts", "BKWFiveGraph.all_conflicts", "BKWSevenThreshold.q",
+         "BKWFiveGraph.shifted_slots"),
+        ("five_square_batch_BKWFiveGraph_separate", "BKWFiveGraph.separate", "BKWSevenThreshold.q",
+         "BKWFiveGraph.polynomial"),
+        ("five_square_batch_BKWFiveLists_local_lists", "BKWFiveLists.local_lists", "BKWSevenThreshold.q",
+         "BKWFiveLists.exponent_profile"),
+        ("five_square_batch_BKWFiveFoldedTerms_clique_terms", "BKWFiveFoldedTerms.clique_terms", "BKWSevenThreshold.q",
+         "@Matrix.det_vandermonde"),
+        ("five_square_batch_BKWFiveFoldedTerms_coefficient_sum", "BKWFiveFoldedTerms.coefficient_sum", "BKWSevenThreshold.q",
+         "BKWFiveFoldedTerms.coefficient_side"),
+        ("five_square_batch_BKWFiveFoldedPermutations_good_of_powers", "BKWFiveFoldedPermutations.good_of_powers", "BKWSevenThreshold.q",
+         "BKWFiveFoldedPermutations.powers_iff"),
+        ("five_square_batch_BKWFiveFoldedPermutations_partner_powers", "BKWFiveFoldedPermutations.partner_powers", "BKWSevenThreshold.q",
+         "BKWFiveFoldedPermutations.partner_value"),
+        ("five_square_batch_BKWFiveFoldedPermutations_partner_sign", "BKWFiveFoldedPermutations.partner_sign", "BKWSevenThreshold.q",
+         "@Equiv.Perm.sign_swap'"),
+        ("five_square_batch_BKWFiveFoldedValue_column_sum", "BKWFiveFoldedValue.column_sum", "BKWSevenThreshold.q",
+         "BKWFiveFoldedPermutations.good_of_powers"),
+        ("five_square_batch_BKWFiveFoldedValue_count_rows", "BKWFiveFoldedValue.count_rows", "BKWSevenThreshold.q",
+         "BKWFiveFoldedValue.split_perm"),
+        ("five_square_batch_BKWFiveFoldedValue_coefficient", "BKWFiveFoldedValue.coefficient", "BKWSevenThreshold.q",
+         "BKWFiveFoldedTerms.coefficient_sum"),
+        ("five_square_batch_BKWFiveFive_coefficient_mod_five", "BKWFiveFive.coefficient_mod_five", "BKWSevenThreshold.q",
+         "BKWFiveGraph.reduce_mod_five"),
+        ("five_square_batch_BKWFiveFive_coefficient_nonzero", "BKWFiveFive.coefficient_nonzero", "BKWSevenThreshold.q",
+         "BKWFiveFive.coefficient_mod_five"),
+        ("five_square_batch_BKWFiveFive_matching_lists", "BKWFiveFive.matching_lists", "BKWSevenThreshold.q",
+         "BKWFiveLists.local_lists"),
+        ("five_square_batch_BKWFiveFive_conjecture_C_five_five", "BKWFiveFive.conjecture_C_five_five", "BKWSevenThreshold.q",
+         "BKWFiveFive.matching_lists"),
+        ("five_square_batch_BKWFiveFive_vertex_floor", "BKWFiveFive.vertex_floor", "BKWSevenThreshold.q",
+         "BKWTheoremCCounterexamples.uniform_failure"),
+        ("five_square_batch_BKWFiveFive_sharp_budgets", "BKWFiveFive.sharp_budgets", "BKWSevenThreshold.q",
+         "BKWFiveFive.vertex_floor"),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedRanks_good_of_compatible', 'BKWPrimeFoldedRanks.good_of_compatible', "BKWSevenThreshold.q", 'BKWPrimeFoldedRanks.compatible'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedRanks_partner_compatible', 'BKWPrimeFoldedRanks.partner_compatible', "BKWSevenThreshold.q", 'BKWPrimeFoldedRanks.value_at_small'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedOffsets_offsets_once', 'BKWPrimeFoldedOffsets.offsets_once', "BKWSevenThreshold.q", 'BKWPrimeFoldedOffsets.cyclicOffset'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedOffsets_negate_offset', 'BKWPrimeFoldedOffsets.negate_offset', "BKWSevenThreshold.q", 'BKWPrimeFoldedOffsets.cyclicOffset'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedOffsets_canonical_sign', 'BKWPrimeFoldedOffsets.canonical_sign', "BKWSevenThreshold.q", 'BKWPrimeFoldedOffsets.twice_value'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedCount_count_rows', 'BKWPrimeFoldedCount.count_rows', "BKWSevenThreshold.q", 'BKWPrimeFoldedCount.two_images'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedTerms_clique_terms', 'BKWPrimeFoldedTerms.clique_terms', "BKWSevenThreshold.q", 'BKWPrimeFoldedTerms.exp'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedTerms_coefficient_sum', 'BKWPrimeFoldedTerms.coefficient_sum', "BKWSevenThreshold.q", 'BKWPrimeFoldedTerms.coefficient_side'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedValue_column_sum', 'BKWPrimeFoldedValue.column_sum', "BKWSevenThreshold.q", 'BKWPrimeFoldedTerms.powers_iff'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedValue_coefficient_factorial', 'BKWPrimeFoldedValue.coefficient_factorial', "BKWSevenThreshold.q", 'BKWPrimeFoldedTerms.coefficient_sum'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedValue_coefficient_nonzero', 'BKWPrimeFoldedValue.coefficient_nonzero', "BKWSevenThreshold.q", 'BKWPrimeFoldedValue.coefficient_factorial'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedValue_prime_coefficient', 'BKWPrimeFoldedValue.prime_coefficient', "BKWSevenThreshold.q", 'BKWPrimeFoldedValue.reversed_coefficient'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedExamples_two', 'BKWPrimeFoldedExamples.two', "BKWSevenThreshold.q", 'BKWPrimeFoldedValue.reversed_coefficient'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedExamples_five', 'BKWPrimeFoldedExamples.five', "BKWSevenThreshold.q", 'BKWPrimeFoldedValue.reversed_coefficient'),
+        ('bkw_prime_folded_coefficient_BKWPrimeFoldedExamples_same_order_three', 'BKWPrimeFoldedExamples.same_order_three', "BKWSevenThreshold.q", 'BKWPrimeFoldedValue.coefficient_factorial'),
+        ("prime_square_batch_BKWPrimeOrbit_fiber_count", "BKWPrimeOrbit.fiber_count", "BKWSevenThreshold.q",
+         "BKWPrimeOrbit.fiberAction"),
+        ("prime_square_batch_BKWPrimeOrbit_by_value", "BKWPrimeOrbit.by_value", "BKWSevenThreshold.q",
+         "@Fintype.sum_fiberwise"),
+        ("prime_square_batch_BKWPrimeOrbit_sum_cyclic", "BKWPrimeOrbit.sum_cyclic", "BKWSevenThreshold.q",
+         "BKWPrimeOrbit.fiber_count"),
+        ("prime_square_batch_BKWPrimeNorm_exponent_sum", "BKWPrimeNorm.exponent_sum", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.difference"),
+        ("prime_square_batch_BKWPrimeNorm_coeff_mono", "BKWPrimeNorm.coeff_mono", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.prod_monomials"),
+        ("prime_square_batch_BKWPrimeNorm_mixed_sum", "BKWPrimeNorm.mixed_sum", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.mixed"),
+        ("prime_square_batch_BKWPrimeNorm_mixed_move", "BKWPrimeNorm.mixed_move", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.plus"),
+        ("prime_square_batch_BKWPrimeNorm_invariant", "BKWPrimeNorm.invariant", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.lift_apply"),
+        ("prime_square_batch_BKWPrimeNorm_coeff_additive", "BKWPrimeNorm.coeff_additive", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.mixed_sum"),
+        ("prime_square_batch_BKWPrimeNorm_coeff_fold", "BKWPrimeNorm.coeff_fold", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.coeff_additive"),
+        ("prime_square_batch_BKWPrimeCells_negate_index", "BKWPrimeCells.negate_index", "BKWSevenThreshold.q",
+         "BKWPrimeFoldedOffsets.negate_offset"),
+        ("prime_square_batch_BKWPrimeCells_folded_nodes", "BKWPrimeCells.folded_nodes", "BKWSevenThreshold.q",
+         "BKWPrimeCells.negate_index"),
+        ("prime_square_batch_BKWPrimeCells_fold_block", "BKWPrimeCells.fold_block", "BKWSevenThreshold.q",
+         "BKWPrimeCells.folded_nodes"),
+        ("prime_square_batch_BKWPrimeCells_reduce_mod_prime", "BKWPrimeCells.reduce_mod_prime", "BKWSevenThreshold.q",
+         "BKWPrimeCells.fold_block"),
+        ("prime_square_batch_BKWPrimeDegree_pair_count", "BKWPrimeDegree.pair_count", "BKWSevenThreshold.q",
+         "BKWPrimeDegree.pairs"),
+        ("prime_square_batch_BKWPrimeDegree_degree_bound", "BKWPrimeDegree.degree_bound", "BKWSevenThreshold.q",
+         "BKWPrimeDegree.pair_count"),
+        ("prime_square_batch_BKWPrimeDegree_target_degree", "BKWPrimeDegree.target_degree", "BKWSevenThreshold.q",
+         "BKWPrimeNorm.lift"),
+        ("prime_square_batch_BKWPrimeClash_all_conflicts", "BKWPrimeClash.all_conflicts", "BKWSevenThreshold.q",
+         "BKWPrimeClash.shifted_slots"),
+        ("prime_square_batch_BKWPrimeClash_separate", "BKWPrimeClash.separate", "BKWSevenThreshold.q",
+         "BKWPrimeCells.polynomial"),
+        ("prime_square_batch_BKWPrimeLists_grid_budget", "BKWPrimeLists.grid_budget", "BKWSevenThreshold.q",
+         "BKWPrimeLists.slots"),
+        ("prime_square_batch_BKWPrimeLists_local_lists", "BKWPrimeLists.local_lists", "BKWSevenThreshold.q",
+         "BKWPrimeLists.grid_budget"),
+        ("prime_square_batch_BKWPrimeSquare_coefficient_mod_prime", "BKWPrimeSquare.coefficient_mod_prime", "BKWSevenThreshold.q",
+         "BKWPrimeCells.reduce_mod_prime"),
+        ("prime_square_batch_BKWPrimeSquare_coefficient_nonzero", "BKWPrimeSquare.coefficient_nonzero", "BKWSevenThreshold.q",
+         "BKWPrimeSquare.coefficient_mod_prime"),
+        ("prime_square_batch_BKWPrimeSquare_matching_lists", "BKWPrimeSquare.matching_lists", "BKWSevenThreshold.q",
+         "BKWPrimeLists.local_lists"),
+        ("prime_square_batch_BKWPrimeSquare_conjecture_C_prime_square", "BKWPrimeSquare.conjecture_C_prime_square", "BKWSevenThreshold.q",
+         "BKWPrimeSquare.matching_lists"),
+        ("prime_square_batch_BKWPrimeSquare_sharp_budgets", "BKWPrimeSquare.sharp_budgets", "BKWSevenThreshold.q",
+         "BKWTheoremCCounterexamples.uniform_failure"),
+        ('bkw_arbitrary_matching_lists_BKWMatchingExtension_exists_permutation', 'BKWMatchingExtension.exists_permutation', "BKWSevenThreshold.q", 'BKWMatchingExtension.extendList_spec'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingExtension_matching_iff_permutation', 'BKWMatchingExtension.matching_iff_permutation', "BKWSevenThreshold.q", 'BKWMatchingExtension.exists_permutation'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingBudget_on_matching', 'BKWMatchingBudget.on_matching', "BKWSevenThreshold.q", 'BKWMatchingExtension.exists_permutation'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingBudget_either_shore', 'BKWMatchingBudget.either_shore', "BKWSevenThreshold.q", 'BKWMatchingBudget.on_matching'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingBudget_from_actual_sizes', 'BKWMatchingBudget.from_actual_sizes', "BKWSevenThreshold.q", 'BKWMatchingBudget.either_shore'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingObstruction_stars_card', 'BKWMatchingObstruction.stars_card', "BKWSevenThreshold.q", 'BKWMatchingObstruction.stars'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingObstruction_impossible', 'BKWMatchingObstruction.impossible', "BKWSevenThreshold.q", 'BKWMatchingObstruction.avoids_full_star'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingObstruction_all_orders', 'BKWMatchingObstruction.all_orders', "BKWSevenThreshold.q", 'BKWMatchingObstruction.stars_card'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingTables_indexed_iff', 'BKWMatchingTables.indexed_iff', "BKWSevenThreshold.q", 'BKWMatchingTables.read_legal'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingTables_bad_tables', 'BKWMatchingTables.bad_tables', "BKWSevenThreshold.q", 'BKWMatchingTables.indexed_iff'),
+        ('bkw_arbitrary_matching_lists_BKWPrimeMatchingLists_prescribed', 'BKWPrimeMatchingLists.prescribed', "BKWSevenThreshold.q", 'BKWMatchingBudget.either_shore'),
+        ('bkw_arbitrary_matching_lists_BKWPrimeMatchingLists_endpoint_tables', 'BKWPrimeMatchingLists.endpoint_tables', "BKWSevenThreshold.q", 'BKWPrimeMatchingLists.actual'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingExamples_one', 'BKWMatchingExamples.one', "BKWSevenThreshold.q", 'BKWMatchingBudget.Diagonal'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingExamples_saving_five', 'BKWMatchingExamples.saving_five', "BKWSevenThreshold.q", 'BKWPrimeMatchingLists.prescribed'),
+        ('bkw_arbitrary_matching_lists_BKWMatchingExamples_seven_of_nine', 'BKWMatchingExamples.seven_of_nine', "BKWSevenThreshold.q", 'BKWMatchingObstruction.impossible'),
         ("search_completeness", "AlonSearch.search_of_top_coefficient", "AlonSearch.mem_gridPoints",
          "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero"),
     ]:
@@ -1048,7 +1366,7 @@ def main() -> None:
         # The positive run traverses every root. Each rejection needs only its mutated row.
         modified = modified.replace("for (name, required) in routes do",
                                     f"for (name, required) in routes.filter (fun row => row.1 == `{weaker}) do", 1)
-        helper = missing if missing.startswith(("MonomialOrder.", "MvPolynomial.", "WellFounded.")) else "MathPapers.Combinatorics." + missing
+        helper = missing[1:] if missing.startswith("@") else (missing if missing.startswith(("MonomialOrder.", "MvPolynomial.", "WellFounded.")) else "MathPapers.Combinatorics." + missing)
         expected = f"Alon route omits required helper: MathPapers.Combinatorics.{weaker}, {helper}"
         cases.append((label, modified, expected))
     # The acceptance audit must reject a wrapper around a previous colouring theorem.
@@ -1209,6 +1527,85 @@ def main() -> None:
         ('four_square_batch_actual_wrong_sign', 'import MathPapers.Combinatorics.BKWFourFour\nopen MathPapers.Combinatorics.BKWFourPolynomial\nexample : polynomial.coeff target = -576 := MathPapers.Combinatorics.BKWFourFour.key_coefficient\n', 'MvPolynomial.coeff target polynomial = -576 : Prop'),
         ('four_square_batch_actual_wrong_tail', 'import MathPapers.Combinatorics.BKWFourSchedule\nopen MathPapers.Combinatorics.BKWGridDifference MathPapers.Combinatorics.BKWFourSchedule\nset_option maxHeartbeats 1500000\nset_option maxRecDepth 10000\nexample : scan suffix [4, 3, 0, 2, 3, 0, 2, 1, 0, 1, 2, 3] = -20937441238753144133910527 := by decide\n', '-20937441238753144133910527'),
     ])
+    for root, weak, wrong in (('CGMNSquareExtension.separated_square_total', 'CGMNSquareExtension.audit_rectangle', 'CGMNLemmaEight.conjecture_C_rectangular'),):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(('cgmn_square_lists_' + weak.split(".")[-1], wrapper, 'cgmn_square_lists uses a different colouring route:'))
+    for root, weak, wrong in (('CGMNAugmentedDirections.lemma_8', 'CGMNAugmentedDirections.audit_old', 'CGMNLemmaEight.lemma_8'),):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(('cgmn_augmented_directions_' + weak.split(".")[-1], wrapper, 'cgmn_augmented_directions uses a different colouring route:'))
+    for root, weak, wrong in (('BKWBalancedOrder.six_vertices', 'BKWBalancedOrder.audit_padded', 'CGMNLemmaEight.conjecture_C_rectangular'), ('BKWThinRectangles.solve_local', 'BKWThinRectangles.audit_theorem_C', 'BKWSectionSeven.theorem_C')):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(('bkw_small_bipartite_' + weak.split(".")[-1], wrapper, 'bkw_small_bipartite uses a different colouring route:'))
+    for root, weak, wrong in (('BKWSquareBadLists.surplus_two_iff', 'BKWSquareBadLists.audit_one_graph', 'BKWTheoremCCounterexamples.fixed_constant_witness'), ('ERTSevenTriples.exact_three_four', 'BKWRegularLists.audit_mixed_square', 'BKWThreeThree.five_four')):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(('bkw_regular_residual_' + weak.split(".")[-1], wrapper, 'bkw_regular_residual uses a different colouring route:'))
+    for root, weak, wrong, diagnostic in (
+            ('BKWFiveFive.conjecture_C_five_five', 'BKWFiveFive.audit_old_square', 'BKWFourFour.conjecture_C_four_four', 'Balanced K5,5 positivity uses a different colouring route:'),
+    ):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(("five_square_batch_" + weak.split(".")[-1], wrapper,
+                      diagnostic))
+    cases.extend([
+        ('five_square_batch_actual_edge_budget', 'import MathPapers.Combinatorics.BKWFiveFive\nopen MathPapers.Combinatorics BKWFiveFolded BKWFiveNorm BKWFiveOrbit\nexample : BKWSectionSevenQuestions.mixedChoosable (BKWCompleteBipartite.graph 5 5) 7 5 :=\n  BKWFiveFive.conjecture_C_five_five\n', '(BKWCompleteBipartite.graph 5 5) 7 5 : Prop'),
+        ('five_square_batch_actual_missing_orbit', 'import MathPapers.Combinatorics.BKWFiveFive\nopen MathPapers.Combinatorics BKWFiveFolded BKWFiveNorm BKWFiveOrbit\nexample : Fintype.card Word = 31 := by decide\n', 'Fintype.card Word = 31'),
+        ('five_square_batch_actual_right_budget', 'import MathPapers.Combinatorics.BKWFiveFive\nopen MathPapers.Combinatorics BKWFiveFolded BKWFiveNorm BKWFiveOrbit\nexample : BKWSectionSevenQuestions.mixedChoosable (BKWCompleteBipartite.graph 5 5) 6 6 :=\n  BKWFiveFive.conjecture_C_five_five\n', '(BKWCompleteBipartite.graph 5 5) 6 6 : Prop'),
+        ('five_square_batch_actual_wrong_folded', 'import MathPapers.Combinatorics.BKWFiveFive\nopen MathPapers.Combinatorics BKWFiveFolded BKWFiveNorm BKWFiveOrbit\nexample : folded.coeff target = 0 := BKWFiveFoldedValue.coefficient\n', '= 0 : Prop'),
+        ('five_square_batch_actual_wrong_residue', 'import MathPapers.Combinatorics.BKWFiveFive\nopen MathPapers.Combinatorics BKWFiveFolded BKWFiveNorm BKWFiveOrbit\nexample : ((BKWFiveGraph.polynomial.coeff (lift target) : ℤ) : ZMod 5) = 1 :=\n  BKWFiveFive.coefficient_mod_five\n', '= 1 : Prop'),
+        ('five_square_batch_actual_wrong_rows', 'import MathPapers.Combinatorics.BKWFiveFive\nopen MathPapers.Combinatorics\nlocal instance (q : BKWFiveFoldedTerms.P) : Decidable (BKWFiveFoldedPermutations.good q) :=\n  inferInstanceAs (Decidable (q 0 = 5 ∧ q 1 = 4))\nexample : (∑ q : BKWFiveFoldedTerms.P, if BKWFiveFoldedPermutations.good q then (1:ℕ) else 0) = 25 := by\n  rw [BKWFiveFoldedValue.count_rows]\n  decide\n', '24 = 25'),
+    ])
+    for root, weak, wrong in (('BKWPrimeFoldedValue.prime_coefficient', 'BKWPrimeFoldedValue.audit_three', 'BKWThreeThreeCertificate.key_coefficient'), ('BKWPrimeFoldedValue.coefficient_factorial', 'BKWPrimeFoldedValue.audit_conjecture', 'BKWSectionSevenQuestions.conjecture_C')):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        expected = "BKW route uses a section 7 conjecture:" if wrong == "BKWSectionSevenQuestions.conjecture_C" else 'bkw_prime_folded_coefficient uses a different colouring route:'
+        cases.append(('bkw_prime_folded_coefficient_' + weak.split(".")[-1], wrapper, expected))
+    for root, weak, wrong, diagnostic in (
+            ('BKWPrimeSquare.conjecture_C_prime_square', 'BKWPrimeSquare.audit_old_square', 'BKWFiveFive.conjecture_C_five_five', 'Prime square positivity uses an unrelated colouring route:'),
+    ):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        cases.append(("prime_square_batch_" + weak.split(".")[-1], wrapper,
+                      diagnostic))
+    cases.extend([
+        ('prime_square_batch_actual_composite', 'import MathPapers.Combinatorics.BKWPrimeSquare\nopen MathPapers.Combinatorics BKWPrimeNorm BKWPrimeFoldedTerms BKWPrimeCells\nexample : BKWSectionSevenQuestions.mixedChoosable (BKWCompleteBipartite.graph 6 6) 8 7 :=\n  BKWPrimeSquare.conjecture_C_prime_square (by decide : Nat.Prime 6)\n', 'Nat.Prime 6\nis false'),
+        ('prime_square_batch_actual_five_zero', 'import MathPapers.Combinatorics.BKWPrimeSquare\nopen MathPapers.Combinatorics BKWPrimeNorm BKWPrimeFoldedTerms BKWPrimeCells\nexample : (((polynomial 4).coeff (lift (target 4)) : ℤ) : ZMod 5) = 0 := by\n  letI : Fact (4+1).Prime := ⟨by decide⟩\n  exact BKWPrimeSquare.coefficient_mod_prime (n:=4)\n', '= 0 : Prop'),
+        ('prime_square_batch_actual_wrong_degree', 'import MathPapers.Combinatorics.BKWPrimeSquare\nopen MathPapers.Combinatorics BKWPrimeNorm BKWPrimeFoldedTerms BKWPrimeCells\nexample : (lift (n:=6) (target 6)).degree = 440 := by\n  rw [BKWPrimeDegree.target_degree]\n  decide\n', 'BKWPrimeDegree.perBlock 6 = 440\nis false'),
+        ('prime_square_batch_actual_wrong_edge', 'import MathPapers.Combinatorics.BKWPrimeSquare\nopen MathPapers.Combinatorics BKWPrimeNorm BKWPrimeFoldedTerms BKWPrimeCells\nexample : BKWSectionSevenQuestions.mixedChoosable (BKWCompleteBipartite.graph 7 7) 9 7 :=\n  BKWPrimeSquare.conjecture_C_prime_square (by decide : Nat.Prime 7)\n', '(BKWCompleteBipartite.graph 7 7) 9 7 : Prop'),
+        ('prime_square_batch_actual_wrong_vertex', 'import MathPapers.Combinatorics.BKWPrimeSquare\nopen MathPapers.Combinatorics BKWPrimeNorm BKWPrimeFoldedTerms BKWPrimeCells\nexample : BKWSectionSevenQuestions.mixedChoosable (BKWCompleteBipartite.graph 7 7) 8 8 :=\n  BKWPrimeSquare.conjecture_C_prime_square (by decide : Nat.Prime 7)\n', '(BKWCompleteBipartite.graph 7 7) 8 8 : Prop'),
+    ])
+    for root, weak, wrong in (('BKWPrimeMatchingLists.prescribed', 'BKWPrimeMatchingLists.audit_small_square', 'BKWFourFour.key_coefficient'), ('BKWMatchingObstruction.impossible', 'BKWMatchingObstruction.audit_conjecture', 'BKWSectionSevenQuestions.conjecture_C')):
+        wrapper = final.replace("open Lean in\nrun_cmd do",
+            f"def MathPapers.Combinatorics.{weak} := @MathPapers.Combinatorics.{wrong}\n\nopen Lean in\nrun_cmd do", 1)
+        wrapper = wrapper.replace(f"(`{root}, #[", f"(`{weak}, #[", 1)
+        wrapper = wrapper.replace("for (name, required) in routes do",
+            f"for (name, required) in routes.filter (fun row => row.1 == `{weak}) do", 1)
+        expected = "BKW route uses a section 7 conjecture:" if wrong == "BKWSectionSevenQuestions.conjecture_C" else 'bkw_arbitrary_matching_lists uses a different colouring route:'
+        cases.append(('bkw_arbitrary_matching_lists_' + weak.split(".")[-1], wrapper, expected))
     for letter in ("C", "D"):
         # A wrapper tests transitive reachability of each registered statement.
         root = f"BKWSectionSeven.audit_question_{letter}"
@@ -1228,7 +1625,7 @@ def main() -> None:
             if code in (source, graph, clique, cube, tarsi, final):
                 raise RuntimeError(f"Control {label} did not change the audit")
             path = Path(temp) / f"{label}.lean"
-            path.write_text(code)
+            path.write_text(single_route(code))
             proc = subprocess.run(
                 ["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true", str(path)],
                 cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -1237,9 +1634,12 @@ def main() -> None:
                 raise RuntimeError(f"Control {label} did not reject as expected:\n{proc.stdout}")
             return f"ALON_NEGATIVE_CONTROL_OK {label}: {expected}"
 
+        checker = SharedRouteChecks(final)
+        groups = checker.groups(cases, (source, graph, clique, cube, tarsi, final))
         with ThreadPoolExecutor(max_workers=2) as workers:
-            for message in workers.map(reject, cases):
-                print(message, flush=True)
+            for messages in workers.map(lambda group: checker.reject(group, temp, reject), groups):
+                for message in messages:
+                    print(message, flush=True)
     print(f"ALON_NEGATIVE_CONTROLS_OK {len(cases)}", flush=True)
 
 

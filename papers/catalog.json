@@ -30,7 +30,15 @@
       "status": "kernel_checked",
       "mapping": "papers/ert-two-choosability.md",
       "verification": "reports/verification.json",
-      "source_reviewed_on": "2026-12-10"
+      "source_reviewed_on": "2026-12-10",
+      "seven_triples": {
+        "mapping": "papers/bkw-regular-residual.md",
+        "declarations": [
+          "MathPapers.Combinatorics.ERTSevenTriples.row_obstruction",
+          "MathPapers.Combinatorics.ERTSevenTriples.exact_seven_eight"
+        ],
+        "pages": "127–129"
+      }
     },
     {
       "id": "janssen-1993",
@@ -340,6 +348,120 @@
         "stronger": "MathPapers.Combinatorics.BKWFourFour.four_six_five",
         "coefficient": "MathPapers.Combinatorics.BKWFourFour.key_coefficient",
         "boundary": "MathPapers.Combinatorics.BKWFourFour.sharp_budgets"
+      },
+      "bkw_small_bipartite": {
+        "mapping": "papers/bkw-small-bipartite.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWRectangleRestriction.pullback_profile",
+          "MathPapers.Combinatorics.BKWBalancedSubgraphs.pullback_uniform",
+          "MathPapers.Combinatorics.BKWBalancedSubgraphs.components",
+          "MathPapers.Combinatorics.BKWBalancedSubgraphs.three_profile",
+          "MathPapers.Combinatorics.BKWBalancedSubgraphs.three_components",
+          "MathPapers.Combinatorics.BKWBalancedSubgraphs.core_components",
+          "MathPapers.Combinatorics.BKWBalancedExamples.punctured_leaf_mixed",
+          "MathPapers.Combinatorics.BKWBalancedOrder.degree_le_opposite",
+          "MathPapers.Combinatorics.BKWBalancedOrder.thin_shore",
+          "MathPapers.Combinatorics.BKWBalancedOrder.either_shore",
+          "MathPapers.Combinatorics.BKWBalancedOrder.order_bound",
+          "MathPapers.Combinatorics.BKWBalancedOrder.six_vertices",
+          "MathPapers.Combinatorics.BKWThinRectangles.solve_local",
+          "MathPapers.Combinatorics.BKWThinRectangles.rectangle",
+          "MathPapers.Combinatorics.BKWThinRectangles.mixed"
+        ],
+        "scope": "Local consequences of BKW Theorem 3 and Section 7 p. 202, the K3,3 coefficient certificate, and 2-core reduction. Includes the six-vertex case, thin shores and an executable asymmetric rectangle solver."
+      },
+      "list_coloring_reference": {
+        "authors": [
+          "Noga Alon",
+          "Michael Tarsi"
+        ],
+        "title": "Colorings and orientations of graphs",
+        "publication_year": 1992,
+        "preprint_year": null,
+        "url": "https://m.tau.ac.il/~nogaa/PDFS/chrom3.pdf",
+        "location": "section 3 after Corollary 3.4",
+        "mapping": "papers/bkw-regular-residual.md"
+      },
+      "bkw_regular_residual": {
+        "mapping": "papers/bkw-regular-residual.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWRegularLists.used_all",
+          "MathPapers.Combinatorics.BKWRegularLists.fixed_iff",
+          "MathPapers.Combinatorics.BKWRegularLists.from_vertex",
+          "MathPapers.Combinatorics.BKWRegularLists.recover_vertex",
+          "MathPapers.Combinatorics.BKWRegularLists.regular_iff",
+          "MathPapers.Combinatorics.BKWSquareBadLists.split_iff",
+          "MathPapers.Combinatorics.BKWSquareBadLists.cannot_split",
+          "MathPapers.Combinatorics.BKWSquareBadLists.explicit_bad",
+          "MathPapers.Combinatorics.BKWSquareBadLists.surplus_two_iff",
+          "MathPapers.Combinatorics.BKWSquareBadLists.vertex_two_iff",
+          "MathPapers.Combinatorics.ATColorPartitions.partition",
+          "MathPapers.Combinatorics.ATColorPartitions.equal_shores",
+          "MathPapers.Combinatorics.ATColorPartitions.square_total",
+          "MathPapers.Combinatorics.ERTSevenTriples.row_obstruction",
+          "MathPapers.Combinatorics.ERTSevenTriples.nonchoosable",
+          "MathPapers.Combinatorics.ERTSevenTriples.total_obstruction",
+          "MathPapers.Combinatorics.ERTSevenTriples.exact_three_four",
+          "MathPapers.Combinatorics.ERTSevenTriples.exact_seven_eight"
+        ],
+        "scope": "BKW §7 exact degree edge lists; local mixed/vertex equivalence. ERT pp. 127–129, first obstruction, Property B and seven triples. Alon–Tarsi §3 after Corollary 3.4, equal shores and finite partition counting."
+      },
+      "bkw_five_five": {
+        "mapping": "papers/bkw-five-five.md",
+        "declaration": "MathPapers.Combinatorics.BKWFiveFive.conjecture_C_five_five",
+        "stronger": "MathPapers.Combinatorics.BKWFiveFive.matching_lists",
+        "coefficient": "MathPapers.Combinatorics.BKWFiveFive.coefficient_mod_five",
+        "boundary": "MathPapers.Combinatorics.BKWFiveFive.sharp_budgets"
+      },
+      "bkw_prime_folded_coefficient": {
+        "folded_polynomial_only": true,
+        "mapping": "papers/bkw-prime-folded-coefficient.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWPrimeFoldedRanks.good_of_compatible",
+          "MathPapers.Combinatorics.BKWPrimeFoldedRanks.partner_compatible",
+          "MathPapers.Combinatorics.BKWPrimeFoldedOffsets.offsets_once",
+          "MathPapers.Combinatorics.BKWPrimeFoldedOffsets.negate_offset",
+          "MathPapers.Combinatorics.BKWPrimeFoldedOffsets.canonical_sign",
+          "MathPapers.Combinatorics.BKWPrimeFoldedCount.count_rows",
+          "MathPapers.Combinatorics.BKWPrimeFoldedTerms.clique_terms",
+          "MathPapers.Combinatorics.BKWPrimeFoldedTerms.coefficient_sum",
+          "MathPapers.Combinatorics.BKWPrimeFoldedValue.column_sum",
+          "MathPapers.Combinatorics.BKWPrimeFoldedValue.coefficient_factorial",
+          "MathPapers.Combinatorics.BKWPrimeFoldedValue.coefficient_nonzero",
+          "MathPapers.Combinatorics.BKWPrimeFoldedValue.prime_coefficient",
+          "MathPapers.Combinatorics.BKWPrimeFoldedExamples.two",
+          "MathPapers.Combinatorics.BKWPrimeFoldedExamples.five",
+          "MathPapers.Combinatorics.BKWPrimeFoldedExamples.same_order_three"
+        ],
+        "scope": "Local signed Vandermonde coefficient of the folded p+2 variable polynomial for every prime p, including 2, using forced permutations and Wilson. Original-graph transfer is a separate statement. BKW (1997) §7 p.202 supplies Conjecture C."
+      },
+      "bkw_prime_square": {
+        "mapping": "papers/bkw-prime-square.md",
+        "declaration": "MathPapers.Combinatorics.BKWPrimeSquare.conjecture_C_prime_square",
+        "stronger": "MathPapers.Combinatorics.BKWPrimeSquare.matching_lists",
+        "coefficient": "MathPapers.Combinatorics.BKWPrimeSquare.coefficient_mod_prime",
+        "boundary": "MathPapers.Combinatorics.BKWPrimeSquare.sharp_budgets"
+      },
+      "bkw_arbitrary_matching_lists": {
+        "mapping": "papers/bkw-arbitrary-matching-lists.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWMatchingExtension.exists_permutation",
+          "MathPapers.Combinatorics.BKWMatchingExtension.matching_iff_permutation",
+          "MathPapers.Combinatorics.BKWMatchingBudget.on_matching",
+          "MathPapers.Combinatorics.BKWMatchingBudget.either_shore",
+          "MathPapers.Combinatorics.BKWMatchingBudget.from_actual_sizes",
+          "MathPapers.Combinatorics.BKWMatchingObstruction.stars_card",
+          "MathPapers.Combinatorics.BKWMatchingObstruction.impossible",
+          "MathPapers.Combinatorics.BKWMatchingObstruction.all_orders",
+          "MathPapers.Combinatorics.BKWMatchingTables.indexed_iff",
+          "MathPapers.Combinatorics.BKWMatchingTables.bad_tables",
+          "MathPapers.Combinatorics.BKWPrimeMatchingLists.prescribed",
+          "MathPapers.Combinatorics.BKWPrimeMatchingLists.endpoint_tables",
+          "MathPapers.Combinatorics.BKWMatchingExamples.one",
+          "MathPapers.Combinatorics.BKWMatchingExamples.saving_five",
+          "MathPapers.Combinatorics.BKWMatchingExamples.seven_of_nine"
+        ],
+        "scope": "Local extension of the prime square list theorem to any prescribed matching and either shore, plus explicit lists on the union of three stars showing failure without the matching restriction. BKW (1997) §7 p.202 supplies Conjecture C."
       }
     },
     {
@@ -784,6 +906,34 @@
         "single_clique": "MathPapers.Combinatorics.CGMNSingleClique.lemma_2_2",
         "arbitrary_reference": "MathPapers.Combinatorics.CGMNCliqueParity.lemma_10",
         "arbitrary_profile": "MathPapers.Combinatorics.CGMNOrientationParity.theorem_9"
+      },
+      "cgmn_square_lists": {
+        "mapping": "papers/cgmn-2026-square-extension.md",
+        "declarations": [
+          "MathPapers.Combinatorics.CGMNLemmaEight.augmented_profile",
+          "MathPapers.Combinatorics.CGMNLemmaEight.profile_coloring",
+          "MathPapers.Combinatorics.CGMNSquareExtension.extend_star",
+          "MathPapers.Combinatorics.CGMNSquareExtension.hall_extension",
+          "MathPapers.Combinatorics.CGMNSquareExtension.triangular_square",
+          "MathPapers.Combinatorics.CGMNSquareExtension.separated_square",
+          "MathPapers.Combinatorics.CGMNSquareExtension.separated_square_total",
+          "MathPapers.Combinatorics.CGMNSquareExtension.high_total"
+        ],
+        "scope": "CGMN v1 §4 Proposition 12. A triangular edge profile on the rectangle and sufficient star-extension conditions on square graphs."
+      },
+      "cgmn_augmented_directions": {
+        "mapping": "papers/cgmn-2026-augmented-directions.md",
+        "declarations": [
+          "MathPapers.Combinatorics.CGMNCliqueRankTransport.unique_orientation",
+          "MathPapers.Combinatorics.CGMNCliqueRankTransport.edge_bijective",
+          "MathPapers.Combinatorics.CGMNCliqueRankTransport.choose",
+          "MathPapers.Combinatorics.CGMNAugmentedDirections.clique_partition",
+          "MathPapers.Combinatorics.CGMNAugmentedDirections.canonical_outdegrees",
+          "MathPapers.Combinatorics.CGMNAugmentedDirections.proposition_12",
+          "MathPapers.Combinatorics.CGMNAugmentedDirections.profile_coloring",
+          "MathPapers.Combinatorics.CGMNAugmentedDirections.lemma_8"
+        ],
+        "scope": "CGMN v1 §4 pp. 7–9. Transport between labelled clique ranks and actual transitive orientations, followed by the augmented graph partition and deletion of private vertices."
       }
     }
   ],

@@ -1,3 +1,15 @@
+'MathPapers.Combinatorics.ATColorPartitions.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.containsList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.missing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.contains_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.contains_of_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.union_estimate' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.vertex_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.equal_shores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ATColorPartitions.square_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.AlonQuestions.ProperEdgeColoring' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.AlonQuestions.conjecture_7_1' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.AlonQuestions.augmentedMatrix' does not depend on any axioms
@@ -54,6 +66,34 @@
 'MathPapers.Combinatorics.BKWAlgorithm.solve_eq_color' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWAlgorithm.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWAlgorithm.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedExamples.corner' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWBalancedExamples.cornerLayout' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWBalancedExamples.puncturedWithLeaf' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWBalancedExamples.punctured_leaf_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.shoreSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.shore_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.degree_le_opposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.thin_shore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.either_shore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedOrder.six_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedSubgraphs.hostBudget' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedSubgraphs.pullback_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedSubgraphs.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedSubgraphs.three_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedSubgraphs.three_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWBalancedSubgraphs.core_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MathPapers.Combinatorics.BKWBipartitePart.separated' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWBipartitePart.port' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWBipartitePart.port_incident' depends on axioms: [propext]
@@ -606,6 +646,105 @@
 'MathPapers.Combinatorics.BKWFactorSearch.feasible_of_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWFactorSearch.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWFactorSearch.factor_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFive.coefficient_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFive.coefficient_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFive.matching_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFive.conjecture_C_five_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFive.vertex_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFive.sharp_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFolded.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFolded.row' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveFolded.col' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveFolded.folded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFolded.degreeAt' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveFolded.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFolded.target_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.place' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.value' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.partner' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.good' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.powers_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.good_of_powers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.partner_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.partner_powers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.column_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedPermutations.partner_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.clique_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.at_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.at_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.coefficient_side' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.impossible_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedTerms.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedValue.column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedValue.split_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedValue.after_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedValue.count_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveFoldedValue.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.left' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveGraph.right' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveGraph.eSlot' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveGraph.edge' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveGraph.rowNodes' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveGraph.colNodes' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveGraph.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.fold_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.reduce_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.target_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.Directed' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.Clash' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.shifted_slots' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.row_pair' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.col_pair' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.all_conflicts' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveGraph.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveLists.slots' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveLists.at_left' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveLists.at_right' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveLists.at_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveLists.cell_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveLists.exponent_profile' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveLists.local_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.plus' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.difference' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.shift' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.lift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.exponent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.prod_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.coeff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.mixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.mixed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.coeff_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveNorm.coeff_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveOrbit.move' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWFiveOrbit.reps' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveOrbit.word' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveOrbit.index' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveOrbit.index_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWFiveOrbit.sum_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWForestBipartite.two_colour_on' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWForestBipartite.forest_bipartite' depends on axioms: [propext,
  Classical.choice,
@@ -977,16 +1116,64 @@
 'MathPapers.Combinatorics.BKWMachine.dedupClock' does not depend on any axioms
 'MathPapers.Combinatorics.BKWMachine.dedupClock_le' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWMachine.unique' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingBudget.Diagonal' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingBudget.relabelColumns' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingBudget.swapShores' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingBudget.on_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingBudget.either_shore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingBudget.deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingBudget.from_actual_sizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExamples.empty' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExamples.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExamples.prescribedFive' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExamples.small_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExamples.saving_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExamples.seven_of_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExtension.separate' does not depend on any axioms
+'MathPapers.Combinatorics.BKWMatchingExtension.Matching' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExtension.extendList' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExtension.extendList_spec' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExtension.exists_permutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExtension.matching_iff_permutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExtension.transpose_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingExtension.nonmatching_two' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingInterface.covers' does not depend on any axioms
 'MathPapers.Combinatorics.BKWMatchingInterface.matching' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingInterface.feasible' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingInterface.correct' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.stars_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.stars_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.leftList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.edgeList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.avoids_full_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingObstruction.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingSearch.prune' does not depend on any axioms
 'MathPapers.Combinatorics.BKWMatchingSearch.prune_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingSearch.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingSearch.partner' does not depend on any axioms
 'MathPapers.Combinatorics.BKWMatchingSearch.partner_end' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingSearch.partner_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.at_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.at_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.at_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.read_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.indexed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWMatchingTables.bad_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingTime.size' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingTime.charges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWMatchingTime.filterScan' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1122,6 +1309,141 @@
 'MathPapers.Combinatorics.BKWPieceClock.tuples_len' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWPieceClock.joinCap' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWPieceClock.joinM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeCells.leftNode' does not depend on any axioms
+'MathPapers.Combinatorics.BKWPrimeCells.rightNode' does not depend on any axioms
+'MathPapers.Combinatorics.BKWPrimeCells.eSlot' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWPrimeCells.edgeNode' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWPrimeCells.rowNodes' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWPrimeCells.colNodes' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWPrimeCells.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeCells.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeCells.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeCells.negate_index' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeCells.folded_nodes' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeCells.fold_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeCells.reduce_mod_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeClash.Directed' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeClash.Clash' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeClash.shifted_slots' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeClash.row_pair' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeClash.col_pair' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeClash.all_conflicts' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeClash.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeDegree.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeDegree.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeDegree.perBlock' does not depend on any axioms
+'MathPapers.Combinatorics.BKWPrimeDegree.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeDegree.target_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedCount.split_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedCount.one_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedCount.two_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedCount.count_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedExamples.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedExamples.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedExamples.same_order_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedExamples.frobenius_fails_four' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedOffsets.cyclicOffset' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedOffsets.offset_ne_zero' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedOffsets.offsets_once' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedOffsets.negate_offset' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedOffsets.turn' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedOffsets.twice_value' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedOffsets.canonical_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.lift' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.lift_zero' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.lift_succ' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.place' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.value' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.partner' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.good' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.compatible' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.good_of_compatible' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.value_at_top' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.value_at_second' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.value_at_small' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.partner_compatible' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedRanks.column_unique' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.read' does not depend on any axioms
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.row' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.col' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.folded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.clique_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.at_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.at_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.powers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.coefficient_side' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.impossible_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedTerms.coefficient_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.partner_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.weight_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.coefficient_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.coefficient_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.reversed_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeFoldedValue.prime_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeLists.slots' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWPrimeLists.at_edge' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeLists.grid_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeLists.local_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeMatchingLists.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeMatchingLists.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeMatchingLists.endpoint_tables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.plus' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.difference' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.shift' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.lift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.exponent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.prod_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.coeff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.mixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.mixed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.coeff_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeNorm.coeff_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeOrbit.move' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWPrimeOrbit.fiberAction' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeOrbit.fiber_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeOrbit.by_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeOrbit.sum_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeSquare.coefficient_mod_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeSquare.coefficient_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeSquare.matching_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeSquare.conjecture_C_prime_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWPrimeSquare.sharp_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWProtocolTime.drive' does not depend on any axioms
 'MathPapers.Combinatorics.BKWProtocolTime.drive_id' does not depend on any axioms
 'MathPapers.Combinatorics.BKWProtocolTime.drive_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1210,6 +1532,9 @@
 'MathPapers.Combinatorics.BKWRectangleRestriction.vertexColor' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWRectangleRestriction.edgeColor' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWRectangleRestriction.conflicts' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWRectangleRestriction.pullback_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MathPapers.Combinatorics.BKWRectangleRestriction.pullback_lists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -1227,6 +1552,7 @@
 'MathPapers.Combinatorics.BKWRectangleSubgraphs.same_cell' depends on axioms: [propext, Quot.sound]
 'MathPapers.Combinatorics.BKWRectangleSubgraphs.simple' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWRectangleSubgraphs.layoutOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRectangleSubgraphs.shoreLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWRectangleSubgraphs.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWReference.Graph' does not depend on any axioms
 'MathPapers.Combinatorics.BKWReference.adjacent' depends on axioms: [propext]
@@ -1283,6 +1609,18 @@
 'MathPapers.Combinatorics.BKWRegularBridge.two_factor_completion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.vertexChoosable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.used_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.rest' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.rest_mem' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.from_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.addBase' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.base_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.recover_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWRegularLists.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWRegularize.left' does not depend on any axioms
 'MathPapers.Combinatorics.BKWRegularize.right' does not depend on any axioms
 'MathPapers.Combinatorics.BKWRegularize.sides_ne' depends on axioms: [propext, Quot.sound]
@@ -1802,6 +2140,20 @@
 'MathPapers.Combinatorics.BKWSixSubgraph.maximal_on_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSixSubgraph.subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSixSubgraph.subgraph_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.joinRows' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.left_row' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.right_row' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.spread' does not depend on any axioms
+'MathPapers.Combinatorics.BKWSquareBadLists.spread_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.spread_at' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWSquareBadLists.residualRows' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.residual_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.cannot_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.explicit_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.padded_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.surplus_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWSquareBadLists.vertex_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSupportExamples.circuit' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWSupportExamples.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWSupportExamples.circuit_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1894,6 +2246,16 @@
 'MathPapers.Combinatorics.BKWTheoremThree.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWTheoremThree.theorem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWTheoremThree.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWThinRectangles.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWThinRectangles.solve_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWThinRectangles.side' does not depend on any axioms
+'MathPapers.Combinatorics.BKWThinRectangles.side_left' depends on axioms: [propext]
+'MathPapers.Combinatorics.BKWThinRectangles.side_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWThinRectangles.complete_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.BKWThinRectangles.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.BKWThinRectangles.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.BKWThreeThree.leftSlot' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWThreeThree.rightSlot' depends on axioms: [propext]
 'MathPapers.Combinatorics.BKWThreeThree.edgeSlot' depends on axioms: [propext]
@@ -2195,6 +2557,25 @@
 'MathPapers.Combinatorics.AlonBipartiteSharp.choice_number_K24' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.node_injective' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.embed' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.owner' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNAugmentedDirections.owner_nodes' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.clique_partition' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.rankEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.prescribed' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNAugmentedDirections.canonical_outdegrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.proposition_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.profile_coloring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNAugmentedDirections.lemma_8' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNBadAssignment.branchPalette' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNBadAssignment.pathPalette' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNBadAssignment.path_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2317,6 +2698,28 @@
 'MathPapers.Combinatorics.CGMNCliqueParity.underlying_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNCliqueParity.canonical_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNCliqueParity.corollary_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.numberedNode' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.asDraw' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.draw_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.draw_ordered' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.draw_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.all_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.unique_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.linearSystem' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.numbered_linear' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.edgeLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.edge_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.clique_adj' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNCliqueRankTransport.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNColorGap.ordinaryEdge' depends on axioms: [propext]
 'MathPapers.Combinatorics.CGMNColorGap.greedy_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNColorGap.trimmed_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2426,7 +2829,10 @@
 'MathPapers.Combinatorics.CGMNFourLists.Trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNFourLists.trace_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNLemmaEight.augmentedLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.augmented_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNLemmaEight.augmented_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.read_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNLemmaEight.profile_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNLemmaEight.rectangle_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNLemmaEight.lemma_8' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNLemmaEight.lemma_8_total' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2681,6 +3087,27 @@
 'MathPapers.Combinatorics.CGMNSingleClique.ranked_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNSingleClique.all_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.CGMNSingleClique.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.joinRow' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNSquareExtension.row_last' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNSquareExtension.row_old' depends on axioms: [propext]
+'MathPapers.Combinatorics.CGMNSquareExtension.edgeBudget' does not depend on any axioms
+'MathPapers.Combinatorics.CGMNSquareExtension.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.high_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.extend_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.hall_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.large_star_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.triangular_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.separated_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathPapers.Combinatorics.CGMNSquareExtension.separated_square_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MathPapers.Combinatorics.CGMNSubdivision.Model' does not depend on any axioms
 'MathPapers.Combinatorics.CGMNSubdivision.nodes' does not depend on any axioms
 'MathPapers.Combinatorics.CGMNSubdivision.nodes_nodup' depends on axioms: [propext, Quot.sound]
@@ -3194,6 +3621,19 @@
 'MathPapers.Combinatorics.ERTPathLists.finalColor' does not depend on any axioms
 'MathPapers.Combinatorics.ERTPathLists.finalColor_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.ERTPathLists.uniform_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.line' depends on axioms: [propext]
+'MathPapers.Combinatorics.ERTSevenTriples.monochrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.row' depends on axioms: [propext]
+'MathPapers.Combinatorics.ERTSevenTriples.row_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.repeatRow' depends on axioms: [propext]
+'MathPapers.Combinatorics.ERTSevenTriples.repeat_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.first_seven' depends on axioms: [propext]
+'MathPapers.Combinatorics.ERTSevenTriples.vertices' depends on axioms: [propext, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.nonchoosable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.total_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.vertex_budget_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.exact_three_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Combinatorics.ERTSevenTriples.exact_seven_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.ERTTheta.adjacent' depends on axioms: [propext]
 'MathPapers.Combinatorics.ERTTheta.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Combinatorics.ERTTheta.palette_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -4133,6 +4573,8 @@
 'MathPapers.Examples.CGMNReplacement.k4_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.CGMNReplacement.parallelBase' depends on axioms: [propext]
 'MathPapers.Examples.CGMNReplacement.parallel_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathPapers.Examples.CGMNSquareExtension.overlapping' depends on axioms: [propext, Quot.sound]
+'MathPapers.Examples.CGMNSquareExtension.overlap_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.sumset_bound_sharp_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.sumset_bound_fails_for_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathPapers.Examples.sumset_bound_fails_for_composite' depends on axioms: [propext, Classical.choice, Quot.sound]

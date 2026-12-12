@@ -69,6 +69,21 @@ import MathPapers.Combinatorics.ERTThetaParity
 import MathPapers.Combinatorics.ERTTwoByMany
 import MathPapers.Combinatorics.ERTThetaExamples
 import MathPapers.Combinatorics.BKWFourFour
+import MathPapers.Combinatorics.CGMNSquareExtension
+import MathPapers.Combinatorics.CGMNCliqueRankTransport
+import MathPapers.Combinatorics.CGMNAugmentedDirections
+import MathPapers.Combinatorics.BKWBalancedSubgraphs
+import MathPapers.Combinatorics.BKWBalancedOrder
+import MathPapers.Combinatorics.BKWThinRectangles
+import MathPapers.Combinatorics.BKWBalancedExamples
+import MathPapers.Combinatorics.BKWRegularLists
+import MathPapers.Combinatorics.BKWSquareBadLists
+import MathPapers.Combinatorics.ATColorPartitions
+import MathPapers.Combinatorics.ERTSevenTriples
+import MathPapers.Combinatorics.BKWFiveFive
+import MathPapers.Combinatorics.BKWPrimeFoldedExamples
+import MathPapers.Combinatorics.BKWPrimeSquare
+import MathPapers.Combinatorics.BKWMatchingExamples
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -629,6 +644,139 @@ run_cmd do
     (`BKWFourBoundary.edge_floor, #[localName `BKWFourBoundary.impossible_codes, localName `BKWFourBoundary.extras, localName `BKWTheoremCCounterexamples.outside_base]),
     (`BKWFourBoundary.vertex_floor, #[localName `BKWTheoremCCounterexamples.uniform_failure]),
     (`BKWFourFour.sharp_budgets, #[localName `BKWFourBoundary.vertex_floor, localName `BKWFourBoundary.edge_floor]),
+    (`CGMNLemmaEight.augmented_profile, #[localName `CGMNUniqueOrder.canonical_scores, localName `CliqueRankPolynomial.choose, localName `CGMNUniqueOrder.proposition_12]),
+    (`CGMNLemmaEight.profile_coloring, #[localName `CGMNLemmaEight.augmented_profile, localName `CGMNLemmaEight.read_rectangle]),
+    (`CGMNSquareExtension.extend_star, #[localName `CGMNLemmaEight.profile_coloring, localName `CGMNSquareExtension.row_last, localName `CGMNSquareExtension.row_old]),
+    (`CGMNSquareExtension.hall_extension, #[localName `CGMNSquareExtension.extend_star, `Finset.all_card_le_biUnion_card_iff_existsInjective']),
+    (`CGMNSquareExtension.triangular_square, #[localName `CGMNSquareExtension.large_star_extension, localName `CGMNSquareExtension.hall_extension]),
+    (`CGMNSquareExtension.separated_square, #[localName `CGMNSquareExtension.large_star_extension, localName `CGMNSquareExtension.edgeBudget]),
+    (`CGMNSquareExtension.separated_square_total, #[localName `CGMNSquareExtension.separated_square, localName `CompleteTotalLists.to_totalLegal]),
+    (`CGMNSquareExtension.high_total, #[localName `CGMNSquareExtension.high_count]),
+    (`CGMNCliqueRankTransport.unique_orientation, #[localName `CGMNCliqueRankTransport.all_ordered, localName `CGMNCliqueRankTransport.draw_total, localName `CGMNTournament.degree_ofOrder]),
+    (`CGMNCliqueRankTransport.edge_bijective, #[localName `CGMNCliqueRankTransport.edgeLabel]),
+    (`CGMNCliqueRankTransport.choose, #[localName `CGMNCliqueParity.corollary_11, localName `CGMNCliqueRankTransport.edge_bijective, localName `CGMNCliqueRankTransport.draw_total, localName `CGMNCliqueRankTransport.clique_adj]),
+    (`CGMNAugmentedDirections.clique_partition, #[localName `CGMNAugmentedDirections.owner_nodes, localName `CGMNAugmentedDirections.node_injective]),
+    (`CGMNAugmentedDirections.canonical_outdegrees, #[localName `CGMNCliqueRankTransport.draw_total, localName `CGMNUniqueOrder.canonical_scores]),
+    (`CGMNAugmentedDirections.proposition_12, #[localName `CGMNAugmentedDirections.canonical_outdegrees, localName `CGMNCliqueRankTransport.unique_orientation, localName `CGMNUniqueOrder.proposition_12, localName `JanssenRectangle.rigidity]),
+    (`CGMNAugmentedDirections.profile_coloring, #[localName `CGMNAugmentedDirections.proposition_12, localName `CGMNAugmentedDirections.clique_partition, localName `CGMNCliqueRankTransport.choose, localName `CGMNCliqueParity.corollary_11, localName `CGMNLemmaEight.read_rectangle]),
+    (`CGMNAugmentedDirections.lemma_8, #[localName `CGMNAugmentedDirections.profile_coloring, localName `CGMNCliqueParity.corollary_11, localName `CGMNOrientationParity.theorem_9]),
+    (`BKWRectangleRestriction.pullback_profile, #[localName `BKWRectangleRestriction.fill_large_at, localName `BKWRectangleRestriction.conflicts, localName `BKWRectangleRestriction.fill_at]),
+    (`BKWBalancedSubgraphs.pullback_uniform, #[localName `BKWRectangleRestriction.pullback_profile]),
+    (`BKWBalancedSubgraphs.components, #[localName `BKWBalancedSubgraphs.pullback_uniform, localName `BKWRectangleSubgraphs.shoreLayout, localName `BKWRectangleComponents.shore_bound]),
+    (`BKWBalancedSubgraphs.three_profile, #[localName `BKWRectangleRestriction.pullback_profile, localName `BKWThreeThree.local_lists, localName `BKWThreeThreeCertificate.key_coefficient]),
+    (`BKWBalancedSubgraphs.three_components, #[localName `BKWBalancedSubgraphs.components, localName `BKWThreeThree.five_four]),
+    (`BKWBalancedSubgraphs.core_components, #[localName `BKWCoreTransfer.lift_mixed, localName `BKWBalancedSubgraphs.components]),
+    (`BKWBalancedExamples.punctured_leaf_mixed, #[localName `BKWCoreTransfer.lift_mixed, localName `BKWBalancedSubgraphs.pullback_uniform, localName `BKWThreeThree.five_four]),
+    (`BKWBalancedOrder.degree_le_opposite, #[localName `BKWEightConfigurations.neighbor_count, localName `CGMNReplacementSimple.key_of_incident]),
+    (`BKWBalancedOrder.thin_shore, #[localName `BKWBalancedOrder.degree_le_opposite, localName `BKWLocalShore.local_shore]),
+    (`BKWBalancedOrder.either_shore, #[localName `BKWBalancedOrder.thin_shore, localName `BKWBalancedOrder.flip]),
+    (`BKWBalancedOrder.order_bound, #[localName `BKWBalancedOrder.either_shore, localName `BKWBalancedOrder.shore_sum, localName `BKWBalancedOrder.degree_le_opposite]),
+    (`BKWBalancedOrder.six_vertices, #[localName `BKWBalancedOrder.either_shore, localName `BKWBalancedSubgraphs.three_components, localName `BKWRectangleComponents.small_degree, localName `BKWThreeThree.five_four]),
+    (`BKWThinRectangles.solve_local, #[localName `BKWShorePrecolor.local_edges, localName `BKWLocalShore.paint_correct, localName `BKWTheoremThree.theorem_3, localName `MZNCompleteBipartite.residual_count]),
+    (`BKWThinRectangles.rectangle, #[localName `BKWThinRectangles.solve_local, localName `BKWThinRectangles.complete_partition, localName `MZNCompleteBipartite.left_degree, localName `MZNCompleteBipartite.right_degree]),
+    (`BKWThinRectangles.mixed, #[localName `BKWThinRectangles.rectangle, localName `BKWThinRectangles.solve_local]),
+    (`BKWRegularLists.used_all, #[localName `BKWSevenChoice.star_injection]),
+    (`BKWRegularLists.fixed_iff, #[localName `BKWRegularLists.used_all, localName `BKWTheoremCCounterexamples.avoids_incident, localName `MZNCompleteBipartite.edgeStage_correct, localName `MZNCompleteBipartite.extend_edges]),
+    (`BKWRegularLists.from_vertex, #[localName `MZNCompleteBipartite.edgeStage_correct, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges]),
+    (`BKWRegularLists.recover_vertex, #[localName `BKWRegularLists.rest_mem, localName `BKWRegularLists.addBase]),
+    (`BKWRegularLists.regular_iff, #[localName `BKWRegularLists.fixed_iff, localName `BKWRegularLists.recover_vertex, localName `BKWRegularLists.base_card, localName `BKWRegularLists.from_vertex]),
+    (`BKWSquareBadLists.split_iff, #[localName `BKWCompleteBipartite.cross_linked, localName `BKWSquareBadLists.left_row, localName `BKWSquareBadLists.right_row]),
+    (`BKWSquareBadLists.cannot_split, #[localName `BKWSquareBadLists.split_iff, localName `BKWCounterPalettes.monochromatic_row, localName `BKWSquareBadLists.spread_at]),
+    (`BKWSquareBadLists.explicit_bad, #[localName `BKWSquareBadLists.cannot_split, localName `BKWRegularLists.fixed_iff, localName `BKWRegularLists.recover_vertex, localName `BKWSquareBadLists.residual_size]),
+    (`BKWSquareBadLists.surplus_two_iff, #[localName `BKWSquareBadLists.padded_failure, localName `BKWRectangleComponents.small_degree]),
+    (`BKWSquareBadLists.vertex_two_iff, #[localName `BKWRegularLists.regular_iff, localName `BKWSquareBadLists.surplus_two_iff]),
+    (`ATColorPartitions.partition, #[localName `ATColorPartitions.missing_bound, localName `ATColorPartitions.contains_bound, localName `ATColorPartitions.contains_of_subset, localName `ATColorPartitions.union_estimate]),
+    (`ATColorPartitions.equal_shores, #[localName `ATColorPartitions.partition, localName `ATColorPartitions.vertex_lists, localName `BKWSquareBadLists.split_iff]),
+    (`ATColorPartitions.square_total, #[localName `BKWRegularLists.regular_iff, localName `ATColorPartitions.vertex_lists]),
+    (`ERTSevenTriples.row_obstruction, #[localName `ERTSevenTriples.monochrome, localName `ERTSevenTriples.line]),
+    (`ERTSevenTriples.nonchoosable, #[localName `ERTSevenTriples.row_obstruction, localName `BKWSquareBadLists.split_iff, localName `ERTSevenTriples.first_seven]),
+    (`ERTSevenTriples.total_obstruction, #[localName `ERTSevenTriples.nonchoosable, localName `ERTSevenTriples.repeat_size, localName `BKWRegularLists.fixed_iff, localName `BKWRegularLists.recover_vertex]),
+    (`ERTSevenTriples.exact_three_four, #[localName `ATColorPartitions.square_total, localName `BKWSquareBadLists.surplus_two_iff]),
+    (`ERTSevenTriples.exact_seven_eight, #[localName `ATColorPartitions.square_total, localName `ERTSevenTriples.total_obstruction]),
+    (`BKWFiveOrbit.sum_cyclic, #[`MathPapers.Combinatorics.BKWFiveOrbit.index_bijective, `MathPapers.Combinatorics.BKWFiveOrbit.move]),
+    (`BKWFiveNorm.exponent_sum, #[`MathPapers.Combinatorics.BKWFiveNorm.difference, `MathPapers.Combinatorics.BKWFiveNorm.lift_apply]),
+    (`BKWFiveNorm.coeff_mono, #[`MathPapers.Combinatorics.BKWFiveNorm.prod_monomials, `MathPapers.Combinatorics.BKWFiveNorm.exponent_sum, `MathPapers.Combinatorics.BKWFiveNorm.lift_injective]),
+    (`BKWFiveNorm.mixed_sum, #[`MathPapers.Combinatorics.BKWFiveNorm.mixed, `Fintype.prod_sum]),
+    (`BKWFiveNorm.mixed_move, #[`MathPapers.Combinatorics.BKWFiveNorm.plus, `MathPapers.Combinatorics.BKWFiveOrbit.move, `MvPolynomial.rename_rename]),
+    (`BKWFiveNorm.invariant, #[`MathPapers.Combinatorics.BKWFiveNorm.lift_apply, `MvPolynomial.coeff_rename_mapDomain]),
+    (`BKWFiveNorm.coeff_additive, #[`MathPapers.Combinatorics.BKWFiveNorm.mixed_sum, `MathPapers.Combinatorics.BKWFiveNorm.mixed_move, `MathPapers.Combinatorics.BKWFiveNorm.invariant, `MathPapers.Combinatorics.BKWFiveOrbit.sum_cyclic]),
+    (`BKWFiveNorm.coeff_fold, #[`MathPapers.Combinatorics.BKWFiveNorm.coeff_additive, `MathPapers.Combinatorics.BKWFiveNorm.coeff_mono]),
+    (`BKWFiveGraph.fold_block, #[`MathPapers.Combinatorics.BKWFiveGraph.rowNodes, `MathPapers.Combinatorics.BKWFiveGraph.colNodes, `MathPapers.Combinatorics.BKWFiveFolded.folded]),
+    (`BKWFiveGraph.reduce_mod_five, #[`MathPapers.Combinatorics.BKWFiveGraph.fold_block, `MathPapers.Combinatorics.BKWFiveNorm.coeff_fold, `MvPolynomial.coeff_map]),
+    (`BKWFiveGraph.degree_bound, #[`MvPolynomial.totalDegree_rename_le, `MathPapers.Combinatorics.BKWFiveGraph.block]),
+    (`BKWFiveGraph.all_conflicts, #[`MathPapers.Combinatorics.BKWFiveGraph.shifted_slots, `MathPapers.Combinatorics.BKWFiveGraph.row_pair, `MathPapers.Combinatorics.BKWFiveGraph.col_pair]),
+    (`BKWFiveGraph.separate, #[`MathPapers.Combinatorics.BKWFiveGraph.polynomial, `MvPolynomial.eval_rename, `MathPapers.Combinatorics.BKWFiveGraph.Directed]),
+    (`BKWFiveLists.local_lists, #[`MathPapers.Combinatorics.BKWFiveLists.exponent_profile, `MathPapers.Combinatorics.BKWFiveLists.at_edge, `MathPapers.Combinatorics.BKWFiveGraph.all_conflicts, `MathPapers.Combinatorics.BKWFiveGraph.separate, `MathPapers.Combinatorics.BKWFiveGraph.degree_bound, `MathPapers.Combinatorics.BKWFiveGraph.target_degree, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWFiveFoldedTerms.clique_terms, #[`Matrix.det_vandermonde, `Matrix.det_apply', `MvPolynomial.X_pow_eq_monomial]),
+    (`BKWFiveFoldedTerms.coefficient_sum, #[`MathPapers.Combinatorics.BKWFiveFoldedTerms.coefficient_side, `MathPapers.Combinatorics.BKWFiveFoldedTerms.impossible_left, `MathPapers.Combinatorics.BKWFiveFoldedTerms.clique_terms, `sub_pow_char]),
+    (`BKWFiveFoldedPermutations.good_of_powers, #[`MathPapers.Combinatorics.BKWFiveFoldedPermutations.powers_iff]),
+    (`BKWFiveFoldedPermutations.partner_powers, #[`MathPapers.Combinatorics.BKWFiveFoldedPermutations.partner_value]),
+    (`BKWFiveFoldedPermutations.partner_sign, #[`Equiv.Perm.sign_swap', `Int.units_mul_self]),
+    (`BKWFiveFoldedValue.column_sum, #[`MathPapers.Combinatorics.BKWFiveFoldedPermutations.good_of_powers, `MathPapers.Combinatorics.BKWFiveFoldedPermutations.partner_powers, `MathPapers.Combinatorics.BKWFiveFoldedPermutations.column_unique, `MathPapers.Combinatorics.BKWFiveFoldedPermutations.partner_sign]),
+    (`BKWFiveFoldedValue.count_rows, #[`MathPapers.Combinatorics.BKWFiveFoldedValue.split_perm, `MathPapers.Combinatorics.BKWFiveFoldedValue.after_five, `Fintype.card_perm]),
+    (`BKWFiveFoldedValue.coefficient, #[`MathPapers.Combinatorics.BKWFiveFoldedTerms.coefficient_sum, `MathPapers.Combinatorics.BKWFiveFoldedValue.column_sum, `MathPapers.Combinatorics.BKWFiveFoldedValue.count_rows]),
+    (`BKWFiveFive.coefficient_mod_five, #[`MathPapers.Combinatorics.BKWFiveGraph.reduce_mod_five, `MathPapers.Combinatorics.BKWFiveFoldedValue.coefficient, `MathPapers.Combinatorics.BKWFiveNorm.coeff_fold]),
+    (`BKWFiveFive.coefficient_nonzero, #[`MathPapers.Combinatorics.BKWFiveFive.coefficient_mod_five]),
+    (`BKWFiveFive.matching_lists, #[`MathPapers.Combinatorics.BKWFiveLists.local_lists, `MathPapers.Combinatorics.BKWFiveFive.coefficient_nonzero]),
+    (`BKWFiveFive.conjecture_C_five_five, #[`MathPapers.Combinatorics.BKWFiveFive.matching_lists, `MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWFiveFive.vertex_floor, #[`MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure]),
+    (`BKWFiveFive.sharp_budgets, #[`MathPapers.Combinatorics.BKWFiveFive.vertex_floor, `MathPapers.Combinatorics.BKWSquareBadLists.padded_failure, `MathPapers.Combinatorics.BKWSquareBadLists.explicit_bad]),
+    (`BKWPrimeFoldedRanks.good_of_compatible, #[localName `BKWPrimeFoldedRanks.compatible, localName `BKWPrimeFoldedRanks.good]),
+    (`BKWPrimeFoldedRanks.partner_compatible, #[localName `BKWPrimeFoldedRanks.value_at_small, localName `BKWPrimeFoldedRanks.value_at_top, localName `BKWPrimeFoldedRanks.value_at_second, localName `BKWPrimeFoldedRanks.lift_succ]),
+    (`BKWPrimeFoldedOffsets.offsets_once, #[localName `BKWPrimeFoldedOffsets.cyclicOffset, `ZMod.finEquiv]),
+    (`BKWPrimeFoldedOffsets.negate_offset, #[localName `BKWPrimeFoldedOffsets.cyclicOffset, `ZMod.finEquiv]),
+    (`BKWPrimeFoldedOffsets.canonical_sign, #[localName `BKWPrimeFoldedOffsets.twice_value, `Int.units_mul_self]),
+    (`BKWPrimeFoldedCount.count_rows, #[localName `BKWPrimeFoldedCount.two_images, localName `BKWPrimeFoldedCount.one_image, `Fintype.card_perm]),
+    (`BKWPrimeFoldedTerms.clique_terms, #[localName `BKWPrimeFoldedTerms.exp, `Matrix.det_vandermonde, `Matrix.det_apply']),
+    (`BKWPrimeFoldedTerms.coefficient_sum, #[localName `BKWPrimeFoldedTerms.coefficient_side, localName `BKWPrimeFoldedTerms.impossible_left, localName `BKWPrimeFoldedTerms.clique_terms, `sub_pow_char]),
+    (`BKWPrimeFoldedValue.column_sum, #[localName `BKWPrimeFoldedTerms.powers_iff, localName `BKWPrimeFoldedRanks.good_of_compatible, localName `BKWPrimeFoldedRanks.partner_compatible, localName `BKWPrimeFoldedRanks.column_unique, localName `BKWPrimeFoldedValue.partner_weight]),
+    (`BKWPrimeFoldedValue.coefficient_factorial, #[localName `BKWPrimeFoldedTerms.coefficient_sum, localName `BKWPrimeFoldedValue.column_sum, localName `BKWPrimeFoldedCount.count_rows]),
+    (`BKWPrimeFoldedValue.coefficient_nonzero, #[localName `BKWPrimeFoldedValue.coefficient_factorial, localName `BKWPrimeFoldedValue.weight_squared, `ZMod.wilsons_lemma]),
+    (`BKWPrimeFoldedValue.prime_coefficient, #[localName `BKWPrimeFoldedValue.reversed_coefficient, localName `BKWPrimeFoldedOffsets.canonical_sign, localName `BKWPrimeFoldedValue.coefficient_factorial, `ZMod.wilsons_lemma]),
+    (`BKWPrimeFoldedExamples.two, #[localName `BKWPrimeFoldedValue.reversed_coefficient]),
+    (`BKWPrimeFoldedExamples.five, #[localName `BKWPrimeFoldedValue.reversed_coefficient]),
+    (`BKWPrimeFoldedExamples.same_order_three, #[localName `BKWPrimeFoldedValue.coefficient_factorial, localName `BKWPrimeFoldedOffsets.canonical_sign]),
+    (`BKWPrimeOrbit.fiber_count, #[`MathPapers.Combinatorics.BKWPrimeOrbit.fiberAction, `IsPGroup.card_modEq_card_fixedPoints, `ZMod.eq_iff_modEq_nat]),
+    (`BKWPrimeOrbit.by_value, #[`Fintype.sum_fiberwise]),
+    (`BKWPrimeOrbit.sum_cyclic, #[`MathPapers.Combinatorics.BKWPrimeOrbit.fiber_count, `MathPapers.Combinatorics.BKWPrimeOrbit.by_value]),
+    (`BKWPrimeNorm.exponent_sum, #[`MathPapers.Combinatorics.BKWPrimeNorm.difference, `MathPapers.Combinatorics.BKWPrimeNorm.lift_apply]),
+    (`BKWPrimeNorm.coeff_mono, #[`MathPapers.Combinatorics.BKWPrimeNorm.prod_monomials, `MathPapers.Combinatorics.BKWPrimeNorm.exponent_sum, `MathPapers.Combinatorics.BKWPrimeNorm.lift_injective, `ZMod.pow_card]),
+    (`BKWPrimeNorm.mixed_sum, #[`MathPapers.Combinatorics.BKWPrimeNorm.mixed, `Fintype.prod_sum]),
+    (`BKWPrimeNorm.mixed_move, #[`MathPapers.Combinatorics.BKWPrimeNorm.plus, `MathPapers.Combinatorics.BKWPrimeOrbit.move, `MvPolynomial.rename_rename]),
+    (`BKWPrimeNorm.invariant, #[`MathPapers.Combinatorics.BKWPrimeNorm.lift_apply, `MvPolynomial.coeff_rename_mapDomain]),
+    (`BKWPrimeNorm.coeff_additive, #[`MathPapers.Combinatorics.BKWPrimeNorm.mixed_sum, `MathPapers.Combinatorics.BKWPrimeNorm.mixed_move, `MathPapers.Combinatorics.BKWPrimeNorm.invariant, `MathPapers.Combinatorics.BKWPrimeOrbit.sum_cyclic]),
+    (`BKWPrimeNorm.coeff_fold, #[`MathPapers.Combinatorics.BKWPrimeNorm.coeff_additive, `MathPapers.Combinatorics.BKWPrimeNorm.coeff_mono]),
+    (`BKWPrimeCells.negate_index, #[`MathPapers.Combinatorics.BKWPrimeFoldedOffsets.negate_offset]),
+    (`BKWPrimeCells.folded_nodes, #[`MathPapers.Combinatorics.BKWPrimeCells.negate_index, `MathPapers.Combinatorics.BKWPrimeCells.rowNodes, `MathPapers.Combinatorics.BKWPrimeCells.colNodes]),
+    (`BKWPrimeCells.fold_block, #[`MathPapers.Combinatorics.BKWPrimeCells.folded_nodes, `MathPapers.Combinatorics.BKWPrimeFoldedTerms.folded]),
+    (`BKWPrimeCells.reduce_mod_prime, #[`MathPapers.Combinatorics.BKWPrimeCells.fold_block, `MathPapers.Combinatorics.BKWPrimeNorm.coeff_fold, `MvPolynomial.coeff_map]),
+    (`BKWPrimeDegree.pair_count, #[`MathPapers.Combinatorics.BKWPrimeDegree.pairs, `Fin.card_Ioi]),
+    (`BKWPrimeDegree.degree_bound, #[`MathPapers.Combinatorics.BKWPrimeDegree.pair_count, `MathPapers.Combinatorics.BKWPrimeCells.block, `MvPolynomial.totalDegree_rename_le]),
+    (`BKWPrimeDegree.target_degree, #[`MathPapers.Combinatorics.BKWPrimeNorm.lift, `MathPapers.Combinatorics.BKWPrimeFoldedTerms.target]),
+    (`BKWPrimeClash.all_conflicts, #[`MathPapers.Combinatorics.BKWPrimeClash.shifted_slots, `MathPapers.Combinatorics.BKWPrimeClash.row_pair, `MathPapers.Combinatorics.BKWPrimeClash.col_pair]),
+    (`BKWPrimeClash.separate, #[`MathPapers.Combinatorics.BKWPrimeCells.polynomial, `MvPolynomial.eval_rename, `MathPapers.Combinatorics.BKWPrimeClash.Directed]),
+    (`BKWPrimeLists.grid_budget, #[`MathPapers.Combinatorics.BKWPrimeLists.slots, `MathPapers.Combinatorics.BKWPrimeFoldedTerms.target]),
+    (`BKWPrimeLists.local_lists, #[`MathPapers.Combinatorics.BKWPrimeLists.grid_budget, `MathPapers.Combinatorics.BKWPrimeLists.at_edge, `MathPapers.Combinatorics.BKWPrimeClash.all_conflicts, `MathPapers.Combinatorics.BKWPrimeClash.separate, `MathPapers.Combinatorics.BKWPrimeDegree.degree_bound, `MathPapers.Combinatorics.BKWPrimeDegree.target_degree, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWPrimeSquare.coefficient_mod_prime, #[`MathPapers.Combinatorics.BKWPrimeCells.reduce_mod_prime, `MathPapers.Combinatorics.BKWPrimeNorm.coeff_fold, `MathPapers.Combinatorics.BKWPrimeFoldedValue.reversed_coefficient, `IsPGroup.card_modEq_card_fixedPoints, `ZMod.wilsons_lemma]),
+    (`BKWPrimeSquare.coefficient_nonzero, #[`MathPapers.Combinatorics.BKWPrimeSquare.coefficient_mod_prime]),
+    (`BKWPrimeSquare.matching_lists, #[`MathPapers.Combinatorics.BKWPrimeLists.local_lists, `MathPapers.Combinatorics.BKWPrimeSquare.coefficient_nonzero]),
+    (`BKWPrimeSquare.conjecture_C_prime_square, #[`MathPapers.Combinatorics.BKWPrimeSquare.matching_lists, `MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWPrimeSquare.sharp_budgets, #[`MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure, `MathPapers.Combinatorics.BKWSquareBadLists.padded_failure, `MathPapers.Combinatorics.BKWSquareBadLists.explicit_bad]),
+    (`BKWMatchingExtension.exists_permutation, #[localName `BKWMatchingExtension.extendList_spec, localName `BKWMatchingExtension.extendList]),
+    (`BKWMatchingExtension.matching_iff_permutation, #[localName `BKWMatchingExtension.exists_permutation]),
+    (`BKWMatchingBudget.on_matching, #[localName `BKWMatchingExtension.exists_permutation, localName `BKWMatchingBudget.relabelColumns]),
+    (`BKWMatchingBudget.either_shore, #[localName `BKWMatchingBudget.on_matching, localName `BKWMatchingExtension.transpose_matching, localName `BKWMatchingBudget.swapShores]),
+    (`BKWMatchingBudget.from_actual_sizes, #[localName `BKWMatchingBudget.either_shore, localName `BKWMatchingBudget.deficits]),
+    (`BKWMatchingObstruction.stars_card, #[localName `BKWMatchingObstruction.stars, `Finset.card_product, `Finset.card_union_of_disjoint]),
+    (`BKWMatchingObstruction.impossible, #[localName `BKWMatchingObstruction.avoids_full_star, localName `BKWMatchingObstruction.stars_mem]),
+    (`BKWMatchingObstruction.all_orders, #[localName `BKWMatchingObstruction.stars_card, localName `BKWMatchingObstruction.impossible, localName `BKWMatchingObstruction.sizes]),
+    (`BKWMatchingTables.indexed_iff, #[localName `BKWMatchingTables.read_legal, localName `CompleteTotalLists.to_totalLegal, localName `BKWCompleteBipartite.cross_linked]),
+    (`BKWMatchingTables.bad_tables, #[localName `BKWMatchingTables.indexed_iff, localName `BKWMatchingObstruction.impossible, localName `BKWMatchingObstruction.sizes]),
+    (`BKWPrimeMatchingLists.prescribed, #[localName `BKWMatchingBudget.either_shore, localName `BKWPrimeSquare.matching_lists, localName `BKWPrimeFoldedValue.reversed_coefficient]),
+    (`BKWPrimeMatchingLists.endpoint_tables, #[localName `BKWPrimeMatchingLists.actual, localName `BKWMatchingBudget.from_actual_sizes, localName `BKWPrimeSquare.matching_lists, localName `CompleteTotalLists.to_totalLegal]),
+    (`BKWMatchingExamples.one, #[localName `BKWMatchingBudget.Diagonal, `Finset.pred_card_le_card_erase]),
+    (`BKWMatchingExamples.saving_five, #[localName `BKWPrimeMatchingLists.prescribed, localName `BKWMatchingExamples.small_matching]),
+    (`BKWMatchingExamples.seven_of_nine, #[localName `BKWMatchingObstruction.impossible, localName `BKWMatchingObstruction.stars_card]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -701,6 +849,33 @@ run_cmd do
              localName `CGMNLemmaEight.padded_rectangle, localName `AlonSearch.findWitness,
              localName `BKWTotalColoring.solve, localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
         throwError "Balanced K4,4 positivity uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "CGMNSquareExtension.") && (#[localName `CGMNLemmaEight.lemma_8_total, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve].contains dep) then
+        throwError "cgmn_square_lists uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "CGMNAugmentedDirections." || name.toString.startsWith "CGMNCliqueRankTransport.") && (#[localName `CliqueRankPolynomial.choose, localName `CGMNUniqueOrder.coefficient_one, localName `CGMNLemmaEight.augmented_profile, localName `CGMNLemmaEight.rectangle_coloring, localName `CGMNLemmaEight.lemma_8].contains dep) then
+        throwError "cgmn_augmented_directions uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWBalanced" || name.toString.startsWith "BKWThinRectangles.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `BKWTheoremCCounterexamples.fixed_constant_witness].contains dep) then
+        throwError "bkw_small_bipartite uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWRegularLists." || name.toString.startsWith "BKWSquareBadLists." || name.toString.startsWith "ATColorPartitions." || name.toString.startsWith "ERTSevenTriples.") && (#[localName `BKWTheoremCCounterexamples.fixed_constant_witness, localName `BKWThreeThree.five_four, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
+        throwError "bkw_regular_residual uses a different colouring route: {root}, {dep}"
+      if name.toString.startsWith "BKWFiveFive." &&
+          !(#[`BKWFiveFive.sharp_budgets, `BKWFiveFive.vertex_floor].contains name) &&
+          (#[localName `BKWFourFour.conjecture_C_four_four, localName `BKWFourScan.numerical,
+             localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.lemma_8,
+             localName `CGMNLemmaEight.padded_rectangle, localName `AlonSearch.findWitness,
+             localName `BKWTotalColoring.solve, localName `BKWSquareBadLists.padded_failure,
+             localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
+        throwError "Balanced K5,5 positivity uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWPrimeFoldedRanks" || name.toString.startsWith "BKWPrimeFoldedCount" || name.toString.startsWith "BKWPrimeFoldedOffsets" || name.toString.startsWith "BKWPrimeFoldedTerms" || name.toString.startsWith "BKWPrimeFoldedValue" || name.toString.startsWith "BKWPrimeFoldedExamples") && (#[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWFourFour.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C].contains dep) then
+        throwError "bkw_prime_folded_coefficient uses a different colouring route: {root}, {dep}"
+      if name.toString.startsWith "BKWPrimeSquare." && name != `BKWPrimeSquare.sharp_budgets &&
+          (#[localName `BKWFiveFive.conjecture_C_five_five, localName `BKWFourFour.conjecture_C_four_four,
+             localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.padded_rectangle,
+             localName `AlonSearch.findWitness, localName `BKWSectionSevenQuestions.conjecture_C,
+             localName `BKWTotalColoring.solve, localName `BKWSquareBadLists.padded_failure,
+             localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
+        throwError "Prime square positivity uses an unrelated colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWMatchingExtension" || name.toString.startsWith "BKWMatchingBudget" || name.toString.startsWith "BKWMatchingObstruction" || name.toString.startsWith "BKWMatchingTables" || name.toString.startsWith "BKWPrimeMatchingLists" || name.toString.startsWith "BKWMatchingExamples") && (#[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWFourFour.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C].contains dep) then
+        throwError "bkw_arbitrary_matching_lists uses a different colouring route: {root}, {dep}"
       let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
           "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => name.toString.startsWith n)
       if obstruction && (#[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7,

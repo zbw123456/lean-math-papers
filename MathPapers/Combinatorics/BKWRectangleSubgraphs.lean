@@ -74,12 +74,11 @@ noncomputable def layoutOf (G : Multi n m) (hs : simple G) (v : Fin n ↪ Positi
     ((cross e).choose_spec) (by change (cross e).choose = (cross f).choose at eq; rw [eq]; exact (cross f).choose_spec))⟩
   ends e := (cross e).choose_spec
 
-theorem rectangles (G : Multi n m) (hs : simple G) (bp : twoColor G univ side)
+noncomputable def shoreLayout (G : Multi n m) (hs : simple G) (bp : twoColor G univ side)
     (same : ∀ e, label (G.first.get e) = label (G.second.get e))
-    (hl : ∀ c, (shore label side c false).card ≤ a) (hr : ∀ c, (shore label side c true).card ≤ t)
-    (ha : 1 ≤ a) (hat : a < t) : BKWSectionSevenQuestions.mixedChoosable G (t+2) (t+1) := by
+    (hl : ∀ c, (shore label side c false).card ≤ a) (hr : ∀ c, (shore label side c true).card ≤ t) : Layout G I a t := by
   let v : Fin n ↪ Position I a t := ⟨slot label side hl hr,slot_injective label side hl hr⟩
-  apply pullback G (layoutOf G hs v ?_) ha hat
+  apply layoutOf G hs v
   intro e
   have ne := bp _ (mem_univ _) _ (mem_univ _) (show linked G (G.first.get e) (G.second.get e) from
     ⟨e,Or.inl ⟨rfl,rfl⟩⟩)
@@ -95,5 +94,11 @@ theorem rectangles (G : Multi n m) (hs : simple G) (bp : twoColor G univ side)
     exact ⟨p,Or.inl h⟩
   · obtain ⟨p,hy',hx'⟩ := orient _ _ hy hx (same e).symm
     exact ⟨p,Or.inr ⟨hx',hy'⟩⟩
+
+theorem rectangles (G : Multi n m) (hs : simple G) (bp : twoColor G univ side)
+    (same : ∀ e, label (G.first.get e) = label (G.second.get e))
+    (hl : ∀ c, (shore label side c false).card ≤ a) (hr : ∀ c, (shore label side c true).card ≤ t)
+    (ha : 1 ≤ a) (hat : a < t) : BKWSectionSevenQuestions.mixedChoosable G (t+2) (t+1) := by
+  exact pullback G (shoreLayout label side G hs bp same hl hr) ha hat
 
 end MathPapers.Combinatorics.BKWRectangleSubgraphs

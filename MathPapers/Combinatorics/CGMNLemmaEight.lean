@@ -17,9 +17,9 @@ def augmentedLists (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
   | .inr (.inr (.inl j)) => M j
   | .inr (.inr (.inr (i,j))) => N i j
 
-theorem augmented_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
+theorem augmented_profile (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
     (N : Fin r → Fin (r+1) → Finset ℕ) (hl : ∀ i, r+3 ≤ (L i).card)
-    (hm : ∀ j, r+1 ≤ (M j).card) (hn : ∀ i j, r+2 ≤ (N i j).card) :
+    (hm : ∀ j, r+1 ≤ (M j).card) (hn : ∀ i j, r+1 + JanssenRectangle.high i j ≤ (N i j).card) :
     ∃ x : Vertex r → ℕ, (∀ v, x v ∈ augmentedLists L M N v) ∧
       ∀ c : Clique r, Function.Injective (fun s => x (node c s)) := by
   classical
@@ -40,8 +40,7 @@ theorem augmented_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset 
     · change score (canonical r) (E i j) < (N i j).card
       rw [he]
       have h := hn i j
-      unfold JanssenRectangle.high
-      split <;> omega
+      omega
   obtain ⟨z,mem,inj⟩ := CliqueRankPolynomial.choose node rank Z (canonical r)
     CGMNUniqueOrder.proposition_12 large
   have recover (v) : (z v).toNat ∈ lists v ∧ ((z v).toNat : ℤ) = z v := by
@@ -50,11 +49,22 @@ theorem augmented_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset 
   refine ⟨fun v => (z v).toNat,fun v => (recover v).1,fun c s s' eq => inj c ?_⟩
   exact (recover _).2.symm.trans ((congrArg (fun n : ℕ => (n : ℤ)) eq).trans (recover _).2)
 
-theorem rectangle_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
+theorem augmented_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
     (N : Fin r → Fin (r+1) → Finset ℕ) (hl : ∀ i, r+3 ≤ (L i).card)
     (hm : ∀ j, r+1 ≤ (M j).card) (hn : ∀ i j, r+2 ≤ (N i j).card) :
+    ∃ x : Vertex r → ℕ, (∀ v, x v ∈ augmentedLists L M N v) ∧
+      ∀ c : Clique r, Function.Injective (fun s => x (node c s)) := by
+  apply augmented_profile L M N hl hm
+  intro i j
+  have bound := hn i j
+  unfold JanssenRectangle.high
+  split <;> omega
+
+theorem read_rectangle (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
+    (N : Fin r → Fin (r+1) → Finset ℕ) (x : Vertex r → ℕ)
+    (mem : ∀ v, x v ∈ augmentedLists L M N v)
+    (inj : ∀ c : Clique r, Function.Injective (fun s => x (node c s))) :
     Nonempty (Coloring L M N) := by
-  obtain ⟨x,mem,inj⟩ := augmented_coloring L M N hl hm hn
   refine ⟨⟨fun i => x (A i),fun j => x (B j),fun i j => x (E i j),
     fun i => mem (A i),fun j => mem (B j),fun i j => mem (E i j),?_,?_,?_,?_,?_⟩⟩
   · intro i j h
@@ -67,6 +77,20 @@ theorem rectangle_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset 
     exact Sum.inl.inj (inj (row i) (a₁ := .inl j) (a₂ := .inl k) h)
   · intro j i k h
     exact Sum.inl.inj (inj (col j) (a₁ := .inl i) (a₂ := .inl k) h)
+
+theorem profile_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
+    (N : Fin r → Fin (r+1) → Finset ℕ) (hl : ∀ i, r+3 ≤ (L i).card)
+    (hm : ∀ j, r+1 ≤ (M j).card) (hn : ∀ i j, r+1 + JanssenRectangle.high i j ≤ (N i j).card) :
+    Nonempty (Coloring L M N) := by
+  obtain ⟨x,mem,inj⟩ := augmented_profile L M N hl hm hn
+  exact read_rectangle L M N x mem inj
+
+theorem rectangle_coloring (L : Fin r → Finset ℕ) (M : Fin (r+1) → Finset ℕ)
+    (N : Fin r → Fin (r+1) → Finset ℕ) (hl : ∀ i, r+3 ≤ (L i).card)
+    (hm : ∀ j, r+1 ≤ (M j).card) (hn : ∀ i j, r+2 ≤ (N i j).card) :
+    Nonempty (Coloring L M N) := by
+  obtain ⟨x,mem,inj⟩ := augmented_coloring L M N hl hm hn
+  exact read_rectangle L M N x mem inj
 
 theorem lemma_8 (t : ℕ) (ht : 3 ≤ t) (L : Fin (t-1) → Finset ℕ) (M : Fin t → Finset ℕ)
     (N : Fin (t-1) → Fin t → Finset ℕ) (hl : ∀ i, t+2 ≤ (L i).card)
