@@ -1,141 +1,141 @@
 Build completed successfully.
-K6_MODULE_OK BKWLatinBorder mode=lake wall_seconds=1.12 sampled_peak_MiB=391.3
+K6_MODULE_OK BKWLatinBorder mode=lake wall_seconds=0.96 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSign mode=lake wall_seconds=1.28 sampled_peak_MiB=391.7
+K6_MODULE_OK BKWLatinSign mode=lake wall_seconds=0.95 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinRelabel mode=lake wall_seconds=1.28 sampled_peak_MiB=392.5
+K6_MODULE_OK BKWLatinRelabel mode=lake wall_seconds=0.96 sampled_peak_MiB=393.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinTrade mode=lake wall_seconds=1.27 sampled_peak_MiB=393.1
+K6_MODULE_OK BKWLatinTrade mode=lake wall_seconds=0.96 sampled_peak_MiB=392.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinTypes mode=lake wall_seconds=1.28 sampled_peak_MiB=393.6
+K6_MODULE_OK BKWLatinTypes mode=lake wall_seconds=0.96 sampled_peak_MiB=392.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinIndex mode=lake wall_seconds=1.44 sampled_peak_MiB=393.3
+K6_MODULE_OK BKWLatinIndex mode=lake wall_seconds=0.96 sampled_peak_MiB=392.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowBlocks mode=lake wall_seconds=1.28 sampled_peak_MiB=391.9
+K6_MODULE_OK BKWLatinRowBlocks mode=lake wall_seconds=0.96 sampled_peak_MiB=393.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert0 mode=lake wall_seconds=1.29 sampled_peak_MiB=391.7
+K6_MODULE_OK BKWLatinRowCert0 mode=lake wall_seconds=0.95 sampled_peak_MiB=392.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert1 mode=lake wall_seconds=1.28 sampled_peak_MiB=392.3
+K6_MODULE_OK BKWLatinRowCert1 mode=lake wall_seconds=0.95 sampled_peak_MiB=391.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert2 mode=lake wall_seconds=1.27 sampled_peak_MiB=393.9
+K6_MODULE_OK BKWLatinRowCert2 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert3 mode=lake wall_seconds=1.12 sampled_peak_MiB=391.3
+K6_MODULE_OK BKWLatinRowCert3 mode=lake wall_seconds=0.95 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert4 mode=lake wall_seconds=1.12 sampled_peak_MiB=391.5
+K6_MODULE_OK BKWLatinRowCert4 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert5 mode=lake wall_seconds=1.13 sampled_peak_MiB=392.1
+K6_MODULE_OK BKWLatinRowCert5 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinClassify mode=lake wall_seconds=1.28 sampled_peak_MiB=391.9
+K6_MODULE_OK BKWLatinClassify mode=lake wall_seconds=0.96 sampled_peak_MiB=391.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenFiber mode=lake wall_seconds=1.12 sampled_peak_MiB=391.4
+K6_MODULE_OK BKWLatinSevenFiber mode=lake wall_seconds=1.11 sampled_peak_MiB=391.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenRows mode=lake wall_seconds=1.42 sampled_peak_MiB=392.6
+K6_MODULE_OK BKWLatinSevenRows mode=lake wall_seconds=1.28 sampled_peak_MiB=391.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenMasks mode=lake wall_seconds=1.27 sampled_peak_MiB=393.0
+K6_MODULE_OK BKWLatinSevenMasks mode=lake wall_seconds=1.12 sampled_peak_MiB=394.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCover mode=lake wall_seconds=1.28 sampled_peak_MiB=392.3
+K6_MODULE_OK BKWLatinSevenCover mode=lake wall_seconds=0.96 sampled_peak_MiB=391.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCatalogue mode=lake wall_seconds=1.28 sampled_peak_MiB=392.1
+K6_MODULE_OK BKWLatinSevenCatalogue mode=lake wall_seconds=0.96 sampled_peak_MiB=391.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenJoin mode=lake wall_seconds=1.28 sampled_peak_MiB=392.2
+K6_MODULE_OK BKWLatinSevenJoin mode=lake wall_seconds=0.95 sampled_peak_MiB=391.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCertificate mode=lake wall_seconds=1.28 sampled_peak_MiB=392.6
+K6_MODULE_OK BKWLatinSevenCertificate mode=lake wall_seconds=1.57 sampled_peak_MiB=392.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLookup mode=lake wall_seconds=1.28 sampled_peak_MiB=392.0
+K6_MODULE_OK BKWLatinSevenLookup mode=lake wall_seconds=1.12 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData0 mode=lake wall_seconds=1.41 sampled_peak_MiB=392.2
+K6_MODULE_OK BKWLatinSevenData0 mode=lake wall_seconds=1.26 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData1 mode=lake wall_seconds=1.58 sampled_peak_MiB=392.9
+K6_MODULE_OK BKWLatinSevenData1 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData2 mode=lake wall_seconds=1.44 sampled_peak_MiB=394.3
+K6_MODULE_OK BKWLatinSevenData2 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData3 mode=lake wall_seconds=1.28 sampled_peak_MiB=392.2
+K6_MODULE_OK BKWLatinSevenData3 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData4 mode=lake wall_seconds=1.29 sampled_peak_MiB=392.4
+K6_MODULE_OK BKWLatinSevenData4 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenTree mode=lake wall_seconds=1.28 sampled_peak_MiB=392.8
+K6_MODULE_OK BKWLatinSevenTree mode=lake wall_seconds=1.12 sampled_peak_MiB=391.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenXor mode=lake wall_seconds=1.43 sampled_peak_MiB=392.0
+K6_MODULE_OK BKWLatinSevenXor mode=lake wall_seconds=0.96 sampled_peak_MiB=390.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenFactors mode=lake wall_seconds=1.42 sampled_peak_MiB=391.9
+K6_MODULE_OK BKWLatinSevenFactors mode=lake wall_seconds=0.96 sampled_peak_MiB=391.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenMatch mode=lake wall_seconds=1.28 sampled_peak_MiB=393.1
+K6_MODULE_OK BKWLatinSevenMatch mode=lake wall_seconds=0.96 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenWeight mode=lake wall_seconds=0.96 sampled_peak_MiB=392.5
+K6_MODULE_OK BKWLatinSevenWeight mode=lake wall_seconds=0.96 sampled_peak_MiB=392.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenJoinSum mode=lake wall_seconds=0.96 sampled_peak_MiB=391.7
+K6_MODULE_OK BKWLatinSevenJoinSum mode=lake wall_seconds=0.96 sampled_peak_MiB=392.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenSum mode=lake wall_seconds=0.96 sampled_peak_MiB=391.8
+K6_MODULE_OK BKWLatinSevenSum mode=lake wall_seconds=0.96 sampled_peak_MiB=392.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCorrect mode=lake wall_seconds=0.96 sampled_peak_MiB=390.9
+K6_MODULE_OK BKWLatinSevenCorrect mode=lake wall_seconds=0.96 sampled_peak_MiB=391.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenChunks mode=lake wall_seconds=0.96 sampled_peak_MiB=392.1
+K6_MODULE_OK BKWLatinSevenChunks mode=lake wall_seconds=0.96 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast0 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.6
+K6_MODULE_OK BKWLatinSevenLast0 mode=lake wall_seconds=0.95 sampled_peak_MiB=390.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast1 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.7
+K6_MODULE_OK BKWLatinSevenLast1 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast2 mode=lake wall_seconds=0.96 sampled_peak_MiB=390.4
+K6_MODULE_OK BKWLatinSevenLast2 mode=lake wall_seconds=1.12 sampled_peak_MiB=394.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast3 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.8
+K6_MODULE_OK BKWLatinSevenLast3 mode=lake wall_seconds=1.27 sampled_peak_MiB=393.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast4 mode=lake wall_seconds=1.41 sampled_peak_MiB=392.2
+K6_MODULE_OK BKWLatinSevenLast4 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast5 mode=lake wall_seconds=1.28 sampled_peak_MiB=391.6
+K6_MODULE_OK BKWLatinSevenLast5 mode=lake wall_seconds=0.95 sampled_peak_MiB=391.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast6 mode=lake wall_seconds=1.44 sampled_peak_MiB=392.2
+K6_MODULE_OK BKWLatinSevenLast6 mode=lake wall_seconds=0.96 sampled_peak_MiB=390.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast7 mode=lake wall_seconds=1.28 sampled_peak_MiB=393.6
+K6_MODULE_OK BKWLatinSevenLast7 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLastTable mode=lake wall_seconds=1.28 sampled_peak_MiB=392.5
+K6_MODULE_OK BKWLatinSevenLastTable mode=lake wall_seconds=0.96 sampled_peak_MiB=391.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly0 mode=lake wall_seconds=1.27 sampled_peak_MiB=393.5
+K6_MODULE_OK BKWLatinSevenEarly0 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly1 mode=lake wall_seconds=1.12 sampled_peak_MiB=390.7
+K6_MODULE_OK BKWLatinSevenEarly1 mode=lake wall_seconds=0.95 sampled_peak_MiB=393.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly2 mode=lake wall_seconds=1.28 sampled_peak_MiB=391.1
+K6_MODULE_OK BKWLatinSevenEarly2 mode=lake wall_seconds=0.96 sampled_peak_MiB=394.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly3 mode=lake wall_seconds=1.58 sampled_peak_MiB=392.6
+K6_MODULE_OK BKWLatinSevenEarly3 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly4 mode=lake wall_seconds=1.58 sampled_peak_MiB=393.0
+K6_MODULE_OK BKWLatinSevenEarly4 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly5 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.4
+K6_MODULE_OK BKWLatinSevenEarly5 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly6 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.5
+K6_MODULE_OK BKWLatinSevenEarly6 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly7 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.7
+K6_MODULE_OK BKWLatinSevenEarly7 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenFirstTable mode=lake wall_seconds=1.27 sampled_peak_MiB=392.8
+K6_MODULE_OK BKWLatinSevenFirstTable mode=lake wall_seconds=1.12 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount0 mode=lake wall_seconds=1.73 sampled_peak_MiB=392.2
+K6_MODULE_OK BKWLatinSevenCount0 mode=lake wall_seconds=1.12 sampled_peak_MiB=391.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount1 mode=lake wall_seconds=0.95 sampled_peak_MiB=390.2
+K6_MODULE_OK BKWLatinSevenCount1 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount2 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.0
+K6_MODULE_OK BKWLatinSevenCount2 mode=lake wall_seconds=0.95 sampled_peak_MiB=393.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount3 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.0
+K6_MODULE_OK BKWLatinSevenCount3 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount4 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.8
+K6_MODULE_OK BKWLatinSevenCount4 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount5 mode=lake wall_seconds=0.96 sampled_peak_MiB=390.5
+K6_MODULE_OK BKWLatinSevenCount5 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount6 mode=lake wall_seconds=1.12 sampled_peak_MiB=393.0
+K6_MODULE_OK BKWLatinSevenCount6 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount7 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.5
+K6_MODULE_OK BKWLatinSevenCount7 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount8 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.4
+K6_MODULE_OK BKWLatinSevenCount8 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount9 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.2
+K6_MODULE_OK BKWLatinSevenCount9 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount10 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.1
+K6_MODULE_OK BKWLatinSevenCount10 mode=lake wall_seconds=1.11 sampled_peak_MiB=392.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount11 mode=lake wall_seconds=1.11 sampled_peak_MiB=391.7
+K6_MODULE_OK BKWLatinSevenCount11 mode=lake wall_seconds=1.12 sampled_peak_MiB=393.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount12 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.1
+K6_MODULE_OK BKWLatinSevenCount12 mode=lake wall_seconds=1.12 sampled_peak_MiB=391.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount13 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.8
+K6_MODULE_OK BKWLatinSevenCount13 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount14 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.7
+K6_MODULE_OK BKWLatinSevenCount14 mode=lake wall_seconds=0.95 sampled_peak_MiB=389.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenValue mode=lake wall_seconds=0.96 sampled_peak_MiB=392.1
-K6_CERTIFICATES_OK 7b8ba6b50f84df05ef3dd17c5a0655b65c737bf659d9d5772a79a4520d0350a7 modules=70 mode=lake wall_seconds=83.70 sampled_peak_MiB=394.3
+K6_MODULE_OK BKWLatinSevenValue mode=lake wall_seconds=1.12 sampled_peak_MiB=393.7
+K6_CERTIFICATES_OK 7b8ba6b50f84df05ef3dd17c5a0655b65c737bf659d9d5772a79a4520d0350a7 modules=70 mode=lake wall_seconds=70.59 sampled_peak_MiB=394.7

@@ -1834,6 +1834,590 @@ def check_coverage(declarations, reachable):
         if full_name != "MathPapers.Combinatorics." + suffix:
             raise RuntimeError(f"Incorrect declaration for {suffix}")
         extra_roots.append(full_name)
+    result = search["bkw_crown_witness"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWCrownWitnessCore.induced_simple",
+            "BKWCrownWitnessCore.smaller",
+            "BKWCrownWitnessCore.survives",
+            "BKWCrownWitnessCore.same_list",
+            "BKWCrownWitnessCore.nonbipartite",
+            "BKWCrownWitnessCore.witness",
+            "BKWCrownWitness.first_exists",
+            "BKWCrownWitness.to_core",
+            "BKWCrownWitness.first_degree",
+            "BKWCrownWitness.first_induced",
+            "BKWCrownWitness.edge_floor",
+            "BKWCrownWitness.reduction",
+            "BKWCrownWitness.simple_iff",
+            "BKWCrownWitness.multi_iff",
+        }:
+        raise RuntimeError("Incomplete bkw_crown_witness audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_crown_split"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWCrownSplitTable.complement",
+            "BKWCrownSplitTable.conflict_inside",
+            "BKWCrownSplitTable.paste",
+            "BKWCrownSplitTable.assemble",
+            "BKWCrownSplit.list_iff",
+            "BKWCrownSplit.ordinary_iff",
+            "BKWCrownSplit.list_max",
+            "BKWCrownSplit.ordinary_max",
+            "BKWCrownSplit.either_side",
+            "BKWCrownSplitFirst.size_lt",
+            "BKWCrownSplitFirst.first_connected",
+            "BKWCrownSplitFirst.connected_iff",
+        }:
+        raise RuntimeError("Incomplete bkw_crown_split audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_crown_edge"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWCrownEdgeRows.select_simple",
+            "BKWCrownEdgeRows.select_ordinary",
+            "BKWCrownEdgeRows.back",
+            "BKWCrownEdgeFill.restore",
+            "BKWCrownEdgeFill.light",
+            "BKWCrownEdge.critical_exists",
+            "BKWCrownEdge.row_gap",
+            "BKWCrownEdge.row_lists",
+            "BKWCrownEdge.endpoint",
+            "BKWCrownEdge.heavy",
+            "BKWCrownEdge.critical_iff",
+        }:
+        raise RuntimeError("Incomplete bkw_crown_edge audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_eleven_cubic"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWElevenCubicCase0.lists",
+            "BKWElevenCubicCase1.lists",
+            "BKWElevenCubicCase2.lists",
+            "BKWElevenCubicCase3.lists",
+            "BKWElevenCubicCase4.lists",
+            "BKWElevenCubicCase5.lists",
+            "BKWElevenCubicCase6.lists",
+            "BKWElevenCubicCases.lists",
+            "BKWElevenCubicCover.cover",
+            "BKWElevenCubicHard.transferProfile",
+            "BKWElevenCubicHard.hard",
+            "BKWElevenCubicFinish.merge",
+            "BKWElevenCubicFinish.finish",
+            "BKWElevenCubicFinish.fill_vertices",
+            "BKWElevenCubicCounts.split",
+            "BKWElevenCubicCounts.right_zero",
+            "BKWElevenCubicCounts.e_cost",
+            "BKWElevenCubicRestore.first",
+            "BKWElevenCubicRestore.filtered",
+            "BKWElevenCubicRestore.reduce",
+            "BKWElevenCubicThree.three",
+            "BKWElevenCubicThree.at_most_three",
+            "BKWElevenCubicWidth.count",
+            "BKWElevenCubicWidth.directed",
+            "BKWElevenCubicWidth.five",
+            "BKWElevenCubicWidth.eleven",
+            "BKWElevenCubicAlgorithm.solve_correct",
+            "BKWElevenCubicAlgorithm.time",
+            "BKWElevenCubicAlgorithm.test_lists",
+        }:
+        raise RuntimeError("Incomplete bkw_eleven_cubic audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_crown_brooks"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWCrownBrooksCut.closed_all",
+            "BKWCrownBrooksPeel.budget",
+            "BKWCrownBrooksPeel.room",
+            "BKWCrownBrooksPeel.peel",
+            "BKWCrownBrooksPaint.residual",
+            "BKWCrownBrooksPaint.precolour",
+            "BKWCrownBrooksPaint.common",
+            "BKWCrownBrooksPaint.colour",
+            "BKWCrownBrooks.conflict_bound",
+            "BKWCrownBrooks.connected_upper",
+            "BKWCrownBrooks.upper",
+            "BKWCrownBrooks.list_bound",
+            "BKWCrownBrooks.positive_gap",
+            "BKWCrownBrooksCritical.obstruction",
+            "BKWCrownBrooksCritical.local_bound",
+            "BKWCrownBrooksCritical.minimum_three",
+            "BKWCrownBrooksCritical.stronger",
+            "BKWCrownBrooksCritical.minimum_iff",
+        }:
+        raise RuntimeError("Incomplete bkw_crown_brooks audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_crown_multi"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWCrownMultiCounts.overlap",
+            "BKWCrownMultiCounts.distinct_bound",
+            "BKWCrownMultiCounts.vertex_count",
+            "BKWCrownMultiCounts.edge_count",
+            "BKWCrownMultiFill.fill_precise",
+            "BKWCrownMultiFill.forced",
+            "BKWCrownMulti.opposite_of_mem",
+            "BKWCrownMulti.outside",
+            "BKWCrownMulti.precise",
+            "BKWCrownMulti.linked_bound",
+        }:
+        raise RuntimeError("Incomplete bkw_crown_multi audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_crown_bundle"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWCrownBundleHall.near_full",
+            "BKWCrownBundleHall.choose_extra",
+            "BKWCrownBundleHall.reserve",
+            "BKWCrownBundlePaste.paste",
+            "BKWCrownBundlePaste.block",
+            "BKWCrownBundleCounts.cluster_card",
+            "BKWCrownBundleCounts.clique",
+            "BKWCrownBundleCounts.outside_touch",
+            "BKWCrownBundleCounts.total_edge",
+            "BKWCrownBundleCounts.total_bound",
+            "BKWCrownBundleCounts.outside_bound",
+            "BKWCrownBundleRoom.count_free",
+            "BKWCrownBundleRoom.finish",
+            "BKWCrownBundle.row_subset",
+            "BKWCrownBundle.holds",
+            "BKWCrownBundle.external",
+            "BKWCrownBundle.pair_bound",
+            "BKWCrownBundle.multiplicity",
+            "BKWCrownBundle.subcubic",
+            "BKWCrownBundle.subcubic_simple",
+            "BKWCrownBundle.cubic_case",
+        }:
+        raise RuntimeError("Incomplete bkw_crown_bundle audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_eleven_five"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWElevenFivePartitions.cover",
+            "BKWElevenFiveHosts.reduce",
+            "BKWElevenFiveMerge.lists",
+            "BKWElevenFiveCrown.lists",
+            "BKWElevenFiveSwap.sign",
+            "BKWElevenFivePair.some_test",
+            "BKWElevenFiveLists.stronger",
+            "BKWElevenFiveSplice.mixed",
+            "BKWElevenFiveReduction.six",
+            "BKWElevenFiveReduction.necessary",
+            "BKWElevenFiveReduction.equivalence",
+            "BKWElevenFiveCut.decompose",
+            "BKWElevenFiveTriangle.identity",
+            "BKWElevenFiveTriangle.some_test",
+            "BKWElevenFiveTriangleGrid.pick",
+            "BKWElevenFiveTriangleSlots.good",
+            "BKWElevenFiveFinal.last",
+            "BKWElevenFiveFinal.mixed",
+        }:
+        raise RuntimeError("Incomplete bkw_eleven_five audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_eleven_four"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWElevenFourFrame.arrange",
+            "BKWElevenFourNormalize.four",
+            "BKWElevenFourNormalize.normalized",
+            "BKWElevenFourTables.cover",
+            "BKWElevenFourReduction.rectangle",
+            "BKWElevenFourReduction.obstruction",
+            "BKWElevenFourReduction.core_reduction",
+            "BKWElevenFourReduction.equivalence",
+            "BKWElevenFourMaximal.representative",
+            "BKWElevenFourMaximal.small_core",
+        }:
+        raise RuntimeError("Incomplete bkw_eleven_four audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_cycle"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSCycleTerm.recover",
+            "JMSCycleTerm.special",
+            "JMSCycleTerm.live",
+            "JMSCycleIdentity.expansion",
+            "JMSCycleWalk.exists_walk",
+            "JMSCycleWalk.unique",
+            "JMSCyclePolynomial.powers_iff",
+            "JMSCyclePolynomial.expanded",
+            "JMSCycleCoefficient.collect",
+            "JMSCycleCoefficient.picked_weight",
+            "JMSCycleCoefficient.coefficient",
+            "JMSCycleGrid.cell_degree",
+            "JMSCycleGrid.target_degree",
+            "JMSCycleGrid.top",
+            "JMSCycleGrid.nonzero",
+            "JMSCycleGrid.grid",
+            "JMSCycleLists.finite_labels",
+            "JMSCycleLists.sharpened",
+            "JMSCycleLists.lemma_3_2",
+        }:
+        raise RuntimeError("Incomplete jms_cycle audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_thick"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSThickStates.start",
+            "JMSThickStates.second",
+            "JMSThickStates.regular",
+            "JMSThickStates.no_one",
+            "JMSThickWalk.good",
+            "JMSThickWalk.suffix",
+            "JMSThickWalk.exhaustive",
+            "JMSThickCoefficient.powers_goal",
+            "JMSThickCoefficient.signs",
+            "JMSThickCoefficient.cancel",
+            "JMSThickCoefficient.coefficient",
+            "JMSThickGrid.goal_degree",
+            "JMSThickGrid.top",
+            "JMSThickGrid.grid",
+            "JMSThickGrid.finite_labels",
+            "JMSThickGrid.prescribed",
+            "JMSThickLists.prev",
+            "JMSThickLists.at_site",
+            "JMSThickLists.preassigned",
+            "JMSThickLists.lemma_3_3",
+        }:
+        raise RuntimeError("Incomplete jms_thick audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_small"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSSmallPolynomial.half",
+            "JMSSmallPolynomial.entry",
+            "JMSSmallPolynomial.single",
+            "JMSSmallPolynomial.transition",
+            "JMSSmallTri.unique",
+            "JMSSmallQuad.unique",
+            "JMSSmallTri.coefficient",
+            "JMSSmallQuad.coefficient",
+            "JMSSmallDegree.tri",
+            "JMSSmallDegree.quad",
+            "JMSSmallDegree.top",
+            "JMSSmallDegree.tri_top",
+            "JMSSmallDegree.quad_top",
+            "JMSSmallLists.labelled",
+            "JMSSmallLists.triangle",
+            "JMSSmallLists.square",
+        }:
+        raise RuntimeError("Incomplete jms_small audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_ring"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSRingShortest.make",
+            "JMSRingShortest.exists_cycle",
+            "JMSRingShortest.shortest",
+            "JMSRingArcs.chord",
+            "JMSRingOutside.arc_length",
+            "JMSRingOutside.lengths",
+            "JMSRingOutside.common",
+            "JMSRingFrame.third",
+            "JMSRingFrame.construct",
+            "JMSRingRows.along",
+            "JMSRingRows.spoke",
+            "JMSRingRows.spoke_inj",
+            "JMSRingRows.disjoint",
+            "JMSRingRows.edge_inj",
+            "JMSRingRows.star_rows",
+        }:
+        raise RuntimeError("Incomplete jms_ring audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_pattern"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSPatternCases.possible",
+            "JMSPatternCases.many_tri",
+            "JMSPatternCases.many_quad",
+            "JMSPatternBudget.two",
+            "JMSPatternBudget.three",
+            "JMSPatternBudget.four",
+            "JMSPatternBudget.plain",
+            "JMSPatternBudget.single",
+            "JMSPatternColor.tri",
+            "JMSPatternColor.quad",
+            "JMSPatternColor.color",
+            "JMSPatternColor.frame_color",
+        }:
+        raise RuntimeError("Incomplete jms_pattern audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_paste"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSPasteLayout.inj",
+            "JMSPasteLayout.absent",
+            "JMSPasteLayout.preserve",
+            "JMSPasteLayout.proper_subset",
+            "JMSPasteExternal.vertex_count",
+            "JMSPasteExternal.rim_count",
+            "JMSPasteExternal.external",
+            "JMSPasteExternal.spoke_count",
+            "JMSPasteConflicts.vertices",
+            "JMSPasteConflicts.rims",
+            "JMSPasteConflicts.rim_outer",
+            "JMSPasteConflicts.outers",
+            "JMSPasteConflicts.proper",
+            "JMSPasteFill.budget",
+            "JMSPasteFill.extend",
+            "JMSPasteCubic.reduce",
+            "JMSPasteCubic.cubic",
+            "JMSPasteCubic.critical",
+        }:
+        raise RuntimeError("Incomplete jms_paste audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_bound"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSBoundRows.select_bound",
+            "JMSBoundRows.low",
+            "JMSBoundParallel.duplicate",
+            "JMSBoundParallel.spare",
+            "JMSBoundParallel.repeated",
+            "JMSBoundSubcubic.core_case",
+            "JMSBoundSubcubic.restore",
+            "JMSBoundSubcubic.below",
+            "JMSBoundSubcubic.subcubic",
+            "JMSBoundSubcubic.list_number",
+            "JMSBoundLabels.lift",
+            "JMSBoundSpokes.representatives",
+            "JMSBoundSpokes.fill",
+            "JMSBoundTheorem.mixed",
+            "JMSBoundTheorem.theorem_3_1",
+            "JMSBoundSharp.sharp",
+            "JMSBoundSharp.gap",
+            "JMSBoundSharp.equality",
+        }:
+        raise RuntimeError("Incomplete jms_bound audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_eleven_easy"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWElevenEasyCycle.zero",
+            "BKWElevenEasyCycle.one",
+            "BKWElevenEasyFold.five",
+            "BKWElevenEasyGrid.coefficient_value",
+            "BKWElevenEasyTwo.grid",
+            "BKWElevenEasyTwo.build",
+            "BKWElevenEasyTwo.two",
+            "BKWElevenEasyReduction.easy",
+            "BKWElevenEasyReduction.equivalence",
+        }:
+        raise RuntimeError("Incomplete bkw_eleven_easy audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_dp"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSDPPath.sound",
+            "JMSDPPath.complete",
+            "JMSDPCycle.sound",
+            "JMSDPCycle.complete",
+            "JMSDPCycle.cyclic_sound",
+            "JMSDPCycle.cyclic_complete",
+            "JMSDPClock.frontier",
+            "JMSDPClock.layer",
+            "JMSDPClock.time",
+            "JMSDPLocal.encode",
+            "JMSDPLocal.decode",
+            "JMSDPSolver.correct",
+            "JMSDPSolver.succeeds",
+            "JMSDPSolver.failure",
+            "JMSDPSolver.total",
+            "JMSDPSolver.extend_frame",
+            "JMSDPWork.states_le",
+            "JMSDPWork.time_bound",
+            "JMSDPWork.verified",
+        }:
+        raise RuntimeError("Incomplete jms_dp audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_walk"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSWalkWord.sound",
+            "JMSWalkWord.complete",
+            "JMSWalkRepeat.first",
+            "JMSWalkRepeat.shorter",
+            "JMSWalkRepeat.minimal",
+            "JMSWalkSearch.origin",
+            "JMSWalkSearch.least",
+            "JMSWalkSearch.success",
+            "JMSWalkWork.width_ok",
+            "JMSWalkWork.trial_bound",
+            "JMSWalkWork.time_bound",
+            "JMSWalkWork.verified",
+            "JMSWalkFrame.first_ok",
+            "JMSWalkFrame.shortest",
+            "JMSWalkFrame.row_ok",
+            "JMSWalkFrame.size",
+        }:
+        raise RuntimeError("Incomplete jms_walk audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_local"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSLocalEnumerate.cover",
+            "JMSLocalEnumerate.size",
+            "JMSLocalEnumerate.trials",
+            "JMSLocalPaint.paint_ok",
+            "JMSLocalPaint.success",
+            "JMSLocalPaint.correct",
+            "JMSLocalParallel.block",
+            "JMSLocalParallel.feasible",
+            "JMSLocalParallel.size",
+            "JMSLocalParallel.success",
+            "JMSLocalCubic.read",
+            "JMSLocalCubic.success",
+            "JMSLocalCubic.fits",
+            "JMSLocalCubic.correct",
+            "JMSLocalLight.hold",
+            "JMSLocalLight.restore",
+            "JMSLocalLight.correct",
+        }:
+        raise RuntimeError("Incomplete jms_local audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_run"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSRunChoose.has_row",
+            "JMSRunChoose.two_rows",
+            "JMSRunRecursion.correct",
+            "JMSRunAPI.success",
+            "JMSRunAPI.correct",
+            "JMSRunExamples.uniform",
+        }:
+        raise RuntimeError("Incomplete jms_run audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_half"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSHalfAvailable.room",
+            "JMSHalfAvailable.count",
+            "JMSHalfAvailable.allowed",
+            "JMSHalfGreedy.same",
+            "JMSHalfGreedy.prefix_ok",
+            "JMSHalfGreedy.correct",
+            "JMSHalfAPI.success",
+            "JMSHalfAPI.correct",
+            "JMSHalfAPI.failure",
+            "JMSHalfAPI.five",
+        }:
+        raise RuntimeError("Incomplete jms_half audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["jms_time"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSTimeBudget.initial",
+            "JMSTimeBudget.rows",
+            "JMSTimeBudget.induced",
+            "JMSTimeBudget.available",
+            "JMSTimeLocal.cluster_bound",
+            "JMSTimeLocal.cycle_bound",
+            "JMSTimeLocal.walk_bound",
+            "JMSTimeCorollary.agrees",
+            "JMSTimeCorollary.time_bound",
+            "JMSTimeCorollary.mixed",
+            "JMSTimeCorollary.corollary_3_1",
+        }:
+        raise RuntimeError("Incomplete jms_time audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_eleven_single"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWElevenSingleProof.solve",
+            "BKWElevenSingleGrid3.lists",
+            "BKWElevenSingleGrid4.lists",
+            "BKWElevenSingleGrid6.lists",
+            "BKWElevenSingleGrid7.lists",
+            "BKWElevenSingleGrid8.lists",
+            "BKWElevenSingleGrid9.lists",
+            "BKWElevenSingleReduction.single",
+            "BKWElevenSingleReduction.equivalence",
+        }:
+        raise RuntimeError("Incomplete bkw_eleven_single audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_eleven_high"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWElevenHighProof.solve",
+            "BKWElevenHighGrid10.lists",
+            "BKWElevenHighGrid11.lists",
+            "BKWElevenHighGrid12.lists",
+            "BKWElevenHighGrid13.lists",
+            "BKWElevenHighGrid14.lists",
+            "BKWElevenHighFinal.pending",
+            "BKWElevenHighFinal.mixed",
+        }:
+        raise RuntimeError("Incomplete bkw_eleven_high audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_eleven_final"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWElevenBoundary.lists",
+            "BKWElevenLarge.high",
+            "BKWElevenTime.time",
+            "BKWElevenFinal.mixed",
+            "BKWElevenFinal.solve_correct",
+            "BKWElevenFinal.time",
+            "BKWElevenFinalCore.local_case",
+            "BKWElevenFinalCore.core_components",
+            "BKWElevenFinalCore.small_components",
+            "BKWElevenFinalCore.necessary",
+        }:
+        raise RuntimeError("Incomplete bkw_eleven_final audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -1982,8 +2566,27 @@ def main() -> None:
         modules = [str(p.relative_to(ROOT).with_suffix("")).replace("/", ".") for p in sources]
         audit.write_text("\n".join(f"import {m}" for m in modules) + "\n\n" +
                          "\n".join(f"#print axioms {d['name']}" for d in declarations) + "\n")
-        output = run(["bash", "scripts/lake.sh", "env", "lean", "-DwarningAsError=true",
-                      "reports/AxiomAudit.lean"], "axioms.log")
+        # Keep the complete replay file, but bound Lean's stack use per process.
+        # Every shard imports all sources and retains the original declaration order.
+        imports, queries = audit.read_text().split("\n\n", 1)
+        lines = queries.splitlines(keepends=True)
+        if len(lines) != len(declarations):
+            raise RuntimeError("Axiom query count mismatch")
+        chunks = []
+        with tempfile.TemporaryDirectory(prefix="mathpapers-axioms-") as directory:
+            shard = Path(directory) / "AuditPart.lean"
+            for start in range(0, len(lines), 1000):
+                shard.write_text(imports + "\n\n" + "".join(lines[start:start + 1000]))
+                proc = subprocess.run(
+                    ["bash", "scripts/lake.sh", "env", "lean", "-s65536",
+                     "-DwarningAsError=true", str(shard)],
+                    cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                chunks.append(proc.stdout)
+                (REPORTS / "axioms.log").write_text("".join(chunks))
+                print(proc.stdout, end="", flush=True)
+                if proc.returncode:
+                    raise RuntimeError(f"Axiom audit failed at offset {start} ({proc.returncode})")
+        output = "".join(chunks)
         for decl in declarations:
             name = re.escape(decl["name"])
             match = re.search(r"'" + name + r"' depends on axioms:\s*\[([^\]]*)\]", output, re.S)
@@ -2023,7 +2626,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 1656" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 2139" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -2088,6 +2691,32 @@ def main() -> None:
         report["bkw_crown_hall"] = bkw_scope["bkw_crown_hall"]
         report["bkw_crown_core"] = bkw_scope["bkw_crown_core"]
         report["bkw_crown_numbers"] = bkw_scope["bkw_crown_numbers"]
+        report["bkw_crown_witness"] = bkw_scope["bkw_crown_witness"]
+        report["bkw_crown_split"] = bkw_scope["bkw_crown_split"]
+        report["bkw_crown_edge"] = bkw_scope["bkw_crown_edge"]
+        report["bkw_eleven_cubic"] = bkw_scope["bkw_eleven_cubic"]
+        report["bkw_crown_brooks"] = bkw_scope["bkw_crown_brooks"]
+        report["bkw_crown_multi"] = bkw_scope["bkw_crown_multi"]
+        report["bkw_crown_bundle"] = bkw_scope["bkw_crown_bundle"]
+        report["bkw_eleven_five"] = bkw_scope["bkw_eleven_five"]
+        report["bkw_eleven_four"] = bkw_scope["bkw_eleven_four"]
+        report["jms_cycle"] = bkw_scope["jms_cycle"]
+        report["jms_thick"] = bkw_scope["jms_thick"]
+        report["jms_small"] = bkw_scope["jms_small"]
+        report["jms_ring"] = bkw_scope["jms_ring"]
+        report["jms_pattern"] = bkw_scope["jms_pattern"]
+        report["jms_paste"] = bkw_scope["jms_paste"]
+        report["jms_bound"] = bkw_scope["jms_bound"]
+        report["bkw_eleven_easy"] = bkw_scope["bkw_eleven_easy"]
+        report["jms_dp"] = bkw_scope["jms_dp"]
+        report["jms_walk"] = bkw_scope["jms_walk"]
+        report["jms_local"] = bkw_scope["jms_local"]
+        report["jms_run"] = bkw_scope["jms_run"]
+        report["jms_half"] = bkw_scope["jms_half"]
+        report["jms_time"] = bkw_scope["jms_time"]
+        report["bkw_eleven_single"] = bkw_scope["bkw_eleven_single"]
+        report["bkw_eleven_high"] = bkw_scope["bkw_eleven_high"]
+        report["bkw_eleven_final"] = bkw_scope["bkw_eleven_final"]
         report["cgmn_exact_gap"] = bkw_scope["cgmn_exact_gap"]
         report["bkw_six_square"] = bkw_scope["bkw_six_square"]
         report["bkw_six_numerical_replay"] = six_receipt
@@ -2125,7 +2754,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 1656,
+                          "negative_control_count": 2139,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

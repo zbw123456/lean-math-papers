@@ -1375,6 +1375,141 @@
           "MathPapers.Combinatorics.BKWCrownNumbersExamples.tail_values"
         ],
         "scope": "Local exact max formulae for ordinary and list total chromatic numbers via the simple-support core. Includes equality and gap criteria, the null graph, isolated vertices and parallel rows."
+      },
+      "bkw_eleven_cubic": {
+        "mapping": "papers/bkw-eleven-cubic.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWElevenCubicCase0.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCase1.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCase2.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCase3.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCase4.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCase5.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCase6.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCases.lists",
+          "MathPapers.Combinatorics.BKWElevenCubicCover.cover",
+          "MathPapers.Combinatorics.BKWElevenCubicHard.transferProfile",
+          "MathPapers.Combinatorics.BKWElevenCubicHard.hard",
+          "MathPapers.Combinatorics.BKWElevenCubicFinish.merge",
+          "MathPapers.Combinatorics.BKWElevenCubicFinish.finish",
+          "MathPapers.Combinatorics.BKWElevenCubicFinish.fill_vertices",
+          "MathPapers.Combinatorics.BKWElevenCubicCounts.split",
+          "MathPapers.Combinatorics.BKWElevenCubicCounts.right_zero",
+          "MathPapers.Combinatorics.BKWElevenCubicCounts.e_cost",
+          "MathPapers.Combinatorics.BKWElevenCubicRestore.first",
+          "MathPapers.Combinatorics.BKWElevenCubicRestore.filtered",
+          "MathPapers.Combinatorics.BKWElevenCubicRestore.reduce",
+          "MathPapers.Combinatorics.BKWElevenCubicThree.three",
+          "MathPapers.Combinatorics.BKWElevenCubicThree.at_most_three",
+          "MathPapers.Combinatorics.BKWElevenCubicWidth.count",
+          "MathPapers.Combinatorics.BKWElevenCubicWidth.directed",
+          "MathPapers.Combinatorics.BKWElevenCubicWidth.five",
+          "MathPapers.Combinatorics.BKWElevenCubicWidth.eleven",
+          "MathPapers.Combinatorics.BKWElevenCubicAlgorithm.solve_correct",
+          "MathPapers.Combinatorics.BKWElevenCubicAlgorithm.time",
+          "MathPapers.Combinatorics.BKWElevenCubicAlgorithm.test_lists"
+        ],
+        "scope": "BKW Conjecture C for every simple bipartite graph of maximum degree at most three with one shore of size at most five, of arbitrary order. Includes all subcubic inputs of order at most eleven and a bounded-order list search."
+      },
+      "bkw_eleven_five": {
+        "mapping": "papers/bkw-eleven-five.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWElevenFivePartitions.cover",
+          "MathPapers.Combinatorics.BKWElevenFiveHosts.reduce",
+          "MathPapers.Combinatorics.BKWElevenFiveMerge.lists",
+          "MathPapers.Combinatorics.BKWElevenFiveCrown.lists",
+          "MathPapers.Combinatorics.BKWElevenFiveSwap.sign",
+          "MathPapers.Combinatorics.BKWElevenFivePair.some_test",
+          "MathPapers.Combinatorics.BKWElevenFiveLists.stronger",
+          "MathPapers.Combinatorics.BKWElevenFiveSplice.mixed",
+          "MathPapers.Combinatorics.BKWElevenFiveReduction.six",
+          "MathPapers.Combinatorics.BKWElevenFiveReduction.necessary",
+          "MathPapers.Combinatorics.BKWElevenFiveReduction.equivalence",
+          "MathPapers.Combinatorics.BKWElevenFiveCut.decompose",
+          "MathPapers.Combinatorics.BKWElevenFiveTriangle.identity",
+          "MathPapers.Combinatorics.BKWElevenFiveTriangle.some_test",
+          "MathPapers.Combinatorics.BKWElevenFiveTriangleGrid.pick",
+          "MathPapers.Combinatorics.BKWElevenFiveTriangleSlots.good",
+          "MathPapers.Combinatorics.BKWElevenFiveFinal.last",
+          "MathPapers.Combinatorics.BKWElevenFiveFinal.mixed"
+        ],
+        "scope": "BKW Conjecture C for every simple bipartite graph of order at most eleven and maximum degree five. Includes seven completion tables, two additional edge conflicts on K5,5 and a cyclic Vandermonde identity for the three displaced edges."
+      },
+      "bkw_eleven_four": {
+        "mapping": "papers/bkw-eleven-four.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWElevenFourFrame.arrange",
+          "MathPapers.Combinatorics.BKWElevenFourNormalize.four",
+          "MathPapers.Combinatorics.BKWElevenFourNormalize.normalized",
+          "MathPapers.Combinatorics.BKWElevenFourTables.cover",
+          "MathPapers.Combinatorics.BKWElevenFourReduction.rectangle",
+          "MathPapers.Combinatorics.BKWElevenFourReduction.obstruction",
+          "MathPapers.Combinatorics.BKWElevenFourReduction.core_reduction",
+          "MathPapers.Combinatorics.BKWElevenFourReduction.equivalence",
+          "MathPapers.Combinatorics.BKWElevenFourMaximal.representative",
+          "MathPapers.Combinatorics.BKWElevenFourMaximal.small_core"
+        ],
+        "scope": "Reduction of BKW Conjecture C for simple bipartite graphs of maximum degree four and order at most eleven to fifteen explicit maximal boards. Their mixed choosability remains an obligation."
+      },
+      "bkw_eleven_easy": {
+        "mapping": "papers/bkw-eleven-easy.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWElevenEasyCycle.zero",
+          "MathPapers.Combinatorics.BKWElevenEasyCycle.one",
+          "MathPapers.Combinatorics.BKWElevenEasyFold.five",
+          "MathPapers.Combinatorics.BKWElevenEasyGrid.coefficient_value",
+          "MathPapers.Combinatorics.BKWElevenEasyTwo.grid",
+          "MathPapers.Combinatorics.BKWElevenEasyTwo.build",
+          "MathPapers.Combinatorics.BKWElevenEasyTwo.two",
+          "MathPapers.Combinatorics.BKWElevenEasyReduction.easy",
+          "MathPapers.Combinatorics.BKWElevenEasyReduction.equivalence"
+        ],
+        "scope": "BKW Conjecture C for the four maximal boards with two degree-two columns, reducing the eleven-vertex maximum-degree-four case to eleven explicit remaining obligations."
+      },
+      "bkw_eleven_single": {
+        "mapping": "papers/bkw-eleven-single.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWElevenSingleProof.solve",
+          "MathPapers.Combinatorics.BKWElevenSingleGrid3.lists",
+          "MathPapers.Combinatorics.BKWElevenSingleGrid4.lists",
+          "MathPapers.Combinatorics.BKWElevenSingleGrid6.lists",
+          "MathPapers.Combinatorics.BKWElevenSingleGrid7.lists",
+          "MathPapers.Combinatorics.BKWElevenSingleGrid8.lists",
+          "MathPapers.Combinatorics.BKWElevenSingleGrid9.lists",
+          "MathPapers.Combinatorics.BKWElevenSingleReduction.single",
+          "MathPapers.Combinatorics.BKWElevenSingleReduction.equivalence"
+        ],
+        "scope": "BKW Conjecture C for the six maximal boards with one degree-two column, reducing the eleven-vertex maximum-degree-four case to five explicit remaining obligations."
+      },
+      "bkw_eleven_high": {
+        "mapping": "papers/bkw-eleven-high.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWElevenHighProof.solve",
+          "MathPapers.Combinatorics.BKWElevenHighGrid10.lists",
+          "MathPapers.Combinatorics.BKWElevenHighGrid11.lists",
+          "MathPapers.Combinatorics.BKWElevenHighGrid12.lists",
+          "MathPapers.Combinatorics.BKWElevenHighGrid13.lists",
+          "MathPapers.Combinatorics.BKWElevenHighGrid14.lists",
+          "MathPapers.Combinatorics.BKWElevenHighFinal.pending",
+          "MathPapers.Combinatorics.BKWElevenHighFinal.mixed"
+        ],
+        "scope": "BKW Conjecture C for every simple bipartite graph of order at most eleven and maximum degree four. Handles the last five maximal tables by precolouring a star and extracting integer coefficients on its complement."
+      },
+      "bkw_eleven_final": {
+        "mapping": "papers/bkw-eleven-final.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWElevenBoundary.lists",
+          "MathPapers.Combinatorics.BKWElevenLarge.high",
+          "MathPapers.Combinatorics.BKWElevenTime.time",
+          "MathPapers.Combinatorics.BKWElevenFinal.mixed",
+          "MathPapers.Combinatorics.BKWElevenFinal.solve_correct",
+          "MathPapers.Combinatorics.BKWElevenFinal.time",
+          "MathPapers.Combinatorics.BKWElevenFinalCore.local_case",
+          "MathPapers.Combinatorics.BKWElevenFinalCore.core_components",
+          "MathPapers.Combinatorics.BKWElevenFinalCore.small_components",
+          "MathPapers.Combinatorics.BKWElevenFinalCore.necessary"
+        ],
+        "scope": "BKW Conjecture C for every simple bipartite graph on at most eleven vertices, with verified bounded-order list search. Also covers arbitrary orders when each two-core component meets an order or width condition."
       }
     },
     {
@@ -1400,6 +1535,305 @@
       "mapping": "papers/cgmn-2026-orientation-parity.md",
       "verification": "reports/verification.json",
       "source_reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "juvan-mohar-skrekovski-1998",
+      "title": "List Total Colourings of Graphs",
+      "authors": [
+        "M. Juvan",
+        "B. Mohar",
+        "R. Škrekovski"
+      ],
+      "year": 1998,
+      "preprint_year": null,
+      "publication_year": 1998,
+      "journal": "Combinatorics, Probability and Computing 7(2), 181–188",
+      "url": "https://doi.org/10.1017/S0963548397003210",
+      "source_review": "出版社摘要及卷期，作者论文公开文本第 3 节引理 3.2、式 (3.2) 和定理 3.1 的证明。",
+      "result_scope": "带一条半边的每顶点圈列表全着色，独立多项式证明。",
+      "target": "带半边圈与次三正则图的列表全着色",
+      "declaration": "MathPapers.Combinatorics.JMSCycleLists.lemma_3_2",
+      "area": "组合数学",
+      "priority": "P1",
+      "status": "kernel_checked",
+      "mapping": "papers/jms-cycle-halfedges.md",
+      "verification": "reports/verification.json",
+      "source_reviewed_on": "2026-12-12",
+      "jms_cycle": {
+        "mapping": "papers/jms-cycle-halfedges.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSCycleTerm.recover",
+          "MathPapers.Combinatorics.JMSCycleTerm.special",
+          "MathPapers.Combinatorics.JMSCycleTerm.live",
+          "MathPapers.Combinatorics.JMSCycleIdentity.expansion",
+          "MathPapers.Combinatorics.JMSCycleWalk.exists_walk",
+          "MathPapers.Combinatorics.JMSCycleWalk.unique",
+          "MathPapers.Combinatorics.JMSCyclePolynomial.powers_iff",
+          "MathPapers.Combinatorics.JMSCyclePolynomial.expanded",
+          "MathPapers.Combinatorics.JMSCycleCoefficient.collect",
+          "MathPapers.Combinatorics.JMSCycleCoefficient.picked_weight",
+          "MathPapers.Combinatorics.JMSCycleCoefficient.coefficient",
+          "MathPapers.Combinatorics.JMSCycleGrid.cell_degree",
+          "MathPapers.Combinatorics.JMSCycleGrid.target_degree",
+          "MathPapers.Combinatorics.JMSCycleGrid.top",
+          "MathPapers.Combinatorics.JMSCycleGrid.nonzero",
+          "MathPapers.Combinatorics.JMSCycleGrid.grid",
+          "MathPapers.Combinatorics.JMSCycleLists.finite_labels",
+          "MathPapers.Combinatorics.JMSCycleLists.sharpened",
+          "MathPapers.Combinatorics.JMSCycleLists.lemma_3_2"
+        ],
+        "scope": "Lemma 3.2 of JMS (1998) via a local polynomial proof for all cycle lengths m≥2. The signed coefficient is (−1)^(m−1) and the asymmetric vertex, edge and halfedge budgets are sufficient for arbitrary finite colour lists. The full subcubic theorem is not asserted."
+      },
+      "jms_thick": {
+        "mapping": "papers/jms-thick-halfedges.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSThickStates.start",
+          "MathPapers.Combinatorics.JMSThickStates.second",
+          "MathPapers.Combinatorics.JMSThickStates.regular",
+          "MathPapers.Combinatorics.JMSThickStates.no_one",
+          "MathPapers.Combinatorics.JMSThickWalk.good",
+          "MathPapers.Combinatorics.JMSThickWalk.suffix",
+          "MathPapers.Combinatorics.JMSThickWalk.exhaustive",
+          "MathPapers.Combinatorics.JMSThickCoefficient.powers_goal",
+          "MathPapers.Combinatorics.JMSThickCoefficient.signs",
+          "MathPapers.Combinatorics.JMSThickCoefficient.cancel",
+          "MathPapers.Combinatorics.JMSThickCoefficient.coefficient",
+          "MathPapers.Combinatorics.JMSThickGrid.goal_degree",
+          "MathPapers.Combinatorics.JMSThickGrid.top",
+          "MathPapers.Combinatorics.JMSThickGrid.grid",
+          "MathPapers.Combinatorics.JMSThickGrid.finite_labels",
+          "MathPapers.Combinatorics.JMSThickGrid.prescribed",
+          "MathPapers.Combinatorics.JMSThickLists.prev",
+          "MathPapers.Combinatorics.JMSThickLists.at_site",
+          "MathPapers.Combinatorics.JMSThickLists.preassigned",
+          "MathPapers.Combinatorics.JMSThickLists.lemma_3_3"
+        ],
+        "scope": "Lemma 3.3 of JMS (1998) via a second integer coefficient, −1 for every length m≥2. The result holds for any two distinct halfedge positions. A single prescribed halfedge can be extended with vertex lists of size four, ordinary edge lists of size five and remaining halfedge lists of size two."
+      },
+      "jms_small": {
+        "mapping": "papers/jms-small-halfedges.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSSmallPolynomial.half",
+          "MathPapers.Combinatorics.JMSSmallPolynomial.entry",
+          "MathPapers.Combinatorics.JMSSmallPolynomial.single",
+          "MathPapers.Combinatorics.JMSSmallPolynomial.transition",
+          "MathPapers.Combinatorics.JMSSmallTri.unique",
+          "MathPapers.Combinatorics.JMSSmallQuad.unique",
+          "MathPapers.Combinatorics.JMSSmallTri.coefficient",
+          "MathPapers.Combinatorics.JMSSmallQuad.coefficient",
+          "MathPapers.Combinatorics.JMSSmallDegree.tri",
+          "MathPapers.Combinatorics.JMSSmallDegree.quad",
+          "MathPapers.Combinatorics.JMSSmallDegree.top",
+          "MathPapers.Combinatorics.JMSSmallDegree.tri_top",
+          "MathPapers.Combinatorics.JMSSmallDegree.quad_top",
+          "MathPapers.Combinatorics.JMSSmallLists.labelled",
+          "MathPapers.Combinatorics.JMSSmallLists.triangle",
+          "MathPapers.Combinatorics.JMSSmallLists.square"
+        ],
+        "scope": "Local alternative for the boundary patterns in JMS Lemma 3.4 and Theorem 3.1. With vertex and edge budgets 4 and 5, all three halfedges of the triangle can be made distinct from four-element lists. Both opposite pairs in the square can be separated simultaneously from three-element lists."
+      },
+      "jms_ring": {
+        "mapping": "papers/jms-ring.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSRingShortest.make",
+          "MathPapers.Combinatorics.JMSRingShortest.exists_cycle",
+          "MathPapers.Combinatorics.JMSRingShortest.shortest",
+          "MathPapers.Combinatorics.JMSRingArcs.chord",
+          "MathPapers.Combinatorics.JMSRingOutside.arc_length",
+          "MathPapers.Combinatorics.JMSRingOutside.lengths",
+          "MathPapers.Combinatorics.JMSRingOutside.common",
+          "MathPapers.Combinatorics.JMSRingFrame.third",
+          "MathPapers.Combinatorics.JMSRingFrame.construct",
+          "MathPapers.Combinatorics.JMSRingRows.along",
+          "MathPapers.Combinatorics.JMSRingRows.spoke",
+          "MathPapers.Combinatorics.JMSRingRows.spoke_inj",
+          "MathPapers.Combinatorics.JMSRingRows.disjoint",
+          "MathPapers.Combinatorics.JMSRingRows.edge_inj",
+          "MathPapers.Combinatorics.JMSRingRows.star_rows"
+        ],
+        "scope": "Local structural reduction for JMS Lemma 3.4 and Theorem 3.1. A shortest support cycle has no chord. Its common external neighbours are confined to triangles and opposite square corners. For nonempty simple cubic graphs, distinct rim and spoke rows exhaust the cycle stars."
+      },
+      "jms_pattern": {
+        "mapping": "papers/jms-pattern.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSPatternCases.possible",
+          "MathPapers.Combinatorics.JMSPatternCases.many_tri",
+          "MathPapers.Combinatorics.JMSPatternCases.many_quad",
+          "MathPapers.Combinatorics.JMSPatternBudget.two",
+          "MathPapers.Combinatorics.JMSPatternBudget.three",
+          "MathPapers.Combinatorics.JMSPatternBudget.four",
+          "MathPapers.Combinatorics.JMSPatternBudget.plain",
+          "MathPapers.Combinatorics.JMSPatternBudget.single",
+          "MathPapers.Combinatorics.JMSPatternColor.tri",
+          "MathPapers.Combinatorics.JMSPatternColor.quad",
+          "MathPapers.Combinatorics.JMSPatternColor.color",
+          "MathPapers.Combinatorics.JMSPatternColor.frame_color"
+        ],
+        "scope": "Local synthesis of JMS Lemmas 3.2 and 3.3 with small-cycle extra conflicts. Vertex and rim budgets are four and five. Each spoke needs one more available colour than the multiplicity of its outer endpoint. Every common outer endpoint forces pairwise distinct spoke colours."
+      },
+      "jms_paste": {
+        "mapping": "papers/jms-paste.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSPasteLayout.inj",
+          "MathPapers.Combinatorics.JMSPasteLayout.absent",
+          "MathPapers.Combinatorics.JMSPasteLayout.preserve",
+          "MathPapers.Combinatorics.JMSPasteLayout.proper_subset",
+          "MathPapers.Combinatorics.JMSPasteExternal.vertex_count",
+          "MathPapers.Combinatorics.JMSPasteExternal.rim_count",
+          "MathPapers.Combinatorics.JMSPasteExternal.external",
+          "MathPapers.Combinatorics.JMSPasteExternal.spoke_count",
+          "MathPapers.Combinatorics.JMSPasteConflicts.vertices",
+          "MathPapers.Combinatorics.JMSPasteConflicts.rims",
+          "MathPapers.Combinatorics.JMSPasteConflicts.rim_outer",
+          "MathPapers.Combinatorics.JMSPasteConflicts.outers",
+          "MathPapers.Combinatorics.JMSPasteConflicts.proper",
+          "MathPapers.Combinatorics.JMSPasteFill.budget",
+          "MathPapers.Combinatorics.JMSPasteFill.extend",
+          "MathPapers.Combinatorics.JMSPasteCubic.reduce",
+          "MathPapers.Combinatorics.JMSPasteCubic.cubic",
+          "MathPapers.Combinatorics.JMSPasteCubic.critical"
+        ],
+        "scope": "Any five-list total colouring off a shortest cycle and all incident rows in a nonempty simple cubic graph extends. This implies maximum degree at least four in lexicographically minimal gap-two witnesses."
+      },
+      "jms_bound": {
+        "mapping": "papers/jms-bound.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSBoundRows.select_bound",
+          "MathPapers.Combinatorics.JMSBoundRows.low",
+          "MathPapers.Combinatorics.JMSBoundParallel.duplicate",
+          "MathPapers.Combinatorics.JMSBoundParallel.spare",
+          "MathPapers.Combinatorics.JMSBoundParallel.repeated",
+          "MathPapers.Combinatorics.JMSBoundSubcubic.core_case",
+          "MathPapers.Combinatorics.JMSBoundSubcubic.restore",
+          "MathPapers.Combinatorics.JMSBoundSubcubic.below",
+          "MathPapers.Combinatorics.JMSBoundSubcubic.subcubic",
+          "MathPapers.Combinatorics.JMSBoundSubcubic.list_number",
+          "MathPapers.Combinatorics.JMSBoundLabels.lift",
+          "MathPapers.Combinatorics.JMSBoundSpokes.representatives",
+          "MathPapers.Combinatorics.JMSBoundSpokes.fill",
+          "MathPapers.Combinatorics.JMSBoundTheorem.mixed",
+          "MathPapers.Combinatorics.JMSBoundTheorem.theorem_3_1",
+          "MathPapers.Combinatorics.JMSBoundSharp.sharp",
+          "MathPapers.Combinatorics.JMSBoundSharp.gap",
+          "MathPapers.Combinatorics.JMSBoundSharp.equality"
+        ],
+        "scope": "Juvan–Mohar–Škrekovski Theorem 3.1 for loopless multigraphs of maximum degree at most three, counting halfedges once. Arbitrary colour types, five colours per vertex and ordinary edge, four suffice per halfedge. Theta realizes five. The list and ordinary total numbers differ by at most one without halfedges."
+      },
+      "jms_dp": {
+        "mapping": "papers/jms-dp.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSDPPath.sound",
+          "MathPapers.Combinatorics.JMSDPPath.complete",
+          "MathPapers.Combinatorics.JMSDPCycle.sound",
+          "MathPapers.Combinatorics.JMSDPCycle.complete",
+          "MathPapers.Combinatorics.JMSDPCycle.cyclic_sound",
+          "MathPapers.Combinatorics.JMSDPCycle.cyclic_complete",
+          "MathPapers.Combinatorics.JMSDPClock.frontier",
+          "MathPapers.Combinatorics.JMSDPClock.layer",
+          "MathPapers.Combinatorics.JMSDPClock.time",
+          "MathPapers.Combinatorics.JMSDPLocal.encode",
+          "MathPapers.Combinatorics.JMSDPLocal.decode",
+          "MathPapers.Combinatorics.JMSDPSolver.correct",
+          "MathPapers.Combinatorics.JMSDPSolver.succeeds",
+          "MathPapers.Combinatorics.JMSDPSolver.failure",
+          "MathPapers.Combinatorics.JMSDPSolver.total",
+          "MathPapers.Combinatorics.JMSDPSolver.extend_frame",
+          "MathPapers.Combinatorics.JMSDPWork.states_le",
+          "MathPapers.Combinatorics.JMSDPWork.time_bound",
+          "MathPapers.Combinatorics.JMSDPWork.verified"
+        ],
+        "scope": "Local algorithm toward JMS Corollary 3.1. A cyclic constraint solver decides the whole rim-and-spoke instance. It succeeds under the proved budgets and has a polynomial scan bound. This does not yet include finding the cycle or recursively solving the whole graph."
+      },
+      "jms_walk": {
+        "mapping": "papers/jms-walk.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSWalkWord.sound",
+          "MathPapers.Combinatorics.JMSWalkWord.complete",
+          "MathPapers.Combinatorics.JMSWalkRepeat.first",
+          "MathPapers.Combinatorics.JMSWalkRepeat.shorter",
+          "MathPapers.Combinatorics.JMSWalkRepeat.minimal",
+          "MathPapers.Combinatorics.JMSWalkSearch.origin",
+          "MathPapers.Combinatorics.JMSWalkSearch.least",
+          "MathPapers.Combinatorics.JMSWalkSearch.success",
+          "MathPapers.Combinatorics.JMSWalkWork.width_ok",
+          "MathPapers.Combinatorics.JMSWalkWork.trial_bound",
+          "MathPapers.Combinatorics.JMSWalkWork.time_bound",
+          "MathPapers.Combinatorics.JMSWalkWork.verified",
+          "MathPapers.Combinatorics.JMSWalkFrame.first_ok",
+          "MathPapers.Combinatorics.JMSWalkFrame.shortest",
+          "MathPapers.Combinatorics.JMSWalkFrame.row_ok",
+          "MathPapers.Combinatorics.JMSWalkFrame.size"
+        ],
+        "scope": "Local algorithm toward JMS Corollary 3.1. Search for a shortest simple support cycle using cyclic words of adjacent ordered pairs with immediate reversals excluded. Bound the search scans and recover actual incident rows in nonempty simple cubic graphs."
+      },
+      "jms_local": {
+        "mapping": "papers/jms-local.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSLocalEnumerate.cover",
+          "MathPapers.Combinatorics.JMSLocalEnumerate.size",
+          "MathPapers.Combinatorics.JMSLocalEnumerate.trials",
+          "MathPapers.Combinatorics.JMSLocalPaint.paint_ok",
+          "MathPapers.Combinatorics.JMSLocalPaint.success",
+          "MathPapers.Combinatorics.JMSLocalPaint.correct",
+          "MathPapers.Combinatorics.JMSLocalParallel.block",
+          "MathPapers.Combinatorics.JMSLocalParallel.feasible",
+          "MathPapers.Combinatorics.JMSLocalParallel.size",
+          "MathPapers.Combinatorics.JMSLocalParallel.success",
+          "MathPapers.Combinatorics.JMSLocalCubic.read",
+          "MathPapers.Combinatorics.JMSLocalCubic.success",
+          "MathPapers.Combinatorics.JMSLocalCubic.fits",
+          "MathPapers.Combinatorics.JMSLocalCubic.correct",
+          "MathPapers.Combinatorics.JMSLocalLight.hold",
+          "MathPapers.Combinatorics.JMSLocalLight.restore",
+          "MathPapers.Combinatorics.JMSLocalLight.correct"
+        ],
+        "scope": "Local routines toward JMS Corollary 3.1. Extend a valid complement colouring by two greedy insertions, a bounded search on a parallel cluster, or the dynamic cycle solver. The cluster search inspects at most (q+1)^5 assignments for raw list width q."
+      },
+      "jms_run": {
+        "mapping": "papers/jms-run.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSRunChoose.has_row",
+          "MathPapers.Combinatorics.JMSRunChoose.two_rows",
+          "MathPapers.Combinatorics.JMSRunRecursion.correct",
+          "MathPapers.Combinatorics.JMSRunAPI.success",
+          "MathPapers.Combinatorics.JMSRunAPI.correct",
+          "MathPapers.Combinatorics.JMSRunExamples.uniform"
+        ],
+        "scope": "Executable whole-graph solver toward JMS Corollary 3.1 for loopless multigraphs without halfedges. It returns a valid total colouring on all admissible five-list inputs using the core transfer and the three certified proper-row extensions."
+      },
+      "jms_half": {
+        "mapping": "papers/jms-half.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSHalfAvailable.room",
+          "MathPapers.Combinatorics.JMSHalfAvailable.count",
+          "MathPapers.Combinatorics.JMSHalfAvailable.allowed",
+          "MathPapers.Combinatorics.JMSHalfGreedy.same",
+          "MathPapers.Combinatorics.JMSHalfGreedy.prefix_ok",
+          "MathPapers.Combinatorics.JMSHalfGreedy.correct",
+          "MathPapers.Combinatorics.JMSHalfAPI.success",
+          "MathPapers.Combinatorics.JMSHalfAPI.correct",
+          "MathPapers.Combinatorics.JMSHalfAPI.failure",
+          "MathPapers.Combinatorics.JMSHalfAPI.five"
+        ],
+        "scope": "Executable whole-graph solver with halfedges toward JMS Corollary 3.1. On natural-number list inputs, four distinct colours suffice on each halfedge and five on each ordinary edge and vertex."
+      },
+      "jms_time": {
+        "mapping": "papers/jms-time.md",
+        "declarations": [
+          "MathPapers.Combinatorics.JMSTimeBudget.initial",
+          "MathPapers.Combinatorics.JMSTimeBudget.rows",
+          "MathPapers.Combinatorics.JMSTimeBudget.induced",
+          "MathPapers.Combinatorics.JMSTimeBudget.available",
+          "MathPapers.Combinatorics.JMSTimeLocal.cluster_bound",
+          "MathPapers.Combinatorics.JMSTimeLocal.cycle_bound",
+          "MathPapers.Combinatorics.JMSTimeLocal.walk_bound",
+          "MathPapers.Combinatorics.JMSTimeCorollary.agrees",
+          "MathPapers.Combinatorics.JMSTimeCorollary.time_bound",
+          "MathPapers.Combinatorics.JMSTimeCorollary.mixed",
+          "MathPapers.Combinatorics.JMSTimeCorollary.corollary_3_1"
+        ],
+        "scope": "JMS Corollary 3.1 for natural-number labels in the project sequential scan model. Checked execution agrees with the whole solver including halfedges. The clock is bounded by 10^9 times (q+1)^22 for q equal to one plus dimensions and raw list entries."
+      }
     },
     {
       "id": "alon-1999",
@@ -2104,6 +2538,128 @@
           "MathPapers.Combinatorics.CGMNConnectorAlgorithm.cost"
         ],
         "scope": "Section 4 Proposition 7. Local sufficient conditions for preassigned connectors, oriented connector choices and different internal and connector budgets, with a solver for executable vertex and edge numberings."
+      },
+      "bkw_crown_witness": {
+        "mapping": "papers/bkw-crown-witness.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWCrownWitnessCore.induced_simple",
+          "MathPapers.Combinatorics.BKWCrownWitnessCore.smaller",
+          "MathPapers.Combinatorics.BKWCrownWitnessCore.survives",
+          "MathPapers.Combinatorics.BKWCrownWitnessCore.same_list",
+          "MathPapers.Combinatorics.BKWCrownWitnessCore.nonbipartite",
+          "MathPapers.Combinatorics.BKWCrownWitnessCore.witness",
+          "MathPapers.Combinatorics.BKWCrownWitness.first_exists",
+          "MathPapers.Combinatorics.BKWCrownWitness.to_core",
+          "MathPapers.Combinatorics.BKWCrownWitness.first_degree",
+          "MathPapers.Combinatorics.BKWCrownWitness.first_induced",
+          "MathPapers.Combinatorics.BKWCrownWitness.edge_floor",
+          "MathPapers.Combinatorics.BKWCrownWitness.reduction",
+          "MathPapers.Combinatorics.BKWCrownWitness.simple_iff",
+          "MathPapers.Combinatorics.BKWCrownWitness.multi_iff"
+        ],
+        "scope": "Local equivalences for the simple and loopless multigraph questions about gaps of at least two. Every minimum-order witness has minimum support degree at least two, is non-bipartite, and all its proper induced subgraphs have gap at most one. Existence remains open here."
+      },
+      "bkw_crown_split": {
+        "mapping": "papers/bkw-crown-split.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWCrownSplitTable.complement",
+          "MathPapers.Combinatorics.BKWCrownSplitTable.conflict_inside",
+          "MathPapers.Combinatorics.BKWCrownSplitTable.paste",
+          "MathPapers.Combinatorics.BKWCrownSplitTable.assemble",
+          "MathPapers.Combinatorics.BKWCrownSplit.list_iff",
+          "MathPapers.Combinatorics.BKWCrownSplit.ordinary_iff",
+          "MathPapers.Combinatorics.BKWCrownSplit.list_max",
+          "MathPapers.Combinatorics.BKWCrownSplit.ordinary_max",
+          "MathPapers.Combinatorics.BKWCrownSplit.either_side",
+          "MathPapers.Combinatorics.BKWCrownSplitFirst.size_lt",
+          "MathPapers.Combinatorics.BKWCrownSplitFirst.first_connected",
+          "MathPapers.Combinatorics.BKWCrownSplitFirst.connected_iff"
+        ],
+        "scope": "Local disjoint union identities for ordinary and list total numbers, preserving arbitrary common input lists by restriction. Every minimum-order witness for a gap of at least two must be connected in either graph convention. No witness is asserted."
+      },
+      "bkw_crown_edge": {
+        "mapping": "papers/bkw-crown-edge.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWCrownEdgeRows.select_simple",
+          "MathPapers.Combinatorics.BKWCrownEdgeRows.select_ordinary",
+          "MathPapers.Combinatorics.BKWCrownEdgeRows.back",
+          "MathPapers.Combinatorics.BKWCrownEdgeFill.restore",
+          "MathPapers.Combinatorics.BKWCrownEdgeFill.light",
+          "MathPapers.Combinatorics.BKWCrownEdge.critical_exists",
+          "MathPapers.Combinatorics.BKWCrownEdge.row_gap",
+          "MathPapers.Combinatorics.BKWCrownEdge.row_lists",
+          "MathPapers.Combinatorics.BKWCrownEdge.endpoint",
+          "MathPapers.Combinatorics.BKWCrownEdge.heavy",
+          "MathPapers.Combinatorics.BKWCrownEdge.critical_iff"
+        ],
+        "scope": "Local light-edge extension and lexicographic reduction of the two gap questions. At ordinary total number T, every edge of a minimum witness has degree sum at least T+2 or both endpoint degrees exactly (T+1)/2. Parallel rows are retained individually."
+      },
+      "bkw_crown_brooks": {
+        "mapping": "papers/bkw-crown-brooks.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWCrownBrooksCut.closed_all",
+          "MathPapers.Combinatorics.BKWCrownBrooksPeel.budget",
+          "MathPapers.Combinatorics.BKWCrownBrooksPeel.room",
+          "MathPapers.Combinatorics.BKWCrownBrooksPeel.peel",
+          "MathPapers.Combinatorics.BKWCrownBrooksPaint.residual",
+          "MathPapers.Combinatorics.BKWCrownBrooksPaint.precolour",
+          "MathPapers.Combinatorics.BKWCrownBrooksPaint.common",
+          "MathPapers.Combinatorics.BKWCrownBrooksPaint.colour",
+          "MathPapers.Combinatorics.BKWCrownBrooks.conflict_bound",
+          "MathPapers.Combinatorics.BKWCrownBrooks.connected_upper",
+          "MathPapers.Combinatorics.BKWCrownBrooks.upper",
+          "MathPapers.Combinatorics.BKWCrownBrooks.list_bound",
+          "MathPapers.Combinatorics.BKWCrownBrooks.positive_gap",
+          "MathPapers.Combinatorics.BKWCrownBrooksCritical.obstruction",
+          "MathPapers.Combinatorics.BKWCrownBrooksCritical.local_bound",
+          "MathPapers.Combinatorics.BKWCrownBrooksCritical.minimum_three",
+          "MathPapers.Combinatorics.BKWCrownBrooksCritical.stronger",
+          "MathPapers.Combinatorics.BKWCrownBrooksCritical.minimum_iff"
+        ],
+        "scope": "Local precolouring proof of L ≤ max(T,2Δ) for every finite loopless multigraph. Every minimum gap-two witness in lexicographic order satisfies T+2 ≤ Δ+d(x) at each vertex, in particular minimum degree at least three with multiplicities."
+      },
+      "bkw_crown_multi": {
+        "mapping": "papers/bkw-crown-multi.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWCrownMultiCounts.overlap",
+          "MathPapers.Combinatorics.BKWCrownMultiCounts.distinct_bound",
+          "MathPapers.Combinatorics.BKWCrownMultiCounts.vertex_count",
+          "MathPapers.Combinatorics.BKWCrownMultiCounts.edge_count",
+          "MathPapers.Combinatorics.BKWCrownMultiFill.fill_precise",
+          "MathPapers.Combinatorics.BKWCrownMultiFill.forced",
+          "MathPapers.Combinatorics.BKWCrownMulti.opposite_of_mem",
+          "MathPapers.Combinatorics.BKWCrownMulti.outside",
+          "MathPapers.Combinatorics.BKWCrownMulti.precise",
+          "MathPapers.Combinatorics.BKWCrownMulti.linked_bound"
+        ],
+        "scope": "Local sharpening for minimum gap-two witnesses with multiplicities. Every adjacent pair satisfies degree sum at least T+μ+1, unless both degrees equal (T+μ)/2 and every other incident edge has multiplicity one."
+      },
+      "bkw_crown_bundle": {
+        "mapping": "papers/bkw-crown-bundle.md",
+        "declarations": [
+          "MathPapers.Combinatorics.BKWCrownBundleHall.near_full",
+          "MathPapers.Combinatorics.BKWCrownBundleHall.choose_extra",
+          "MathPapers.Combinatorics.BKWCrownBundleHall.reserve",
+          "MathPapers.Combinatorics.BKWCrownBundlePaste.paste",
+          "MathPapers.Combinatorics.BKWCrownBundlePaste.block",
+          "MathPapers.Combinatorics.BKWCrownBundleCounts.cluster_card",
+          "MathPapers.Combinatorics.BKWCrownBundleCounts.clique",
+          "MathPapers.Combinatorics.BKWCrownBundleCounts.outside_touch",
+          "MathPapers.Combinatorics.BKWCrownBundleCounts.total_edge",
+          "MathPapers.Combinatorics.BKWCrownBundleCounts.total_bound",
+          "MathPapers.Combinatorics.BKWCrownBundleCounts.outside_bound",
+          "MathPapers.Combinatorics.BKWCrownBundleRoom.count_free",
+          "MathPapers.Combinatorics.BKWCrownBundleRoom.finish",
+          "MathPapers.Combinatorics.BKWCrownBundle.row_subset",
+          "MathPapers.Combinatorics.BKWCrownBundle.holds",
+          "MathPapers.Combinatorics.BKWCrownBundle.external",
+          "MathPapers.Combinatorics.BKWCrownBundle.pair_bound",
+          "MathPapers.Combinatorics.BKWCrownBundle.multiplicity",
+          "MathPapers.Combinatorics.BKWCrownBundle.subcubic",
+          "MathPapers.Combinatorics.BKWCrownBundle.subcubic_simple",
+          "MathPapers.Combinatorics.BKWCrownBundle.cubic_case"
+        ],
+        "scope": "Local Hall extension for a bundle and one external row, implying μ(x,y)+2 ≤ max(d(x),d(y)) at every adjacent pair of a lexicographic minimum gap-two witness. A minimum witness with maximum degree at most three would be simple cubic with total numbers 4 and 6."
       }
     }
   ],

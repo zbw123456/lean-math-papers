@@ -300,14 +300,207 @@ import MathPapers.Combinatorics.BKWCrownHostExamples
 import MathPapers.Combinatorics.BKWCrownHallSparse
 import MathPapers.Combinatorics.BKWCrownCoreExamples
 import MathPapers.Combinatorics.BKWCrownNumbersExamples
+import MathPapers.Combinatorics.BKWCrownWitness
+import MathPapers.Combinatorics.BKWCrownSplitFirst
+import MathPapers.Combinatorics.BKWCrownEdge
+import MathPapers.Combinatorics.BKWElevenCubicTables
+import MathPapers.Combinatorics.BKWElevenCubicCase0Blocks
+import MathPapers.Combinatorics.BKWElevenCubicCase0
+import MathPapers.Combinatorics.BKWElevenCubicCase1Blocks
+import MathPapers.Combinatorics.BKWElevenCubicCase1
+import MathPapers.Combinatorics.BKWElevenCubicCase2Blocks
+import MathPapers.Combinatorics.BKWElevenCubicCase2
+import MathPapers.Combinatorics.BKWElevenCubicCase3Blocks
+import MathPapers.Combinatorics.BKWElevenCubicCase3
+import MathPapers.Combinatorics.BKWElevenCubicCase4Blocks
+import MathPapers.Combinatorics.BKWElevenCubicCase4
+import MathPapers.Combinatorics.BKWElevenCubicCase5Blocks
+import MathPapers.Combinatorics.BKWElevenCubicCase5
+import MathPapers.Combinatorics.BKWElevenCubicCase6Blocks
+import MathPapers.Combinatorics.BKWElevenCubicCase6
+import MathPapers.Combinatorics.BKWElevenCubicCases
+import MathPapers.Combinatorics.BKWElevenCubicProfile
+import MathPapers.Combinatorics.BKWElevenCubicCover
+import MathPapers.Combinatorics.BKWElevenCubicHard
+import MathPapers.Combinatorics.BKWElevenCubicFinish
+import MathPapers.Combinatorics.BKWElevenCubicCounts
+import MathPapers.Combinatorics.BKWElevenCubicRestore
+import MathPapers.Combinatorics.BKWElevenCubicThree
+import MathPapers.Combinatorics.BKWElevenCubicWidth
+import MathPapers.Combinatorics.BKWElevenCubicAlgorithm
+import MathPapers.Combinatorics.BKWCrownBrooksCritical
+import MathPapers.Combinatorics.BKWCrownMulti
+import MathPapers.Combinatorics.BKWCrownBundle
+import MathPapers.Combinatorics.BKWElevenFivePartitions
+import MathPapers.Combinatorics.BKWElevenFiveHosts
+import MathPapers.Combinatorics.BKWElevenFiveMerge
+import MathPapers.Combinatorics.BKWElevenFiveCrown
+import MathPapers.Combinatorics.BKWElevenFiveSwap
+import MathPapers.Combinatorics.BKWElevenFiveDelta
+import MathPapers.Combinatorics.BKWElevenFivePair
+import MathPapers.Combinatorics.BKWElevenFiveLists
+import MathPapers.Combinatorics.BKWElevenFiveSplice
+import MathPapers.Combinatorics.BKWElevenFiveReduction
+import MathPapers.Combinatorics.BKWElevenFiveCut
+import MathPapers.Combinatorics.BKWElevenFiveTriangle
+import MathPapers.Combinatorics.BKWElevenFiveTriangleGrid
+import MathPapers.Combinatorics.BKWElevenFiveTriangleSlots
+import MathPapers.Combinatorics.BKWElevenFiveFinal
+import MathPapers.Combinatorics.BKWElevenFourData
+import MathPapers.Combinatorics.BKWElevenFourStep0
+import MathPapers.Combinatorics.BKWElevenFourStep1
+import MathPapers.Combinatorics.BKWElevenFourStep2
+import MathPapers.Combinatorics.BKWElevenFourStep3
+import MathPapers.Combinatorics.BKWElevenFourStep4
+import MathPapers.Combinatorics.BKWElevenFourFrame
+import MathPapers.Combinatorics.BKWElevenFourNormalize
+import MathPapers.Combinatorics.BKWElevenFourTables
+import MathPapers.Combinatorics.BKWElevenFourReduction
+import MathPapers.Combinatorics.BKWElevenFourMaximal
+import MathPapers.Combinatorics.JMSCycleLists
+import MathPapers.Combinatorics.JMSThickLists
+import MathPapers.Combinatorics.JMSSmallLists
+import MathPapers.Combinatorics.JMSRingRows
+import MathPapers.Combinatorics.JMSPatternColor
+import MathPapers.Combinatorics.JMSPasteCubic
+import MathPapers.Combinatorics.JMSBoundSharp
+import MathPapers.Combinatorics.BKWElevenEasyCycle
+import MathPapers.Combinatorics.BKWElevenEasyFold
+import MathPapers.Combinatorics.BKWElevenEasyAnchor
+import MathPapers.Combinatorics.BKWElevenEasyGridBlocks0
+import MathPapers.Combinatorics.BKWElevenEasyGridBlocks1
+import MathPapers.Combinatorics.BKWElevenEasyGridBlocks2
+import MathPapers.Combinatorics.BKWElevenEasyGridBlocks
+import MathPapers.Combinatorics.BKWElevenEasyGrid
+import MathPapers.Combinatorics.BKWElevenEasyTwo
+import MathPapers.Combinatorics.BKWElevenEasyReduction
+import MathPapers.Combinatorics.JMSDPExamples
+import MathPapers.Combinatorics.JMSWalkExamples
+import MathPapers.Combinatorics.JMSLocalParallel
+import MathPapers.Combinatorics.JMSLocalCubic
+import MathPapers.Combinatorics.JMSLocalLight
+import MathPapers.Combinatorics.JMSRunExamples
+import MathPapers.Combinatorics.JMSHalfExamples
+import MathPapers.Combinatorics.JMSTimeCorollary
+import MathPapers.Combinatorics.BKWElevenSingleRoot
+import MathPapers.Combinatorics.BKWElevenSingleProof
+import MathPapers.Combinatorics.BKWElevenSingleGrid3Blocks0
+import MathPapers.Combinatorics.BKWElevenSingleGrid3Blocks
+import MathPapers.Combinatorics.BKWElevenSingleGrid3
+import MathPapers.Combinatorics.BKWElevenSingleGrid4Blocks0
+import MathPapers.Combinatorics.BKWElevenSingleGrid4Blocks
+import MathPapers.Combinatorics.BKWElevenSingleGrid4
+import MathPapers.Combinatorics.BKWElevenSingleGrid6Blocks0
+import MathPapers.Combinatorics.BKWElevenSingleGrid6Blocks1
+import MathPapers.Combinatorics.BKWElevenSingleGrid6Blocks2
+import MathPapers.Combinatorics.BKWElevenSingleGrid6Blocks3
+import MathPapers.Combinatorics.BKWElevenSingleGrid6Blocks4
+import MathPapers.Combinatorics.BKWElevenSingleGrid6Blocks5
+import MathPapers.Combinatorics.BKWElevenSingleGrid6Blocks
+import MathPapers.Combinatorics.BKWElevenSingleGrid6
+import MathPapers.Combinatorics.BKWElevenSingleGrid7Blocks
+import MathPapers.Combinatorics.BKWElevenSingleGrid7
+import MathPapers.Combinatorics.BKWElevenSingleGrid8Blocks
+import MathPapers.Combinatorics.BKWElevenSingleGrid8
+import MathPapers.Combinatorics.BKWElevenSingleGrid9Blocks0
+import MathPapers.Combinatorics.BKWElevenSingleGrid9Blocks1
+import MathPapers.Combinatorics.BKWElevenSingleGrid9Blocks2
+import MathPapers.Combinatorics.BKWElevenSingleGrid9Blocks
+import MathPapers.Combinatorics.BKWElevenSingleGrid9
+import MathPapers.Combinatorics.BKWElevenSingleReduction
+import MathPapers.Combinatorics.BKWElevenHighEnd
+import MathPapers.Combinatorics.BKWElevenHighDifference
+import MathPapers.Combinatorics.BKWElevenHighProof
+import MathPapers.Combinatorics.BKWElevenHighGrid14Blocks
+import MathPapers.Combinatorics.BKWElevenHighGrid14
+import MathPapers.Combinatorics.BKWElevenHighGrid13Blocks0
+import MathPapers.Combinatorics.BKWElevenHighGrid13Blocks1
+import MathPapers.Combinatorics.BKWElevenHighGrid13Blocks2
+import MathPapers.Combinatorics.BKWElevenHighGrid13Blocks3
+import MathPapers.Combinatorics.BKWElevenHighGrid13Blocks4
+import MathPapers.Combinatorics.BKWElevenHighGrid13Blocks5
+import MathPapers.Combinatorics.BKWElevenHighGrid13Blocks
+import MathPapers.Combinatorics.BKWElevenHighGrid13
+import MathPapers.Combinatorics.BKWElevenHighGrid12Blocks0
+import MathPapers.Combinatorics.BKWElevenHighGrid12Blocks1
+import MathPapers.Combinatorics.BKWElevenHighGrid12Blocks2
+import MathPapers.Combinatorics.BKWElevenHighGrid12Blocks
+import MathPapers.Combinatorics.BKWElevenHighGrid12
+import MathPapers.Combinatorics.BKWElevenHighGrid11Blocks0
+import MathPapers.Combinatorics.BKWElevenHighGrid11Blocks1
+import MathPapers.Combinatorics.BKWElevenHighGrid11Blocks
+import MathPapers.Combinatorics.BKWElevenHighGrid11
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks0
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks1
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks2
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks3
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks4
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks5
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks6
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks7
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks8
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks9
+import MathPapers.Combinatorics.BKWElevenHighGrid10Blocks
+import MathPapers.Combinatorics.BKWElevenHighGrid10
+import MathPapers.Combinatorics.BKWElevenHighFinal
+import MathPapers.Combinatorics.BKWElevenLarge
+import MathPapers.Combinatorics.BKWElevenTime
+import MathPapers.Combinatorics.BKWElevenBoundary
+import MathPapers.Combinatorics.BKWElevenFinal
+import MathPapers.Combinatorics.BKWElevenFinalCore
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
 A conjecture is never an input to an accepted theorem. -/
 open Lean in
+private structure DependencyIndex where
+  seen : Std.HashSet Name := {}
+  rank : Array Name := #[]
+  search : Array Name := #[]
+  colouring : Array Name := #[]
+  specialised : Array Name := #[]
+  graph : Array Name := #[]
+  additive : Array Name := #[]
+
+-- Prefix tests are properties of a declaration in one immutable environment.
+-- Only this classification is shared. Each root still has its own transitive
+-- closure, rule selection, exemptions, required helpers and success report.
+open Lean in
+private def DependencyIndex.extend (previous : DependencyIndex) (env : Environment)
+    (deps : List Name) : DependencyIndex := Id.run do
+  let mut idx := previous
+  for dep in deps do
+    if idx.seen.contains dep then continue
+    idx := {idx with seen := idx.seen.insert dep}
+    let depText := dep.toString
+    let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
+    if (["MathPapers.Combinatorics.CliqueRankPolynomial.","MathPapers.Combinatorics.CGMNUniqueOrder.","MathPapers.Combinatorics.CGMNLemmaEight."].any (fun n => depText.startsWith n)) then
+      idx := {idx with rank := idx.rank.push dep}
+    if (depText.startsWith "FourColor." ||
+          ["AlonSearch", "AlonGraphSearch", "PlaneFourColorBridge", "AlonTarsi"].any
+            (fun ns => depText.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
+      idx := {idx with search := idx.search.push dep}
+    if modName.any (fun m =>
+          m.startsWith "Mathlib.Combinatorics.SimpleGraph.Coloring" ||
+          m.startsWith "Mathlib.Combinatorics.SimpleGraph.EdgeColoring" ||
+          m.startsWith "Mathlib.Combinatorics.SimpleGraph.TotalColoring") then
+      idx := {idx with colouring := idx.colouring.push dep}
+    if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Hall" ||
+                                 m.startsWith "Mathlib.Combinatorics.SimpleGraph.") then
+      idx := {idx with specialised := idx.specialised.push dep}
+    if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.SimpleGraph." ||
+                                m.startsWith "Mathlib.Combinatorics.Graph." ||
+                                m.startsWith "Mathlib.Combinatorics.Hall") then
+      idx := {idx with graph := idx.graph.push dep}
+    if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Additive.") then
+      idx := {idx with additive := idx.additive.push dep}
+  return idx
+
+open Lean in
 run_cmd do
   let env ← getEnv
   let localName := fun n : Name => `MathPapers.Combinatorics ++ n
+  let mut index : DependencyIndex := {}
   let cn := `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero
   let grid := `MvPolynomial.eq_zero_of_eval_zero_at_prod_finset
   let per := localName `AlonPermanent.lemma_8_1
@@ -1846,243 +2039,754 @@ run_cmd do
     (`BKWCrownNumbersExamples.isolated_values, #[localName `BKWCrownNumbers.empty_core]),
     (`BKWCrownNumbersExamples.pair_values, #[localName `BKWCrownNumbers.empty_core]),
     (`BKWCrownNumbersExamples.tail_values, #[localName `BKWCrownNumbers.empty_core]),
+    (`BKWCrownWitnessCore.induced_simple, #[localName `BKWCoreInduced.first_end, localName `BKWCoreInduced.second_end]),
+    (`BKWCrownWitnessCore.smaller, #[localName `BKWCoreSets.core_greatest, localName `BKWNineRestriction.member, `Fintype.card_le_of_injective]),
+    (`BKWCrownWitnessCore.survives, #[localName `BKWCrownNumbers.gap_le, localName `BKWCrownNumbers.comparison]),
+    (`BKWCrownWitnessCore.same_list, #[localName `BKWCrownNumbers.ordinary_formula, localName `BKWCrownNumbers.list_formula]),
+    (`BKWCrownWitnessCore.nonbipartite, #[localName `CGMNBipartiteGap.bipartite_gap_le_one]),
+    (`BKWCrownWitnessCore.witness, #[localName `BKWCrownWitnessCore.nonbipartite, localName `BKWCrownWitnessCore.survives, localName `BKWCrownWitnessCore.same_list, localName `BKWCoreReduction.core_minimum]),
+    (`BKWCrownWitness.first_exists, #[`Nat.sInf_mem, `Nat.sInf_le]),
+    (`BKWCrownWitness.to_core, #[localName `BKWCrownWitnessCore.induced_simple, localName `BKWCrownWitnessCore.survives]),
+    (`BKWCrownWitness.first_degree, #[localName `BKWCrownWitnessCore.smaller, localName `BKWCrownWitness.to_core]),
+    (`BKWCrownWitness.first_induced, #[localName `BKWCrownWitnessCore.induced_simple, localName `BKWCrownWitness.First]),
+    (`BKWCrownWitness.edge_floor, #[localName `CGMNColorGap.list_total_le]),
+    (`BKWCrownWitness.reduction, #[localName `BKWCrownWitness.first_degree, localName `BKWCrownWitness.first_exists, localName `BKWCrownWitnessCore.nonbipartite, localName `BKWCrownWitness.edge_floor, localName `BKWCrownWitness.first_induced]),
+    (`BKWCrownWitness.simple_iff, #[localName `BKWCrownWitness.reduction, localName `BKWCrownWitness.Candidate]),
+    (`BKWCrownWitness.multi_iff, #[localName `BKWCrownWitness.reduction, localName `BKWCrownWitness.Candidate]),
+    (`BKWCrownSplitTable.complement, #[localName `BKWCrownSplitTable.ends, localName `BKWCoreSets.edge_active]),
+    (`BKWCrownSplitTable.conflict_inside, #[localName `BKWCoreSets.edge_active, localName `BKWCrownSplitTable.ends]),
+    (`BKWCrownSplitTable.paste, #[localName `BKWCrownSplitTable.complement, localName `BKWCrownSplitTable.conflict_inside, localName `BKWSevenPaint.flip_conflict, localName `BKWSevenPaint.lookup]),
+    (`BKWCrownSplitTable.assemble, #[localName `BKWCoreInduced.seed_valid, localName `BKWCrownSplitTable.paste, localName `BKWTheoremSeven.total_result]),
+    (`BKWCrownSplit.list_iff, #[localName `BKWCrownSplitTable.assemble, localName `BKWCoreTransfer.induced_mixed, localName `BKWCoreInduced.take_get]),
+    (`BKWCrownSplit.ordinary_iff, #[localName `BKWCrownSplitTable.assemble, localName `BKWCrownNumbersPalette.ordinary_induced, localName `BKWCrownNumbersPalette.palette_restrict]),
+    (`BKWCrownSplit.list_max, #[localName `BKWCrownNumbers.list_min, localName `BKWCrownSplit.list_iff, localName `BKWCrownNumbersPalette.lists_mono]),
+    (`BKWCrownSplit.ordinary_max, #[localName `BKWCrownNumbers.ordinary_min, localName `BKWCrownSplit.ordinary_iff, localName `BKWCrownNumbersPalette.ordinary_mono]),
+    (`BKWCrownSplit.either_side, #[localName `BKWCrownSplit.ordinary_max, localName `BKWCrownSplit.list_max]),
+    (`BKWCrownSplitFirst.size_lt, #[localName `BKWNineRestriction.member, `Fintype.card_le_of_injective]),
+    (`BKWCrownSplitFirst.first_connected, #[localName `BKWCrownSplitFirst.size_lt, localName `BKWCrownSplit.either_side, localName `BKWCrownWitness.first_induced]),
+    (`BKWCrownSplitFirst.connected_iff, #[localName `BKWCrownWitness.reduction, localName `BKWCrownSplitFirst.first_connected]),
+    (`BKWCrownEdgeRows.select_simple, #[localName `BKWCrownEdgeRows.left, localName `BKWCrownEdgeRows.right]),
+    (`BKWCrownEdgeRows.select_ordinary, #[localName `BKWCoreTransfer.restrict_get, localName `BKWCrownEdgeRows.left, localName `BKWCrownEdgeRows.right]),
+    (`BKWCrownEdgeRows.back, #[localName `BKWSevenPaint.lookup, localName `BKWCoreInduced.take_get, localName `BKWNineRestriction.embed_index, localName `BKWSevenState.held]),
+    (`BKWCrownEdgeFill.restore, #[localName `BKWSevenPaint.extend]),
+    (`BKWCrownEdgeFill.light, #[localName `BKWCrownEdgeRows.back, localName `BKWCrownEdgeFill.restore, localName `BKWSevenState.held_edge, localName `BKWSevenState.held_vertex, localName `BKWSevenState.edge_neighbors, localName `BKWSevenState.vertex_neighbors, localName `BKWSevenState.other_one, localName `BKWTheoremSeven.total_result]),
+    (`BKWCrownEdge.critical_exists, #[localName `BKWCrownWitness.first_exists, `Nat.sInf_mem, `Nat.sInf_le]),
+    (`BKWCrownEdge.row_gap, #[localName `BKWCrownEdgeRows.select_simple, localName `BKWCrownSplitFirst.size_lt]),
+    (`BKWCrownEdge.row_lists, #[localName `BKWCrownEdgeRows.select_ordinary, localName `BKWCrownEdge.row_gap, localName `BKWCrownNumbers.ordinary_min, localName `BKWCrownNumbers.list_min, localName `BKWCrownNumbersPalette.lists_mono]),
+    (`BKWCrownEdge.endpoint, #[localName `BKWCrownEdgeFill.light, localName `BKWCrownEdge.row_lists, localName `BKWCrownNumbers.list_min]),
+    (`BKWCrownEdge.heavy, #[localName `BKWCrownEdge.endpoint]),
+    (`BKWCrownEdge.critical_iff, #[localName `BKWCrownEdge.heavy, localName `BKWCrownEdge.critical_exists, localName `BKWCrownSplitFirst.first_connected, localName `BKWCrownWitness.first_degree, localName `BKWCrownWitnessCore.nonbipartite]),
+    (`BKWElevenCubicCase0.lists, #[localName `BKWElevenCubicCase0.coefficient_value, localName `BKWElevenCubicCase0.distinct, localName `BKWElevenCubicCase0.conflicts, localName `BKWElevenCubicCase0.trace_agrees, localName `BKWElevenCubicCase0Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenCubicCase1.lists, #[localName `BKWElevenCubicCase1.coefficient_value, localName `BKWElevenCubicCase1.distinct, localName `BKWElevenCubicCase1.conflicts, localName `BKWElevenCubicCase1.trace_agrees, localName `BKWElevenCubicCase1Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenCubicCase2.lists, #[localName `BKWElevenCubicCase2.coefficient_value, localName `BKWElevenCubicCase2.distinct, localName `BKWElevenCubicCase2.conflicts, localName `BKWElevenCubicCase2.trace_agrees, localName `BKWElevenCubicCase2Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenCubicCase3.lists, #[localName `BKWElevenCubicCase3.coefficient_value, localName `BKWElevenCubicCase3.distinct, localName `BKWElevenCubicCase3.conflicts, localName `BKWElevenCubicCase3.trace_agrees, localName `BKWElevenCubicCase3Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenCubicCase4.lists, #[localName `BKWElevenCubicCase4.coefficient_value, localName `BKWElevenCubicCase4.distinct, localName `BKWElevenCubicCase4.conflicts, localName `BKWElevenCubicCase4.trace_agrees, localName `BKWElevenCubicCase4Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenCubicCase5.lists, #[localName `BKWElevenCubicCase5.coefficient_value, localName `BKWElevenCubicCase5.distinct, localName `BKWElevenCubicCase5.conflicts, localName `BKWElevenCubicCase5.trace_agrees, localName `BKWElevenCubicCase5Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenCubicCase6.lists, #[localName `BKWElevenCubicCase6.coefficient_value, localName `BKWElevenCubicCase6.distinct, localName `BKWElevenCubicCase6.conflicts, localName `BKWElevenCubicCase6.trace_agrees, localName `BKWElevenCubicCase6Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenCubicCases.lists, #[localName `BKWElevenCubicCase0.lists, localName `BKWElevenCubicCase1.lists, localName `BKWElevenCubicCase2.lists, localName `BKWElevenCubicCase3.lists, localName `BKWElevenCubicCase4.lists, localName `BKWElevenCubicCase5.lists, localName `BKWElevenCubicCase6.lists]),
+    (`BKWElevenCubicCover.cover, #[localName `BKWElevenCubicCover.checked, localName `BKWElevenCubicCover.label]),
+    (`BKWElevenCubicHard.transferProfile, #[localName `BKWElevenCubicCases.lists, localName `BKWCubicSubgraph.rows, localName `BKWCubicPullback.extend_lists]),
+    (`BKWElevenCubicHard.hard, #[localName `BKWElevenCubicCover.cover, localName `BKWElevenCubicHard.transferProfile, localName `BKWCubicTenTransfer.joined]),
+    (`BKWElevenCubicFinish.merge, #[localName `BKWSevenPaint.free, localName `BKWSevenPaint.flip_conflict]),
+    (`BKWElevenCubicFinish.finish, #[localName `BKWSevenPaint.extend, localName `BKWSevenPaint.neighbors]),
+    (`BKWElevenCubicFinish.fill_vertices, #[localName `BKWElevenCubicFinish.finish, localName `BKWSevenState.vertex_neighbors, localName `BKWTheoremSeven.total_result]),
+    (`BKWElevenCubicCounts.split, #[localName `BKWCoreInduced.incident_equiv, localName `BKWElevenCubicCounts.spent]),
+    (`BKWElevenCubicCounts.right_zero, #[localName `BKWElevenCubicCounts.right_full, localName `BKWElevenCubicCounts.left_kept]),
+    (`BKWElevenCubicCounts.e_cost, #[localName `BKWElevenCubicCounts.right_full, localName `BKWShorePrecolor.preEnd]),
+    (`BKWElevenCubicRestore.first, #[localName `BKWShorePrecolor.local_edges, localName `BKWTheoremThree.theorem_3]),
+    (`BKWElevenCubicRestore.filtered, #[localName `BKWElevenCubicCounts.v_cost, localName `BKWElevenCubicCounts.e_cost, localName `BKWElevenCubicCounts.split, localName `BKWElevenCubicCounts.right_zero, localName `BKWCoreInduced.seed_valid]),
+    (`BKWElevenCubicRestore.reduce, #[localName `BKWElevenCubicRestore.first, localName `BKWElevenCubicRestore.filtered, localName `BKWElevenCubicFinish.merge, localName `BKWElevenCubicFinish.fill_vertices]),
+    (`BKWElevenCubicThree.three, #[localName `BKWElevenCubicThree.image, localName `BKWElevenCubicHard.hard, localName `BKWElevenCubicRestore.reduce]),
+    (`BKWElevenCubicThree.at_most_three, #[localName `BKWElevenCubicThree.three, localName `BKWTwoHighShore.mixed]),
+    (`BKWElevenCubicWidth.count, #[localName `BKWCubicShores.shore_degree_sum, localName `BKWTwoHighShore.hard]),
+    (`BKWElevenCubicWidth.directed, #[localName `BKWElevenCubicWidth.count, localName `BKWElevenCubicThree.at_most_three, localName `BKWCubicTenCore.five_four, localName `BKWCoreTransfer.lift_mixed, localName `BKWRectangleComponents.small_degree]),
+    (`BKWElevenCubicWidth.five, #[localName `BKWElevenCubicWidth.directed, localName `BKWBalancedOrder.flip]),
+    (`BKWElevenCubicWidth.eleven, #[localName `BKWElevenCubicWidth.five, localName `BKWBalancedOrder.shore_sum]),
+    (`BKWElevenCubicAlgorithm.solve_correct, #[localName `BKWElevenCubicWidth.eleven, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWElevenCubicAlgorithm.time, #[localName `BKWElevenCubicAlgorithm.slots, localName `BKWCubicSearchTime.cost_bound]),
+    (`BKWElevenCubicAlgorithm.test_lists, #[localName `BKWElevenCubicAlgorithm.tight, localName `BKWElevenCubicWidth.eleven]),
+    (`BKWCrownBrooksCut.closed_all, #[localName `BKWCrownBrooksCut.same_star, localName `BKWVertexGraph.connected]),
+    (`BKWCrownBrooksPeel.budget, #[localName `BKWCrownBrooksPeel.mem_trim]),
+    (`BKWCrownBrooksPeel.room, #[localName `BKWCrownBrooksPeel.budget, `Finset.card_erase_add_one]),
+    (`BKWCrownBrooksPeel.peel, #[localName `BKWCrownBrooksCut.closed_all, localName `BKWCrownBrooksPeel.room, localName `BKWCrownBrooksPeel.mem_trim, `Finset.card_lt_card]),
+    (`BKWCrownBrooksPaint.residual, #[localName `BKWCrownEdgeFill.restore, localName `BKWCrownBrooksPeel.peel]),
+    (`BKWCrownBrooksPaint.precolour, #[localName `BKWSevenPaint.lookup, localName `BKWCrownBrooksPaint.residual, localName `BKWCrownBrooksPeel.mem_trim]),
+    (`BKWCrownBrooksPaint.common, #[localName `BKWCoreInduced.legal_on_items, `Fintype.equivOfCardEq]),
+    (`BKWCrownBrooksPaint.colour, #[localName `BKWCrownBrooksPaint.common, localName `BKWCrownBrooksPaint.precolour, localName `BKWCrownBrooksCut.closed_all, `Finset.exists_subset_card_eq]),
+    (`BKWCrownBrooks.conflict_bound, #[localName `BKWSevenState.edge_neighbors, localName `BKWSevenState.vertex_neighbors, localName `BKWSevenState.degree_le]),
+    (`BKWCrownBrooks.connected_upper, #[localName `BKWCrownBrooksPaint.colour, localName `BKWCrownBrooks.conflict_bound, localName `BKWCrownNumbersPalette.ordinary_mono, localName `BKWTheoremSeven.total_result]),
+    (`BKWCrownBrooks.upper, #[localName `BKWCrownSplit.list_iff, localName `BKWCrownBrooks.connected_upper, localName `BKWCrownSplit.ordinary_max, localName `BKWCoreReduction.max_induced]),
+    (`BKWCrownBrooks.list_bound, #[localName `BKWCrownBrooks.upper, localName `BKWCrownNumbers.list_min]),
+    (`BKWCrownBrooks.positive_gap, #[localName `BKWCrownBrooks.list_bound]),
+    (`BKWCrownBrooksCritical.obstruction, #[localName `BKWCrownBrooks.positive_gap]),
+    (`BKWCrownBrooksCritical.local_bound, #[localName `BKWCrownEdge.heavy, localName `BKWCrownBrooksCritical.obstruction, localName `BKWCrownWitness.first_degree, localName `BKWForestBundles.star_le]),
+    (`BKWCrownBrooksCritical.minimum_three, #[localName `CGMNBipartiteGap.degree_plus_one, localName `BKWCrownBrooksCritical.local_bound]),
+    (`BKWCrownBrooksCritical.stronger, #[localName `BKWCrownBrooksCritical.local_bound]),
+    (`BKWCrownBrooksCritical.minimum_iff, #[localName `BKWCrownBrooksCritical.minimum_three, localName `BKWCrownBrooksCritical.local_bound, localName `BKWCrownEdge.critical_iff]),
+    (`BKWCrownMultiCounts.overlap, #[`Finset.card_union_add_card_inter, localName `BKWForestBundles.mem_bundle]),
+    (`BKWCrownMultiCounts.distinct_bound, #[`Finset.card_sdiff_add_card_eq_card, localName `BKWForestBundles.mem_bundle, localName `BKWSevenState.opposite]),
+    (`BKWCrownMultiCounts.vertex_count, #[`Finset.card_disjSum, localName `BKWCrownMultiCounts.sdeg]),
+    (`BKWCrownMultiCounts.edge_count, #[localName `BKWCrownMultiCounts.overlap, `Finset.card_erase_add_one]),
+    (`BKWCrownMultiFill.fill_precise, #[localName `BKWCrownMultiCounts.vertex_count, localName `BKWCrownMultiCounts.edge_count, localName `BKWCrownEdgeRows.back, localName `BKWCrownEdgeFill.restore, localName `BKWSevenState.held_edge, localName `BKWTheoremSeven.total_result]),
+    (`BKWCrownMultiFill.forced, #[localName `BKWCrownEdge.row_lists, localName `BKWCrownMultiFill.fill_precise]),
+    (`BKWCrownMulti.opposite_of_mem, #[localName `BKWForestBundles.mem_bundle, localName `BKWSevenState.opposite]),
+    (`BKWCrownMulti.outside, #[`Finset.card_image_iff, localName `BKWCrownMulti.opposite_of_mem, `Finset.card_le_one]),
+    (`BKWCrownMulti.precise, #[localName `BKWCrownMulti.outside, localName `BKWCrownMultiFill.forced, localName `BKWCrownMultiCounts.distinct_bound, localName `BKWForestBundles.bundle_swap]),
+    (`BKWCrownMulti.linked_bound, #[localName `BKWCrownMulti.precise, localName `BKWForestBundles.bundle_swap]),
+    (`BKWCrownBundleHall.near_full, #[`Finset.all_card_le_biUnion_card_iff_existsInjective']),
+    (`BKWCrownBundleHall.choose_extra, #[`Finset.card_erase_eq_ite, `Finset.card_insert_of_not_mem]),
+    (`BKWCrownBundleHall.reserve, #[localName `BKWCrownBundleHall.near_full, localName `BKWCrownBundleHall.choose_extra]),
+    (`BKWCrownBundlePaste.paste, #[localName `BKWSevenPaint.free_set, localName `BKWSevenPaint.lookup, localName `BKWSevenPaint.flip_conflict]),
+    (`BKWCrownBundlePaste.block, #[localName `BKWCrownBundleHall.reserve, localName `BKWCrownBundlePaste.paste]),
+    (`BKWCrownBundleCounts.cluster_card, #[`Finset.card_disjSum]),
+    (`BKWCrownBundleCounts.clique, #[localName `BKWCrownBrooksCut.same_star, localName `BKWForestBundles.mem_bundle]),
+    (`BKWCrownBundleCounts.outside_touch, #[localName `BKWCrownBrooksCut.same_star, localName `BKWForestBundles.mem_bundle]),
+    (`BKWCrownBundleCounts.total_edge, #[localName `BKWCrownMultiCounts.edge_count, `Finset.card_erase_add_one]),
+    (`BKWCrownBundleCounts.total_bound, #[localName `BKWCrownMultiCounts.vertex_count, localName `BKWCrownBundleCounts.total_edge, localName `BKWCrownMultiCounts.distinct_bound]),
+    (`BKWCrownBundleCounts.outside_bound, #[localName `BKWForestBundles.star_le, localName `BKWCrownBundleCounts.total_edge]),
+    (`BKWCrownBundleRoom.count_free, #[localName `BKWSevenPaint.free_card, `Finset.card_union_of_disjoint]),
+    (`BKWCrownBundleRoom.finish, #[localName `BKWCrownBundleCounts.clique, localName `BKWCrownBundleCounts.cluster_card, localName `BKWCrownBundleCounts.outside_touch, localName `BKWCrownBundleCounts.outside_bound, localName `BKWCrownBundleCounts.total_bound, localName `BKWCrownBundlePaste.block, localName `BKWCrownBundleRoom.count_free]),
+    (`BKWCrownBundle.row_subset, #[localName `BKWCrownEdgeRows.select_ordinary, localName `BKWCrownEdgeRows.select_simple, localName `BKWCrownSplitFirst.size_lt, localName `BKWCrownNumbersPalette.lists_mono]),
+    (`BKWCrownBundle.holds, #[localName `BKWForestBundles.mem_bundle, localName `BKWSevenState.held]),
+    (`BKWCrownBundle.external, #[localName `BKWCrownMultiCounts.distinct_bound, localName `BKWCrownWitness.first_degree]),
+    (`BKWCrownBundle.pair_bound, #[localName `BKWCrownBundleRoom.finish, localName `BKWCrownBundle.row_subset, localName `BKWCrownBundle.holds, localName `BKWCrownBundle.external, localName `BKWCrownEdgeRows.back, localName `BKWTheoremSeven.total_result, localName `CGMNBipartiteGap.degree_plus_one]),
+    (`BKWCrownBundle.multiplicity, #[localName `BKWCrownBundle.pair_bound, localName `BKWForestBundles.star_le]),
+    (`BKWCrownBundle.subcubic, #[localName `BKWCrownBundle.multiplicity]),
+    (`BKWCrownBundle.subcubic_simple, #[localName `BKWCrownBundle.subcubic, `Sym2.eq_iff]),
+    (`BKWCrownBundle.cubic_case, #[localName `BKWCrownBrooksCritical.minimum_three, localName `BKWCrownBundle.subcubic_simple, localName `BKWCrownBrooks.positive_gap, localName `CGMNBipartiteGap.degree_plus_one]),
+    (`BKWElevenFivePartitions.cover, #[localName `BKWElevenFivePartitions.classify, localName `BKWElevenFivePartitions.seven]),
+    (`BKWElevenFiveHosts.reduce, #[localName `BKWElevenFivePartitions.cover, localName `BKWElevenFiveHosts.relabel, localName `BKWElevenFiveHosts.edges, localName `BKWTenFourBoardGraph.inclusion]),
+    (`BKWElevenFiveMerge.lists, #[localName `BKWFiveFive.conjecture_C_five_five, localName `BKWElevenFiveMerge.compatible, localName `BKWElevenFiveMerge.finish, localName `BKWPartialHost.on_subset, localName `BKWCubicTenPeel.restore_valid]),
+    (`BKWElevenFiveCrown.lists, #[localName `BKWCrownPlusLists.lists, localName `BKWCubicSubgraph.subgraph]),
+    (`BKWElevenFiveSwap.sign, #[localName `BKWElevenFiveSwap.swap_clique, localName `BKWElevenFiveSwap.split, localName `BKWElevenFiveSwap.turn_clique]),
+    (`BKWElevenFivePair.some_test, #[localName `BKWElevenFiveDelta.base, localName `BKWFiveFive.coefficient_nonzero, localName `BKWElevenFiveDelta.other_sign, localName `BKWElevenFiveDelta.negative, localName `BKWElevenFiveSwap.sign, localName `BKWElevenFivePair.expand, localName `BKWElevenFiveDelta.product]),
+    (`BKWElevenFiveLists.stronger, #[localName `BKWElevenFivePair.some_test, localName `BKWElevenFiveLists.pick, localName `BKWElevenFiveLists.positions, localName `BKWFiveGraph.all_conflicts, localName `BKWFiveGraph.separate]),
+    (`BKWElevenFiveSplice.mixed, #[localName `BKWElevenFiveLists.stronger, localName `BKWElevenFiveSplice.color, localName `BKWElevenFiveSplice.compat, localName `BKWElevenFiveSplice.back, localName `BKWPartialHost.one_last]),
+    (`BKWElevenFiveReduction.six, #[localName `BKWElevenFiveMerge.lists, localName `BKWElevenFiveSplice.mixed, localName `BKWElevenFiveCrown.lists]),
+    (`BKWElevenFiveReduction.necessary, #[localName `BKWElevenFiveHosts.reduce, localName `BKWElevenFiveReduction.six, localName `BKWWidthFour.four, localName `BKWTenFinal.mixed, localName `BKWTenFiveTransfer.restrict]),
+    (`BKWElevenFiveReduction.equivalence, #[localName `BKWElevenFiveReduction.necessary, localName `BKWElevenFiveHosts.facts, localName `BKWElevenFiveHosts.bipartite]),
+    (`BKWElevenFiveCut.decompose, #[localName `BKWElevenFiveCut.col_prod, localName `BKWElevenFiveSwap.split, localName `BKWElevenFiveCut.removed]),
+    (`BKWElevenFiveTriangle.identity, #[localName `BKWElevenFiveCut.decompose, localName `BKWElevenFiveTriangle.poly]),
+    (`BKWElevenFiveTriangle.some_test, #[localName `BKWElevenFiveTriangle.identity, localName `BKWElevenFiveDelta.base, localName `BKWElevenFiveDelta.product, localName `BKWElevenFiveDelta.negative, localName `BKWElevenFiveSwap.sign]),
+    (`BKWElevenFiveTriangleGrid.pick, #[localName `BKWElevenFiveTriangle.bound, localName `BKWElevenFiveCut.degree, localName `BKWElevenFiveTriangleGrid.allowed]),
+    (`BKWElevenFiveTriangleSlots.good, #[localName `BKWElevenFiveTriangleSlots.col_test, localName `BKWFiveGraph.shifted_slots]),
+    (`BKWElevenFiveFinal.last, #[localName `BKWElevenFiveTriangle.some_test, localName `BKWElevenFiveTriangleGrid.pick, localName `BKWElevenFiveTriangleSlots.good, localName `BKWElevenFiveFinal.back, localName `BKWElevenFiveFinal.room, localName `BKWElevenFiveFinal.compat, localName `BKWPartialHost.one_last]),
+    (`BKWElevenFiveFinal.mixed, #[localName `BKWElevenFiveReduction.equivalence, localName `BKWElevenFiveFinal.last, localName `BKWElevenFiveMerge.lists, localName `BKWElevenFiveCrown.lists, localName `BKWElevenFiveSplice.mixed]),
+    (`BKWElevenFourFrame.arrange, #[localName `BKWElevenFourFrame.unique, localName `BKWElevenFourFrame.lonely, localName `BKWTenFourMaximal.blocked]),
+    (`BKWElevenFourNormalize.four, #[localName `BKWElevenFourFrame.arrange, localName `BKWElevenFourNormalize.advance, localName `BKWElevenFourFrame.two_label, localName `BKWElevenFourStep0.checked, localName `BKWElevenFourStep1.checked, localName `BKWElevenFourStep2.checked, localName `BKWElevenFourStep3.checked]),
+    (`BKWElevenFourNormalize.normalized, #[localName `BKWElevenFourNormalize.four, localName `BKWElevenFourNormalize.last_label, localName `BKWElevenFourFrame.row_count, localName `BKWElevenFourFrame.col_count, localName `BKWElevenFourStep4.checked]),
+    (`BKWElevenFourTables.cover, #[localName `BKWElevenFourNormalize.normalized, localName `BKWElevenFourTables.relabel, localName `BKWElevenFourTables.edges]),
+    (`BKWElevenFourReduction.rectangle, #[localName `BKWTenFourMaximal.extend, localName `BKWTenFourBoardGraph.inclusion, localName `BKWCubicTenTransfer.degree_count, localName `BKWElevenFourTables.cover]),
+    (`BKWElevenFourReduction.obstruction, #[localName `BKWElevenFourReduction.rectangle, localName `BKWTenFourShore.narrow, localName `BKWTenFinal.mixed, localName `BKWTenFiveTransfer.restrict, localName `BKWBalancedOrder.flip]),
+    (`BKWElevenFourReduction.core_reduction, #[localName `BKWElevenFourReduction.obstruction, localName `BKWCoreTransfer.lift_mixed, localName `BKWCubicSmallOrder.core_minimum]),
+    (`BKWElevenFourReduction.equivalence, #[localName `BKWElevenFourReduction.core_reduction, localName `BKWElevenFourTables.basic]),
+    (`BKWElevenFourMaximal.representative, #[localName `BKWElevenFourMaximal.maximal_board, localName `BKWElevenFourMaximal.certificate, localName `BKWElevenFourTables.edges]),
+    (`BKWElevenFourMaximal.small_core, #[localName `BKWElevenFourReduction.core_reduction, localName `BKWTenFinal.mixed]),
+    (`JMSCycleTerm.recover, #[localName `JMSCycleTerm.state]),
+    (`JMSCycleTerm.special, #[localName `JMSCycleTerm.fits]),
+    (`JMSCycleTerm.live, #[localName `JMSCycleTerm.fits, localName `JMSCycleTerm.state]),
+    (`JMSCycleIdentity.expansion, #[localName `JMSCycleIdentity.block, localName `JMSCycleIdentity.mon, localName `JMSCycleTerm.row]),
+    (`JMSCycleWalk.exists_walk, #[localName `JMSCycleWalk.pick, localName `JMSCycleWalk.Valid]),
+    (`JMSCycleWalk.unique, #[localName `JMSCycleTerm.live, localName `JMSCycleTerm.special, `finRotate_of_lt]),
+    (`JMSCyclePolynomial.powers_iff, #[localName `JMSCycleTerm.recover, localName `JMSCyclePolynomial.powers, localName `JMSCyclePolynomial.target]),
+    (`JMSCyclePolynomial.expanded, #[localName `JMSCycleIdentity.expansion, `Fintype.prod_sum]),
+    (`JMSCycleCoefficient.collect, #[`MvPolynomial.monomial_eq, `Equiv.prod_comp, localName `JMSCyclePolynomial.localMon, localName `JMSCyclePolynomial.powers]),
+    (`JMSCycleCoefficient.picked_weight, #[localName `JMSCycleWalk.pick, localName `JMSCycleCoefficient.weight]),
+    (`JMSCycleCoefficient.coefficient, #[localName `JMSCycleWalk.unique, localName `JMSCycleWalk.exists_walk, localName `JMSCyclePolynomial.expanded, localName `JMSCyclePolynomial.powers_iff, localName `JMSCycleCoefficient.collect, localName `JMSCycleCoefficient.picked_weight]),
+    (`JMSCycleGrid.cell_degree, #[`MvPolynomial.totalDegree_mul, `MvPolynomial.totalDegree_sub]),
+    (`JMSCycleGrid.target_degree, #[localName `JMSCyclePolynomial.target, `Fintype.sum_prod_type]),
+    (`JMSCycleGrid.top, #[localName `JMSCycleCoefficient.coefficient, localName `JMSCycleGrid.cell_degree, localName `JMSCycleGrid.target_degree, `MvPolynomial.totalDegree_finset_prod]),
+    (`JMSCycleGrid.nonzero, #[localName `JMSCycleGrid.Proper, localName `JMSCyclePolynomial.localBlock]),
+    (`JMSCycleGrid.grid, #[`MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero, localName `JMSCycleGrid.nonzero, localName `JMSCycleGrid.top, localName `JMSCycleCoefficient.coefficient]),
+    (`JMSCycleLists.finite_labels, #[localName `JMSCycleGrid.grid, `Finset.card_image_of_injOn]),
+    (`JMSCycleLists.sharpened, #[localName `JMSCycleLists.finite_labels, localName `JMSCycleLists.lists]),
+    (`JMSCycleLists.lemma_3_2, #[localName `JMSCycleLists.sharpened, localName `JMSCycleGrid.grid]),
+    (`JMSThickStates.start, #[localName `JMSThickStates.arc]),
+    (`JMSThickStates.second, #[localName `JMSThickStates.arc, localName `JMSCycleTerm.state]),
+    (`JMSThickStates.regular, #[localName `JMSThickStates.arc, localName `JMSCycleTerm.state]),
+    (`JMSThickStates.no_one, #[localName `JMSThickStates.start, localName `JMSThickStates.regular, localName `JMSThickStates.step]),
+    (`JMSThickWalk.good, #[localName `JMSThickWalk.path, localName `JMSThickStates.Walk]),
+    (`JMSThickWalk.suffix, #[localName `JMSThickStates.no_one, `finRotate_of_lt]),
+    (`JMSThickWalk.exhaustive, #[localName `JMSThickStates.second, localName `JMSThickStates.start, localName `JMSThickStates.regular, localName `JMSThickWalk.suffix]),
+    (`JMSThickCoefficient.powers_goal, #[localName `JMSCycleTerm.recover, localName `JMSCyclePolynomial.powers, localName `JMSThickCoefficient.goal]),
+    (`JMSThickCoefficient.signs, #[localName `JMSThickWalk.path, localName `JMSCycleCoefficient.weight]),
+    (`JMSThickCoefficient.cancel, #[localName `JMSThickCoefficient.signs]),
+    (`JMSThickCoefficient.coefficient, #[localName `JMSThickWalk.exhaustive, localName `JMSThickWalk.good, localName `JMSThickCoefficient.powers_goal, localName `JMSThickCoefficient.cancel, localName `JMSCycleCoefficient.collect, localName `JMSCyclePolynomial.expanded]),
+    (`JMSThickGrid.goal_degree, #[localName `JMSThickCoefficient.goal, `Fintype.sum_prod_type]),
+    (`JMSThickGrid.top, #[localName `JMSThickCoefficient.coefficient, localName `JMSThickGrid.goal_degree, localName `JMSCycleGrid.cell_degree]),
+    (`JMSThickGrid.grid, #[`MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero, localName `JMSThickGrid.top, localName `JMSThickCoefficient.coefficient, localName `JMSCycleGrid.nonzero]),
+    (`JMSThickGrid.finite_labels, #[localName `JMSThickGrid.grid, `Finset.card_image_of_injOn]),
+    (`JMSThickGrid.prescribed, #[localName `JMSThickGrid.finite_labels, localName `JMSCycleLists.lists]),
+    (`JMSThickLists.prev, #[localName `JMSThickLists.shift, `finRotate_succ_apply]),
+    (`JMSThickLists.at_site, #[localName `JMSThickLists.prev, localName `JMSThickLists.shift_one, localName `JMSThickGrid.prescribed]),
+    (`JMSThickLists.preassigned, #[localName `JMSThickLists.at_site]),
+    (`JMSThickLists.lemma_3_3, #[localName `JMSThickLists.preassigned, `Finset.card_erase_eq_ite]),
+    (`JMSSmallPolynomial.half, #[`MvPolynomial.monomial_eq, localName `JMSSmallPolynomial.lift]),
+    (`JMSSmallPolynomial.entry, #[localName `JMSCycleCoefficient.collect, localName `JMSCyclePolynomial.expanded, `MvPolynomial.monomial_mul]),
+    (`JMSSmallPolynomial.single, #[localName `JMSSmallPolynomial.entry, `Finset.sum_eq_single]),
+    (`JMSSmallPolynomial.transition, #[localName `JMSCycleTerm.recover, localName `JMSSmallStates.step]),
+    (`JMSSmallTri.unique, #[localName `JMSSmallStates.tri0, localName `JMSSmallStates.tri1, localName `JMSSmallStates.tri2, localName `JMSSmallPolynomial.transition]),
+    (`JMSSmallQuad.unique, #[localName `JMSSmallStates.quad0, localName `JMSSmallStates.quad1, localName `JMSSmallStates.quad2, localName `JMSSmallStates.quad3, localName `JMSSmallPolynomial.transition]),
+    (`JMSSmallTri.coefficient, #[localName `JMSSmallTri.unique, localName `JMSSmallPolynomial.single]),
+    (`JMSSmallQuad.coefficient, #[localName `JMSSmallQuad.unique, localName `JMSSmallPolynomial.single]),
+    (`JMSSmallDegree.tri, #[localName `JMSSmallPolynomial.half, localName `JMSSmallTri.delta, localName `JMSSmallTri.sign]),
+    (`JMSSmallDegree.quad, #[localName `JMSSmallPolynomial.half, localName `JMSSmallQuad.delta, localName `JMSSmallQuad.sign]),
+    (`JMSSmallDegree.top, #[localName `JMSCycleGrid.cell_degree, `MvPolynomial.totalDegree_finset_prod]),
+    (`JMSSmallDegree.tri_top, #[localName `JMSSmallTri.coefficient, localName `JMSSmallDegree.tri, localName `JMSSmallDegree.one, localName `JMSSmallDegree.top]),
+    (`JMSSmallDegree.quad_top, #[localName `JMSSmallQuad.coefficient, localName `JMSSmallDegree.quad, localName `JMSSmallDegree.one, localName `JMSSmallDegree.top]),
+    (`JMSSmallLists.labelled, #[`MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero, localName `JMSCycleGrid.nonzero, `Finset.card_image_of_injOn]),
+    (`JMSSmallLists.triangle, #[localName `JMSSmallDegree.tri_top, localName `JMSSmallDegree.tri, localName `JMSSmallLists.labelled, localName `JMSSmallLists.limits, localName `JMSSmallTri.coefficient]),
+    (`JMSSmallLists.square, #[localName `JMSSmallDegree.quad_top, localName `JMSSmallDegree.quad, localName `JMSSmallLists.labelled, localName `JMSSmallLists.limits, localName `JMSSmallQuad.coefficient]),
+    (`JMSRingShortest.make, #[`Fin.val_add_one]),
+    (`JMSRingShortest.exists_cycle, #[localName `BKWForestLeaves.exists_leaf, localName `JMSRingShortest.make, localName `BKWForestLeaves.row_adj_iff]),
+    (`JMSRingShortest.shortest, #[localName `JMSRingShortest.exists_cycle]),
+    (`JMSRingArcs.chord, #[localName `JMSRingShortest.make, localName `JMSRingArcs.arc_end, localName `JMSRingArcs.arc_inj, localName `JMSRingArcs.arc_next]),
+    (`JMSRingOutside.arc_length, #[localName `JMSRingShortest.make, localName `JMSRingArcs.arc_end, localName `JMSRingArcs.arc_inj, localName `JMSRingArcs.arc_next]),
+    (`JMSRingOutside.lengths, #[`Fin.val_add_eq_ite]),
+    (`JMSRingOutside.common, #[localName `JMSRingOutside.arc_length, localName `JMSRingOutside.lengths]),
+    (`JMSRingFrame.third, #[localName `JMSRingArcs.chord]),
+    (`JMSRingFrame.construct, #[localName `JMSRingShortest.shortest, localName `JMSRingFrame.third, localName `BKWEightConfigurations.neighbor_count, localName `BKWCubicTableIndex.key_simple]),
+    (`JMSRingRows.along, #[localName `JMSRingRows.endpoints]),
+    (`JMSRingRows.spoke, #[localName `JMSRingRows.endpoints]),
+    (`JMSRingRows.spoke_inj, #[localName `JMSRingRows.spoke]),
+    (`JMSRingRows.disjoint, #[localName `JMSRingRows.endpoints]),
+    (`JMSRingRows.edge_inj, #[localName `JMSRingRows.along, localName `JMSRingRows.no_double]),
+    (`JMSRingRows.star_rows, #[localName `JMSRingRows.edge_inj, localName `JMSRingRows.along, localName `JMSRingRows.spoke, localName `JMSRingRows.disjoint]),
+    (`JMSPatternCases.possible, #[localName `JMSRingOutside.common]),
+    (`JMSPatternCases.many_tri, #[localName `JMSPatternCases.two_pairs, localName `JMSPatternCases.tri_pairs]),
+    (`JMSPatternCases.many_quad, #[localName `JMSPatternCases.two_pairs, localName `JMSPatternCases.quad_pairs]),
+    (`JMSPatternBudget.two, #[localName `JMSPatternBudget.groupAt]),
+    (`JMSPatternBudget.three, #[localName `JMSPatternBudget.groupAt, `Finset.card_le_card]),
+    (`JMSPatternBudget.four, #[localName `JMSPatternBudget.groupAt, `Finset.filter_true_of_mem]),
+    (`JMSPatternBudget.plain, #[localName `JMSCycleLists.lemma_3_2, localName `JMSPatternBudget.two]),
+    (`JMSPatternBudget.single, #[localName `JMSThickLists.lemma_3_3, localName `JMSPatternBudget.two, localName `JMSPatternBudget.three]),
+    (`JMSPatternColor.tri, #[localName `JMSSmallLists.triangle, localName `JMSPatternBudget.four, localName `JMSPatternCases.many_tri]),
+    (`JMSPatternColor.quad, #[localName `JMSSmallLists.square, localName `JMSPatternBudget.three, localName `JMSPatternCases.many_quad, localName `JMSPatternColor.opposite]),
+    (`JMSPatternColor.color, #[localName `JMSPatternColor.tri, localName `JMSPatternColor.quad, localName `JMSPatternBudget.plain, localName `JMSPatternBudget.single, localName `JMSPatternCases.two_pairs]),
+    (`JMSPatternColor.frame_color, #[localName `JMSPatternCases.possible, localName `JMSPatternColor.color]),
+    (`JMSPasteLayout.inj, #[localName `JMSRingRows.edge_inj, localName `JMSRingRows.spoke_inj, localName `JMSRingRows.disjoint]),
+    (`JMSPasteLayout.absent, #[localName `JMSRingRows.star_rows, localName `JMSPasteLayout.rim, localName `JMSPasteLayout.outer]),
+    (`JMSPasteLayout.preserve, #[localName `JMSPasteLayout.vertex, localName `JMSRingRows.along, localName `JMSRingRows.spoke]),
+    (`JMSPasteLayout.proper_subset, #[localName `JMSPasteLayout.rim]),
+    (`JMSPasteExternal.vertex_count, #[localName `JMSPasteLayout.absent, localName `JMSPasteLayout.vertex, localName `JMSRingRows.star_rows]),
+    (`JMSPasteExternal.rim_count, #[localName `JMSPasteLayout.absent, localName `JMSPasteLayout.vertex, localName `JMSPasteExternal.touch_iff]),
+    (`JMSPasteExternal.external, #[localName `JMSPasteExternal.pool_edge, localName `JMSPasteLayout.absent, localName `JMSPasteExternal.touch_iff]),
+    (`JMSPasteExternal.spoke_count, #[localName `JMSPasteExternal.pool_card, localName `JMSPasteExternal.external, localName `JMSPasteExternal.pool_edge, localName `JMSRingRows.spoke_inj, localName `JMSPasteLayout.outer]),
+    (`JMSPasteConflicts.vertices, #[localName `JMSRingArcs.chord, localName `JMSPasteConflicts.next]),
+    (`JMSPasteConflicts.rims, #[localName `JMSPasteExternal.touch_iff, localName `JMSRingRows.along, localName `JMSPasteConflicts.next]),
+    (`JMSPasteConflicts.rim_outer, #[localName `JMSPasteExternal.touch_iff, localName `JMSRingRows.spoke, localName `JMSPasteConflicts.next]),
+    (`JMSPasteConflicts.outers, #[localName `JMSPasteExternal.touch_iff, localName `JMSRingRows.spoke, localName `JMSRingRows.endpoints]),
+    (`JMSPasteConflicts.proper, #[localName `JMSPasteConflicts.vertices, localName `JMSPasteConflicts.vertex_rim, localName `JMSPasteConflicts.vertex_outer, localName `JMSPasteConflicts.rims, localName `JMSPasteConflicts.rim_outer, localName `JMSPasteConflicts.outers]),
+    (`JMSPasteFill.budget, #[localName `BKWSevenPaint.free_card, localName `JMSPasteExternal.vertex_count, localName `JMSPasteExternal.rim_count, localName `JMSPasteExternal.spoke_count]),
+    (`JMSPasteFill.extend, #[localName `JMSPatternColor.frame_color, localName `JMSPasteFill.budget, localName `BKWCrownBundlePaste.paste, localName `JMSPasteLayout.inj, localName `JMSPasteConflicts.proper]),
+    (`JMSPasteCubic.reduce, #[localName `BKWCrownEdgeRows.back, localName `BKWTheoremSeven.total_result]),
+    (`JMSPasteCubic.cubic, #[localName `JMSRingFrame.construct, localName `JMSPasteCubic.reduce, localName `JMSPasteLayout.preserve, localName `JMSPasteLayout.proper_subset, localName `JMSPasteFill.extend]),
+    (`JMSPasteCubic.critical, #[localName `BKWCrownBundle.cubic_case, localName `BKWCrownBundle.row_subset, localName `JMSPasteCubic.cubic, localName `BKWCrownNumbers.list_min]),
+    (`JMSBoundRows.select_bound, #[localName `BKWForestBundles.star_le, localName `BKWCrownEdgeRows.left, localName `BKWCrownEdgeRows.right]),
+    (`JMSBoundRows.low, #[localName `BKWCrownEdgeFill.light, localName `BKWForestBundles.star_le]),
+    (`JMSBoundParallel.duplicate, #[localName `BKWForestBundles.mem_bundle, `Sym2.eq_iff]),
+    (`JMSBoundParallel.spare, #[localName `BKWCrownMultiCounts.distinct_bound]),
+    (`JMSBoundParallel.repeated, #[localName `JMSBoundParallel.spare, localName `JMSBoundParallel.duplicate, localName `JMSPasteCubic.reduce, localName `BKWCrownBundle.holds, localName `BKWCrownBundleRoom.finish]),
+    (`JMSBoundSubcubic.core_case, #[localName `JMSBoundParallel.repeated, localName `JMSPasteCubic.cubic, localName `JMSBoundRows.low]),
+    (`JMSBoundSubcubic.restore, #[localName `BKWCrownCoreTransfer.lift_uniform, localName `BKWForestBundles.bundle_le]),
+    (`JMSBoundSubcubic.below, #[localName `JMSBoundSubcubic.core_case, localName `JMSBoundSubcubic.restore, localName `BKWCrownWitnessCore.smaller, localName `BKWCrownSplitFirst.size_lt, localName `JMSBoundRows.select_bound, localName `BKWCoreReduction.max_induced]),
+    (`JMSBoundSubcubic.subcubic, #[localName `JMSBoundSubcubic.below]),
+    (`JMSBoundSubcubic.list_number, #[localName `JMSBoundSubcubic.subcubic, localName `BKWCrownNumbers.list_min]),
+    (`JMSBoundLabels.lift, #[localName `JMSBoundLabels.read, `Finset.card_image_of_injOn]),
+    (`JMSBoundSpokes.representatives, #[`Finset.all_card_le_biUnion_card_iff_existsInjective']),
+    (`JMSBoundSpokes.fill, #[localName `JMSBoundSpokes.representatives, `Finset.card_le_card_sdiff_add_card]),
+    (`JMSBoundTheorem.mixed, #[localName `JMSBoundSubcubic.subcubic, localName `JMSBoundLabels.lift, localName `JMSBoundSpokes.fill, localName `JMSBoundTheorem.ordinary_cap]),
+    (`JMSBoundTheorem.theorem_3_1, #[localName `JMSBoundTheorem.mixed, localName `JMSBoundSubcubic.subcubic, localName `JMSBoundLabels.lift, localName `JMSBoundSpokes.fill]),
+    (`JMSBoundSharp.sharp, #[localName `BKWForestBundles.bundle_lower, localName `JMSBoundSubcubic.list_number, localName `BKWCrownNumbers.comparison]),
+    (`JMSBoundSharp.gap, #[localName `BKWCrownBrooks.positive_gap, localName `JMSBoundSubcubic.list_number, localName `CGMNBipartiteGap.degree_plus_one]),
+    (`JMSBoundSharp.equality, #[localName `JMSBoundSubcubic.list_number, localName `BKWCrownNumbers.comparison]),
+    (`BKWElevenEasyCycle.zero, #[localName `BKWElevenEasyCycle.first, localName `BKWTenFivePeel.base, localName `BKWElevenEasyCycle.cycle, localName `BKWElevenEasyCycle.square_bip, localName `BKWShorePrecolor.local_edges, localName `BKWTheoremThree.theorem_3, localName `BKWElevenCubicFinish.merge, localName `BKWElevenCubicFinish.fill_vertices]),
+    (`BKWElevenEasyCycle.one, #[localName `BKWTenFivePeel.peel, localName `BKWCubicTenPeel.peel, localName `BKWCubicTenPeel.restore_valid]),
+    (`BKWElevenEasyFold.five, #[localName `BKWElevenEasyFold.transfer, localName `BKWTenFinal.mixed, localName `BKWElevenCubicFinish.fill_vertices]),
+    (`BKWElevenEasyGrid.coefficient_value, #[localName `BKWElevenEasyGrid.trace_agrees, localName `BKWElevenEasyGrid.scan_value, localName `BKWElevenEasyGridBlocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble]),
+    (`BKWElevenEasyTwo.grid, #[localName `BKWElevenEasyGrid.coefficient_value, localName `BKWElevenEasyGrid.conflicts, localName `BKWElevenEasyGrid.inverse, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenEasyTwo.build, #[localName `BKWElevenEasyAnchor.start, localName `BKWElevenEasyTwo.grid, localName `BKWSevenPaint.free_card, localName `BKWElevenCubicFinish.merge]),
+    (`BKWElevenEasyTwo.two, #[localName `BKWElevenEasyAnchor.choose, localName `BKWElevenEasyTwo.path, localName `BKWElevenEasyTwo.build, localName `BKWElevenEasyAnchor.last, localName `BKWElevenEasyAnchor.singleton, localName `BKWElevenCubicFinish.fill_vertices]),
+    (`BKWElevenEasyReduction.easy, #[localName `BKWElevenEasyReduction.classes, localName `BKWElevenEasyCycle.zero, localName `BKWElevenEasyCycle.one, localName `BKWElevenEasyFold.five, localName `BKWElevenEasyTwo.two]),
+    (`BKWElevenEasyReduction.equivalence, #[localName `BKWElevenFourReduction.equivalence, localName `BKWElevenEasyReduction.split, localName `BKWElevenEasyReduction.easy]),
+    (`JMSDPPath.sound, #[`List.mem_of_find?_eq_some, localName `JMSDPPath.grow, `List.find?_some]),
+    (`JMSDPPath.complete, #[`List.find?_eq_none, `List.mem_filterMap]),
+    (`JMSDPCycle.sound, #[`List.exists_of_findSome?_eq_some, localName `JMSDPPath.sound]),
+    (`JMSDPCycle.complete, #[`List.findSome?_eq_none_iff, localName `JMSDPPath.complete]),
+    (`JMSDPCycle.cyclic_sound, #[localName `JMSDPCycle.sound, `Fin.val_add_one]),
+    (`JMSDPCycle.cyclic_complete, #[localName `JMSDPCycle.complete]),
+    (`JMSDPClock.frontier, #[`List.length_filterMap_le]),
+    (`JMSDPClock.layer, #[localName `JMSDPClock.frontier, localName `JMSDPClock.map_le, localName `JMSDPClock.find_le]),
+    (`JMSDPClock.time, #[localName `JMSDPClock.layer, localName `JMSDPClock.first_le, localName `JMSDPClock.map_le, localName `JMSDPClock.frontier]),
+    (`JMSDPLocal.encode, #[localName `JMSRingRows.no_double, localName `JMSDPLocal.check_iff, `List.mem_product]),
+    (`JMSDPLocal.decode, #[localName `JMSDPLocal.distance, localName `JMSDPLocal.check_iff, `List.mem_product]),
+    (`JMSDPSolver.correct, #[localName `JMSDPCycle.cyclic_sound, localName `JMSDPLocal.decode]),
+    (`JMSDPSolver.succeeds, #[localName `JMSDPCycle.cyclic_complete, localName `JMSDPLocal.encode]),
+    (`JMSDPSolver.failure, #[localName `JMSDPSolver.succeeds, localName `JMSDPSolver.correct]),
+    (`JMSDPSolver.total, #[localName `JMSPatternColor.color, localName `JMSDPSolver.correct, localName `JMSDPSolver.succeeds]),
+    (`JMSDPSolver.extend_frame, #[localName `JMSDPSolver.total, localName `JMSPatternCases.possible]),
+    (`JMSDPWork.states_le, #[`List.length_product]),
+    (`JMSDPWork.time_bound, #[localName `JMSDPClock.time, localName `JMSDPWork.states_le]),
+    (`JMSDPWork.verified, #[localName `JMSDPWork.time_bound, localName `JMSDPSolver.total]),
+    (`JMSWalkWord.sound, #[localName `JMSDPCycle.cyclic_sound, localName `JMSWalkWord.mem_pairs]),
+    (`JMSWalkWord.complete, #[localName `JMSDPCycle.cyclic_complete, localName `JMSWalkWord.mem_pairs, localName `JMSRingRows.no_double]),
+    (`JMSWalkRepeat.first, #[`Nat.sInf_mem, `Nat.sInf_le, localName `JMSRingArcs.index_cast]),
+    (`JMSWalkRepeat.shorter, #[localName `JMSWalkRepeat.first, localName `JMSWalkRepeat.skip, localName `JMSRingShortest.make]),
+    (`JMSWalkRepeat.minimal, #[localName `JMSWalkRepeat.shorter]),
+    (`JMSWalkSearch.origin, #[localName `JMSWalkWord.candidate]),
+    (`JMSWalkSearch.least, #[localName `JMSWalkSearch.origin]),
+    (`JMSWalkSearch.success, #[localName `JMSWalkRepeat.minimal, localName `JMSWalkWord.sound, localName `JMSWalkWord.complete, localName `JMSWalkSearch.least, localName `JMSRingShortest.shortest]),
+    (`JMSWalkWork.width_ok, #[`List.length_product, `List.length_filter_le]),
+    (`JMSWalkWork.trial_bound, #[localName `JMSDPClock.time, localName `JMSWalkWork.width_ok]),
+    (`JMSWalkWork.time_bound, #[localName `JMSWalkWork.trial_bound]),
+    (`JMSWalkWork.verified, #[localName `JMSWalkSearch.success, localName `JMSWalkWork.time_bound]),
+    (`JMSWalkFrame.first_ok, #[`List.find?_some]),
+    (`JMSWalkFrame.shortest, #[localName `JMSWalkSearch.success]),
+    (`JMSWalkFrame.row_ok, #[localName `JMSWalkFrame.first_ok]),
+    (`JMSWalkFrame.size, #[localName `JMSWalkFrame.build, localName `JMSWalkFrame.complete, localName `JMSWalkFrame.shortest, localName `JMSWalkFrame.row_ok, localName `JMSRingFrame.third]),
+    (`JMSLocalEnumerate.cover, #[`List.mem_flatMap, `List.mem_map]),
+    (`JMSLocalEnumerate.size, #[`List.toFinset_card_of_nodup, localName `JMSLocalEnumerate.mem_indices]),
+    (`JMSLocalEnumerate.trials, #[localName `JMSLocalEnumerate.length, localName `JMSLocalEnumerate.size]),
+    (`JMSLocalPaint.paint_ok, #[localName `BKWSevenPaint.free_set, localName `BKWSevenPaint.lookup]),
+    (`JMSLocalPaint.success, #[localName `JMSLocalEnumerate.cover, localName `JMSLocalEnumerate.mem_indices, localName `BKWSevenPaint.free_set]),
+    (`JMSLocalPaint.correct, #[`List.find?_some, localName `JMSLocalPaint.paint_ok]),
+    (`JMSLocalParallel.block, #[localName `BKWCrownBundleHall.reserve, localName `BKWSevenPaint.no_self]),
+    (`JMSLocalParallel.feasible, #[localName `BKWCrownBundleRoom.count_free, localName `JMSLocalParallel.block, localName `BKWCrownBundleCounts.total_bound, localName `BKWCrownBundleCounts.outside_bound]),
+    (`JMSLocalParallel.size, #[localName `BKWCrownBundleCounts.cluster_card]),
+    (`JMSLocalParallel.success, #[localName `JMSLocalParallel.feasible, localName `JMSLocalPaint.success]),
+    (`JMSLocalCubic.read, #[localName `JMSPasteLayout.inj, `List.find?_some]),
+    (`JMSLocalCubic.success, #[localName `JMSDPSolver.extend_frame, localName `JMSPasteFill.budget]),
+    (`JMSLocalCubic.fits, #[localName `JMSDPSolver.correct, localName `JMSLocalCubic.read, localName `JMSPasteConflicts.proper]),
+    (`JMSLocalCubic.correct, #[localName `JMSLocalCubic.fits, localName `JMSLocalPaint.paint_ok]),
+    (`JMSLocalLight.hold, #[localName `BKWSevenState.held_edge, localName `BKWSevenState.held_vertex]),
+    (`JMSLocalLight.restore, #[localName `BKWSevenPaint.extend]),
+    (`JMSLocalLight.correct, #[localName `BKWSevenState.edge_neighbors, localName `JMSLocalLight.restore, localName `BKWSevenState.vertex_neighbors, localName `BKWSevenState.other_one]),
+    (`JMSRunChoose.has_row, #[`Finset.card_pos]),
+    (`JMSRunChoose.two_rows, #[localName `JMSBoundParallel.duplicate, localName `BKWCrownMultiCounts.distinct_bound]),
+    (`JMSRunRecursion.correct, #[localName `JMSRunRecursion.below, localName `JMSRunChoose.step, localName `JMSRunCases.light, localName `JMSRunCases.parallel, localName `JMSRunCases.cubic, localName `JMSRunRecursion.transfer, localName `JMSRunChoose.has_row, localName `JMSRunChoose.two_rows, localName `BKWCrownCoreTransfer.solve_uniform, localName `JMSLocalCubic.correct, localName `JMSLocalCubic.success, localName `JMSWalkFrame.build, localName `JMSLocalParallel.success, localName `JMSLocalPaint.correct, localName `JMSLocalLight.correct, localName `BKWCrownEdgeRows.back, localName `BKWTheoremSeven.total_result]),
+    (`JMSRunAPI.success, #[localName `JMSRunRecursion.correct, localName `JMSRunRecursion.color, localName `JMSRunRecursion.below, localName `JMSRunChoose.step, localName `JMSRunCases.light, localName `JMSRunCases.parallel, localName `JMSRunCases.cubic, localName `JMSRunRecursion.transfer]),
+    (`JMSRunAPI.correct, #[localName `JMSRunRecursion.correct, localName `JMSRunRecursion.color]),
+    (`JMSRunExamples.uniform, #[localName `JMSRunAPI.success, localName `BKWSevenChoice.palette_get]),
+    (`JMSHalfAvailable.room, #[`Finset.card_lt_card]),
+    (`JMSHalfAvailable.count, #[localName `JMSHalfAvailable.room, `Finset.card_union_le]),
+    (`JMSHalfAvailable.allowed, #[localName `JMSHalfAvailable.count, `List.find?_eq_none, `List.find?_some]),
+    (`JMSHalfGreedy.same, #[localName `JMSHalfGreedy.read, `Finset.image_congr]),
+    (`JMSHalfGreedy.prefix_ok, #[localName `JMSHalfGreedy.same, localName `JMSHalfAvailable.allowed, localName `JMSHalfGreedy.read]),
+    (`JMSHalfGreedy.correct, #[localName `JMSHalfGreedy.prefix_ok]),
+    (`JMSHalfAPI.success, #[localName `JMSRunAPI.success, localName `JMSHalfGreedy.correct, localName `JMSBoundTheorem.ordinary_cap]),
+    (`JMSHalfAPI.correct, #[localName `JMSHalfAPI.success]),
+    (`JMSHalfAPI.failure, #[localName `JMSHalfAPI.success]),
+    (`JMSHalfAPI.five, #[localName `JMSHalfAPI.success, localName `JMSHalfGreedy.correct, localName `JMSRunAPI.success]),
+    (`JMSTimeBudget.initial, #[localName `BKWVariableLists.row_le]),
+    (`JMSTimeBudget.rows, #[localName `JMSTimeBudget.shrink, localName `BKWNineRestriction.size_le]),
+    (`JMSTimeBudget.induced, #[localName `JMSTimeBudget.shrink, localName `BKWNineRestriction.size_le]),
+    (`JMSTimeBudget.available, #[localName `JMSTimeBudget.width, `List.length_filter_le]),
+    (`JMSTimeLocal.cluster_bound, #[localName `JMSLocalEnumerate.trials, localName `JMSTimeBudget.width]),
+    (`JMSTimeLocal.cycle_bound, #[localName `JMSDPWork.time_bound, localName `JMSTimeBudget.available]),
+    (`JMSTimeLocal.walk_bound, #[localName `JMSWalkWork.time_bound]),
+    (`JMSTimeCorollary.agrees, #[localName `JMSTimeHalf.measured, localName `JMSTimeHalf.halfM, localName `JMSTimeHalf.finishM, localName `JMSTimeRecursion.runM, localName `JMSTimeRecursion.belowM, localName `JMSTimeDispatch.coreM, localName `JMSTimeDispatch.stepM, localName `JMSTimeCases.light, localName `JMSTimeCases.parallel, localName `JMSTimeCases.cubic, localName `BKWCoreTime.overhead, localName `BKWCoreTime.findM, localName `BKWCoreTime.afterM, localName `JMSTimeLocal.cluster_bound, localName `JMSTimeLocal.cycle_bound, localName `JMSTimeLocal.walk_bound, localName `JMSTimeBudget.initial, localName `JMSTimeBudget.rows, localName `JMSTimeBudget.induced]),
+    (`JMSTimeCorollary.time_bound, #[localName `JMSTimeCorollary.polynomial, localName `JMSTimeCorollary.execute, localName `JMSTimeHalf.measured]),
+    (`JMSTimeCorollary.mixed, #[localName `JMSTimeCorollary.agrees, localName `JMSTimeCorollary.time_bound, localName `JMSHalfAPI.success]),
+    (`JMSTimeCorollary.corollary_3_1, #[localName `JMSTimeCorollary.mixed, localName `JMSTimeCorollary.agrees, localName `JMSTimeCorollary.time_bound, localName `JMSHalfAPI.success]),
+    (`BKWElevenSingleProof.solve, #[localName `BKWElevenSingleRoot.choose, localName `BKWElevenSingleRoot.start, localName `BKWElevenSingleRoot.last, localName `BKWElevenSingleProof.grid, localName `BKWCubicGrid.choose_slots, localName `BKWElevenCubicFinish.merge, localName `BKWElevenCubicFinish.fill_vertices]),
+    (`BKWElevenSingleGrid3.lists, #[localName `BKWElevenSingleGrid3.inverse, localName `BKWElevenSingleGrid3.conflicts, localName `BKWElevenSingleGrid3.trace_agrees, localName `BKWElevenSingleGrid3.coefficient_value, localName `BKWElevenSingleGrid3Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWElevenSingleProof.solve]),
+    (`BKWElevenSingleGrid4.lists, #[localName `BKWElevenSingleGrid4.inverse, localName `BKWElevenSingleGrid4.conflicts, localName `BKWElevenSingleGrid4.trace_agrees, localName `BKWElevenSingleGrid4.coefficient_value, localName `BKWElevenSingleGrid4Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWElevenSingleProof.solve]),
+    (`BKWElevenSingleGrid6.lists, #[localName `BKWElevenSingleGrid6.inverse, localName `BKWElevenSingleGrid6.conflicts, localName `BKWElevenSingleGrid6.trace_agrees, localName `BKWElevenSingleGrid6.coefficient_value, localName `BKWElevenSingleGrid6Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWElevenSingleProof.solve]),
+    (`BKWElevenSingleGrid7.lists, #[localName `BKWElevenSingleGrid7.inverse, localName `BKWElevenSingleGrid7.conflicts, localName `BKWElevenSingleGrid7.trace_agrees, localName `BKWElevenSingleGrid7.coefficient_value, localName `BKWElevenSingleGrid7Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWElevenSingleProof.solve]),
+    (`BKWElevenSingleGrid8.lists, #[localName `BKWElevenSingleGrid8.inverse, localName `BKWElevenSingleGrid8.conflicts, localName `BKWElevenSingleGrid8.trace_agrees, localName `BKWElevenSingleGrid8.coefficient_value, localName `BKWElevenSingleGrid8Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWElevenSingleProof.solve]),
+    (`BKWElevenSingleGrid9.lists, #[localName `BKWElevenSingleGrid9.inverse, localName `BKWElevenSingleGrid9.conflicts, localName `BKWElevenSingleGrid9.trace_agrees, localName `BKWElevenSingleGrid9.coefficient_value, localName `BKWElevenSingleGrid9Blocks.numerical, localName `BKWHostSixGrid.signed_sum, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixLight.assemble, localName `BKWElevenSingleProof.solve]),
+    (`BKWElevenSingleReduction.single, #[localName `BKWElevenSingleReduction.classes, localName `BKWElevenSingleGrid3.lists, localName `BKWElevenSingleGrid4.lists, localName `BKWElevenSingleGrid6.lists, localName `BKWElevenSingleGrid7.lists, localName `BKWElevenSingleGrid8.lists, localName `BKWElevenSingleGrid9.lists]),
+    (`BKWElevenSingleReduction.equivalence, #[localName `BKWElevenEasyReduction.equivalence, localName `BKWElevenSingleReduction.split, localName `BKWElevenSingleReduction.high, localName `BKWElevenSingleReduction.single]),
+    (`BKWElevenHighProof.solve, #[localName `BKWElevenHighProof.grid, localName `BKWPartialHost.representatives, localName `BKWElevenCubicFinish.merge, localName `BKWElevenCubicFinish.fill_vertices, localName `BKWCubicGrid.choose_slots]),
+    (`BKWElevenHighGrid10.lists, #[localName `BKWElevenHighGrid10.coefficient_value, localName `BKWElevenHighGrid10.scan_value, localName `BKWElevenHighGrid10.trace_agrees, localName `BKWElevenHighGrid10.conflicts, localName `BKWElevenHighGrid10.inverse, localName `BKWElevenHighGrid10Blocks.numerical, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixGrid.signed_sum, localName `BKWElevenHighProof.solve, localName `BKWElevenHighGrid10.exact_end, localName `BKWElevenHighEnd.agree, localName `BKWElevenHighDifference.difference, localName `BKWElevenHighEnd.assemble]),
+    (`BKWElevenHighGrid11.lists, #[localName `BKWElevenHighGrid11.coefficient_value, localName `BKWElevenHighGrid11.scan_value, localName `BKWElevenHighGrid11.trace_agrees, localName `BKWElevenHighGrid11.conflicts, localName `BKWElevenHighGrid11.inverse, localName `BKWElevenHighGrid11Blocks.numerical, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixGrid.signed_sum, localName `BKWElevenHighProof.solve, localName `BKWElevenHighGrid11.exact_end, localName `BKWElevenHighEnd.agree, localName `BKWElevenHighDifference.difference, localName `BKWElevenHighEnd.assemble]),
+    (`BKWElevenHighGrid12.lists, #[localName `BKWElevenHighGrid12.coefficient_value, localName `BKWElevenHighGrid12.scan_value, localName `BKWElevenHighGrid12.trace_agrees, localName `BKWElevenHighGrid12.conflicts, localName `BKWElevenHighGrid12.inverse, localName `BKWElevenHighGrid12Blocks.numerical, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixGrid.signed_sum, localName `BKWElevenHighProof.solve, localName `BKWElevenHighGrid12.exact_end, localName `BKWElevenHighEnd.agree, localName `BKWElevenHighDifference.difference, localName `BKWElevenHighEnd.assemble, localName `BKWElevenHighDifference.difference3]),
+    (`BKWElevenHighGrid13.lists, #[localName `BKWElevenHighGrid13.coefficient_value, localName `BKWElevenHighGrid13.scan_value, localName `BKWElevenHighGrid13.trace_agrees, localName `BKWElevenHighGrid13.conflicts, localName `BKWElevenHighGrid13.inverse, localName `BKWElevenHighGrid13Blocks.numerical, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixGrid.signed_sum, localName `BKWElevenHighProof.solve]),
+    (`BKWElevenHighGrid14.lists, #[localName `BKWElevenHighGrid14.coefficient_value, localName `BKWElevenHighGrid14.scan_value, localName `BKWElevenHighGrid14.trace_agrees, localName `BKWElevenHighGrid14.conflicts, localName `BKWElevenHighGrid14.inverse, localName `BKWElevenHighGrid14Blocks.numerical, localName `BKWHostSixLightBridge.scan_eq, localName `BKWHostSixGrid.signed_sum, localName `BKWElevenHighProof.solve]),
+    (`BKWElevenHighFinal.pending, #[localName `BKWElevenHighGrid10.lists, localName `BKWElevenHighGrid11.lists, localName `BKWElevenHighGrid12.lists, localName `BKWElevenHighGrid13.lists, localName `BKWElevenHighGrid14.lists]),
+    (`BKWElevenHighFinal.mixed, #[localName `BKWElevenHighFinal.pending, localName `BKWElevenSingleReduction.equivalence, localName `BKWElevenSingleReduction.single]),
+    (`BKWElevenBoundary.lists, #[localName `BKWElevenBoundary.tight, localName `BKWElevenBoundary.bipartite, localName `BKWElevenLarge.high]),
+    (`BKWElevenLarge.high, #[localName `BKWElevenLarge.ordered, localName `BKWBalancedOrder.thin_shore, localName `ACKResidualShore.mixed, localName `BKWRectangleComponents.single_rectangle]),
+    (`BKWElevenTime.time, #[localName `BKWElevenTime.slots, localName `BKWCubicSearchTime.cost_bound]),
+    (`BKWElevenFinal.mixed, #[localName `BKWElevenCubicWidth.eleven, localName `BKWElevenHighFinal.mixed, localName `BKWElevenFiveFinal.mixed, localName `BKWElevenLarge.high]),
+    (`BKWElevenFinal.solve_correct, #[localName `BKWElevenFinal.mixed, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWElevenFinal.time, #[localName `BKWElevenTime.time, localName `BKWElevenTime.slots]),
+    (`BKWElevenFinalCore.local_case, #[localName `BKWElevenFinal.mixed, localName `BKWElevenCubicWidth.five, localName `BKWWidthFour.four, localName `BKWWidthOrder.either]),
+    (`BKWElevenFinalCore.core_components, #[localName `BKWElevenFinalCore.local_case, localName `BKWComponentAssembly.mixed, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWElevenFinalCore.small_components, #[localName `BKWElevenFinalCore.core_components, localName `BKWElevenFinal.mixed]),
+    (`BKWElevenFinalCore.necessary, #[localName `BKWElevenFinalCore.core_components, localName `BKWWidthOrder.enough]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
     let (_, st) := ((CollectAxioms.collect root).run env).run {}
-    for dep in st.visited.toList do
-      if (#[localName `BKWSectionSevenQuestions.conjecture_C,
-             localName `BKWSectionSevenQuestions.conjecture_D].contains dep) &&
-          !(name == `BKWCoreReduction.conjecture_iff && dep == localName `BKWSectionSevenQuestions.conjecture_C) then
-        throwError "BKW route uses a section 7 conjecture: {root}, {dep}"
-      if (#[localName `CGMNColorGap.gap_two_question, localName `CGMNColorGap.gap_two_multigraph_question].contains dep) then
-        throwError "Colour comparison uses an open gap question: {root}, {dep}"
-      let balanced := name.toString.startsWith "BKWThreeThree." && name != `BKWThreeThree.sharp_budgets
-      if balanced && (#[localName `CGMNLemmaEight.padded_rectangle, localName `CGMNLemmaEight.lemma_8,
+    let route := name.toString
+    let deps := st.visited.toList
+    index := index.extend env deps
+    -- Record only forbidden dependencies reached by this root. An earlier
+    -- rule takes precedence when a declaration violates more than one rule.
+    let forbid (acc : NameMap String) (names : Array Name) (reason : String) : NameMap String :=
+      names.foldl (fun found dep =>
+        if st.visited.contains dep && !found.contains dep then found.insert dep reason else found) acc
+    let mut rejected : NameMap String := {}
+    rejected := forbid rejected (if name == `BKWCoreReduction.conjecture_iff then #[localName `BKWSectionSevenQuestions.conjecture_D] else #[localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWSectionSevenQuestions.conjecture_D])
+      "BKW route uses a section 7 conjecture"
+    rejected := forbid rejected #[localName `CGMNColorGap.gap_two_question, localName `CGMNColorGap.gap_two_multigraph_question]
+      "Colour comparison uses an open gap question"
+    let balanced := route.startsWith "BKWThreeThree." && name != `BKWThreeThree.sharp_budgets
+    if balanced then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.padded_rectangle, localName `CGMNLemmaEight.lemma_8,
              localName `BKWTotalColoring.solve, localName `BKWTheoremCCounterexamples.uniform_failure,
-             localName `MZNCompleteBipartite.k_two_n, localName `AlonSearch.findWitness].contains dep) then
-        throwError "Balanced K3,3 positivity uses a different colouring route: {root}, {dep}"
-      let shoreRoute := name.toString.startsWith "BKWLocalShore."
-      let subgraphRoute := name.toString.startsWith "BKWRectangle"
-      let comparison := name.toString.startsWith "CGMNColorGap"
-      let bipGap := name.toString.startsWith "CGMNBipartiteGap."
-      if (shoreRoute || subgraphRoute || comparison || bipGap) &&
-          (#[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
-             localName `MZNCompleteBipartite.k_two_n].contains dep) then
-        throwError "Local list-colouring lemma uses a different total-colouring theorem: {root}, {dep}"
-      if shoreRoute && dep == localName `CGMNLemmaEight.padded_rectangle then
-        throwError "Single-shore proof uses a rectangle: {root}, {dep}"
-      if comparison && (#[localName `CGMNReplacementBounds.proposition_3,
-                           localName `CGMNReplacementBounds.proposition_7].contains dep) then
-        throwError "General list comparison uses a replacement result: {root}, {dep}"
-      let rectangle := ["CliqueRankPolynomial.", "JanssenRectangle.", "CGMNRankProfile.", "CGMNUniqueOrder.", "CGMNLemmaEight.", "CompleteTotalLists."].any
-        (fun ns => name.toString.startsWith ns)
-      if rectangle && (#[localName `MZNCompleteBipartite.k_two_n, localName `MZNCompleteBipartite.solve,
+             localName `MZNCompleteBipartite.k_two_n, localName `AlonSearch.findWitness]
+        "Balanced K3,3 positivity uses a different colouring route"
+    let shoreRoute := route.startsWith "BKWLocalShore."
+    let subgraphRoute := route.startsWith "BKWRectangle"
+    let comparison := route.startsWith "CGMNColorGap"
+    let bipGap := route.startsWith "CGMNBipartiteGap."
+    if (shoreRoute || subgraphRoute || comparison || bipGap) then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
+             localName `MZNCompleteBipartite.k_two_n]
+        "Local list-colouring lemma uses a different total-colouring theorem"
+    if shoreRoute then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.padded_rectangle]
+        "Single-shore proof uses a rectangle"
+    if comparison then
+      rejected := forbid rejected #[localName `CGMNReplacementBounds.proposition_3,
+                           localName `CGMNReplacementBounds.proposition_7]
+        "General list comparison uses a replacement result"
+    let rectangle := ["CliqueRankPolynomial.", "JanssenRectangle.", "CGMNRankProfile.", "CGMNUniqueOrder.", "CGMNLemmaEight.", "CompleteTotalLists."].any
+        (fun ns => route.startsWith ns)
+    if rectangle then
+      rejected := forbid rejected #[localName `MZNCompleteBipartite.k_two_n, localName `MZNCompleteBipartite.solve,
           localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
-          localName `BKWTheoremThree.theorem_3, localName `AlonSearch.findWitness].contains dep) then
-        throwError "CGMN rectangular route uses a different colouring result: {root}, {dep}"
-      let ordinary := name.toString.startsWith "CGMNOrdinaryBlocks." || name == `CGMNReplacementBounds.proposition_3
-      let blockUpper := name.toString.startsWith "CGMNBlockUpper." || name == `CGMNReplacementBounds.proposition_7
-      if ordinary && (#[localName `CGMNLemmaEight.lemma_8, localName `CGMNBlockUpper.proposition_7,
-                        localName `AlonSearch.findWitness].contains dep) then
-        throwError "CGMN ordinary proof uses a list upper bound: {root}, {dep}"
-      if blockUpper && (#[localName `BKWTheoremThree.theorem_3, localName `CGMNOrdinaryBlocks.proposition_3_upper,
-                          localName `BKWSectionSeven.theorem_C, localName `AlonSearch.findWitness].contains dep) then
-        throwError "CGMN list upper proof uses a different colouring route: {root}, {dep}"
-      let remarksLower := ["CGMNSubgraphObstruction.", "CGMNPartialTrace.", "CGMNPartialLower.", "CGMNPartialOrdinary."].any (fun n => name.toString.startsWith n)
-      if remarksLower && (#[localName `CGMNBadAssignment.bad_lists, localName `CGMNTheoremTwo.theorem_2, localName `CGMNTheoremTwo.proposition_6, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7, localName `CGMNSubdivisionDirac.dirac_subdivision].contains dep) then
-        throwError "CGMN local obstruction uses a whole-graph bound: {root}, {dep}"
-      let orientation := ["CGMNTournament.", "CGMNParity.", "CGMNCliqueDirections.", "CGMNCliqueParity.", "CGMNOrientationParity.", "CGMNParityExamples.", "CGMNSingleClique."].any (fun n => name.toString.startsWith n)
-      if orientation && (["MathPapers.Combinatorics.CliqueRankPolynomial.","MathPapers.Combinatorics.CGMNUniqueOrder.","MathPapers.Combinatorics.CGMNLemmaEight."].any (fun n => dep.toString.startsWith n)) then
-        throwError "CGMN orientation counting uses a rank determinant or colouring shortcut: {root}, {dep}"
-      if orientation && dep == localName `AlonTarsi.list_coloring then
-        throwError "CGMN arbitrary degree-vector proof uses a fixed-reference colouring conclusion: {root}, {dep}"
-      if (name.toString.startsWith "BKWForest") &&
-          (#[localName `BKWSectionSeven.theorem_C, localName `BKWTheoremThree.theorem_3, localName `CGMNLemmaEight.lemma_8, localName `BKWSevenAlgorithm.run_correct, localName `BKWTotalColoring.solve, localName `CGMNTheoremTwo.theorem_2, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7].contains dep) then
-        throwError "Forest proof uses a different colouring algorithm: {root}, {dep}"
-      if (name.toString.startsWith "BKWShorePrecolor." || name.toString.startsWith "BKWSupportLists." || name.toString.startsWith "BKWEvenMulticircuit." || name.toString.startsWith "BKWSupportExamples.") &&
-          (#[localName `MZNCompleteBipartite.edgeStage_correct, localName `BKWLocalShore.solve_correct, localName `BKWTotalColoring.solve, localName `BKWSectionSeven.theorem_C].contains dep) then
-        throwError "Shore or support proof uses a different list budget or solver: {root}, {dep}"
-      if name.toString.startsWith "BKWCore" &&
-          (#[localName `BKWSectionSeven.theorem_C, localName `BKWForestColoring.forest_conjecture_C,
-             localName `CGMNLemmaEight.lemma_8].contains dep) then
-        throwError "Core reduction uses an alternative colouring result: {root}, {dep}"
-      if name.toString.startsWith "BKWEdgePalette" &&
-          (#[localName `BKWLocalShore.solve_correct, localName `BKWShorePrecolor.solve_correct,
-             localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.lemma_8].contains dep) then
-        throwError "Edge palette route uses an alternative colouring result: {root}, {dep}"
-      if name.toString.startsWith "ERT" && (#[localName `BKWSupportLists.mixed_budget, localName `BKWCoreTransfer.lift_mixed, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWThreeThree.five_four].contains dep) then
-        throwError "ERT two-list proof uses a different colouring conclusion: {root}, {dep}"
-      if name.toString.startsWith "BKWFourFour." && name != `BKWFourFour.sharp_budgets &&
-          (#[localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.lemma_8,
+          localName `BKWTheoremThree.theorem_3, localName `AlonSearch.findWitness]
+        "CGMN rectangular route uses a different colouring result"
+    let ordinary := route.startsWith "CGMNOrdinaryBlocks." || name == `CGMNReplacementBounds.proposition_3
+    let blockUpper := route.startsWith "CGMNBlockUpper." || name == `CGMNReplacementBounds.proposition_7
+    if ordinary then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.lemma_8, localName `CGMNBlockUpper.proposition_7,
+                        localName `AlonSearch.findWitness]
+        "CGMN ordinary proof uses a list upper bound"
+    if blockUpper then
+      rejected := forbid rejected #[localName `BKWTheoremThree.theorem_3, localName `CGMNOrdinaryBlocks.proposition_3_upper,
+                          localName `BKWSectionSeven.theorem_C, localName `AlonSearch.findWitness]
+        "CGMN list upper proof uses a different colouring route"
+    let remarksLower := ["CGMNSubgraphObstruction.", "CGMNPartialTrace.", "CGMNPartialLower.", "CGMNPartialOrdinary."].any (fun n => route.startsWith n)
+    if remarksLower then
+      rejected := forbid rejected #[localName `CGMNBadAssignment.bad_lists, localName `CGMNTheoremTwo.theorem_2, localName `CGMNTheoremTwo.proposition_6, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7, localName `CGMNSubdivisionDirac.dirac_subdivision]
+        "CGMN local obstruction uses a whole-graph bound"
+    let orientation := ["CGMNTournament.", "CGMNParity.", "CGMNCliqueDirections.", "CGMNCliqueParity.", "CGMNOrientationParity.", "CGMNParityExamples.", "CGMNSingleClique."].any (fun n => route.startsWith n)
+    if orientation then
+      rejected := forbid rejected index.rank
+        "CGMN orientation counting uses a rank determinant or colouring shortcut"
+    if orientation then
+      rejected := forbid rejected #[localName `AlonTarsi.list_coloring]
+        "CGMN arbitrary degree-vector proof uses a fixed-reference colouring conclusion"
+    if (route.startsWith "BKWForest") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWTheoremThree.theorem_3, localName `CGMNLemmaEight.lemma_8, localName `BKWSevenAlgorithm.run_correct, localName `BKWTotalColoring.solve, localName `CGMNTheoremTwo.theorem_2, localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7]
+        "Forest proof uses a different colouring algorithm"
+    if (route.startsWith "BKWShorePrecolor." || route.startsWith "BKWSupportLists." || route.startsWith "BKWEvenMulticircuit." || route.startsWith "BKWSupportExamples.") then
+      rejected := forbid rejected #[localName `MZNCompleteBipartite.edgeStage_correct, localName `BKWLocalShore.solve_correct, localName `BKWTotalColoring.solve, localName `BKWSectionSeven.theorem_C]
+        "Shore or support proof uses a different list budget or solver"
+    if route.startsWith "BKWCore" then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWForestColoring.forest_conjecture_C,
+             localName `CGMNLemmaEight.lemma_8]
+        "Core reduction uses an alternative colouring result"
+    if route.startsWith "BKWEdgePalette" then
+      rejected := forbid rejected #[localName `BKWLocalShore.solve_correct, localName `BKWShorePrecolor.solve_correct,
+             localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.lemma_8]
+        "Edge palette route uses an alternative colouring result"
+    if route.startsWith "ERT" then
+      rejected := forbid rejected #[localName `BKWSupportLists.mixed_budget, localName `BKWCoreTransfer.lift_mixed, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWThreeThree.five_four]
+        "ERT two-list proof uses a different colouring conclusion"
+    if route.startsWith "BKWFourFour." && name != `BKWFourFour.sharp_budgets then
+      rejected := forbid rejected #[localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.lemma_8,
              localName `CGMNLemmaEight.padded_rectangle, localName `AlonSearch.findWitness,
-             localName `BKWTotalColoring.solve, localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
-        throwError "Balanced K4,4 positivity uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "CGMNSquareExtension.") && (#[localName `CGMNLemmaEight.lemma_8_total, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve].contains dep) then
-        throwError "cgmn_square_lists uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "CGMNAugmentedDirections." || name.toString.startsWith "CGMNCliqueRankTransport.") && (#[localName `CliqueRankPolynomial.choose, localName `CGMNUniqueOrder.coefficient_one, localName `CGMNLemmaEight.augmented_profile, localName `CGMNLemmaEight.rectangle_coloring, localName `CGMNLemmaEight.lemma_8].contains dep) then
-        throwError "cgmn_augmented_directions uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWBalanced" || name.toString.startsWith "BKWThinRectangles.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `BKWTheoremCCounterexamples.fixed_constant_witness].contains dep) then
-        throwError "bkw_small_bipartite uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWRegularLists." || name.toString.startsWith "BKWSquareBadLists." || name.toString.startsWith "ATColorPartitions." || name.toString.startsWith "ERTSevenTriples.") && (#[localName `BKWTheoremCCounterexamples.fixed_constant_witness, localName `BKWThreeThree.five_four, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
-        throwError "bkw_regular_residual uses a different colouring route: {root}, {dep}"
-      if name.toString.startsWith "BKWFiveFive." &&
-          !(#[`BKWFiveFive.sharp_budgets, `BKWFiveFive.vertex_floor].contains name) &&
-          (#[localName `BKWFourFour.conjecture_C_four_four, localName `BKWFourScan.numerical,
+             localName `BKWTotalColoring.solve, localName `BKWTheoremCCounterexamples.uniform_failure]
+        "Balanced K4,4 positivity uses a different colouring route"
+    if (route.startsWith "CGMNSquareExtension.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.lemma_8_total, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve]
+        "cgmn_square_lists uses a different colouring route"
+    if (route.startsWith "CGMNAugmentedDirections." || route.startsWith "CGMNCliqueRankTransport.") then
+      rejected := forbid rejected #[localName `CliqueRankPolynomial.choose, localName `CGMNUniqueOrder.coefficient_one, localName `CGMNLemmaEight.augmented_profile, localName `CGMNLemmaEight.rectangle_coloring, localName `CGMNLemmaEight.lemma_8]
+        "cgmn_augmented_directions uses a different colouring route"
+    if (route.startsWith "BKWBalanced" || route.startsWith "BKWThinRectangles.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `BKWTheoremCCounterexamples.fixed_constant_witness]
+        "bkw_small_bipartite uses a different colouring route"
+    if (route.startsWith "BKWRegularLists." || route.startsWith "BKWSquareBadLists." || route.startsWith "ATColorPartitions." || route.startsWith "ERTSevenTriples.") then
+      rejected := forbid rejected #[localName `BKWTheoremCCounterexamples.fixed_constant_witness, localName `BKWThreeThree.five_four, localName `CGMNLemmaEight.conjecture_C_rectangular]
+        "bkw_regular_residual uses a different colouring route"
+    if route.startsWith "BKWFiveFive." &&
+          !(#[`BKWFiveFive.sharp_budgets, `BKWFiveFive.vertex_floor].contains name) then
+      rejected := forbid rejected #[localName `BKWFourFour.conjecture_C_four_four, localName `BKWFourScan.numerical,
              localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.lemma_8,
              localName `CGMNLemmaEight.padded_rectangle, localName `AlonSearch.findWitness,
              localName `BKWTotalColoring.solve, localName `BKWSquareBadLists.padded_failure,
-             localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
-        throwError "Balanced K5,5 positivity uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWPrimeFoldedRanks" || name.toString.startsWith "BKWPrimeFoldedCount" || name.toString.startsWith "BKWPrimeFoldedOffsets" || name.toString.startsWith "BKWPrimeFoldedTerms" || name.toString.startsWith "BKWPrimeFoldedValue" || name.toString.startsWith "BKWPrimeFoldedExamples") && (#[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWFourFour.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C].contains dep) then
-        throwError "bkw_prime_folded_coefficient uses a different colouring route: {root}, {dep}"
-      if name.toString.startsWith "BKWPrimeSquare." && name != `BKWPrimeSquare.sharp_budgets &&
-          (#[localName `BKWFiveFive.conjecture_C_five_five, localName `BKWFourFour.conjecture_C_four_four,
+             localName `BKWTheoremCCounterexamples.uniform_failure]
+        "Balanced K5,5 positivity uses a different colouring route"
+    if (route.startsWith "BKWPrimeFoldedRanks" || route.startsWith "BKWPrimeFoldedCount" || route.startsWith "BKWPrimeFoldedOffsets" || route.startsWith "BKWPrimeFoldedTerms" || route.startsWith "BKWPrimeFoldedValue" || route.startsWith "BKWPrimeFoldedExamples") then
+      rejected := forbid rejected #[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWFourFour.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C]
+        "bkw_prime_folded_coefficient uses a different colouring route"
+    if route.startsWith "BKWPrimeSquare." && name != `BKWPrimeSquare.sharp_budgets then
+      rejected := forbid rejected #[localName `BKWFiveFive.conjecture_C_five_five, localName `BKWFourFour.conjecture_C_four_four,
              localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.padded_rectangle,
              localName `AlonSearch.findWitness, localName `BKWSectionSevenQuestions.conjecture_C,
              localName `BKWTotalColoring.solve, localName `BKWSquareBadLists.padded_failure,
-             localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
-        throwError "Prime square positivity uses an unrelated colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWMatchingExtension" || name.toString.startsWith "BKWMatchingBudget" || name.toString.startsWith "BKWMatchingObstruction" || name.toString.startsWith "BKWMatchingTables" || name.toString.startsWith "BKWPrimeMatchingLists" || name.toString.startsWith "BKWMatchingExamples") && (#[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWFourFour.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C].contains dep) then
-        throwError "bkw_arbitrary_matching_lists uses a different colouring route: {root}, {dep}"
-      if name.toString.startsWith "BKWSixSix." && name != `BKWSixSix.sharp_budgets &&
-          (#[localName `BKWPrimeSquare.conjecture_C_prime_square, localName `BKWFiveFive.conjecture_C_five_five, localName `BKWFourFour.conjecture_C_four_four,
+             localName `BKWTheoremCCounterexamples.uniform_failure]
+        "Prime square positivity uses an unrelated colouring route"
+    if (route.startsWith "BKWMatchingExtension" || route.startsWith "BKWMatchingBudget" || route.startsWith "BKWMatchingObstruction" || route.startsWith "BKWMatchingTables" || route.startsWith "BKWPrimeMatchingLists" || route.startsWith "BKWMatchingExamples") then
+      rejected := forbid rejected #[localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWFourFour.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C]
+        "bkw_arbitrary_matching_lists uses a different colouring route"
+    if route.startsWith "BKWSixSix." && name != `BKWSixSix.sharp_budgets then
+      rejected := forbid rejected #[localName `BKWPrimeSquare.conjecture_C_prime_square, localName `BKWFiveFive.conjecture_C_five_five, localName `BKWFourFour.conjecture_C_four_four,
              localName `BKWThreeThree.conjecture_C_three_three, localName `CGMNLemmaEight.padded_rectangle,
              localName `AlonSearch.findWitness, localName `BKWSectionSevenQuestions.conjecture_C,
              localName `BKWTotalColoring.solve, localName `BKWSquareBadLists.padded_failure,
-             localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
-        throwError "Six-square positivity uses an unrelated colouring route: {root}, {dep}"
-      if (name.toString.startsWith "HMTPartitionLayers." || name.toString.startsWith "HMTMinimalPalette." || name.toString.startsWith "HMTSmallOrders." || name.toString.startsWith "HMTThirteenReduction." || name.toString.startsWith "HMTNineOverlap." || name.toString.startsWith "HMTNineLinear." || name.toString.startsWith "HMTNineSixSeven." || name.toString.startsWith "HMTNineExamples." || name.toString.startsWith "HMTTheoremTwo.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWThreeThree.five_four, localName `BKWSectionSeven.theorem_C].contains dep) then
-        throwError "hmt_three_choosability uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "HMTSelectorParity" || name.toString.startsWith "HMTParityCount" || name.toString.startsWith "HMTRecurrenceRows" || name.toString.startsWith "HMTRecurrenceConstruction" || name.toString.startsWith "HMTBadFamilies" || name.toString.startsWith "HMTTheoremThree" || name.toString.startsWith "HMTCorollaryThree" || name.toString.startsWith "HMTSquareWitness" || name.toString.startsWith "HMTCrossLists" || name.toString.startsWith "HMTRecurrenceExamples") && (#[localName `BKWSquareBadLists.explicit_bad, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSquareBadLists.padded_failure].contains dep) then
-        throwError "hmt_recurrence uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "ACK" || name.toString.startsWith "BKWFourSubgraphs.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `HMTTheoremTwo.theorem_2].contains dep) then
-        throwError "ack_asymmetric_threshold uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "HMTLayerOrders." || name.toString.startsWith "HMTPropertyB." || name.toString.startsWith "HMTMiddleProduct." || name.toString.startsWith "HMTSquareBudgets.") && (#[localName `BKWThreeThree.five_four, localName `BKWFourFour.conjecture_C_four_four, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
-        throwError "hmt_fixed_palette uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCubicResidual." || name.toString.startsWith "BKWCubicShores." || name.toString.startsWith "BKWCubicThreeFour." || name.toString.startsWith "BKWCubicSmallOrder." || name.toString.startsWith "BKWCubicGrid." || name.toString.startsWith "BKWCubicPullback." || name.toString.startsWith "BKWCubicCube." || name.toString.startsWith "BKWCubicSplit." || name.toString.startsWith "BKWCubicPatterns." || name.toString.startsWith "BKWCubicTwins." || name.toString.startsWith "BKWCubicTableIndex." || name.toString.startsWith "BKWCubicSubgraph." || name.toString.startsWith "BKWCubicHostCover." || name.toString.startsWith "BKWCubicEight." || name.toString.startsWith "BKWCubicChoiceSearch." || name.toString.startsWith "BKWCubicSearchTime." || name.toString.startsWith "BKWCubicAlgorithm." || name.toString.startsWith "BKWCubicRuns.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_eight_vertices uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWIntegerFoldedRanks" || name.toString.startsWith "BKWIntegerFoldedSlices" || name.toString.startsWith "BKWIntegerFoldedValue" || name.toString.startsWith "BKWIntegerFoldedModuli" || name.toString.startsWith "BKWIntegerFoldedExamples") && (#[localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWPrimeSquare.coefficient_mod_prime, localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C].contains dep) then
-        throwError "bkw_integer_folded_coefficient uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWTrimRows." || name.toString.startsWith "BKWTrimSearch." || name.toString.startsWith "BKWPrimeSearch." || name.toString.startsWith "BKWPrimeComponents.") && (#[localName `BKWCubicAlgorithm.solve_correct, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C].contains dep) then
-        throwError "bkw_prime_solver uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "CGMNRectangleSearch." || name.toString.startsWith "BKWColorLabels." || name.toString.startsWith "BKWPaletteSolver." || name.toString.startsWith "BKWPaletteWork." || name.toString.startsWith "BKWPaletteCost." || name.toString.startsWith "BKWNamedLists.") && (#[localName `BKWCubicAlgorithm.solve_correct, localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
-        throwError "bkw_named_lists uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWTwoHighShore." || name.toString.startsWith "BKWCubicNineOrder." || name.toString.startsWith "BKWComponentAssembly." || name.toString.startsWith "BKWSmallComponents." || name.toString.startsWith "BKWPartialHost." || name.toString.startsWith "BKWFourFivePatterns." || name.toString.startsWith "BKWLightGrid." || name.toString.startsWith "BKWLightGridBridge." || name.toString.startsWith "BKWFourFiveBlocks." || name.toString.startsWith "BKWFourFiveCollision." || name.toString.startsWith "BKWFourFiveHosts." || name.toString.startsWith "BKWFourFiveTransfer." || name.toString.startsWith "BKWMixedNine." || name.toString.startsWith "BKWMixedNineAlgorithm." || name.toString.startsWith "BKWMixedNineExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_nine_vertices uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "CGMNTailRectangle." || name.toString.startsWith "CGMNProfileMinimum." || name.toString.startsWith "CGMNColumnSelection." || name.toString.startsWith "CGMNShortRows." || name.toString.startsWith "CGMNProfileSearch." || name.toString.startsWith "CGMNColumnAlgorithm." || name.toString.startsWith "CGMNColumnCorrect." || name.toString.startsWith "CGMNRecognizedRectangle.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
-        throwError "cgmn_short_rectangle_lists uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCubicTenHosts." || name.toString.startsWith "BKWRegularShoreEquality." || name.toString.startsWith "BKWCubicTenOrdinary." || name.toString.startsWith "BKWTenMissingCycleBlocks." || name.toString.startsWith "BKWTenMissingSplitBlocks." || name.toString.startsWith "BKWTenMissingCycle." || name.toString.startsWith "BKWTenMissingSplit." || name.toString.startsWith "BKWCubicTenBounds." || name.toString.startsWith "BKWCubicTenAlgorithms.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_ten_cubic_hosts uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "CGMNPartialGlue." || name.toString.startsWith "CGMNExteriorStars." || name.toString.startsWith "CGMNPartialBlockJoin." || name.toString.startsWith "CGMNPartialListUpper." || name.toString.startsWith "CGMNPartialEqual." || name.toString.startsWith "CGMNPartialComplete." || name.toString.startsWith "CGMNPartialBipartition." || name.toString.startsWith "CGMNPartialTransfer." || name.toString.startsWith "CGMNPartialShortBlocks." || name.toString.startsWith "CGMNPartialColorSearch." || name.toString.startsWith "CGMNPartialNumbering.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
-        throwError "cgmn_partial_upper uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWComponentTables." || name.toString.startsWith "BKWComponentSearch." || name.toString.startsWith "BKWComponentWork." || name.toString.startsWith "BKWComponentBound." || name.toString.startsWith "BKWComponentCore." || name.toString.startsWith "BKWComponentClock." || name.toString.startsWith "BKWComponentCoreClock." || name.toString.startsWith "BKWComponentExamples.") && (#[localName `CGMNPartialColorSearch.on_replacement, localName `BKWSectionSeven.theorem_D].contains dep) then
-        throwError "bkw_component_solver uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCubicTenShores." || name.toString.startsWith "BKWCubicTenPeel." || name.toString.startsWith "BKWCubicTenExceptions." || name.toString.startsWith "BKWCubicTenBoardData." || name.toString.startsWith "BKWCubicTenBoardCase0." || name.toString.startsWith "BKWCubicTenBoardCase1." || name.toString.startsWith "BKWCubicTenBoardCase2." || name.toString.startsWith "BKWCubicTenBoardProof." || name.toString.startsWith "BKWCubicTenBoardCover." || name.toString.startsWith "BKWCubicTenHostFamily." || name.toString.startsWith "BKWCubicTenTransfer." || name.toString.startsWith "BKWCubicTenCore." || name.toString.startsWith "BKWCubicTen." || name.toString.startsWith "BKWCubicTenExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_ten_subcubic uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "ACKFourPairPacking." || name.toString.startsWith "ACKFourPairThreshold." || name.toString.startsWith "ACKFourPairBoundary." || name.toString.startsWith "BKWHardShore." || name.toString.startsWith "BKWFourShoreFive." || name.toString.startsWith "BKWTenHighOrder." || name.toString.startsWith "BKWTenHighAlgorithm." || name.toString.startsWith "BKWTenHighExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_ten_high_degree uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "CGMNShortDensity." || name.toString.startsWith "CGMNDensityProfile." || name.toString.startsWith "CGMNDensityBoundary." || name.toString.startsWith "CGMNDensityColoring." || name.toString.startsWith "CGMNDensityExamples.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
-        throwError "cgmn_short_density uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "CGMNConnectorLoss." || name.toString.startsWith "CGMNAssignedConnectors." || name.toString.startsWith "CGMNConnectorChoice." || name.toString.startsWith "CGMNConnectorBudget." || name.toString.startsWith "CGMNConnectorMass." || name.toString.startsWith "BKWLocalBudgetSearch." || name.toString.startsWith "CGMNConnectorAlgorithm." || name.toString.startsWith "CGMNConnectorExamples.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
-        throwError "cgmn_connector_budgets uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCoreListProfile." || name.toString.startsWith "BKWCoreFringeBudget." || name.toString.startsWith "BKWSixSubgraphs." || name.toString.startsWith "BKWSixCoreSubgraphs." || name.toString.startsWith "BKWSixTransferEdges.") && (#[localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
-        throwError "bkw_six_core_profile uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownLatin." || name.toString.startsWith "BKWCrownCatalogue." || name.toString.startsWith "BKWCrownLatinData." || name.toString.startsWith "BKWCrownLatinBranch0." || name.toString.startsWith "BKWCrownLatinBranch1." || name.toString.startsWith "BKWCrownLatinBranch2." || name.toString.startsWith "BKWCrownLatinBranch3." || name.toString.startsWith "BKWCrownLatinBranch4." || name.toString.startsWith "BKWCrownLatinBranch5." || name.toString.startsWith "BKWCrownLatinExhaustion." || name.toString.startsWith "BKWCrownLatinSign." || name.toString.startsWith "BKWCrownLatinValue." || name.toString.startsWith "BKWCrownGrid." || name.toString.startsWith "BKWCrownEndpoints." || name.toString.startsWith "BKWCrownPolynomial." || name.toString.startsWith "BKWCrownWeights." || name.toString.startsWith "BKWCrownCoefficient." || name.toString.startsWith "BKWCrownSelection." || name.toString.startsWith "BKWCrownExamples." || name.toString.startsWith "BKWCrown.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient].contains dep) then
-        throwError "bkw_crown_five uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownOrbit." || name.toString.startsWith "BKWCrownCharacter." || name.toString.startsWith "BKWCrownFunction." || name.toString.startsWith "BKWCrownFixed." || name.toString.startsWith "BKWCrownDiagonal." || name.toString.startsWith "BKWCrownExcess." || name.toString.startsWith "BKWCrownTransport.") && (#[localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient].contains dep) then
-        throwError "bkw_prime_crown_excess uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownGeneralMoment." || name.toString.startsWith "BKWCrownGeneralGrid." || name.toString.startsWith "BKWCrownGeneralPolynomial." || name.toString.startsWith "BKWCrownGeneralWeights." || name.toString.startsWith "BKWCrownGeneralCoefficient." || name.toString.startsWith "BKWCrownGeneralSelection." || name.toString.startsWith "BKWCrownGeneralGraph." || name.toString.startsWith "BKWCrownGeneralEndpoints." || name.toString.startsWith "BKWCrownGeneralLists.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count].contains dep) then
-        throwError "bkw_crown_general uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWTenFourResidual." || name.toString.startsWith "BKWTenFourPairs." || name.toString.startsWith "BKWTenFourForce." || name.toString.startsWith "BKWTenFourPartition." || name.toString.startsWith "BKWTenFourOne." || name.toString.startsWith "BKWTenFourTwo." || name.toString.startsWith "BKWTenFourColumns." || name.toString.startsWith "BKWTenFourShore." || name.toString.startsWith "BKWTenFourExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_four_shore_degree_four uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownExact." || name.toString.startsWith "BKWCrownExactPrime.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count].contains dep) then
-        throwError "bkw_crown_exact uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownFourLatin." || name.toString.startsWith "BKWCrownFour.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value].contains dep) then
-        throwError "bkw_crown_four uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownBoundary.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value].contains dep) then
-        throwError "bkw_crown_boundary uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWTenFourMaximal." || name.toString.startsWith "BKWTenFourBoardGraph." || name.toString.startsWith "BKWTenFivePeel." || name.toString.startsWith "BKWTenFiveHosts." || name.toString.startsWith "BKWTenFiveFrame." || name.toString.startsWith "BKWTenFiveShape." || name.toString.startsWith "BKWTenFiveTransfer." || name.toString.startsWith "BKWTenFiveReduction." || name.toString.startsWith "BKWTenFiveAlgorithm.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_ten_five_reduction uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownPlusAction." || name.toString.startsWith "BKWCrownPlusFill." || name.toString.startsWith "BKWCrownPlusLift." || name.toString.startsWith "BKWCrownPlusBijection." || name.toString.startsWith "BKWCrownPlusLists." || name.toString.startsWith "BKWCrownPlusPower.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownGeneralLists.lists, localName `BKWCrownGeneralLists.list_number, localName `BKWCrownTransport.signed_count, localName `BKWCrownFour.lists].contains dep) then
-        throwError "bkw_crown_plus uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWWidthPacking." || name.toString.startsWith "BKWWidthDeficit." || name.toString.startsWith "BKWWidthThreshold." || name.toString.startsWith "BKWWidthLarge." || name.toString.startsWith "BKWWidthFour." || name.toString.startsWith "BKWWidthOrder.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_four_width uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownMultiplier." || name.toString.startsWith "BKWCrownResidue.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownExactPrime.exact_power, localName `BKWCrownPlusPower.exact_power, localName `BKWCrownExactPrime.quotient_nonzero, localName `BKWCrownPlusPower.quotient_nonzero, localName `BKWCrownFixed.complete_nonzero].contains dep) then
-        throwError "bkw_crown_residue uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "ACKBinarySplit." || name.toString.startsWith "ACKBinaryPositive." || name.toString.startsWith "ACKBinaryExact." || name.toString.startsWith "ACKBinaryDeficit.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad, localName `BKWSquareBadLists.cannot_split].contains dep) then
-        throwError "ack_binary_deficit uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownDivisorAction." || name.toString.startsWith "BKWCrownDivisorTwist." || name.toString.startsWith "BKWCrownDivisorCancel." || name.toString.startsWith "BKWCrownDivisorThree." || name.toString.startsWith "BKWCrownDivisor.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownGeneralLists.lists, localName `BKWCrownGeneralLists.list_number, localName `BKWCrownPlusLists.lists].contains dep) then
-        throwError "bkw_crown_divisor uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWHostSixLight." || name.toString.startsWith "BKWHostSixGrid." || name.toString.startsWith "BKWHostSixLightBridge." || name.toString.startsWith "BKWHostFourBlocks." || name.toString.startsWith "BKWHostFour.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure].contains dep) then
-        throwError "bkw_host_four uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWTenFinal." || name.toString.startsWith "BKWTenFinalCore.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
-        throwError "bkw_ten_final uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownHostEmbedding." || name.toString.startsWith "BKWCrownHostRegular." || name.toString.startsWith "BKWCrownHost." || name.toString.startsWith "BKWCrownHostExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCubicSplit.lists, localName `BKWCubicEight.small_core].contains dep) then
-        throwError "bkw_crown_host uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownHall." || name.toString.startsWith "BKWCrownHallCommon." || name.toString.startsWith "BKWCrownHallSparse.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownHost.exact_regular, localName `BKWCrownHost.regular_conjecture_C, localName `BKWCrownHostRegular.matching, localName `BKWCubicSplit.lists].contains dep) then
-        throwError "bkw_crown_hall uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownCoreLeaf." || name.toString.startsWith "BKWCrownCoreTransfer." || name.toString.startsWith "BKWCrownCore." || name.toString.startsWith "BKWCrownCoreExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWCoreTransfer.mixed_iff_core, localName `BKWCoreTransfer.solve_correct, localName `BKWCoreFill.restoreOn_correct, localName `BKWCoreFill.scan_correct, localName `BKWCoreLeaf.vertex_room].contains dep) then
-        throwError "bkw_crown_core uses a different colouring route: {root}, {dep}"
-      if (name.toString.startsWith "BKWCrownNumbersPalette." || name.toString.startsWith "BKWCrownNumbersThreshold." || name.toString.startsWith "BKWCrownNumbers." || name.toString.startsWith "BKWCrownNumbersExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWCoreTransfer.mixed_iff_core, localName `BKWCoreTransfer.solve_correct, localName `BKWCoreFill.restoreOn_correct, localName `BKWCoreFill.scan_correct, localName `BKWCoreLeaf.vertex_room, localName `CGMNColorGap.parameters, localName `CGMNColorGap.edge_feasible, localName `BKWForestSharp.exact_numbers, localName `BKWCrownCore.exact_core].contains dep) then
-        throwError "bkw_crown_numbers uses a different colouring route: {root}, {dep}"
-      let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
-          "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => name.toString.startsWith n)
-      if obstruction && (#[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7,
-                          localName `BKWTotalColoring.solve].contains dep) then
-        throwError "CGMN bad lists use a colouring upper bound: {root}, {dep}"
-      let explicitModel := ["CGMNBadAssignment.", "CGMNCompleteBase.", "CGMNTheoremTwo.multigraph_extension"].any
-        (fun n => name.toString.startsWith n)
-      if explicitModel && dep == localName `CGMNSubdivisionDirac.dirac_subdivision then
-        throwError "CGMN proof with a supplied subdivision depends on Dirac: {root}, {dep}"
-      let mixed := name.toString.startsWith "MZNCompleteBipartite."
-      if mixed && (#[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
-                    localName `BKWTotalColoring.corollary_5_1].contains dep) then
-        throwError "Mixed K2n route uses a vertex-first total-colouring theorem: {root}, {dep}"
-      if name.toString.startsWith "BKWTheoremCCounterexamples." &&
-          (#[localName `BKWTotalColoring.solve, localName `BKWTotalTime.execute].contains dep) then
-        throwError "BKW counterexample uses a colouring solver: {root}, {dep}"
-      if dep == localName `AlonQuestions.conjecture_7_1 ||
-          (dep == localName `AlonQuestions.conjecture_8_4 &&
-           name != `AlonPermanentConsequences.conjecture_8_4_implies_additive_basis) then
-        throwError "Alon route uses a conjecture: {root}, {dep}"
-      if (name.toString.startsWith "BKW" || mixed) && (dep.toString.startsWith "FourColor." ||
-          ["AlonSearch", "AlonGraphSearch", "PlaneFourColorBridge", "AlonTarsi"].any
-            (fun ns => dep.toString.startsWith ("MathPapers.Combinatorics." ++ ns ++ "."))) then
-        throwError "BKW uses an unrelated existence or exhaustive search: {root}, {dep}"
-      if (name.toString.startsWith "BKWNine" || name.toString.startsWith "BKWTheoremNine.") &&
-          (#[localName `BKWSevenAlgorithm.run_correct, localName `BKWShannon.theorem_4,
+             localName `BKWTheoremCCounterexamples.uniform_failure]
+        "Six-square positivity uses an unrelated colouring route"
+    if (route.startsWith "HMTPartitionLayers." || route.startsWith "HMTMinimalPalette." || route.startsWith "HMTSmallOrders." || route.startsWith "HMTThirteenReduction." || route.startsWith "HMTNineOverlap." || route.startsWith "HMTNineLinear." || route.startsWith "HMTNineSixSeven." || route.startsWith "HMTNineExamples." || route.startsWith "HMTTheoremTwo.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWThreeThree.five_four, localName `BKWSectionSeven.theorem_C]
+        "hmt_three_choosability uses a different colouring route"
+    if (route.startsWith "HMTSelectorParity" || route.startsWith "HMTParityCount" || route.startsWith "HMTRecurrenceRows" || route.startsWith "HMTRecurrenceConstruction" || route.startsWith "HMTBadFamilies" || route.startsWith "HMTTheoremThree" || route.startsWith "HMTCorollaryThree" || route.startsWith "HMTSquareWitness" || route.startsWith "HMTCrossLists" || route.startsWith "HMTRecurrenceExamples") then
+      rejected := forbid rejected #[localName `BKWSquareBadLists.explicit_bad, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSquareBadLists.padded_failure]
+        "hmt_recurrence uses a different colouring route"
+    if (route.startsWith "ACK" || route.startsWith "BKWFourSubgraphs.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `HMTTheoremTwo.theorem_2]
+        "ack_asymmetric_threshold uses a different colouring route"
+    if (route.startsWith "HMTLayerOrders." || route.startsWith "HMTPropertyB." || route.startsWith "HMTMiddleProduct." || route.startsWith "HMTSquareBudgets.") then
+      rejected := forbid rejected #[localName `BKWThreeThree.five_four, localName `BKWFourFour.conjecture_C_four_four, localName `CGMNLemmaEight.conjecture_C_rectangular]
+        "hmt_fixed_palette uses a different colouring route"
+    if (route.startsWith "BKWCubicResidual." || route.startsWith "BKWCubicShores." || route.startsWith "BKWCubicThreeFour." || route.startsWith "BKWCubicSmallOrder." || route.startsWith "BKWCubicGrid." || route.startsWith "BKWCubicPullback." || route.startsWith "BKWCubicCube." || route.startsWith "BKWCubicSplit." || route.startsWith "BKWCubicPatterns." || route.startsWith "BKWCubicTwins." || route.startsWith "BKWCubicTableIndex." || route.startsWith "BKWCubicSubgraph." || route.startsWith "BKWCubicHostCover." || route.startsWith "BKWCubicEight." || route.startsWith "BKWCubicChoiceSearch." || route.startsWith "BKWCubicSearchTime." || route.startsWith "BKWCubicAlgorithm." || route.startsWith "BKWCubicRuns.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eight_vertices uses a different colouring route"
+    if (route.startsWith "BKWIntegerFoldedRanks" || route.startsWith "BKWIntegerFoldedSlices" || route.startsWith "BKWIntegerFoldedValue" || route.startsWith "BKWIntegerFoldedModuli" || route.startsWith "BKWIntegerFoldedExamples") then
+      rejected := forbid rejected #[localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWPrimeSquare.coefficient_mod_prime, localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C]
+        "bkw_integer_folded_coefficient uses a different colouring route"
+    if (route.startsWith "BKWTrimRows." || route.startsWith "BKWTrimSearch." || route.startsWith "BKWPrimeSearch." || route.startsWith "BKWPrimeComponents.") then
+      rejected := forbid rejected #[localName `BKWCubicAlgorithm.solve_correct, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C]
+        "bkw_prime_solver uses a different colouring route"
+    if (route.startsWith "CGMNRectangleSearch." || route.startsWith "BKWColorLabels." || route.startsWith "BKWPaletteSolver." || route.startsWith "BKWPaletteWork." || route.startsWith "BKWPaletteCost." || route.startsWith "BKWNamedLists.") then
+      rejected := forbid rejected #[localName `BKWCubicAlgorithm.solve_correct, localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.conjecture_C_rectangular]
+        "bkw_named_lists uses a different colouring route"
+    if (route.startsWith "BKWTwoHighShore." || route.startsWith "BKWCubicNineOrder." || route.startsWith "BKWComponentAssembly." || route.startsWith "BKWSmallComponents." || route.startsWith "BKWPartialHost." || route.startsWith "BKWFourFivePatterns." || route.startsWith "BKWLightGrid." || route.startsWith "BKWLightGridBridge." || route.startsWith "BKWFourFiveBlocks." || route.startsWith "BKWFourFiveCollision." || route.startsWith "BKWFourFiveHosts." || route.startsWith "BKWFourFiveTransfer." || route.startsWith "BKWMixedNine." || route.startsWith "BKWMixedNineAlgorithm." || route.startsWith "BKWMixedNineExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_nine_vertices uses a different colouring route"
+    if (route.startsWith "CGMNTailRectangle." || route.startsWith "CGMNProfileMinimum." || route.startsWith "CGMNColumnSelection." || route.startsWith "CGMNShortRows." || route.startsWith "CGMNProfileSearch." || route.startsWith "CGMNColumnAlgorithm." || route.startsWith "CGMNColumnCorrect." || route.startsWith "CGMNRecognizedRectangle.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square]
+        "cgmn_short_rectangle_lists uses a different colouring route"
+    if (route.startsWith "BKWCubicTenHosts." || route.startsWith "BKWRegularShoreEquality." || route.startsWith "BKWCubicTenOrdinary." || route.startsWith "BKWTenMissingCycleBlocks." || route.startsWith "BKWTenMissingSplitBlocks." || route.startsWith "BKWTenMissingCycle." || route.startsWith "BKWTenMissingSplit." || route.startsWith "BKWCubicTenBounds." || route.startsWith "BKWCubicTenAlgorithms.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_ten_cubic_hosts uses a different colouring route"
+    if (route.startsWith "CGMNPartialGlue." || route.startsWith "CGMNExteriorStars." || route.startsWith "CGMNPartialBlockJoin." || route.startsWith "CGMNPartialListUpper." || route.startsWith "CGMNPartialEqual." || route.startsWith "CGMNPartialComplete." || route.startsWith "CGMNPartialBipartition." || route.startsWith "CGMNPartialTransfer." || route.startsWith "CGMNPartialShortBlocks." || route.startsWith "CGMNPartialColorSearch." || route.startsWith "CGMNPartialNumbering.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square]
+        "cgmn_partial_upper uses a different colouring route"
+    if (route.startsWith "BKWComponentTables." || route.startsWith "BKWComponentSearch." || route.startsWith "BKWComponentWork." || route.startsWith "BKWComponentBound." || route.startsWith "BKWComponentCore." || route.startsWith "BKWComponentClock." || route.startsWith "BKWComponentCoreClock." || route.startsWith "BKWComponentExamples.") then
+      rejected := forbid rejected #[localName `CGMNPartialColorSearch.on_replacement, localName `BKWSectionSeven.theorem_D]
+        "bkw_component_solver uses a different colouring route"
+    if (route.startsWith "BKWCubicTenShores." || route.startsWith "BKWCubicTenPeel." || route.startsWith "BKWCubicTenExceptions." || route.startsWith "BKWCubicTenBoardData." || route.startsWith "BKWCubicTenBoardCase0." || route.startsWith "BKWCubicTenBoardCase1." || route.startsWith "BKWCubicTenBoardCase2." || route.startsWith "BKWCubicTenBoardProof." || route.startsWith "BKWCubicTenBoardCover." || route.startsWith "BKWCubicTenHostFamily." || route.startsWith "BKWCubicTenTransfer." || route.startsWith "BKWCubicTenCore." || route.startsWith "BKWCubicTen." || route.startsWith "BKWCubicTenExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_ten_subcubic uses a different colouring route"
+    if (route.startsWith "ACKFourPairPacking." || route.startsWith "ACKFourPairThreshold." || route.startsWith "ACKFourPairBoundary." || route.startsWith "BKWHardShore." || route.startsWith "BKWFourShoreFive." || route.startsWith "BKWTenHighOrder." || route.startsWith "BKWTenHighAlgorithm." || route.startsWith "BKWTenHighExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_ten_high_degree uses a different colouring route"
+    if (route.startsWith "CGMNShortDensity." || route.startsWith "CGMNDensityProfile." || route.startsWith "CGMNDensityBoundary." || route.startsWith "CGMNDensityColoring." || route.startsWith "CGMNDensityExamples.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square]
+        "cgmn_short_density uses a different colouring route"
+    if (route.startsWith "CGMNConnectorLoss." || route.startsWith "CGMNAssignedConnectors." || route.startsWith "CGMNConnectorChoice." || route.startsWith "CGMNConnectorBudget." || route.startsWith "CGMNConnectorMass." || route.startsWith "BKWLocalBudgetSearch." || route.startsWith "CGMNConnectorAlgorithm." || route.startsWith "CGMNConnectorExamples.") then
+      rejected := forbid rejected #[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square]
+        "cgmn_connector_budgets uses a different colouring route"
+    if (route.startsWith "BKWCoreListProfile." || route.startsWith "BKWCoreFringeBudget." || route.startsWith "BKWSixSubgraphs." || route.startsWith "BKWSixCoreSubgraphs." || route.startsWith "BKWSixTransferEdges.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.conjecture_C_rectangular]
+        "bkw_six_core_profile uses a different colouring route"
+    if (route.startsWith "BKWCrownLatin." || route.startsWith "BKWCrownCatalogue." || route.startsWith "BKWCrownLatinData." || route.startsWith "BKWCrownLatinBranch0." || route.startsWith "BKWCrownLatinBranch1." || route.startsWith "BKWCrownLatinBranch2." || route.startsWith "BKWCrownLatinBranch3." || route.startsWith "BKWCrownLatinBranch4." || route.startsWith "BKWCrownLatinBranch5." || route.startsWith "BKWCrownLatinExhaustion." || route.startsWith "BKWCrownLatinSign." || route.startsWith "BKWCrownLatinValue." || route.startsWith "BKWCrownGrid." || route.startsWith "BKWCrownEndpoints." || route.startsWith "BKWCrownPolynomial." || route.startsWith "BKWCrownWeights." || route.startsWith "BKWCrownCoefficient." || route.startsWith "BKWCrownSelection." || route.startsWith "BKWCrownExamples." || route.startsWith "BKWCrown.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient]
+        "bkw_crown_five uses a different colouring route"
+    if (route.startsWith "BKWCrownOrbit." || route.startsWith "BKWCrownCharacter." || route.startsWith "BKWCrownFunction." || route.startsWith "BKWCrownFixed." || route.startsWith "BKWCrownDiagonal." || route.startsWith "BKWCrownExcess." || route.startsWith "BKWCrownTransport.") then
+      rejected := forbid rejected #[localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient]
+        "bkw_prime_crown_excess uses a different colouring route"
+    if (route.startsWith "BKWCrownGeneralMoment." || route.startsWith "BKWCrownGeneralGrid." || route.startsWith "BKWCrownGeneralPolynomial." || route.startsWith "BKWCrownGeneralWeights." || route.startsWith "BKWCrownGeneralCoefficient." || route.startsWith "BKWCrownGeneralSelection." || route.startsWith "BKWCrownGeneralGraph." || route.startsWith "BKWCrownGeneralEndpoints." || route.startsWith "BKWCrownGeneralLists.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count]
+        "bkw_crown_general uses a different colouring route"
+    if (route.startsWith "BKWTenFourResidual." || route.startsWith "BKWTenFourPairs." || route.startsWith "BKWTenFourForce." || route.startsWith "BKWTenFourPartition." || route.startsWith "BKWTenFourOne." || route.startsWith "BKWTenFourTwo." || route.startsWith "BKWTenFourColumns." || route.startsWith "BKWTenFourShore." || route.startsWith "BKWTenFourExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_four_shore_degree_four uses a different colouring route"
+    if (route.startsWith "BKWCrownExact." || route.startsWith "BKWCrownExactPrime.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count]
+        "bkw_crown_exact uses a different colouring route"
+    if (route.startsWith "BKWCrownFourLatin." || route.startsWith "BKWCrownFour.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value]
+        "bkw_crown_four uses a different colouring route"
+    if (route.startsWith "BKWCrownBoundary.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value]
+        "bkw_crown_boundary uses a different colouring route"
+    if (route.startsWith "BKWTenFourMaximal." || route.startsWith "BKWTenFourBoardGraph." || route.startsWith "BKWTenFivePeel." || route.startsWith "BKWTenFiveHosts." || route.startsWith "BKWTenFiveFrame." || route.startsWith "BKWTenFiveShape." || route.startsWith "BKWTenFiveTransfer." || route.startsWith "BKWTenFiveReduction." || route.startsWith "BKWTenFiveAlgorithm.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_ten_five_reduction uses a different colouring route"
+    if (route.startsWith "BKWCrownPlusAction." || route.startsWith "BKWCrownPlusFill." || route.startsWith "BKWCrownPlusLift." || route.startsWith "BKWCrownPlusBijection." || route.startsWith "BKWCrownPlusLists." || route.startsWith "BKWCrownPlusPower.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownGeneralLists.lists, localName `BKWCrownGeneralLists.list_number, localName `BKWCrownTransport.signed_count, localName `BKWCrownFour.lists]
+        "bkw_crown_plus uses a different colouring route"
+    if (route.startsWith "BKWWidthPacking." || route.startsWith "BKWWidthDeficit." || route.startsWith "BKWWidthThreshold." || route.startsWith "BKWWidthLarge." || route.startsWith "BKWWidthFour." || route.startsWith "BKWWidthOrder.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_four_width uses a different colouring route"
+    if (route.startsWith "BKWCrownMultiplier." || route.startsWith "BKWCrownResidue.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownExactPrime.exact_power, localName `BKWCrownPlusPower.exact_power, localName `BKWCrownExactPrime.quotient_nonzero, localName `BKWCrownPlusPower.quotient_nonzero, localName `BKWCrownFixed.complete_nonzero]
+        "bkw_crown_residue uses a different colouring route"
+    if (route.startsWith "ACKBinarySplit." || route.startsWith "ACKBinaryPositive." || route.startsWith "ACKBinaryExact." || route.startsWith "ACKBinaryDeficit.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad, localName `BKWSquareBadLists.cannot_split]
+        "ack_binary_deficit uses a different colouring route"
+    if (route.startsWith "BKWCrownDivisorAction." || route.startsWith "BKWCrownDivisorTwist." || route.startsWith "BKWCrownDivisorCancel." || route.startsWith "BKWCrownDivisorThree." || route.startsWith "BKWCrownDivisor.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownGeneralLists.lists, localName `BKWCrownGeneralLists.list_number, localName `BKWCrownPlusLists.lists]
+        "bkw_crown_divisor uses a different colouring route"
+    if (route.startsWith "BKWHostSixLight." || route.startsWith "BKWHostSixGrid." || route.startsWith "BKWHostSixLightBridge." || route.startsWith "BKWHostFourBlocks." || route.startsWith "BKWHostFour.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure]
+        "bkw_host_four uses a different colouring route"
+    if (route.startsWith "BKWTenFinal." || route.startsWith "BKWTenFinalCore.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_ten_final uses a different colouring route"
+    if (route.startsWith "BKWCrownHostEmbedding." || route.startsWith "BKWCrownHostRegular." || route.startsWith "BKWCrownHost." || route.startsWith "BKWCrownHostExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCubicSplit.lists, localName `BKWCubicEight.small_core]
+        "bkw_crown_host uses a different colouring route"
+    if (route.startsWith "BKWCrownHall." || route.startsWith "BKWCrownHallCommon." || route.startsWith "BKWCrownHallSparse.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownHost.exact_regular, localName `BKWCrownHost.regular_conjecture_C, localName `BKWCrownHostRegular.matching, localName `BKWCubicSplit.lists]
+        "bkw_crown_hall uses a different colouring route"
+    if (route.startsWith "BKWCrownCoreLeaf." || route.startsWith "BKWCrownCoreTransfer." || route.startsWith "BKWCrownCore." || route.startsWith "BKWCrownCoreExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWCoreTransfer.mixed_iff_core, localName `BKWCoreTransfer.solve_correct, localName `BKWCoreFill.restoreOn_correct, localName `BKWCoreFill.scan_correct, localName `BKWCoreLeaf.vertex_room]
+        "bkw_crown_core uses a different colouring route"
+    if (route.startsWith "BKWCrownNumbersPalette." || route.startsWith "BKWCrownNumbersThreshold." || route.startsWith "BKWCrownNumbers." || route.startsWith "BKWCrownNumbersExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWCoreTransfer.mixed_iff_core, localName `BKWCoreTransfer.solve_correct, localName `BKWCoreFill.restoreOn_correct, localName `BKWCoreFill.scan_correct, localName `BKWCoreLeaf.vertex_room, localName `CGMNColorGap.parameters, localName `CGMNColorGap.edge_feasible, localName `BKWForestSharp.exact_numbers, localName `BKWCrownCore.exact_core]
+        "bkw_crown_numbers uses a different colouring route"
+    if (route.startsWith "BKWCrownWitnessCore." || route.startsWith "BKWCrownWitness.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `CGMNColorGap.gap_three, localName `CGMNColorGap.bad_edge_lists, localName `CGMNBipartiteGap.replacement_attains]
+        "bkw_crown_witness uses a different colouring route"
+    if (route.startsWith "BKWCrownSplitTable." || route.startsWith "BKWCrownSplit." || route.startsWith "BKWCrownSplitFirst.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `CGMNColorGap.gap_three, localName `CGMNColorGap.bad_edge_lists, localName `CGMNBipartiteGap.replacement_attains]
+        "bkw_crown_split uses a different colouring route"
+    if (route.startsWith "BKWCrownEdgeRows." || route.startsWith "BKWCrownEdgeFill." || route.startsWith "BKWCrownEdge.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `CGMNColorGap.gap_three, localName `CGMNColorGap.bad_edge_lists, localName `CGMNBipartiteGap.replacement_attains]
+        "bkw_crown_edge uses a different colouring route"
+    if (route.startsWith "BKWElevenCubic") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eleven_cubic uses a different colouring route"
+    if (route.startsWith "BKWCrownBrooksCut." || route.startsWith "BKWCrownBrooksPeel." || route.startsWith "BKWCrownBrooksPaint." || route.startsWith "BKWCrownBrooks." || route.startsWith "BKWCrownBrooksCritical.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `CGMNColorGap.gap_three, localName `CGMNColorGap.bad_edge_lists, localName `CGMNBipartiteGap.replacement_attains, localName `BKWSectionSeven.theorem_D_uniform]
+        "bkw_crown_brooks uses a different colouring route"
+    if (route.startsWith "BKWCrownMultiCounts." || route.startsWith "BKWCrownMultiFill." || route.startsWith "BKWCrownMulti.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `CGMNColorGap.gap_three, localName `CGMNColorGap.bad_edge_lists, localName `CGMNBipartiteGap.replacement_attains, localName `BKWSectionSeven.theorem_D_uniform, localName `BKWCrownEdge.heavy, localName `BKWCrownEdgeFill.light]
+        "bkw_crown_multi uses a different colouring route"
+    if (route.startsWith "BKWCrownBundleHall." || route.startsWith "BKWCrownBundlePaste." || route.startsWith "BKWCrownBundleCounts." || route.startsWith "BKWCrownBundleRoom." || route.startsWith "BKWCrownBundle.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `CGMNColorGap.gap_three, localName `CGMNColorGap.bad_edge_lists, localName `CGMNBipartiteGap.replacement_attains, localName `BKWSectionSeven.theorem_D_uniform, localName `BKWCrownMulti.precise]
+        "bkw_crown_bundle uses a different colouring route"
+    if (route.startsWith "BKWElevenFive") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eleven_five uses a different colouring route"
+    if (route.startsWith "BKWElevenFour") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eleven_four uses a different colouring route"
+    if (route.startsWith "JMSCycleTerm." || route.startsWith "JMSCycleIdentity." || route.startsWith "JMSCycleWalk." || route.startsWith "JMSCyclePolynomial." || route.startsWith "JMSCycleCoefficient." || route.startsWith "JMSCycleGrid." || route.startsWith "JMSCycleLists.") then
+      rejected := forbid rejected #[localName `AlonTarsi.theorem_7_2, localName `AlonTarsi.orientation_coefficient, localName `AlonTarsi.list_coloring, localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `CGMNBipartiteGap.bipartite_gap_le_one]
+        "jms_cycle uses a different colouring route"
+    if (route.startsWith "JMSThickStates." || route.startsWith "JMSThickWalk." || route.startsWith "JMSThickCoefficient." || route.startsWith "JMSThickGrid." || route.startsWith "JMSThickLists.") then
+      rejected := forbid rejected #[localName `AlonTarsi.theorem_7_2, localName `AlonTarsi.orientation_coefficient, localName `AlonTarsi.list_coloring, localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `CGMNBipartiteGap.bipartite_gap_le_one, localName `JMSCycleLists.lemma_3_2, localName `JMSCycleCoefficient.coefficient, localName `JMSCycleGrid.grid, localName `JMSCycleWalk.unique]
+        "jms_thick uses a different colouring route"
+    if (route.startsWith "JMSSmallStates." || route.startsWith "JMSSmallPolynomial." || route.startsWith "JMSSmallTri." || route.startsWith "JMSSmallQuad." || route.startsWith "JMSSmallDegree." || route.startsWith "JMSSmallLists.") then
+      rejected := forbid rejected #[localName `AlonTarsi.theorem_7_2, localName `AlonTarsi.orientation_coefficient, localName `AlonTarsi.list_coloring, localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `CGMNBipartiteGap.bipartite_gap_le_one, localName `JMSCycleLists.lemma_3_2, localName `JMSCycleCoefficient.coefficient, localName `JMSCycleGrid.grid, localName `JMSCycleWalk.unique, localName `JMSThickLists.lemma_3_3, localName `JMSThickCoefficient.coefficient, localName `JMSThickGrid.grid]
+        "jms_small uses a different colouring route"
+    if (route.startsWith "JMSRingShortest." || route.startsWith "JMSRingArcs." || route.startsWith "JMSRingOutside." || route.startsWith "JMSRingFrame." || route.startsWith "JMSRingRows.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `BKWCrownBundle.cubic_case, localName `JMSCycleLists.lemma_3_2, localName `JMSThickLists.lemma_3_3, localName `JMSSmallLists.triangle, localName `JMSSmallLists.square]
+        "jms_ring uses a different colouring route"
+    if (route.startsWith "JMSPatternCases." || route.startsWith "JMSPatternBudget." || route.startsWith "JMSPatternColor.") then
+      rejected := forbid rejected #[localName `BKWCrownBundle.cubic_case, localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform]
+        "jms_pattern uses a different colouring route"
+    if (route.startsWith "JMSPasteLayout." || route.startsWith "JMSPasteExternal." || route.startsWith "JMSPasteConflicts." || route.startsWith "JMSPasteFill." || route.startsWith "JMSPasteCubic.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform]
+        "jms_paste uses a different colouring route"
+    if (route.startsWith "JMSBoundRows." || route.startsWith "JMSBoundParallel." || route.startsWith "JMSBoundSubcubic." || route.startsWith "JMSBoundLabels." || route.startsWith "JMSBoundSpokes." || route.startsWith "JMSBoundTheorem." || route.startsWith "JMSBoundSharp.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `JMSPasteCubic.critical, localName `BKWCrownBundle.cubic_case]
+        "jms_bound uses a different colouring route"
+    if (route.startsWith "BKWElevenEasy") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eleven_easy uses a different colouring route"
+    if (route.startsWith "JMSDPPath." || route.startsWith "JMSDPCycle." || route.startsWith "JMSDPClock." || route.startsWith "JMSDPLocal." || route.startsWith "JMSDPSolver." || route.startsWith "JMSDPWork." || route.startsWith "JMSDPExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `JMSBoundTheorem.theorem_3_1, localName `JMSPasteCubic.critical]
+        "jms_dp uses a different colouring route"
+    if (route.startsWith "JMSWalkWord." || route.startsWith "JMSWalkRepeat." || route.startsWith "JMSWalkSearch." || route.startsWith "JMSWalkWork." || route.startsWith "JMSWalkFrame." || route.startsWith "JMSWalkExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `JMSBoundTheorem.theorem_3_1, localName `JMSRingFrame.construct, localName `JMSPasteCubic.critical]
+        "jms_walk uses a different colouring route"
+    if (route.startsWith "JMSLocalEnumerate." || route.startsWith "JMSLocalPaint." || route.startsWith "JMSLocalParallel." || route.startsWith "JMSLocalCubic." || route.startsWith "JMSLocalLight.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `JMSBoundTheorem.theorem_3_1, localName `JMSBoundSubcubic.subcubic, localName `JMSPasteCubic.critical, localName `JMSPasteFill.extend, localName `BKWCrownBundleRoom.finish, localName `BKWCrownBundlePaste.paste]
+        "jms_local uses a different colouring route"
+    if (route.startsWith "JMSRunTable." || route.startsWith "JMSRunCases." || route.startsWith "JMSRunChoose." || route.startsWith "JMSRunRecursion." || route.startsWith "JMSRunAPI." || route.startsWith "JMSRunExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `JMSBoundTheorem.theorem_3_1, localName `JMSBoundSubcubic.subcubic, localName `JMSPasteCubic.critical, localName `JMSPasteFill.extend, localName `BKWCrownBundleRoom.finish, localName `BKWCrownBundlePaste.paste]
+        "jms_run uses a different colouring route"
+    if (route.startsWith "JMSHalfAvailable." || route.startsWith "JMSHalfGreedy." || route.startsWith "JMSHalfAPI." || route.startsWith "JMSHalfExamples.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `JMSBoundTheorem.theorem_3_1, localName `JMSBoundSubcubic.subcubic, localName `JMSBoundSpokes.fill, localName `JMSBoundSpokes.representatives]
+        "jms_half uses a different colouring route"
+    if (route.startsWith "JMSTimeBudget." || route.startsWith "JMSTimeLocal." || route.startsWith "JMSTimeCases." || route.startsWith "JMSTimeDispatch." || route.startsWith "JMSTimeRecursion." || route.startsWith "JMSTimeHalf." || route.startsWith "JMSTimeCorollary.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSeven.theorem_D_uniform, localName `JMSBoundTheorem.theorem_3_1, localName `JMSBoundSubcubic.subcubic, localName `JMSBoundSpokes.fill, localName `JMSBoundSpokes.representatives]
+        "jms_time uses a different colouring route"
+    if (route.startsWith "BKWElevenSingle") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eleven_single uses a different colouring route"
+    if (route.startsWith "BKWElevenHigh") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eleven_high uses a different colouring route"
+    if (route.startsWith "BKWElevenLarge." || route.startsWith "BKWElevenTime." || route.startsWith "BKWElevenBoundary." || route.startsWith "BKWElevenFinal." || route.startsWith "BKWElevenFinalCore.") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_eleven_final uses a different colouring route"
+    let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
+          "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => route.startsWith n)
+    if obstruction then
+      rejected := forbid rejected #[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7,
+                          localName `BKWTotalColoring.solve]
+        "CGMN bad lists use a colouring upper bound"
+    let explicitModel := ["CGMNBadAssignment.", "CGMNCompleteBase.", "CGMNTheoremTwo.multigraph_extension"].any
+        (fun n => route.startsWith n)
+    if explicitModel then
+      rejected := forbid rejected #[localName `CGMNSubdivisionDirac.dirac_subdivision]
+        "CGMN proof with a supplied subdivision depends on Dirac"
+    let mixed := route.startsWith "MZNCompleteBipartite."
+    if mixed then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWTotalColoring.solve,
+                    localName `BKWTotalColoring.corollary_5_1]
+        "Mixed K2n route uses a vertex-first total-colouring theorem"
+    if route.startsWith "BKWTheoremCCounterexamples." then
+      rejected := forbid rejected #[localName `BKWTotalColoring.solve, localName `BKWTotalTime.execute]
+        "BKW counterexample uses a colouring solver"
+    rejected := forbid rejected (if name == `AlonPermanentConsequences.conjecture_8_4_implies_additive_basis then #[localName `AlonQuestions.conjecture_7_1] else #[localName `AlonQuestions.conjecture_7_1, localName `AlonQuestions.conjecture_8_4])
+      "Alon route uses a conjecture"
+    if (route.startsWith "BKW" || mixed) then
+      rejected := forbid rejected index.search
+        "BKW uses an unrelated existence or exhaustive search"
+    if (route.startsWith "BKWNine" || route.startsWith "BKWTheoremNine.") then
+      rejected := forbid rejected #[localName `BKWSevenAlgorithm.run_correct, localName `BKWShannon.theorem_4,
              localName `BKWTheoremSeven.theorem_7a_edges, localName `BKWTheoremSeven.theorem_7a_total,
-             localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total].contains dep) then
-        throwError "BKW Theorem 9 uses a different colouring theorem: {root}, {dep}"
-      let modName := (env.getModuleIdxFor? dep).map fun i => env.header.moduleNames[i.toNat]!.toString
-      if (name.toString.startsWith "BKW" || name.toString.startsWith "CGMN" || mixed || rectangle) && modName.any (fun m =>
-          m.startsWith "Mathlib.Combinatorics.SimpleGraph.Coloring" ||
-          m.startsWith "Mathlib.Combinatorics.SimpleGraph.EdgeColoring" ||
-          m.startsWith "Mathlib.Combinatorics.SimpleGraph.TotalColoring") then
-        throwError "BKW route reaches an external colouring result: {root}, {dep}"
-      if name.toString.startsWith "BKWMultiple" &&
-          (#[localName `BKWTheoremThree.solve, localName `BKWTheoremThree.theorem_3,
-             localName `BKWVariableLists.paint, localName `BKWListColoring.rounds_spec].contains dep) then
-        throwError "BKW multiple colouring uses a unit-demand solver: {root}, {dep}"
-      if (name.toString.startsWith "BKWTheoremThree." || name.toString.startsWith "BKWMultiple") &&
-          (#[localName `BKWReference.reference_proper, localName `BKWKernel.outgoing_card,
-             localName `BKWListColoring.color_correct, localName `BKWAlgorithm.solve].contains dep ||
-           modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Hall" ||
-                                 m.startsWith "Mathlib.Combinatorics.SimpleGraph.")) then
-        throwError "BKW Theorem 3 uses a specialised colouring or external graph dependency: {root}, {dep}"
-      if ["BKWCut.", "BKWDecomposition.", "BKWShannon.", "BKWBlock", "BKWVertex", "BKWTotal",
+             localName `BKWTheoremSeven.theorem_7b_edges, localName `BKWTheoremSeven.theorem_7b_total]
+        "BKW Theorem 9 uses a different colouring theorem"
+    if (route.startsWith "BKW" || route.startsWith "CGMN" || mixed || rectangle) then
+      rejected := forbid rejected index.colouring
+        "BKW route reaches an external colouring result"
+    if route.startsWith "BKWMultiple" then
+      rejected := forbid rejected #[localName `BKWTheoremThree.solve, localName `BKWTheoremThree.theorem_3,
+             localName `BKWVariableLists.paint, localName `BKWListColoring.rounds_spec]
+        "BKW multiple colouring uses a unit-demand solver"
+    if (route.startsWith "BKWTheoremThree." || route.startsWith "BKWMultiple") then
+      rejected := forbid rejected (#[localName `BKWReference.reference_proper, localName `BKWKernel.outgoing_card,
+             localName `BKWListColoring.color_correct, localName `BKWAlgorithm.solve] ++ index.specialised)
+        "BKW Theorem 3 uses a specialised colouring or external graph dependency"
+    if ["BKWCut.", "BKWDecomposition.", "BKWShannon.", "BKWBlock", "BKWVertex", "BKWTotal",
           "BKWSixSubgraph", "BKWSixCompletion", "BKWSixRemainder", "BKWSixBoundary",
-          "BKWSixFactorColor", "BKWSixEven", "BKWEven", "BKWTuttePorts", "BKWRegularize"].any (fun ns => name.toString.startsWith ns) &&
-          modName.any (fun m => m.startsWith "Mathlib.Combinatorics.SimpleGraph." ||
-                                m.startsWith "Mathlib.Combinatorics.Graph." ||
-                                m.startsWith "Mathlib.Combinatorics.Hall") then
-        throwError "BKW graph construction uses an external graph result: {root}, {dep}"
-      if modName.any (fun m => m.startsWith "Mathlib.Combinatorics.Additive.") then
-        throwError "Alon route reaches external additive combinatorics: {root}, {dep}"
+          "BKWSixFactorColor", "BKWSixEven", "BKWEven", "BKWTuttePorts", "BKWRegularize"].any (fun ns => route.startsWith ns) then
+      rejected := forbid rejected index.graph
+        "BKW graph construction uses an external graph result"
+    rejected := forbid rejected index.additive
+      "Alon route reaches external additive combinatorics"
+    -- Keep the collector's dependency order even for simultaneous failures.
+    if !rejected.isEmpty then
+      for dep in deps do
+        if let some reason := rejected.find? dep then
+          throwError "{reason}: {root}, {dep}"
     if name == `AlonCompositeZeroSum.zero_one_obstruction && st.visited.contains (localName `AlonZeroSum.proposition_8_2) then
       throwError "The sharpness construction in section 8 should be independent of the prime upper bound"
     for helper in required do
       unless st.visited.contains helper do
         throwError "Alon route omits required helper: {root}, {helper}"
-    logInfo m!"ALON_DEPENDENCY_OK {root}: {st.visited.toList.length} declarations; required proof steps reached."
+    logInfo m!"ALON_DEPENDENCY_OK {root}: {deps.length} declarations; required proof steps reached."

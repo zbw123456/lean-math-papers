@@ -122,7 +122,7 @@ python3 scripts/verify.py
 定理 6.1 的独立审计检查平方自由系数、组合零点定理、非空边集和端点度数，并检查传递依赖中的外部正则子图定理。
 定理 6.3 的审计追踪坐标翻转、原点消去、关键系数和组合零点定理，并单独核验坐标面构造独立于下界。
 定理 7.2 的审计检查边集展开、逐点入出度平衡、整数系数差与顶点编号符号，以及整数网格给出的合法着色。
-验证自动运行 1656 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
+验证自动运行 2139 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
 失败会把报告状态改为 `failed`，不会保留旧的成功标记。报告只对其中记录的源码哈希有效。
 声明与论文语义是否一致仍要查看人工对照说明。
 
@@ -309,3 +309,55 @@ BKW 猜想 C 的共同边调色板和逐点调色板情形有可执行的顶点�
 [简单支撑 2-核统一列表回填与饱和平行边束判据](papers/bkw-crown-core.md)
 
 [任意无自环多重图两种全色数的 2-核精确公式](papers/bkw-crown-numbers.md)
+
+[CGMN 差距二问题的 2-核归约与最小阶见证条件](papers/bkw-crown-witness.md)
+
+[无跨边分割的全色数公式与最小阶见证的连通性](papers/bkw-crown-split.md)
+
+[差距二极小见证的单边回填与度和限制](papers/bkw-crown-edge.md)
+
+[十一点以内及任意阶五点岸的最大度至多三情形](papers/bkw-eleven-cubic.md)
+
+[全冲突图删项连通性、列表界与极小见证逐点度下界](papers/bkw-crown-brooks.md)
+
+[平行边重数修正与等号分支的单边结构](papers/bkw-crown-multi.md)
+
+[局部团的 Hall 补色与极小见证的逐边重数上界](papers/bkw-crown-bundle.md)
+
+[十一点以内最大度五的混合列表预算](papers/bkw-eleven-five.md)
+
+[十一点以内最大度四的十五表等价归约](papers/bkw-eleven-four.md)
+
+[Juvan–Mohar–Škrekovski 引理 3.2 的带半边圈及精确系数](papers/jms-cycle-halfedges.md)
+
+[Juvan–Mohar–Škrekovski 引理 3.3 与任意圈长的单半边预着色](papers/jms-thick-halfedges.md)
+
+[三圈半边两两异色与四圈两组相对半边异色](papers/jms-small-halfedges.md)
+
+[三正则简单图的最短圈、外邻点重合与完整行标](papers/jms-ring.md)
+
+[按共享圈外点数统一最短圈局部列表全着色](papers/jms-pattern.md)
+
+[三正则最短圈的五列表回填与极小差距见证的度下界](papers/jms-paste.md)
+
+[定理 3.1 次三次无环多重图含半边的五列表全着色及紧性](papers/jms-bound.md)
+
+[十一点最大度四的双二度列四表](papers/bkw-eleven-easy.md)
+
+[推论 3.1 的最短圈局部动态规划与扫描时钟](papers/jms-dp.md)
+
+[无立即折返的闭合游走与最短支撑圈搜索](papers/jms-walk.md)
+
+[三类删行后的可执行局部回填与五对象枚举上界](papers/jms-local.md)
+
+[次三次无半边多重图的可执行五列表全着色与整图正确性](papers/jms-run.md)
+
+[含半边的次三次图五列表全着色程序与逐项贪心补色](papers/jms-half.md)
+
+[推论 3.1 次三次图五列表全着色整图扫描时钟与多项式界](papers/jms-time.md)
+
+[十一点最大度四的单二度列六表](papers/bkw-eleven-single.md)
+
+[十一点以内最大度四的混合列表预算](papers/bkw-eleven-high.md)
+
+[十一点以内全部简单二部图的列表全着色及二核分量推论](papers/bkw-eleven-final.md)

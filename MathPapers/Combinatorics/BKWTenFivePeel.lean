@@ -1,6 +1,6 @@
 import MathPapers.Combinatorics.BKWCubicTenPeel
 
-/-! Extend a nine-vertex induced table 
+/-! Extend a nine-vertex induced table
 by filling the remaining objects in an order with verified conflict counts. -/
 namespace MathPapers.Combinatorics.BKWTenFivePeel
 open Finset BKWCut BKWVariableLists BKWTotalColoring BKWVertexGraph BKWSevenPaint

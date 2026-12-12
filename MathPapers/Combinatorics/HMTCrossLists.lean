@@ -38,7 +38,7 @@ theorem preserve (L : Fin a → Finset ℕ) (R : Fin b → Finset ℕ) (h : cros
     obtain ⟨hx,hy⟩ := mem_inter.mp hz
     exact ⟨_,mem_inter.mpr ⟨mem_union_right _ (mem_image.mpr ⟨z,hx,rfl⟩),
       mem_union_right _ (mem_image.mpr ⟨z,hy,rfl⟩)⟩⟩
-  · exact enlarged_trans .. 
+  · exact enlarged_trans ..
   · rw [inter_comm]
     exact enlarged_trans ..
   · exact trans_meet _ _ (encode_parity ..) (by simp [inside,mirror_twice,encode_parity])

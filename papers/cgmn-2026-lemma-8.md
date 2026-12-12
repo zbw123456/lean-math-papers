@@ -53,3 +53,15 @@ Lean 的 `lemma_8_total` 给出仓库标准多重图表示下的结论。它同�
 [矩形上任意 t−1 个短列表与全长列的密度条件](cgmn-short-density.md)
 
 [替换图上连接边的损失计数、关联边分配与局部预算求解](cgmn-connector-budgets.md)
+
+[CGMN 差距二问题的 2-核归约与最小阶见证条件](bkw-crown-witness.md)
+
+[无跨边分割的全色数公式与最小阶见证的连通性](bkw-crown-split.md)
+
+[差距二极小见证的单边回填与度和限制](bkw-crown-edge.md)
+
+[全冲突图删项连通性、列表界与极小见证逐点度下界](bkw-crown-brooks.md)
+
+[平行边重数修正与等号分支的单边结构](bkw-crown-multi.md)
+
+[局部团的 Hall 补色与极小见证的逐边重数上界](bkw-crown-bundle.md)
