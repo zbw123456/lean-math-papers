@@ -2418,6 +2418,767 @@ def check_coverage(declarations, reachable):
         if full_name != "MathPapers.Combinatorics." + suffix:
             raise RuntimeError(f"Incorrect declaration for {suffix}")
         extra_roots.append(full_name)
+    result = search["jms_codec"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "JMSCodecPalette.length",
+            "JMSCodecPalette.room",
+            "JMSCodecPalette.small",
+            "JMSCodecPalette.budget",
+            "JMSCodecRestore.correct",
+            "JMSCodecAPI.iff_allowed",
+            "JMSCodecAPI.failure",
+            "JMSCodecAPI.correct",
+            "JMSCodecAPI.success",
+            "JMSCodecWork.label_bound",
+            "JMSCodecWork.trim_bound",
+            "JMSCodecWork.encode_bound",
+            "JMSCodecWork.pre_bound",
+            "JMSCodecCorollary.agrees",
+            "JMSCodecCorollary.inner_bound",
+            "JMSCodecCorollary.mixed",
+            "JMSCodecCorollary.corollary_3_1",
+        }:
+        raise RuntimeError("Incomplete jms_codec audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdPeel.safe_mono",
+            "BKWThresholdKernel.stable",
+            "BKWThresholdKernel.retained",
+            "BKWThresholdKernel.greatest",
+            "BKWThresholdKernel.unique",
+            "BKWThresholdKernel.thresholds",
+            "BKWThresholdRoom.edge",
+            "BKWThresholdRestore.scan_correct",
+            "BKWThresholdRestore.insert_correct",
+            "BKWThresholdRestore.restoreOn_correct",
+            "BKWThresholdTransfer.solve_correct",
+            "BKWThresholdTransfer.lift",
+            "BKWThresholdTransfer.iff_kernel",
+            "BKWThresholdSupport.leaf",
+            "BKWThresholdSupport.inside",
+            "BKWThresholdSupport.uniform",
+            "BKWThresholdSupport.minimum",
+            "BKWThresholdSupport.tight",
+            "BKWThresholdApplications.residual",
+            "BKWThresholdApplications.mixed",
+            "BKWThresholdApplications.uniform",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_run"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdAPI.success",
+            "BKWThresholdAPI.failure",
+            "BKWThresholdAPI.correct",
+            "BKWThresholdMeter.polynomial",
+            "BKWThresholdCorollary.agrees",
+            "BKWThresholdCorollary.time_bound",
+            "BKWThresholdCorollary.guarantee",
+            "BKWThresholdCorollary.mixed",
+            "BKWThresholdExamples.succeeds",
+            "BKWThresholdExamples.rejects",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_run audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_bouquet"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWBouquetTight.tight",
+            "BKWBouquetVertices.good",
+            "BKWBouquetVertices.paint_ok",
+            "BKWBouquet.solve_correct",
+            "BKWBouquet.mixed",
+            "BKWBouquet.bouquet",
+            "BKWBouquetCore.components",
+            "BKWBouquetCore.lift",
+            "BKWBouquetExamples.singleton",
+        }:
+        raise RuntimeError("Incomplete bkw_bouquet audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_hubs"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWHubsBalance.uniform",
+            "BKWHubsLight.light_clear",
+            "BKWHubsVertices.good",
+            "BKWHubsVertices.paint_ok",
+            "BKWHubs.solve_correct",
+            "BKWHubs.light_hubs",
+            "BKWHubsBoundary.impossible",
+            "BKWHubsSharp.sharp",
+            "BKWHubsExamples.two_centres",
+        }:
+        raise RuntimeError("Incomplete bkw_hubs audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_two_bank"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWTwoBankFixed.stable",
+            "BKWTwoBankMatching.matching",
+            "BKWTwoBankProjection.equation",
+            "BKWTwoBankProjection.save",
+            "BKWTwoBank.leftover",
+            "BKWTwoBank.solve_correct",
+            "BKWTwoBankWidth.width_two",
+            "BKWTwoBankWidth.lift",
+            "BKWTwoBankExamples.parallel",
+            "BKWTwoBankExamples.empty",
+        }:
+        raise RuntimeError("Incomplete bkw_two_bank audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_stable"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdDrop.inherited",
+            "BKWThresholdDrop.small",
+            "BKWThresholdDrop.slack",
+            "BKWThresholdDrop.drop",
+            "BKWThresholdDrop.maximum",
+            "BKWThresholdStable.bad_kernel",
+            "BKWThresholdStable.reduce_bad",
+            "BKWThresholdStable.large",
+            "BKWThresholdStable.iff_fixed",
+            "BKWThresholdHeavy.heavy",
+            "BKWThresholdHeavy.empty",
+            "BKWThresholdHeavy.light_graph",
+            "BKWThresholdObstruction.structure_of",
+            "BKWThresholdObstruction.obstruction",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_stable audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_alt"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdCut.room",
+            "BKWThresholdBatch.vertices",
+            "BKWThresholdBatch.transfer",
+            "BKWThresholdMinimal.bad_after",
+            "BKWThresholdMinimal.residual",
+            "BKWThresholdMinimal.iff_avoid",
+            "BKWThresholdAlternating.few",
+            "BKWThresholdAlternating.condition",
+            "BKWThresholdAlternating.excluded",
+            "BKWThresholdAlternating.alternating_two",
+            "BKWThresholdAlternating.drop",
+            "BKWThresholdAlternatingExamples.stable",
+            "BKWThresholdAlternatingExamples.not_avoided",
+            "BKWThresholdAlternatingExamples.mixed",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_alt audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_general"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdCross.sum",
+            "BKWThresholdCross.before",
+            "BKWThresholdCross.room",
+            "BKWThresholdInternal.internal",
+            "BKWThresholdInternal.extend_rows",
+            "BKWThresholdInternal.transfer",
+            "BKWThresholdHigh.exact_degree",
+            "BKWThresholdHigh.local_cap",
+            "BKWThresholdHigh.admissible",
+            "BKWThresholdHigh.split",
+            "BKWThresholdHigh.high_graph",
+            "BKWThresholdHigh.bipartite",
+            "BKWThresholdDense.bad_after",
+            "BKWThresholdDense.residual",
+            "BKWThresholdDense.dense",
+            "BKWThresholdDense.iff_dense",
+            "BKWThresholdHighExamples.mixed",
+            "BKWThresholdHighExamples.triangle",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_general audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_vertex"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdPalette.degree_lists",
+            "BKWThresholdPressure.obstruction",
+            "BKWThresholdPressure.extend",
+            "BKWThresholdPressure.strong",
+            "BKWThresholdPressure.necessary",
+            "BKWThresholdSparse.contained",
+            "BKWThresholdSparse.weighted",
+            "BKWThresholdSparse.average",
+            "BKWThresholdSparse.criterion",
+            "BKWThresholdSparse.lists",
+            "BKWThresholdSparse.local_lists",
+            "BKWThresholdSparse.subcubic",
+            "BKWThresholdSides.sizes",
+            "BKWThresholdSides.bound_all",
+            "BKWThresholdSides.rectangle",
+            "BKWThresholdSides.four",
+            "BKWThresholdSidesExamples.squares_strong",
+            "BKWThresholdSidesExamples.parallel_strong",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_vertex audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_three_bank"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThreeBankSplit.split",
+            "BKWThreeBankVolume.several",
+            "BKWThreeBankResidual.complete",
+            "BKWThreeBankForce.rigid",
+            "BKWThreeBankCommon.triple",
+            "BKWThreeBank.cheap",
+            "BKWThreeBank.width_three",
+            "BKWThreeBankCore.lift",
+            "BKWThreeBankExamples.parallel",
+            "BKWThreeBankExamples.empty",
+        }:
+        raise RuntimeError("Incomplete bkw_three_bank audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_ert"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdTwo.pull",
+            "BKWThresholdTwo.layout",
+            "BKWThresholdFive.obstruction",
+            "BKWThresholdFive.extend",
+            "BKWThresholdFive.strong",
+            "BKWThresholdFive.criterion",
+            "BKWThresholdFive.five",
+            "BKWThresholdComponents.small",
+            "BKWThresholdComponents.glue",
+            "BKWThresholdComponents.high_lists",
+            "BKWThresholdComponents.five_each",
+            "BKWThresholdComponents.extend_five_each",
+            "BKWThresholdSharp.blocked",
+            "BKWThresholdSharp.repairable",
+            "BKWThresholdSharp.sharp",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_ert audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_fixed"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdPad.apart",
+            "BKWThresholdPad.cardinal",
+            "BKWThresholdPad.extract",
+            "BKWThresholdPad.reflect",
+            "BKWThresholdFixed.sufficient",
+            "BKWThresholdFixed.necessary",
+            "BKWThresholdFixed.iff_demand",
+            "BKWThresholdFixed.independent",
+            "BKWThresholdFixed.iff_universal",
+            "BKWThresholdRegular.local_iff",
+            "BKWThresholdRegular.core",
+            "BKWThresholdRegular.regular",
+            "BKWThresholdRegular.fixed",
+            "BKWThresholdRegular.mixed",
+            "BKWThresholdOrder.no_demand",
+            "BKWThresholdOrder.not_two",
+            "BKWThresholdOrder.no_budget",
+            "BKWThresholdOrder.adversary",
+            "BKWThresholdOrder.repair",
+            "BKWThresholdSaturated.saturated",
+            "BKWThresholdSaturated.replace",
+            "BKWThresholdSaturated.demand",
+            "BKWThresholdSaturated.iff_two",
+            "BKWThresholdSaturated.three_three",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_fixed audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_valent"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdValent.width",
+            "BKWThresholdValent.extract",
+            "BKWThresholdValent.forced",
+            "BKWThresholdValentPeel.lift",
+            "BKWThresholdValentPeel.extend",
+            "BKWThresholdValentPeel.iff_choose",
+            "BKWThresholdValentCases.large",
+            "BKWThresholdValentCases.iff_large",
+            "BKWThresholdValentCases.subcubic",
+            "BKWThresholdValentCases.regular",
+            "BKWThresholdValentCases.five_each",
+            "BKWThresholdValentSlack.required",
+            "BKWThresholdValentSlack.enough",
+            "BKWThresholdValentSlack.iff_slack",
+            "BKWThresholdValentSlack.quartic",
+            "BKWThresholdValentExamples.peel_tree",
+            "BKWThresholdValentExamples.mixed_tree",
+            "BKWThresholdValentExamples.tight",
+            "BKWThresholdValentExamples.still_possible",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_valent audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_slack"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThresholdPiece.cycle",
+            "BKWThresholdPiece.piece",
+            "BKWThresholdPiece.glue",
+            "BKWThresholdFlex.loss",
+            "BKWThresholdFlex.fill",
+            "BKWThresholdFlex.complete",
+            "BKWThresholdFlexLists.extend",
+            "BKWThresholdFlexLists.weak_bound",
+            "BKWThresholdFlexLists.iff_choose",
+            "BKWThresholdFlexLists.quartic",
+            "BKWThresholdFlexLeaf.exact",
+            "BKWThresholdFlexLeaf.leaf",
+            "BKWThresholdFlexLeaf.limit",
+            "BKWThresholdFlexLeaf.quartic",
+            "BKWThresholdFlexExamples.few",
+            "BKWThresholdFlexExamples.singleton",
+            "BKWThresholdFlexExamples.strict_gain",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_slack audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_double"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedDeficit.count",
+            "BKWMixedDouble.left_count",
+            "BKWMixedDouble.right_count",
+            "BKWMixedDouble.regular",
+            "BKWMixedDouble.bipartite",
+            "BKWMixedDoubleSimple.unique",
+            "BKWMixedDoubleSimple.simple_double",
+            "BKWMixedDoubleSimple.cubic",
+            "BKWMixedDoubleLift.link",
+            "BKWMixedDoubleLift.hit",
+            "BKWMixedDoubleLift.correct",
+            "BKWMixedDoubleLift.restrict",
+            "BKWMixedDoubleReduction.fixed",
+            "BKWMixedDoubleReduction.global_iff",
+            "BKWMixedDoubleReduction.cubic",
+            "BKWMixedDoubleReduction.simple_cubic",
+            "BKWMixedDoubleSize.count",
+            "BKWMixedDoubleSize.rows",
+            "BKWMixedDoubleSize.thin",
+            "BKWMixedDoubleSize.iff_simple",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_double audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_four_bank"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWFourBankMatch.force",
+            "BKWFourBankVolume.six",
+            "BKWFourBankHall.escape",
+            "BKWFourBankLists.separated",
+            "BKWFourBankPair.pair",
+            "BKWFourBankGap.by_gap",
+            "BKWFourBankBarrier.lower",
+            "BKWFourBank.profile",
+            "BKWFourBank.local_lists",
+            "BKWFourBank.mixed",
+            "BKWFourBank.unsaturated",
+            "BKWFourBankExamples.parallel",
+            "BKWFourBankExamples.insufficient",
+            "BKWFourBankExamples.still_possible",
+        }:
+        raise RuntimeError("Incomplete bkw_four_bank audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_chain"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedChainHall.hall",
+            "BKWMixedChainChoice.guard",
+            "BKWMixedChainChoice.choose",
+            "BKWMixedChainChoice.both",
+            "BKWMixedChainShape.far",
+            "BKWMixedChainShape.row_hits",
+            "BKWMixedChainShape.disjoint",
+            "BKWMixedChainShape.cross",
+            "BKWMixedChainRoom.room",
+            "BKWMixedChainPaste.central",
+            "BKWMixedChainPaste.extend",
+            "BKWMixedChainTransfer.preserved",
+            "BKWMixedChainTransfer.transfer",
+            "BKWMixedChainTransfer.remaining",
+            "BKWMixedChainTransfer.bip_select",
+            "BKWMixedChainReduction.bad_three",
+            "BKWMixedChainReduction.reduce",
+            "BKWMixedChainReduction.equivalent",
+            "BKWMixedChainExamples.short",
+            "BKWMixedChainExamples.open_end",
+            "BKWMixedChainExamples.closed_end",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_chain audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_corner"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedCornerHall.test",
+            "BKWMixedCornerHall.criterion",
+            "BKWMixedCornerBlock.two",
+            "BKWMixedCornerBlock.exact_failure",
+            "BKWMixedCornerRoom.room",
+            "BKWMixedCornerRoom.choice_count",
+            "BKWMixedCornerLocal.local_iff",
+            "BKWMixedCornerLocal.obstruction",
+            "BKWMixedCornerLocal.extend",
+            "BKWMixedCornerTransfer.preserved",
+            "BKWMixedCornerTransfer.transfer",
+            "BKWMixedCornerTransfer.remaining",
+            "BKWMixedCornerShape.pair_bound",
+            "BKWMixedCornerShape.separated",
+            "BKWMixedCornerShape.clear",
+            "BKWMixedCornerReduction.reduce",
+            "BKWMixedCornerReduction.equivalent",
+            "BKWMixedCornerWitness.locked",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_corner audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_fork"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedForkChoice.strong",
+            "BKWMixedForkChoice.weak",
+            "BKWMixedForkChoice.sync",
+            "BKWMixedForkShape.sep_rows",
+            "BKWMixedForkShape.far_center",
+            "BKWMixedForkShape.leaf_inner",
+            "BKWMixedForkShape.leaf_ne",
+            "BKWMixedForkShape.separate",
+            "BKWMixedForkShape.saturated",
+            "BKWMixedForkRoom.room",
+            "BKWMixedForkRoom.hub",
+            "BKWMixedForkRoom.spoke",
+            "BKWMixedForkCross.no_link",
+            "BKWMixedForkCross.apart",
+            "BKWMixedForkCross.independent",
+            "BKWMixedForkCross.off",
+            "BKWMixedForkCross.only_inner",
+            "BKWMixedForkPaste.fresh",
+            "BKWMixedForkPaste.internal",
+            "BKWMixedForkPaste.fill",
+            "BKWMixedForkTransfer.extend",
+            "BKWMixedForkTransfer.preserved",
+            "BKWMixedForkTransfer.transfer",
+            "BKWMixedForkTransfer.remaining",
+            "BKWMixedForkReduction.refine_core",
+            "BKWMixedForkReduction.sufficient",
+            "BKWMixedForkReduction.reduce",
+            "BKWMixedForkReduction.equivalent",
+            "BKWMixedForkExamples.short",
+            "BKWMixedForkExamples.example_graph",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_fork audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_four_disjoint"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWFourDisjointPacking.rigid",
+            "BKWFourDisjointBlock.blocker",
+            "BKWFourDisjointRigid.always",
+            "BKWFourDisjointTwo.reduction",
+            "BKWFourDisjoint.solve",
+            "BKWFourDisjointShared.bound",
+            "BKWFourDisjointProfile.shared_bounds",
+            "BKWFourDisjointWide.wide",
+            "BKWFourDisjointCases.local_lists",
+            "BKWFourDisjointCases.mixed",
+            "BKWFourDisjointCases.obstruction",
+            "BKWFourDisjointExamples.parallel",
+            "BKWFourDisjointExamples.apart_lists",
+        }:
+        raise RuntimeError("Incomplete bkw_four_disjoint audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_four_two"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWFourTwoOverlap.configuration",
+            "BKWFourTwoReserve.all_rows",
+            "BKWFourTwoTriple.every",
+            "BKWFourTwoExact.exact_rows",
+            "BKWFourTwoExact.row_fixed",
+            "BKWFourTwo.local_lists",
+            "BKWFourTwo.mixed",
+            "BKWFourTwoExamples.parallel",
+            "BKWFourTwoExamples.necessary_rows",
+        }:
+        raise RuntimeError("Incomplete bkw_four_two audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_four_mixed"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWFourMixedLast.pinned",
+            "BKWFourMixedHall.overlap",
+            "BKWFourMixedSlack.all_tight",
+            "BKWFourMixedCluster.no_common",
+            "BKWFourMixed.no_easy",
+            "BKWFourMixed.profile",
+            "BKWFourMixed.local_lists",
+            "BKWFourMixed.mixed",
+            "BKWFourMixedExamples.first_case",
+            "BKWFourMixedExamples.second_case",
+        }:
+        raise RuntimeError("Incomplete bkw_four_mixed audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_pack"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedPackPair.outer",
+            "BKWMixedPackPair.unique_mate",
+            "BKWMixedPackPair.inject_x",
+            "BKWMixedPackPair.inject_y",
+            "BKWMixedPackPort.first",
+            "BKWMixedPackPort.second",
+            "BKWMixedPackPort.colors",
+            "BKWMixedPackPort.inject_z",
+            "BKWMixedPackPort.inject_w",
+            "BKWMixedPackPort.disjoint_xw",
+            "BKWMixedPackPort.disjoint_yz",
+            "BKWMixedPackPort.degrees",
+            "BKWMixedPackCount.west_size",
+            "BKWMixedPackCount.east_size",
+            "BKWMixedPackCount.cover_size",
+            "BKWMixedPackCount.order",
+            "BKWMixedPackCount.rows",
+            "BKWMixedPackCount.equality",
+            "BKWMixedPackShore.no_double",
+            "BKWMixedPackShore.opposite_width",
+            "BKWMixedPackShore.width",
+            "BKWMixedPackShore.bounds",
+            "BKWMixedPackLight.light",
+            "BKWMixedPackSparse.num_low",
+            "BKWMixedPackSparse.independent",
+            "BKWMixedPackSparse.excluded",
+            "BKWMixedPackSparse.inject_f",
+            "BKWMixedPackSparse.independent_count",
+            "BKWMixedPackSparse.density",
+            "BKWMixedPackResult.numeric",
+            "BKWMixedPackResult.lower",
+            "BKWMixedPackResult.reduce",
+            "BKWMixedPackResult.eleven_rows",
+            "BKWMixedPackResult.eleven_vertices",
+            "BKWMixedPackResult.ten_rows",
+            "BKWMixedPackExamples.example_graph",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_pack audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_tight"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedTightChoice.pair",
+            "BKWMixedTightChoice.clique",
+            "BKWMixedTightBlock.point_in",
+            "BKWMixedTightBlock.point_unique",
+            "BKWMixedTightBlock.row_points",
+            "BKWMixedTightBlock.piece_unique",
+            "BKWMixedTightBlock.spoke_or_pair",
+            "BKWMixedTightRoom.old",
+            "BKWMixedTightRoom.clear",
+            "BKWMixedTightRoom.outside_count",
+            "BKWMixedTightRoom.room",
+            "BKWMixedTightSync.choose_w",
+            "BKWMixedTightSync.sync",
+            "BKWMixedTightLocal.zw",
+            "BKWMixedTightLocal.untouch",
+            "BKWMixedTightLocal.values",
+            "BKWMixedTightLocal.internal",
+            "BKWMixedTightInternal.member",
+            "BKWMixedTightInternal.other",
+            "BKWMixedTightInternal.proper",
+            "BKWMixedTightCross.terminals",
+            "BKWMixedTightCross.cross",
+            "BKWMixedTightPaste.glue",
+            "BKWMixedTightPaste.fill",
+            "BKWMixedTightFinish.initial",
+            "BKWMixedTightFinish.merge",
+            "BKWMixedTightFinish.solve",
+            "BKWMixedTightFinish.tight",
+            "BKWMixedTightResult.extra",
+            "BKWMixedTightResult.improved",
+            "BKWMixedTightResult.reduce",
+            "BKWMixedTightResult.nine",
+            "BKWMixedTightExample.coordinate",
+            "BKWMixedTightExample.valid_setting",
+            "BKWMixedTightExample.example_graph",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_tight audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_rest"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedRestSet.in_cover",
+            "BKWMixedRestSet.count",
+            "BKWMixedRestSet.few",
+            "BKWMixedRestSet.one_bank",
+            "BKWMixedRestChoice.choose",
+            "BKWMixedRestChoice.reserve",
+            "BKWMixedRestSync.sync",
+            "BKWMixedRestSync.touch_rest",
+            "BKWMixedRestFill.disjoint",
+            "BKWMixedRestFill.join",
+            "BKWMixedRestFill.fill",
+            "BKWMixedRestFinish.more",
+            "BKWMixedRestFinish.merge",
+            "BKWMixedRestFinish.solve",
+            "BKWMixedRestResult.spare",
+            "BKWMixedRestResult.lower_rows",
+            "BKWMixedRestResult.case_nine",
+            "BKWMixedRestResult.reduce",
+            "BKWMixedRestResult.at_most_eleven",
+            "BKWMixedRestExample.example_graph",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_rest audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_cube"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedCubePair.leave",
+            "BKWMixedCubePair.reserve",
+            "BKWMixedCubePair.actual",
+            "BKWMixedCubeShape.local_rest",
+            "BKWMixedCubeShape.two",
+            "BKWMixedCubeShape.thin",
+            "BKWMixedCubeShape.three",
+            "BKWMixedCubeShape.adjacent",
+            "BKWMixedCubeArm.to_z",
+            "BKWMixedCubeArm.to_w",
+            "BKWMixedCubeArm.gap",
+            "BKWMixedCubeArm.fresh",
+            "BKWMixedCubeArm.split",
+            "BKWMixedCubeReserve.two_rows",
+            "BKWMixedCubeReserve.protect",
+            "BKWMixedCubeRows.left_active",
+            "BKWMixedCubeRows.right_active",
+            "BKWMixedCubeRows.separate",
+            "BKWMixedCubeRows.in_rest",
+            "BKWMixedCubeRows.middle_degree",
+            "BKWMixedCubeBatch.low",
+            "BKWMixedCubeBatch.room",
+            "BKWMixedCubeBatch.initial",
+            "BKWMixedCubeBatch.complete",
+            "BKWMixedCubePalette.preserved",
+            "BKWMixedCubePalette.unchanged",
+            "BKWMixedCubePalette.prepare",
+            "BKWMixedCubeVertices.paint",
+            "BKWMixedCubeVertices.sync",
+            "BKWMixedCubeFinish.fill",
+            "BKWMixedCubeFinish.merge",
+            "BKWMixedCubeFinish.solve",
+            "BKWMixedCubeResult.large",
+            "BKWMixedCubeResult.rows_lower",
+            "BKWMixedCubeResult.boundary",
+            "BKWMixedCubeResult.reduce",
+            "BKWMixedCubeResult.nine_or_thirteen",
+            "BKWMixedCubeExample.example_graph",
+            "BKWMixedCubeExample.thirteen",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_cube audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_three_full"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWThreeFullGrid.collision",
+            "BKWThreeFullResidual.no_pair",
+            "BKWThreeFullLeak.unique",
+            "BKWThreeFullLeak.wall",
+            "BKWThreeFullShared.exists_leak",
+            "BKWThreeFullTwin.at_most_one",
+            "BKWThreeFullLoss.final_loss",
+            "BKWThreeFull.local_lists",
+            "BKWThreeFull.mixed",
+            "BKWThreeFullExamples.applied",
+        }:
+        raise RuntimeError("Incomplete bkw_three_full audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_detach"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWDetachPoints.restore_all",
+            "BKWDetachEdges.extend_table",
+            "BKWDetachProfile.preserve",
+            "BKWDetachProfile.lost",
+            "BKWDetach.detach",
+            "BKWDetach.local_lists",
+            "BKWDetach.mixed",
+            "BKWDetachLeaf.leaf",
+            "BKWDetachExamples.cycle_case",
+            "BKWDetachExamples.bundle_case",
+        }:
+        raise RuntimeError("Incomplete bkw_detach audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_sparse_tail"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWSparseTailWitness.stuck",
+            "BKWSparseTailCharges.quadratic",
+            "BKWSparseTailVolume.upper",
+            "BKWSparseTailLower.lower",
+            "BKWSparseTailSmall.few_twos",
+            "BKWSparseTailSmall.four",
+            "BKWSparseTail.profile",
+            "BKWSparseTail.local_lists",
+            "BKWSparseTail.mixed",
+            "BKWSparseTailExamples.cubic_case",
+            "BKWSparseTailExamples.wide_case",
+        }:
+        raise RuntimeError("Incomplete bkw_sparse_tail audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -2626,7 +3387,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 2139" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 2733" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -2717,6 +3478,36 @@ def main() -> None:
         report["bkw_eleven_single"] = bkw_scope["bkw_eleven_single"]
         report["bkw_eleven_high"] = bkw_scope["bkw_eleven_high"]
         report["bkw_eleven_final"] = bkw_scope["bkw_eleven_final"]
+        report["jms_codec"] = bkw_scope["jms_codec"]
+        report["bkw_threshold_kernel"] = bkw_scope["bkw_threshold_kernel"]
+        report["bkw_threshold_kernel_run"] = bkw_scope["bkw_threshold_kernel_run"]
+        report["bkw_bouquet"] = bkw_scope["bkw_bouquet"]
+        report["bkw_hubs"] = bkw_scope["bkw_hubs"]
+        report["bkw_two_bank"] = bkw_scope["bkw_two_bank"]
+        report["bkw_threshold_kernel_stable"] = bkw_scope["bkw_threshold_kernel_stable"]
+        report["bkw_threshold_kernel_alt"] = bkw_scope["bkw_threshold_kernel_alt"]
+        report["bkw_threshold_kernel_general"] = bkw_scope["bkw_threshold_kernel_general"]
+        report["bkw_threshold_kernel_vertex"] = bkw_scope["bkw_threshold_kernel_vertex"]
+        report["bkw_three_bank"] = bkw_scope["bkw_three_bank"]
+        report["bkw_threshold_kernel_ert"] = bkw_scope["bkw_threshold_kernel_ert"]
+        report["bkw_threshold_kernel_fixed"] = bkw_scope["bkw_threshold_kernel_fixed"]
+        report["bkw_threshold_kernel_valent"] = bkw_scope["bkw_threshold_kernel_valent"]
+        report["bkw_threshold_kernel_slack"] = bkw_scope["bkw_threshold_kernel_slack"]
+        report["bkw_threshold_kernel_double"] = bkw_scope["bkw_threshold_kernel_double"]
+        report["bkw_four_bank"] = bkw_scope["bkw_four_bank"]
+        report["bkw_threshold_kernel_chain"] = bkw_scope["bkw_threshold_kernel_chain"]
+        report["bkw_threshold_kernel_corner"] = bkw_scope["bkw_threshold_kernel_corner"]
+        report["bkw_threshold_kernel_fork"] = bkw_scope["bkw_threshold_kernel_fork"]
+        report["bkw_four_disjoint"] = bkw_scope["bkw_four_disjoint"]
+        report["bkw_four_two"] = bkw_scope["bkw_four_two"]
+        report["bkw_four_mixed"] = bkw_scope["bkw_four_mixed"]
+        report["bkw_threshold_kernel_pack"] = bkw_scope["bkw_threshold_kernel_pack"]
+        report["bkw_threshold_kernel_tight"] = bkw_scope["bkw_threshold_kernel_tight"]
+        report["bkw_threshold_kernel_rest"] = bkw_scope["bkw_threshold_kernel_rest"]
+        report["bkw_threshold_kernel_cube"] = bkw_scope["bkw_threshold_kernel_cube"]
+        report["bkw_three_full"] = bkw_scope["bkw_three_full"]
+        report["bkw_detach"] = bkw_scope["bkw_detach"]
+        report["bkw_sparse_tail"] = bkw_scope["bkw_sparse_tail"]
         report["cgmn_exact_gap"] = bkw_scope["cgmn_exact_gap"]
         report["bkw_six_square"] = bkw_scope["bkw_six_square"]
         report["bkw_six_numerical_replay"] = six_receipt
@@ -2754,7 +3545,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 2139,
+                          "negative_control_count": 2733,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [
