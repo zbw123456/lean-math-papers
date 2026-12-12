@@ -47,7 +47,7 @@ python3 scripts/verify.py
 
 The main Lean 4.19 build runs `lake build` and `#print axioms`. The [machine-readable report](reports/verification.json) records the build status, dependencies of individual declarations and SHA-256 hashes. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The verifier rejects placeholders and extra axioms. A failed run sets the report status to `failed`.
 
-The verification suite includes **2,733 negative controls**. These temporary tests check that the audit rejects forbidden imports and missing proof steps. A successful report applies only to the source hashes it records. The paper notes document the separate human check that the Lean statements capture the intended mathematics.
+The verification suite includes **2,917 negative controls**. These temporary tests check that the audit rejects forbidden imports and missing proof steps. A successful report applies only to the source hashes it records. The paper notes document the separate human check that the Lean statements capture the intended mathematics.
 
 <details>
 <summary><strong>Set up a fresh checkout</strong></summary>
@@ -379,6 +379,10 @@ These reductions give necessary conditions on a smallest witness to a gap of two
 - [Separated pairs covering every degree-three vertex and exclusion of equality](papers/bkw-threshold-kernel-tight.md)
 - [Extending by side at degree-three vertices outside the pairs and the case of at most eleven edges](papers/bkw-threshold-kernel-rest.md)
 - [Preserving colors on eight-vertex cubic graphs with one pair and the bound of nine vertices or thirteen edges](papers/bkw-threshold-kernel-cube.md)
+- [Reserving colors at a designated pair of parallel edges, the fourteen-edge bound and reduction to ten vertices](papers/bkw-threshold-kernel-hold.md)
+- [Two local list-coloring lemmas for ten vertices with one pair of parallel edges](papers/bkw-threshold-kernel-theta.md)
+- [Cubic graphs on ten vertices with parallel pairs and the mixed list bounds through eleven vertices](papers/bkw-threshold-kernel-ten.md)
+- [The 2-core of the degree-three vertices, density of residual counterexamples and the fifteen-edge bound](papers/bkw-threshold-kernel-fifteen.md)
 
 </details>
 
@@ -396,6 +400,10 @@ Write one side as rows and the other as columns. In the four-row multigraph resu
 - [Total coloring with three hard columns and an unsaturated row](papers/bkw-three-full.md)
 - [Extending over a group of easy columns at once](papers/bkw-detach.md)
 - [Bounds on the number and degrees of nonempty easy columns](papers/bkw-sparse-tail.md)
+- [Every row must meet at least two hard columns](papers/bkw-hard-contact.md)
+- [A common neighboring row for three hard columns and at least nine adjacencies](papers/bkw-contact-star.md)
+- [Three common neighboring rows and at least eleven adjacencies](papers/bkw-triple-contact.md)
+- [Reducing the three hard columns to twelve adjacencies](papers/bkw-full-contact.md)
 
 </details>
 

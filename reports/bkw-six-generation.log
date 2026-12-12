@@ -2,7 +2,7 @@ middle rows 117 early pairs 4110 late masks 2709 uncancelled 2190
 positive 28512 negative 26208 signed 2304 certificate bytes 6320
 117 per-row tallies and all 54,720 symbol-location signs agree
 positive 28512 negative 26208 signed 2304
-opposite pair sets 4110 4110 seconds 1.106
+opposite pair sets 4110 4110 seconds 2.019
 Five-row prefixes 36128 distinguished cycle lengths and remaining lengths [((2, 2, 3), 1040), ((2, 5), 2512), ((3, 2, 2), 624), ((3, 4), 2480), ((4, 3), 3360), ((5, 2), 5248), ((7,), 20864)]
 Independent terminal-cycle check 28512 26208 2304 all 117 marginals agree
 40 generated Lean sources match byte-for-byte; certificate SHA-256 07f7a79f961f9f50ec17e12adf4c8b15995f5541e01dd3649bf9a2dec6396bf7

@@ -507,3 +507,19 @@ BKW 猜想 C 的共同边调色板和逐点调色板情形有可执行的顶点�
 [四点岸三难列与可成批补色的易列](bkw-detach.md)
 
 [四点岸三难列的非空易列数与度数界](bkw-sparse-tail.md)
+
+[指定双边束的预留延拓、十四边界及十点归约](bkw-threshold-kernel-hold.md)
+
+[四点岸每行须至少接触两个难列](bkw-hard-contact.md)
+
+[十点单束的两种局部列表着色引理](bkw-threshold-kernel-theta.md)
+
+[四点岸三难列的公共邻行与九条邻接下界](bkw-contact-star.md)
+
+[十点三正则双边束与十一点以内的混合表宽定理](bkw-threshold-kernel-ten.md)
+
+[三度点的二核、剩余反例密度与十五边界](bkw-threshold-kernel-fifteen.md)
+
+[四点岸三难列的三条公共邻行与十一对邻接下界](bkw-triple-contact.md)
+
+[四点岸三难列的十二对邻接归约](bkw-full-contact.md)

@@ -3179,6 +3179,234 @@ def check_coverage(declarations, reachable):
         if full_name != "MathPapers.Combinatorics." + suffix:
             raise RuntimeError(f"Incorrect declaration for {suffix}")
         extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_hold"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedHoldArm.out_left",
+            "BKWMixedHoldArm.out_right",
+            "BKWMixedHoldArm.fixed_rows",
+            "BKWMixedHoldArm.crossing",
+            "BKWMixedHoldReserve.fixed_color",
+            "BKWMixedHoldReserve.left_pick",
+            "BKWMixedHoldReserve.protect",
+            "BKWMixedHoldCount.single",
+            "BKWMixedHoldCount.both",
+            "BKWMixedHoldCount.room",
+            "BKWMixedHoldBatch.cross_ok",
+            "BKWMixedHoldBatch.initial",
+            "BKWMixedHoldBatch.complete",
+            "BKWMixedHoldPalette.preserved",
+            "BKWMixedHoldPalette.prepare",
+            "BKWMixedHoldLate.reserve",
+            "BKWMixedHoldSync.sync",
+            "BKWMixedHoldFinish.fill",
+            "BKWMixedHoldFinish.merge",
+            "BKWMixedHoldFinish.solve",
+            "BKWMixedHoldFour.single",
+            "BKWMixedHoldFour.paint",
+            "BKWMixedHoldFour.one",
+            "BKWMixedHoldTwo.two",
+            "BKWMixedHoldResult.savings",
+            "BKWMixedHoldResult.boundary",
+            "BKWMixedHoldResult.rows_lower",
+            "BKWMixedHoldResult.reduce",
+            "BKWMixedHoldResult.nine_or_fourteen",
+            "BKWMixedHoldExample.example_graph",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_hold audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_hard_contact"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWContactLast.no_extra",
+            "BKWContactLast.no_second",
+            "BKWContactClean.fixed",
+            "BKWContactClean.meet",
+            "BKWContact.shared",
+            "BKWContact.necessary",
+            "BKWContact.local_lists",
+            "BKWContact.mixed",
+            "BKWContactExamples.applied",
+        }:
+        raise RuntimeError("Incomplete bkw_hard_contact audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_theta"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedThetaPath.failed",
+            "BKWMixedThetaPath.fixed",
+            "BKWMixedThetaRigidity.obstruction",
+            "BKWMixedThetaRigidity.third",
+            "BKWMixedThetaRigidity.swap",
+            "BKWMixedThetaRigidity.same",
+            "BKWMixedThetaRigidity.rigid",
+            "BKWMixedThetaGuard.force",
+            "BKWMixedThetaChange.unique",
+            "BKWMixedThetaChange.alternate",
+            "BKWMixedThetaSolve.forced",
+            "BKWMixedThetaSolve.solve",
+            "BKWMixedThetaShared.small",
+            "BKWMixedThetaShared.wall",
+            "BKWMixedThetaDiagonal.full",
+            "BKWMixedThetaDiagonal.obstruction",
+            "BKWMixedThetaDiagonal.diagonal",
+            "BKWMixedThetaSquare.pairs",
+            "BKWMixedThetaMissing.fixed_side",
+            "BKWMixedThetaMissing.separate",
+            "BKWMixedThetaCommon.avoid",
+            "BKWMixedThetaCommon.solve",
+            "BKWMixedThetaExample.bad",
+            "BKWMixedThetaExample.repair",
+            "BKWMixedThetaExample.common",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_theta audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_contact_star"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWContactStarWing.both",
+            "BKWContactStarIntersect.fixed_size",
+            "BKWContactStarTree.row_center",
+            "BKWContactStarFault.far",
+            "BKWContactStarIntersect.col_center",
+            "BKWContactStarMatch.mark",
+            "BKWContactStar.nine",
+            "BKWContactStar.local_lists",
+            "BKWContactStar.mixed",
+            "BKWContactStarExamples.split_case",
+            "BKWContactStarExamples.triangle_case",
+        }:
+        raise RuntimeError("Incomplete bkw_contact_star audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_ten"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedTenShape.local_rest",
+            "BKWMixedTenShape.width",
+            "BKWMixedTenShape.thin",
+            "BKWMixedTenShape.three",
+            "BKWMixedTenBank.outside",
+            "BKWMixedTenBank.divide",
+            "BKWMixedTenBank.avoid",
+            "BKWMixedTenBank.sub",
+            "BKWMixedTenHoles.single",
+            "BKWMixedTenHoles.port",
+            "BKWMixedTenHoles.hole",
+            "BKWMixedTenHoles.distinct",
+            "BKWMixedTenSize.outer",
+            "BKWMixedTenSize.port_count",
+            "BKWMixedTenSize.sizes",
+            "BKWMixedTenTriple.adjacent",
+            "BKWMixedTenTriple.gap",
+            "BKWMixedTenAssign.combine",
+            "BKWMixedTenAssign.colors",
+            "BKWMixedTenLeg.left",
+            "BKWMixedTenLeg.right",
+            "BKWMixedTenLeg.crossing",
+            "BKWMixedTenLeg.leg_unique",
+            "BKWMixedTenLeg.cross_miss",
+            "BKWMixedTenLeg.leg_ne",
+            "BKWMixedTenMiddle.clear",
+            "BKWMixedTenMiddle.leg",
+            "BKWMixedTenMiddle.common",
+            "BKWMixedTenPlan.initial",
+            "BKWMixedTenPlan.change",
+            "BKWMixedTenFree.single",
+            "BKWMixedTenFree.erase",
+            "BKWMixedTenFree.at_port",
+            "BKWMixedTenFree.away",
+            "BKWMixedTenFree.two",
+            "BKWMixedTenFree.room",
+            "BKWMixedTenFree.shared",
+            "BKWMixedTenPalette.legal",
+            "BKWMixedTenRepaint.gap",
+            "BKWMixedTenRepaint.common",
+            "BKWMixedTenGap.plan",
+            "BKWMixedTenCommon.plan",
+            "BKWMixedTenPrepare.ready",
+            "BKWMixedTenFinish.fill",
+            "BKWMixedTenFinish.merge",
+            "BKWMixedTenFinish.solve",
+            "BKWMixedTenResult.large",
+            "BKWMixedTenResult.boundary",
+            "BKWMixedTenResult.reduce",
+            "BKWMixedTenResult.eleven_or_fourteen",
+            "BKWMixedTenExample.gap_list",
+            "BKWMixedTenExample.shared_list",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_ten audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_threshold_kernel_fifteen"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWMixedFifteenSmall.small",
+            "BKWMixedFifteenCount.degree_bound",
+            "BKWMixedFifteenCount.volume",
+            "BKWMixedFifteenCount.budget",
+            "BKWMixedFifteenPaint.peel",
+            "BKWMixedFifteenPaint.few_rows",
+            "BKWMixedFifteenPaint.thin",
+            "BKWMixedFifteenPaint.paint",
+            "BKWMixedFifteenPaint.local_lists",
+            "BKWMixedFifteenPaint.uniform",
+            "BKWMixedFifteenPaint.solve",
+            "BKWMixedFifteenResult.density",
+            "BKWMixedFifteenResult.rows_lower",
+            "BKWMixedFifteenResult.boundary",
+            "BKWMixedFifteenResult.reduce",
+            "BKWMixedFifteenResult.eleven_or_fifteen",
+            "BKWMixedFifteenExample.fifteen",
+            "BKWMixedFifteenExample.three",
+        }:
+        raise RuntimeError("Incomplete bkw_threshold_kernel_fifteen audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_triple_contact"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWTripleContactCross.crossing",
+            "BKWTripleContactColumn.enough",
+            "BKWTripleContactTwo.tight_full",
+            "BKWTripleContactTwin.twin",
+            "BKWTripleContact.three",
+            "BKWTripleContact.eleven",
+            "BKWTripleContact.local_lists",
+            "BKWTripleContact.mixed",
+            "BKWTripleContactExamples.applied",
+        }:
+        raise RuntimeError("Incomplete bkw_triple_contact audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
+    result = search["bkw_full_contact"]
+    if result["status"] != "kernel_checked" or set(result["audited"]) != {
+            "BKWFullContactSingle.linked_elsewhere",
+            "BKWFullContactSingle.single",
+            "BKWFullContactDisjoint.prepare",
+            "BKWFullContactReserve.required",
+            "BKWFullContactShared.clustered",
+            "BKWFullContact.adjacent",
+            "BKWFullContact.twelve",
+            "BKWFullContact.local_lists",
+            "BKWFullContact.mixed",
+            "BKWFullContactExamples.applied",
+        }:
+        raise RuntimeError("Incomplete bkw_full_contact audit")
+    for suffix, full_name in result["audited"].items():
+        if full_name != "MathPapers.Combinatorics." + suffix:
+            raise RuntimeError(f"Incorrect declaration for {suffix}")
+        extra_roots.append(full_name)
     for name in extra_roots:
         if name not in reachable or names.get(name) not in ("lemma", "theorem"):
             raise RuntimeError(f"Missing proof or route audit for an unnumbered result: {name}")
@@ -3387,7 +3615,7 @@ def main() -> None:
         coverage_status = check_coverage(declarations, reachable_counts)
         negative_output = run([sys.executable, "scripts/check_alon_negative_controls.py"],
                               "alon-negative-controls.log")
-        if "ALON_NEGATIVE_CONTROLS_OK 2733" not in negative_output:
+        if "ALON_NEGATIVE_CONTROLS_OK 2917" not in negative_output:
             raise RuntimeError("Missing Alon negative-control audit")
         final_sources = [ROOT / "MathPapers.lean", *sorted((ROOT / "MathPapers").rglob("*.lean"))]
         if final_sources != sources or hashes() != reviewed_hashes:
@@ -3508,6 +3736,14 @@ def main() -> None:
         report["bkw_three_full"] = bkw_scope["bkw_three_full"]
         report["bkw_detach"] = bkw_scope["bkw_detach"]
         report["bkw_sparse_tail"] = bkw_scope["bkw_sparse_tail"]
+        report["bkw_threshold_kernel_hold"] = bkw_scope["bkw_threshold_kernel_hold"]
+        report["bkw_hard_contact"] = bkw_scope["bkw_hard_contact"]
+        report["bkw_threshold_kernel_theta"] = bkw_scope["bkw_threshold_kernel_theta"]
+        report["bkw_contact_star"] = bkw_scope["bkw_contact_star"]
+        report["bkw_threshold_kernel_ten"] = bkw_scope["bkw_threshold_kernel_ten"]
+        report["bkw_threshold_kernel_fifteen"] = bkw_scope["bkw_threshold_kernel_fifteen"]
+        report["bkw_triple_contact"] = bkw_scope["bkw_triple_contact"]
+        report["bkw_full_contact"] = bkw_scope["bkw_full_contact"]
         report["cgmn_exact_gap"] = bkw_scope["cgmn_exact_gap"]
         report["bkw_six_square"] = bkw_scope["bkw_six_square"]
         report["bkw_six_numerical_replay"] = six_receipt
@@ -3545,7 +3781,7 @@ def main() -> None:
                       allowed_axioms=sorted(ALLOWED_AXIOMS),
                       alon_proof_route={
                           "status": "passed",
-                          "negative_control_count": 2733,
+                          "negative_control_count": 2917,
                           "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
                           "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
                           "forbidden_nonlocal_dependency_substrings": [

@@ -1,6 +1,6 @@
 {
   "status": "kernel_checked",
-  "started_at_utc": "2026-12-12T08:51:34.634553+00:00",
+  "started_at_utc": "2026-12-12T11:29:06.610747+00:00",
   "joint_kernel_checks": {
     "7.5": {
       "declaration": "MathPapers.Integrations.FourColor.corollary_7_5",
@@ -2626,6 +2626,226 @@
     },
     "notes": "papers/bkw-sparse-tail.md"
   },
+  "bkw_threshold_kernel_hold": {
+    "status": "kernel_checked",
+    "source": "A selected double bundle admits a robust extension even when its outer vertices are adjacent. Subcubic bipartite multigraphs with at most fourteen edges satisfy the mixed bounds. Any counterexample on at most eleven vertices reduces to a ten-vertex cubic graph with exactly one double bundle. This is a reduction, not a proof for all ten-vertex graphs.",
+    "audited": {
+      "BKWMixedHoldArm.out_left": "MathPapers.Combinatorics.BKWMixedHoldArm.out_left",
+      "BKWMixedHoldArm.out_right": "MathPapers.Combinatorics.BKWMixedHoldArm.out_right",
+      "BKWMixedHoldArm.fixed_rows": "MathPapers.Combinatorics.BKWMixedHoldArm.fixed_rows",
+      "BKWMixedHoldArm.crossing": "MathPapers.Combinatorics.BKWMixedHoldArm.crossing",
+      "BKWMixedHoldReserve.fixed_color": "MathPapers.Combinatorics.BKWMixedHoldReserve.fixed_color",
+      "BKWMixedHoldReserve.left_pick": "MathPapers.Combinatorics.BKWMixedHoldReserve.left_pick",
+      "BKWMixedHoldReserve.protect": "MathPapers.Combinatorics.BKWMixedHoldReserve.protect",
+      "BKWMixedHoldCount.single": "MathPapers.Combinatorics.BKWMixedHoldCount.single",
+      "BKWMixedHoldCount.both": "MathPapers.Combinatorics.BKWMixedHoldCount.both",
+      "BKWMixedHoldCount.room": "MathPapers.Combinatorics.BKWMixedHoldCount.room",
+      "BKWMixedHoldBatch.cross_ok": "MathPapers.Combinatorics.BKWMixedHoldBatch.cross_ok",
+      "BKWMixedHoldBatch.initial": "MathPapers.Combinatorics.BKWMixedHoldBatch.initial",
+      "BKWMixedHoldBatch.complete": "MathPapers.Combinatorics.BKWMixedHoldBatch.complete",
+      "BKWMixedHoldPalette.preserved": "MathPapers.Combinatorics.BKWMixedHoldPalette.preserved",
+      "BKWMixedHoldPalette.prepare": "MathPapers.Combinatorics.BKWMixedHoldPalette.prepare",
+      "BKWMixedHoldLate.reserve": "MathPapers.Combinatorics.BKWMixedHoldLate.reserve",
+      "BKWMixedHoldSync.sync": "MathPapers.Combinatorics.BKWMixedHoldSync.sync",
+      "BKWMixedHoldFinish.fill": "MathPapers.Combinatorics.BKWMixedHoldFinish.fill",
+      "BKWMixedHoldFinish.merge": "MathPapers.Combinatorics.BKWMixedHoldFinish.merge",
+      "BKWMixedHoldFinish.solve": "MathPapers.Combinatorics.BKWMixedHoldFinish.solve",
+      "BKWMixedHoldFour.single": "MathPapers.Combinatorics.BKWMixedHoldFour.single",
+      "BKWMixedHoldFour.paint": "MathPapers.Combinatorics.BKWMixedHoldFour.paint",
+      "BKWMixedHoldFour.one": "MathPapers.Combinatorics.BKWMixedHoldFour.one",
+      "BKWMixedHoldTwo.two": "MathPapers.Combinatorics.BKWMixedHoldTwo.two",
+      "BKWMixedHoldResult.savings": "MathPapers.Combinatorics.BKWMixedHoldResult.savings",
+      "BKWMixedHoldResult.boundary": "MathPapers.Combinatorics.BKWMixedHoldResult.boundary",
+      "BKWMixedHoldResult.rows_lower": "MathPapers.Combinatorics.BKWMixedHoldResult.rows_lower",
+      "BKWMixedHoldResult.reduce": "MathPapers.Combinatorics.BKWMixedHoldResult.reduce",
+      "BKWMixedHoldResult.nine_or_fourteen": "MathPapers.Combinatorics.BKWMixedHoldResult.nine_or_fourteen",
+      "BKWMixedHoldExample.example_graph": "MathPapers.Combinatorics.BKWMixedHoldExample.example_graph"
+    },
+    "notes": "papers/bkw-threshold-kernel-hold.md"
+  },
+  "bkw_hard_contact": {
+    "status": "kernel_checked",
+    "source": "Four rows and three hard columns, with one row meeting at most one hard column. List total colouring under the local edge budget, with arbitrary positive multiplicities.",
+    "audited": {
+      "BKWContactLast.no_extra": "MathPapers.Combinatorics.BKWContactLast.no_extra",
+      "BKWContactLast.no_second": "MathPapers.Combinatorics.BKWContactLast.no_second",
+      "BKWContactClean.fixed": "MathPapers.Combinatorics.BKWContactClean.fixed",
+      "BKWContactClean.meet": "MathPapers.Combinatorics.BKWContactClean.meet",
+      "BKWContact.shared": "MathPapers.Combinatorics.BKWContact.shared",
+      "BKWContact.necessary": "MathPapers.Combinatorics.BKWContact.necessary",
+      "BKWContact.local_lists": "MathPapers.Combinatorics.BKWContact.local_lists",
+      "BKWContact.mixed": "MathPapers.Combinatorics.BKWContact.mixed",
+      "BKWContactExamples.applied": "MathPapers.Combinatorics.BKWContactExamples.applied"
+    },
+    "notes": "papers/bkw-hard-contact.md"
+  },
+  "bkw_threshold_kernel_theta": {
+    "status": "kernel_checked",
+    "source": "Local list extension for theta(1,3,3) and K3,3 minus one edge with exterior arms. These finite palette statements do not yet transfer the ten-vertex kernel or establish the full conjecture.",
+    "audited": {
+      "BKWMixedThetaPath.failed": "MathPapers.Combinatorics.BKWMixedThetaPath.failed",
+      "BKWMixedThetaPath.fixed": "MathPapers.Combinatorics.BKWMixedThetaPath.fixed",
+      "BKWMixedThetaRigidity.obstruction": "MathPapers.Combinatorics.BKWMixedThetaRigidity.obstruction",
+      "BKWMixedThetaRigidity.third": "MathPapers.Combinatorics.BKWMixedThetaRigidity.third",
+      "BKWMixedThetaRigidity.swap": "MathPapers.Combinatorics.BKWMixedThetaRigidity.swap",
+      "BKWMixedThetaRigidity.same": "MathPapers.Combinatorics.BKWMixedThetaRigidity.same",
+      "BKWMixedThetaRigidity.rigid": "MathPapers.Combinatorics.BKWMixedThetaRigidity.rigid",
+      "BKWMixedThetaGuard.force": "MathPapers.Combinatorics.BKWMixedThetaGuard.force",
+      "BKWMixedThetaChange.unique": "MathPapers.Combinatorics.BKWMixedThetaChange.unique",
+      "BKWMixedThetaChange.alternate": "MathPapers.Combinatorics.BKWMixedThetaChange.alternate",
+      "BKWMixedThetaSolve.forced": "MathPapers.Combinatorics.BKWMixedThetaSolve.forced",
+      "BKWMixedThetaSolve.solve": "MathPapers.Combinatorics.BKWMixedThetaSolve.solve",
+      "BKWMixedThetaShared.small": "MathPapers.Combinatorics.BKWMixedThetaShared.small",
+      "BKWMixedThetaShared.wall": "MathPapers.Combinatorics.BKWMixedThetaShared.wall",
+      "BKWMixedThetaDiagonal.full": "MathPapers.Combinatorics.BKWMixedThetaDiagonal.full",
+      "BKWMixedThetaDiagonal.obstruction": "MathPapers.Combinatorics.BKWMixedThetaDiagonal.obstruction",
+      "BKWMixedThetaDiagonal.diagonal": "MathPapers.Combinatorics.BKWMixedThetaDiagonal.diagonal",
+      "BKWMixedThetaSquare.pairs": "MathPapers.Combinatorics.BKWMixedThetaSquare.pairs",
+      "BKWMixedThetaMissing.fixed_side": "MathPapers.Combinatorics.BKWMixedThetaMissing.fixed_side",
+      "BKWMixedThetaMissing.separate": "MathPapers.Combinatorics.BKWMixedThetaMissing.separate",
+      "BKWMixedThetaCommon.avoid": "MathPapers.Combinatorics.BKWMixedThetaCommon.avoid",
+      "BKWMixedThetaCommon.solve": "MathPapers.Combinatorics.BKWMixedThetaCommon.solve",
+      "BKWMixedThetaExample.bad": "MathPapers.Combinatorics.BKWMixedThetaExample.bad",
+      "BKWMixedThetaExample.repair": "MathPapers.Combinatorics.BKWMixedThetaExample.repair",
+      "BKWMixedThetaExample.common": "MathPapers.Combinatorics.BKWMixedThetaExample.common"
+    },
+    "notes": "papers/bkw-threshold-kernel-theta.md"
+  },
+  "bkw_contact_star": {
+    "status": "kernel_checked",
+    "source": "Four rows and three hard columns. A bad local-budget instance requires a common row adjacent to all hard columns and at least nine distinct incidences between rows and hard columns.",
+    "audited": {
+      "BKWContactStarWing.both": "MathPapers.Combinatorics.BKWContactStarWing.both",
+      "BKWContactStarIntersect.fixed_size": "MathPapers.Combinatorics.BKWContactStarIntersect.fixed_size",
+      "BKWContactStarTree.row_center": "MathPapers.Combinatorics.BKWContactStarTree.row_center",
+      "BKWContactStarFault.far": "MathPapers.Combinatorics.BKWContactStarFault.far",
+      "BKWContactStarIntersect.col_center": "MathPapers.Combinatorics.BKWContactStarIntersect.col_center",
+      "BKWContactStarMatch.mark": "MathPapers.Combinatorics.BKWContactStarMatch.mark",
+      "BKWContactStar.nine": "MathPapers.Combinatorics.BKWContactStar.nine",
+      "BKWContactStar.local_lists": "MathPapers.Combinatorics.BKWContactStar.local_lists",
+      "BKWContactStar.mixed": "MathPapers.Combinatorics.BKWContactStar.mixed",
+      "BKWContactStarExamples.split_case": "MathPapers.Combinatorics.BKWContactStarExamples.split_case",
+      "BKWContactStarExamples.triangle_case": "MathPapers.Combinatorics.BKWContactStarExamples.triangle_case"
+    },
+    "notes": "papers/bkw-contact-star.md"
+  },
+  "bkw_threshold_kernel_ten": {
+    "status": "kernel_checked",
+    "source": "Transfer both local palette extensions to ten-vertex cubic kernels with one double bundle. This proves the mixed bounds for all loopless subcubic bipartite multigraphs with at most eleven vertices or at most fourteen edges. Any residual counterexample with at most fifteen edges is simple, with twelve vertices and six on each shore.",
+    "audited": {
+      "BKWMixedTenShape.local_rest": "MathPapers.Combinatorics.BKWMixedTenShape.local_rest",
+      "BKWMixedTenShape.width": "MathPapers.Combinatorics.BKWMixedTenShape.width",
+      "BKWMixedTenShape.thin": "MathPapers.Combinatorics.BKWMixedTenShape.thin",
+      "BKWMixedTenShape.three": "MathPapers.Combinatorics.BKWMixedTenShape.three",
+      "BKWMixedTenBank.outside": "MathPapers.Combinatorics.BKWMixedTenBank.outside",
+      "BKWMixedTenBank.divide": "MathPapers.Combinatorics.BKWMixedTenBank.divide",
+      "BKWMixedTenBank.avoid": "MathPapers.Combinatorics.BKWMixedTenBank.avoid",
+      "BKWMixedTenBank.sub": "MathPapers.Combinatorics.BKWMixedTenBank.sub",
+      "BKWMixedTenHoles.single": "MathPapers.Combinatorics.BKWMixedTenHoles.single",
+      "BKWMixedTenHoles.port": "MathPapers.Combinatorics.BKWMixedTenHoles.port",
+      "BKWMixedTenHoles.hole": "MathPapers.Combinatorics.BKWMixedTenHoles.hole",
+      "BKWMixedTenHoles.distinct": "MathPapers.Combinatorics.BKWMixedTenHoles.distinct",
+      "BKWMixedTenSize.outer": "MathPapers.Combinatorics.BKWMixedTenSize.outer",
+      "BKWMixedTenSize.port_count": "MathPapers.Combinatorics.BKWMixedTenSize.port_count",
+      "BKWMixedTenSize.sizes": "MathPapers.Combinatorics.BKWMixedTenSize.sizes",
+      "BKWMixedTenTriple.adjacent": "MathPapers.Combinatorics.BKWMixedTenTriple.adjacent",
+      "BKWMixedTenTriple.gap": "MathPapers.Combinatorics.BKWMixedTenTriple.gap",
+      "BKWMixedTenAssign.combine": "MathPapers.Combinatorics.BKWMixedTenAssign.combine",
+      "BKWMixedTenAssign.colors": "MathPapers.Combinatorics.BKWMixedTenAssign.colors",
+      "BKWMixedTenLeg.left": "MathPapers.Combinatorics.BKWMixedTenLeg.left",
+      "BKWMixedTenLeg.right": "MathPapers.Combinatorics.BKWMixedTenLeg.right",
+      "BKWMixedTenLeg.crossing": "MathPapers.Combinatorics.BKWMixedTenLeg.crossing",
+      "BKWMixedTenLeg.leg_unique": "MathPapers.Combinatorics.BKWMixedTenLeg.leg_unique",
+      "BKWMixedTenLeg.cross_miss": "MathPapers.Combinatorics.BKWMixedTenLeg.cross_miss",
+      "BKWMixedTenLeg.leg_ne": "MathPapers.Combinatorics.BKWMixedTenLeg.leg_ne",
+      "BKWMixedTenMiddle.clear": "MathPapers.Combinatorics.BKWMixedTenMiddle.clear",
+      "BKWMixedTenMiddle.leg": "MathPapers.Combinatorics.BKWMixedTenMiddle.leg",
+      "BKWMixedTenMiddle.common": "MathPapers.Combinatorics.BKWMixedTenMiddle.common",
+      "BKWMixedTenPlan.initial": "MathPapers.Combinatorics.BKWMixedTenPlan.initial",
+      "BKWMixedTenPlan.change": "MathPapers.Combinatorics.BKWMixedTenPlan.change",
+      "BKWMixedTenFree.single": "MathPapers.Combinatorics.BKWMixedTenFree.single",
+      "BKWMixedTenFree.erase": "MathPapers.Combinatorics.BKWMixedTenFree.erase",
+      "BKWMixedTenFree.at_port": "MathPapers.Combinatorics.BKWMixedTenFree.at_port",
+      "BKWMixedTenFree.away": "MathPapers.Combinatorics.BKWMixedTenFree.away",
+      "BKWMixedTenFree.two": "MathPapers.Combinatorics.BKWMixedTenFree.two",
+      "BKWMixedTenFree.room": "MathPapers.Combinatorics.BKWMixedTenFree.room",
+      "BKWMixedTenFree.shared": "MathPapers.Combinatorics.BKWMixedTenFree.shared",
+      "BKWMixedTenPalette.legal": "MathPapers.Combinatorics.BKWMixedTenPalette.legal",
+      "BKWMixedTenRepaint.gap": "MathPapers.Combinatorics.BKWMixedTenRepaint.gap",
+      "BKWMixedTenRepaint.common": "MathPapers.Combinatorics.BKWMixedTenRepaint.common",
+      "BKWMixedTenGap.plan": "MathPapers.Combinatorics.BKWMixedTenGap.plan",
+      "BKWMixedTenCommon.plan": "MathPapers.Combinatorics.BKWMixedTenCommon.plan",
+      "BKWMixedTenPrepare.ready": "MathPapers.Combinatorics.BKWMixedTenPrepare.ready",
+      "BKWMixedTenFinish.fill": "MathPapers.Combinatorics.BKWMixedTenFinish.fill",
+      "BKWMixedTenFinish.merge": "MathPapers.Combinatorics.BKWMixedTenFinish.merge",
+      "BKWMixedTenFinish.solve": "MathPapers.Combinatorics.BKWMixedTenFinish.solve",
+      "BKWMixedTenResult.large": "MathPapers.Combinatorics.BKWMixedTenResult.large",
+      "BKWMixedTenResult.boundary": "MathPapers.Combinatorics.BKWMixedTenResult.boundary",
+      "BKWMixedTenResult.reduce": "MathPapers.Combinatorics.BKWMixedTenResult.reduce",
+      "BKWMixedTenResult.eleven_or_fourteen": "MathPapers.Combinatorics.BKWMixedTenResult.eleven_or_fourteen",
+      "BKWMixedTenExample.gap_list": "MathPapers.Combinatorics.BKWMixedTenExample.gap_list",
+      "BKWMixedTenExample.shared_list": "MathPapers.Combinatorics.BKWMixedTenExample.shared_list"
+    },
+    "notes": "papers/bkw-threshold-kernel-ten.md"
+  },
+  "bkw_threshold_kernel_fifteen": {
+    "status": "kernel_checked",
+    "source": "Five vertex colours and local endpoint maximum edge list sizes suffice for subcubic bipartite multigraphs if every induced set of degree-three vertices with minimum support degree at least two has at most five vertices. Every residual counterexample satisfies 6n+6 ≤ 5m. This proves the mixed bounds for at most eleven vertices or at most fifteen edges.",
+    "audited": {
+      "BKWMixedFifteenSmall.small": "MathPapers.Combinatorics.BKWMixedFifteenSmall.small",
+      "BKWMixedFifteenCount.degree_bound": "MathPapers.Combinatorics.BKWMixedFifteenCount.degree_bound",
+      "BKWMixedFifteenCount.volume": "MathPapers.Combinatorics.BKWMixedFifteenCount.volume",
+      "BKWMixedFifteenCount.budget": "MathPapers.Combinatorics.BKWMixedFifteenCount.budget",
+      "BKWMixedFifteenPaint.peel": "MathPapers.Combinatorics.BKWMixedFifteenPaint.peel",
+      "BKWMixedFifteenPaint.few_rows": "MathPapers.Combinatorics.BKWMixedFifteenPaint.few_rows",
+      "BKWMixedFifteenPaint.thin": "MathPapers.Combinatorics.BKWMixedFifteenPaint.thin",
+      "BKWMixedFifteenPaint.paint": "MathPapers.Combinatorics.BKWMixedFifteenPaint.paint",
+      "BKWMixedFifteenPaint.local_lists": "MathPapers.Combinatorics.BKWMixedFifteenPaint.local_lists",
+      "BKWMixedFifteenPaint.uniform": "MathPapers.Combinatorics.BKWMixedFifteenPaint.uniform",
+      "BKWMixedFifteenPaint.solve": "MathPapers.Combinatorics.BKWMixedFifteenPaint.solve",
+      "BKWMixedFifteenResult.density": "MathPapers.Combinatorics.BKWMixedFifteenResult.density",
+      "BKWMixedFifteenResult.rows_lower": "MathPapers.Combinatorics.BKWMixedFifteenResult.rows_lower",
+      "BKWMixedFifteenResult.boundary": "MathPapers.Combinatorics.BKWMixedFifteenResult.boundary",
+      "BKWMixedFifteenResult.reduce": "MathPapers.Combinatorics.BKWMixedFifteenResult.reduce",
+      "BKWMixedFifteenResult.eleven_or_fifteen": "MathPapers.Combinatorics.BKWMixedFifteenResult.eleven_or_fifteen",
+      "BKWMixedFifteenExample.fifteen": "MathPapers.Combinatorics.BKWMixedFifteenExample.fifteen",
+      "BKWMixedFifteenExample.three": "MathPapers.Combinatorics.BKWMixedFifteenExample.three"
+    },
+    "notes": "papers/bkw-threshold-kernel-fifteen.md"
+  },
+  "bkw_triple_contact": {
+    "status": "kernel_checked",
+    "source": "Four rows and three hard columns. A bad local-budget instance requires at least three rows adjacent to all hard columns and at least eleven distinct incidences between rows and hard columns.",
+    "audited": {
+      "BKWTripleContactCross.crossing": "MathPapers.Combinatorics.BKWTripleContactCross.crossing",
+      "BKWTripleContactColumn.enough": "MathPapers.Combinatorics.BKWTripleContactColumn.enough",
+      "BKWTripleContactTwo.tight_full": "MathPapers.Combinatorics.BKWTripleContactTwo.tight_full",
+      "BKWTripleContactTwin.twin": "MathPapers.Combinatorics.BKWTripleContactTwin.twin",
+      "BKWTripleContact.three": "MathPapers.Combinatorics.BKWTripleContact.three",
+      "BKWTripleContact.eleven": "MathPapers.Combinatorics.BKWTripleContact.eleven",
+      "BKWTripleContact.local_lists": "MathPapers.Combinatorics.BKWTripleContact.local_lists",
+      "BKWTripleContact.mixed": "MathPapers.Combinatorics.BKWTripleContact.mixed",
+      "BKWTripleContactExamples.applied": "MathPapers.Combinatorics.BKWTripleContactExamples.applied"
+    },
+    "notes": "papers/bkw-triple-contact.md"
+  },
+  "bkw_full_contact": {
+    "status": "kernel_checked",
+    "source": "Four rows and three hard columns. A bad local-budget instance requires all twelve row-column adjacencies.",
+    "audited": {
+      "BKWFullContactSingle.linked_elsewhere": "MathPapers.Combinatorics.BKWFullContactSingle.linked_elsewhere",
+      "BKWFullContactSingle.single": "MathPapers.Combinatorics.BKWFullContactSingle.single",
+      "BKWFullContactDisjoint.prepare": "MathPapers.Combinatorics.BKWFullContactDisjoint.prepare",
+      "BKWFullContactReserve.required": "MathPapers.Combinatorics.BKWFullContactReserve.required",
+      "BKWFullContactShared.clustered": "MathPapers.Combinatorics.BKWFullContactShared.clustered",
+      "BKWFullContact.adjacent": "MathPapers.Combinatorics.BKWFullContact.adjacent",
+      "BKWFullContact.twelve": "MathPapers.Combinatorics.BKWFullContact.twelve",
+      "BKWFullContact.local_lists": "MathPapers.Combinatorics.BKWFullContact.local_lists",
+      "BKWFullContact.mixed": "MathPapers.Combinatorics.BKWFullContact.mixed",
+      "BKWFullContactExamples.applied": "MathPapers.Combinatorics.BKWFullContactExamples.applied"
+    },
+    "notes": "papers/bkw-full-contact.md"
+  },
   "cgmn_exact_gap": {
     "status": "kernel_checked",
     "source": "arXiv:2611.37707v1, Theorem 2 pp. 2–3, Proposition 6 pp. 4–5 and the multigraph extension p. 10",
@@ -2730,360 +2950,360 @@
     "manifest_sha256": "7b8ba6b50f84df05ef3dd17c5a0655b65c737bf659d9d5772a79a4520d0350a7",
     "mode": "lake",
     "module_count": 70,
-    "wall_seconds": 72.52,
+    "wall_seconds": 129.6,
     "regenerated_source_count": 40,
     "middle_row_counts_sha256": "07f7a79f961f9f50ec17e12adf4c8b15995f5541e01dd3649bf9a2dec6396bf7",
-    "sampled_peak_rss_mib": 394.6,
+    "sampled_peak_rss_mib": 394.2,
     "modules": [
       {
         "name": "BKWLatinBorder",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 392.1
-      },
-      {
-        "name": "BKWLatinSign",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.0
-      },
-      {
-        "name": "BKWLatinRelabel",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 389.5
-      },
-      {
-        "name": "BKWLatinTrade",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 392.7
-      },
-      {
-        "name": "BKWLatinTypes",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 392.3
-      },
-      {
-        "name": "BKWLatinIndex",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.2
-      },
-      {
-        "name": "BKWLatinRowBlocks",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 393.4
-      },
-      {
-        "name": "BKWLatinRowCert0",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.3
-      },
-      {
-        "name": "BKWLatinRowCert1",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.5
-      },
-      {
-        "name": "BKWLatinRowCert2",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.2
-      },
-      {
-        "name": "BKWLatinRowCert3",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 393.2
-      },
-      {
-        "name": "BKWLatinRowCert4",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 393.0
-      },
-      {
-        "name": "BKWLatinRowCert5",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.2
-      },
-      {
-        "name": "BKWLatinClassify",
-        "wall_seconds": 1.23,
-        "sampled_peak_rss_mib": 393.4
-      },
-      {
-        "name": "BKWLatinSevenFiber",
-        "wall_seconds": 1.24,
-        "sampled_peak_rss_mib": 392.0
-      },
-      {
-        "name": "BKWLatinSevenRows",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 391.9
-      },
-      {
-        "name": "BKWLatinSevenMasks",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 392.8
-      },
-      {
-        "name": "BKWLatinSevenCover",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 392.3
-      },
-      {
-        "name": "BKWLatinSevenCatalogue",
-        "wall_seconds": 1.23,
+        "wall_seconds": 2.48,
         "sampled_peak_rss_mib": 392.6
       },
       {
-        "name": "BKWLatinSevenJoin",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 393.2
+        "name": "BKWLatinSign",
+        "wall_seconds": 2.01,
+        "sampled_peak_rss_mib": 392.8
       },
       {
-        "name": "BKWLatinSevenCertificate",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 392.0
-      },
-      {
-        "name": "BKWLatinSevenLookup",
-        "wall_seconds": 0.93,
+        "name": "BKWLatinRelabel",
+        "wall_seconds": 1.85,
         "sampled_peak_rss_mib": 391.7
       },
       {
-        "name": "BKWLatinSevenData0",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 391.9
+        "name": "BKWLatinTrade",
+        "wall_seconds": 2.01,
+        "sampled_peak_rss_mib": 391.4
       },
       {
-        "name": "BKWLatinSevenData1",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 391.0
+        "name": "BKWLatinTypes",
+        "wall_seconds": 2.02,
+        "sampled_peak_rss_mib": 392.0
       },
       {
-        "name": "BKWLatinSevenData2",
-        "wall_seconds": 1.24,
-        "sampled_peak_rss_mib": 393.2
+        "name": "BKWLatinIndex",
+        "wall_seconds": 1.85,
+        "sampled_peak_rss_mib": 391.7
       },
       {
-        "name": "BKWLatinSevenData3",
-        "wall_seconds": 1.24,
-        "sampled_peak_rss_mib": 394.0
-      },
-      {
-        "name": "BKWLatinSevenData4",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.5
-      },
-      {
-        "name": "BKWLatinSevenTree",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 389.9
-      },
-      {
-        "name": "BKWLatinSevenXor",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 391.5
-      },
-      {
-        "name": "BKWLatinSevenFactors",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.5
-      },
-      {
-        "name": "BKWLatinSevenMatch",
-        "wall_seconds": 0.92,
-        "sampled_peak_rss_mib": 390.5
-      },
-      {
-        "name": "BKWLatinSevenWeight",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 393.1
-      },
-      {
-        "name": "BKWLatinSevenJoinSum",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.9
-      },
-      {
-        "name": "BKWLatinSevenSum",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 389.7
-      },
-      {
-        "name": "BKWLatinSevenCorrect",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.0
-      },
-      {
-        "name": "BKWLatinSevenChunks",
-        "wall_seconds": 1.08,
+        "name": "BKWLatinRowBlocks",
+        "wall_seconds": 2.16,
         "sampled_peak_rss_mib": 392.9
       },
       {
-        "name": "BKWLatinSevenLast0",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.2
-      },
-      {
-        "name": "BKWLatinSevenLast1",
-        "wall_seconds": 1.08,
+        "name": "BKWLatinRowCert0",
+        "wall_seconds": 2.51,
         "sampled_peak_rss_mib": 392.0
       },
       {
+        "name": "BKWLatinRowCert1",
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 394.0
+      },
+      {
+        "name": "BKWLatinRowCert2",
+        "wall_seconds": 2.02,
+        "sampled_peak_rss_mib": 391.6
+      },
+      {
+        "name": "BKWLatinRowCert3",
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 392.8
+      },
+      {
+        "name": "BKWLatinRowCert4",
+        "wall_seconds": 2.49,
+        "sampled_peak_rss_mib": 393.3
+      },
+      {
+        "name": "BKWLatinRowCert5",
+        "wall_seconds": 2.17,
+        "sampled_peak_rss_mib": 392.2
+      },
+      {
+        "name": "BKWLatinClassify",
+        "wall_seconds": 2.0,
+        "sampled_peak_rss_mib": 393.5
+      },
+      {
+        "name": "BKWLatinSevenFiber",
+        "wall_seconds": 1.85,
+        "sampled_peak_rss_mib": 392.4
+      },
+      {
+        "name": "BKWLatinSevenRows",
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 392.0
+      },
+      {
+        "name": "BKWLatinSevenMasks",
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 392.9
+      },
+      {
+        "name": "BKWLatinSevenCover",
+        "wall_seconds": 2.34,
+        "sampled_peak_rss_mib": 392.0
+      },
+      {
+        "name": "BKWLatinSevenCatalogue",
+        "wall_seconds": 2.32,
+        "sampled_peak_rss_mib": 392.5
+      },
+      {
+        "name": "BKWLatinSevenJoin",
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 393.0
+      },
+      {
+        "name": "BKWLatinSevenCertificate",
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 392.3
+      },
+      {
+        "name": "BKWLatinSevenLookup",
+        "wall_seconds": 2.32,
+        "sampled_peak_rss_mib": 392.5
+      },
+      {
+        "name": "BKWLatinSevenData0",
+        "wall_seconds": 2.32,
+        "sampled_peak_rss_mib": 392.2
+      },
+      {
+        "name": "BKWLatinSevenData1",
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 391.3
+      },
+      {
+        "name": "BKWLatinSevenData2",
+        "wall_seconds": 2.32,
+        "sampled_peak_rss_mib": 392.8
+      },
+      {
+        "name": "BKWLatinSevenData3",
+        "wall_seconds": 2.3,
+        "sampled_peak_rss_mib": 393.0
+      },
+      {
+        "name": "BKWLatinSevenData4",
+        "wall_seconds": 2.17,
+        "sampled_peak_rss_mib": 393.0
+      },
+      {
+        "name": "BKWLatinSevenTree",
+        "wall_seconds": 2.32,
+        "sampled_peak_rss_mib": 392.9
+      },
+      {
+        "name": "BKWLatinSevenXor",
+        "wall_seconds": 2.33,
+        "sampled_peak_rss_mib": 392.6
+      },
+      {
+        "name": "BKWLatinSevenFactors",
+        "wall_seconds": 2.17,
+        "sampled_peak_rss_mib": 392.2
+      },
+      {
+        "name": "BKWLatinSevenMatch",
+        "wall_seconds": 2.32,
+        "sampled_peak_rss_mib": 392.7
+      },
+      {
+        "name": "BKWLatinSevenWeight",
+        "wall_seconds": 2.64,
+        "sampled_peak_rss_mib": 392.7
+      },
+      {
+        "name": "BKWLatinSevenJoinSum",
+        "wall_seconds": 2.17,
+        "sampled_peak_rss_mib": 391.2
+      },
+      {
+        "name": "BKWLatinSevenSum",
+        "wall_seconds": 2.31,
+        "sampled_peak_rss_mib": 392.0
+      },
+      {
+        "name": "BKWLatinSevenCorrect",
+        "wall_seconds": 2.17,
+        "sampled_peak_rss_mib": 392.7
+      },
+      {
+        "name": "BKWLatinSevenChunks",
+        "wall_seconds": 2.78,
+        "sampled_peak_rss_mib": 381.8
+      },
+      {
+        "name": "BKWLatinSevenLast0",
+        "wall_seconds": 2.62,
+        "sampled_peak_rss_mib": 394.2
+      },
+      {
+        "name": "BKWLatinSevenLast1",
+        "wall_seconds": 2.31,
+        "sampled_peak_rss_mib": 392.6
+      },
+      {
         "name": "BKWLatinSevenLast2",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.0
+        "wall_seconds": 2.32,
+        "sampled_peak_rss_mib": 393.5
       },
       {
         "name": "BKWLatinSevenLast3",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.6
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 392.8
       },
       {
         "name": "BKWLatinSevenLast4",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 393.2
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 391.4
       },
       {
         "name": "BKWLatinSevenLast5",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.1
+        "wall_seconds": 1.99,
+        "sampled_peak_rss_mib": 391.8
       },
       {
         "name": "BKWLatinSevenLast6",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.1
+        "wall_seconds": 2.16,
+        "sampled_peak_rss_mib": 392.7
       },
       {
         "name": "BKWLatinSevenLast7",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 392.7
+        "wall_seconds": 2.0,
+        "sampled_peak_rss_mib": 389.9
       },
       {
         "name": "BKWLatinSevenLastTable",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.5
+        "wall_seconds": 2.17,
+        "sampled_peak_rss_mib": 392.8
       },
       {
         "name": "BKWLatinSevenEarly0",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.7
+        "wall_seconds": 1.55,
+        "sampled_peak_rss_mib": 392.7
       },
       {
         "name": "BKWLatinSevenEarly1",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 392.7
+        "wall_seconds": 1.08,
+        "sampled_peak_rss_mib": 392.3
       },
       {
         "name": "BKWLatinSevenEarly2",
         "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 393.2
+        "sampled_peak_rss_mib": 392.0
       },
       {
         "name": "BKWLatinSevenEarly3",
-        "wall_seconds": 1.23,
-        "sampled_peak_rss_mib": 393.0
-      },
-      {
-        "name": "BKWLatinSevenEarly4",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 391.2
-      },
-      {
-        "name": "BKWLatinSevenEarly5",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 392.6
-      },
-      {
-        "name": "BKWLatinSevenEarly6",
-        "wall_seconds": 1.24,
-        "sampled_peak_rss_mib": 393.1
-      },
-      {
-        "name": "BKWLatinSevenEarly7",
-        "wall_seconds": 1.24,
-        "sampled_peak_rss_mib": 393.0
-      },
-      {
-        "name": "BKWLatinSevenFirstTable",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 390.4
-      },
-      {
-        "name": "BKWLatinSevenCount0",
-        "wall_seconds": 0.92,
-        "sampled_peak_rss_mib": 389.8
-      },
-      {
-        "name": "BKWLatinSevenCount1",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 392.2
-      },
-      {
-        "name": "BKWLatinSevenCount2",
         "wall_seconds": 1.08,
         "sampled_peak_rss_mib": 392.3
       },
       {
-        "name": "BKWLatinSevenCount3",
+        "name": "BKWLatinSevenEarly4",
+        "wall_seconds": 1.55,
+        "sampled_peak_rss_mib": 391.9
+      },
+      {
+        "name": "BKWLatinSevenEarly5",
+        "wall_seconds": 1.38,
+        "sampled_peak_rss_mib": 393.3
+      },
+      {
+        "name": "BKWLatinSevenEarly6",
+        "wall_seconds": 1.4,
+        "sampled_peak_rss_mib": 392.8
+      },
+      {
+        "name": "BKWLatinSevenEarly7",
+        "wall_seconds": 1.24,
+        "sampled_peak_rss_mib": 392.9
+      },
+      {
+        "name": "BKWLatinSevenFirstTable",
+        "wall_seconds": 1.39,
+        "sampled_peak_rss_mib": 392.8
+      },
+      {
+        "name": "BKWLatinSevenCount0",
+        "wall_seconds": 1.39,
+        "sampled_peak_rss_mib": 392.7
+      },
+      {
+        "name": "BKWLatinSevenCount1",
+        "wall_seconds": 1.24,
+        "sampled_peak_rss_mib": 392.0
+      },
+      {
+        "name": "BKWLatinSevenCount2",
         "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 391.5
+        "sampled_peak_rss_mib": 392.6
+      },
+      {
+        "name": "BKWLatinSevenCount3",
+        "wall_seconds": 1.08,
+        "sampled_peak_rss_mib": 393.1
       },
       {
         "name": "BKWLatinSevenCount4",
         "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 393.4
+        "sampled_peak_rss_mib": 392.7
       },
       {
         "name": "BKWLatinSevenCount5",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 392.0
+        "wall_seconds": 1.09,
+        "sampled_peak_rss_mib": 392.5
       },
       {
         "name": "BKWLatinSevenCount6",
-        "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 392.9
+        "wall_seconds": 1.08,
+        "sampled_peak_rss_mib": 392.5
       },
       {
         "name": "BKWLatinSevenCount7",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.9
+        "wall_seconds": 1.09,
+        "sampled_peak_rss_mib": 391.2
       },
       {
         "name": "BKWLatinSevenCount8",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 392.6
+        "wall_seconds": 1.08,
+        "sampled_peak_rss_mib": 392.1
       },
       {
         "name": "BKWLatinSevenCount9",
-        "wall_seconds": 1.11,
-        "sampled_peak_rss_mib": 392.8
+        "wall_seconds": 1.08,
+        "sampled_peak_rss_mib": 392.1
       },
       {
         "name": "BKWLatinSevenCount10",
         "wall_seconds": 1.09,
-        "sampled_peak_rss_mib": 393.6
+        "sampled_peak_rss_mib": 391.7
       },
       {
         "name": "BKWLatinSevenCount11",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.6
+        "wall_seconds": 1.08,
+        "sampled_peak_rss_mib": 391.4
       },
       {
         "name": "BKWLatinSevenCount12",
         "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 394.6
+        "sampled_peak_rss_mib": 392.7
       },
       {
         "name": "BKWLatinSevenCount13",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.1
+        "wall_seconds": 1.08,
+        "sampled_peak_rss_mib": 392.4
       },
       {
         "name": "BKWLatinSevenCount14",
-        "wall_seconds": 0.93,
-        "sampled_peak_rss_mib": 391.9
+        "wall_seconds": 1.09,
+        "sampled_peak_rss_mib": 393.0
       },
       {
         "name": "BKWLatinSevenValue",
-        "wall_seconds": 1.08,
-        "sampled_peak_rss_mib": 392.8
+        "wall_seconds": 1.39,
+        "sampled_peak_rss_mib": 393.1
       }
     ]
   },
@@ -6854,6 +7074,461 @@
       "name": "MathPapers.Combinatorics.BKWComponentWork.input_once",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/BKWComponentWork.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContact.shared",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContact.necessary",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContact.local_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContact.mixed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactClean.fixed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactClean.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactClean.meet",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactClean.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactExamples.side",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactExamples.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactExamples.sample",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactExamples.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactExamples.bipartite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactExamples.boundary",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactExamples.applied",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactLast.must_block",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactLast.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactLast.no_extra",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactLast.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactLast.no_second",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactLast.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStar.full_contact",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStar.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStar.universal",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStar.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStar.nine",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStar.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStar.thin",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStar.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStar.local_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStar.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStar.mixed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStar.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.side",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.split",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.triangle",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.bipartite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.boundary",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.sample",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.split_case",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarExamples.triangle_case",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarFault.vertex",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarFault.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarFault.near",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarFault.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarFault.far",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarFault.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarIntersect.fixed_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarIntersect.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarIntersect.overlap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarIntersect.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarIntersect.col_center",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarIntersect.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarMatch.faulty",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStarMatch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarMatch.matching",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarMatch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarMatch.mark",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarMatch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarSplit.many",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarSplit.cover",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarSplit.blocked",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarTree.include_root",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarTree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarTree.close",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStarTree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarTree.row_center",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarTree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarWing.fails",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWContactStarWing.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarWing.shape",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarWing.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarWing.single",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarWing.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWContactStarWing.both",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWContactStarWing.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -43625,6 +44300,190 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.BKWFullContact.adjacent",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContact.twelve",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContact.incomplete",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWFullContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContact.local_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContact.mixed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactDisjoint.prepare",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactDisjoint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactDisjoint.clean",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactDisjoint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactDisjoint.faulty",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactDisjoint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactExamples.side",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWFullContactExamples.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactExamples.sample",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWFullContactExamples.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactExamples.bipartite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactExamples.boundary",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactExamples.applied",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactReserve.unique_colour",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactReserve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactReserve.required",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactReserve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactShared.gather",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactShared.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactShared.clustered",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactShared.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactSingle.linked_elsewhere",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactSingle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWFullContactSingle.single",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWFullContactSingle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Combinatorics.BKWFullTime.delta_le_edges",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/BKWFullTime.lean",
@@ -59824,6 +60683,229 @@
       ]
     },
     {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenCount.degree_bound",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenCount.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenCount.volume",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenCount.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenCount.budget",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenCount.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenExample.graph",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenExample.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenExample.side",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenExample.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenExample.data",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenExample.fifteen",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenExample.three",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.peel",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.Thin",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.few_rows",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.thin",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.paint",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.local_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.uniform",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenPaint.solve",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenResult.density",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenResult.rows_lower",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenResult.boundary",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenResult.reduce",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenResult.eleven_or_fifteen",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenSmall.Colorable",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenSmall.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedFifteenSmall.small",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedFifteenSmall.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "MathPapers.Combinatorics.BKWMixedForkChoice.strong",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/BKWMixedForkChoice.lean",
@@ -60244,6 +61326,392 @@
       "name": "MathPapers.Combinatorics.BKWMixedForkTransfer.remaining",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/BKWMixedForkTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldArm.left_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldArm.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldArm.right_size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldArm.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldArm.out_left",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldArm.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldArm.out_right",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldArm.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldArm.fixed_rows",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldArm.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldArm.crossing",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldArm.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldArm.overlap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldArm.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldBatch.cross_ok",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldBatch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldBatch.initial",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldBatch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldBatch.complete",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldBatch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldCount.single",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldCount.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldCount.split_count",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldCount.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldCount.both",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldCount.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldCount.room",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldCount.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldExample.graph",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldExample.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldExample.side",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldExample.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldExample.data",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldExample.example_graph",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldFinish.fill",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldFinish.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldFinish.merge",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldFinish.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldFinish.solve",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldFinish.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldFour.single",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldFour.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldFour.paint",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldFour.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldFour.one",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldFour.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldLate.Flexible",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldLate.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldLate.reserve",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldLate.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldPalette.preserved",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldPalette.prepare",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldReserve.keep_two",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldReserve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldReserve.fixed_color",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldReserve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldReserve.left_pick",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldReserve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldReserve.protect",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldReserve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldResult.savings",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldResult.boundary",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldResult.rows_lower",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldResult.reduce",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldResult.nine_or_fourteen",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldSync.sync",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldSync.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedHoldTwo.two",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedHoldTwo.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -61340,6 +62808,1347 @@
       "axioms": [
         "propext",
         "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenAssign.Correct",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenAssign.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenAssign.assign",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenAssign.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenAssign.combine",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenAssign.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenAssign.colors",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenAssign.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.bank",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.endpt",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.center",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.color",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.outside",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.opposite_side",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.divide",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.avoid",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.ports",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenBank.sub",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenBank.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenCommon.unused",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenCommon.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenCommon.plan",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenCommon.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenExample.gap",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenExample.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenExample.common",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenExample.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenExample.side",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenExample.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenExample.data_gap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenExample.data_common",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenExample.gap_list",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenExample.shared_list",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFinish.fill",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFinish.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFinish.merge",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFinish.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFinish.solve",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFinish.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.after",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.works",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.single",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.erase",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.at_port",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.away",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.two",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.room",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenFree.shared",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenFree.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenGap.unused",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenGap.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenGap.plan",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenGap.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenHoles.single",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenHoles.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenHoles.port",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenHoles.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenHoles.hole",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenHoles.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenHoles.distinct",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenHoles.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.Leg",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.Cross",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.row",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.left",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.right",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.crossing",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.leg_ends",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.leg_unique",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.cross_ends",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.cross_miss",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.leg_ne",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenLeg.cover",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenLeg.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenMiddle.inner",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenMiddle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenMiddle.avail",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenMiddle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenMiddle.clear",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenMiddle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenMiddle.low",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenMiddle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenMiddle.small",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenMiddle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenMiddle.leg",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenMiddle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenMiddle.common",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenMiddle.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPalette.edge",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPalette.pal",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPalette.lift",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPalette.legal",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPalette.pair",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPalette.plain",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPalette.safe",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPalette.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPlan.Legal",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPlan.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPlan.Works",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPlan.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPlan.Plan",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPlan.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPlan.initial",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPlan.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPlan.change",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPlan.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenPrepare.ready",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenPrepare.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenRepaint.split",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenRepaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenRepaint.gap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenRepaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenRepaint.common",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenRepaint.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenResult.large",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenResult.boundary",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenResult.reduce",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenResult.eleven_or_fourteen",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenResult.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenShape.Cubic",
+      "kind": "structure",
+      "source": "MathPapers/Combinatorics/BKWMixedTenShape.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenShape.unique",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenShape.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenShape.local_rest",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenShape.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenShape.width",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenShape.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenShape.thin",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenShape.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenShape.three",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenShape.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenSize.outer",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenSize.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenSize.port_count",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenSize.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenSize.sizes",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenSize.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenTriple.Row",
+      "kind": "structure",
+      "source": "MathPapers/Combinatorics/BKWMixedTenTriple.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenTriple.row_mem",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenTriple.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenTriple.complete",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenTriple.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenTriple.one",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenTriple.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenTriple.adjacent",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenTriple.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedTenTriple.gap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedTenTriple.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaChange.unique",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaChange.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaChange.alternate",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaChange.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaCommon.avoid",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaCommon.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaCommon.solve",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaCommon.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaDiagonal.full",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaDiagonal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaDiagonal.obstruction",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaDiagonal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaDiagonal.diagonal",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaDiagonal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaExample.bad",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaExample.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaExample.repair",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaExample.common",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaExample.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaGuard.Safe",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaGuard.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaGuard.flip",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaGuard.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaGuard.force",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaGuard.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaMissing.Paint",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaMissing.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaMissing.flip",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaMissing.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaMissing.point",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaMissing.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaMissing.fixed_side",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaMissing.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaMissing.separate",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaMissing.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaPath.Pass",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaPath.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaPath.Good",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaPath.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaPath.other",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaPath.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaPath.tight",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaPath.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaPath.failed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaPath.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaPath.fixed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaPath.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaRigidity.obstruction",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaRigidity.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaRigidity.third",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaRigidity.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaRigidity.swap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaRigidity.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaRigidity.same",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaRigidity.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaRigidity.rigid",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaRigidity.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaShared.Joint",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaShared.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaShared.fresh",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaShared.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaShared.flip",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaShared.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaShared.small",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaShared.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaShared.wall",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaShared.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaSolve.flip_paths",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaSolve.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaSolve.size",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaSolve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaSolve.forced",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaSolve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaSolve.solve",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaSolve.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaSquare.pairs",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaSquare.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaSquare.spare",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaSquare.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWMixedThetaSquare.trapped",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWMixedThetaSquare.lean",
+      "axioms": [
+        "propext",
         "Quot.sound"
       ]
     },
@@ -78548,6 +81357,351 @@
       "name": "MathPapers.Combinatorics.BKWTrimSearch.time",
       "kind": "theorem",
       "source": "MathPapers/Combinatorics/BKWTrimSearch.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContact.three",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContact.eleven",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContact.local_lists",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContact.mixed",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContact.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactColumn.enough",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactColumn.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactCross.other",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactCross.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactCross.crossing",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactCross.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactEmbed.completeRows",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTripleContactEmbed.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactEmbed.member",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactEmbed.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactEmbed.grid",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactEmbed.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactEmbed.labels",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactEmbed.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactExamples.side",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTripleContactExamples.lean",
+      "axioms": []
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactExamples.sample",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTripleContactExamples.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactExamples.bipartite",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactExamples.boundary",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactExamples.applied",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactExamples.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactFlags.flagged",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTripleContactFlags.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactFlags.projection",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactFlags.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactFlags.swap",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactFlags.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactFlags.allThree",
+      "kind": "def",
+      "source": "MathPapers/Combinatorics/BKWTripleContactFlags.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactFlags.force_row",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactFlags.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactOverlap.apart",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactOverlap.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactOverlap.shared",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactOverlap.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactRows.row_ids",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactRows.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactRows.special",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactRows.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactSlots.key",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactSlots.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactSlots.pair",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactSlots.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactSlots.slots",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactSlots.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactSlots.tri",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactSlots.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactSlots.twice",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactSlots.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactSlots.reverse",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactSlots.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactSlots.forced",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactSlots.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactTwin.meets",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactTwin.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactTwin.twin",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactTwin.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactTwo.unique",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MathPapers.Combinatorics.BKWTripleContactTwo.tight_full",
+      "kind": "theorem",
+      "source": "MathPapers/Combinatorics/BKWTripleContactTwo.lean",
       "axioms": [
         "propext",
         "Classical.choice",
@@ -104019,9 +107173,9 @@
       ]
     }
   ],
-  "theorem_count": 7604,
-  "definition_count": 3459,
-  "structure_count": 52,
+  "theorem_count": 7854,
+  "definition_count": 3507,
+  "structure_count": 54,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -104029,7 +107183,7 @@
   ],
   "alon_proof_route": {
     "status": "passed",
-    "negative_control_count": 2733,
+    "negative_control_count": 2917,
     "sum_bound_required_dependency": "MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero",
     "forbidden_import_prefix": "Mathlib.Combinatorics.Additive.",
     "forbidden_nonlocal_dependency_substrings": [
@@ -106652,12 +109806,176 @@
       "MathPapers.Combinatorics.BKWSparseTail.mixed": 8030,
       "MathPapers.Combinatorics.BKWSparseTailExamples.cubic_case": 8039,
       "MathPapers.Combinatorics.BKWSparseTailExamples.wide_case": 8040,
+      "MathPapers.Combinatorics.BKWMixedHoldArm.out_left": 3429,
+      "MathPapers.Combinatorics.BKWMixedHoldArm.out_right": 3429,
+      "MathPapers.Combinatorics.BKWMixedHoldArm.fixed_rows": 3454,
+      "MathPapers.Combinatorics.BKWMixedHoldArm.crossing": 3220,
+      "MathPapers.Combinatorics.BKWMixedHoldReserve.fixed_color": 2678,
+      "MathPapers.Combinatorics.BKWMixedHoldReserve.left_pick": 2745,
+      "MathPapers.Combinatorics.BKWMixedHoldReserve.protect": 3392,
+      "MathPapers.Combinatorics.BKWMixedHoldCount.single": 3480,
+      "MathPapers.Combinatorics.BKWMixedHoldCount.both": 3481,
+      "MathPapers.Combinatorics.BKWMixedHoldCount.room": 3505,
+      "MathPapers.Combinatorics.BKWMixedHoldBatch.cross_ok": 3454,
+      "MathPapers.Combinatorics.BKWMixedHoldBatch.initial": 3527,
+      "MathPapers.Combinatorics.BKWMixedHoldBatch.complete": 5338,
+      "MathPapers.Combinatorics.BKWMixedHoldPalette.preserved": 3480,
+      "MathPapers.Combinatorics.BKWMixedHoldPalette.prepare": 5442,
+      "MathPapers.Combinatorics.BKWMixedHoldLate.reserve": 3265,
+      "MathPapers.Combinatorics.BKWMixedHoldSync.sync": 4488,
+      "MathPapers.Combinatorics.BKWMixedHoldFinish.fill": 4569,
+      "MathPapers.Combinatorics.BKWMixedHoldFinish.merge": 4835,
+      "MathPapers.Combinatorics.BKWMixedHoldFinish.solve": 6367,
+      "MathPapers.Combinatorics.BKWMixedHoldFour.single": 3223,
+      "MathPapers.Combinatorics.BKWMixedHoldFour.paint": 3748,
+      "MathPapers.Combinatorics.BKWMixedHoldFour.one": 3764,
+      "MathPapers.Combinatorics.BKWMixedHoldTwo.two": 3301,
+      "MathPapers.Combinatorics.BKWMixedHoldResult.savings": 6864,
+      "MathPapers.Combinatorics.BKWMixedHoldResult.boundary": 15259,
+      "MathPapers.Combinatorics.BKWMixedHoldResult.rows_lower": 15261,
+      "MathPapers.Combinatorics.BKWMixedHoldResult.reduce": 15676,
+      "MathPapers.Combinatorics.BKWMixedHoldResult.nine_or_fourteen": 15679,
+      "MathPapers.Combinatorics.BKWMixedHoldExample.example_graph": 15687,
+      "MathPapers.Combinatorics.BKWContactLast.no_extra": 3970,
+      "MathPapers.Combinatorics.BKWContactLast.no_second": 4037,
+      "MathPapers.Combinatorics.BKWContactClean.fixed": 5645,
+      "MathPapers.Combinatorics.BKWContactClean.meet": 5678,
+      "MathPapers.Combinatorics.BKWContact.shared": 8044,
+      "MathPapers.Combinatorics.BKWContact.necessary": 8048,
+      "MathPapers.Combinatorics.BKWContact.local_lists": 8050,
+      "MathPapers.Combinatorics.BKWContact.mixed": 8052,
+      "MathPapers.Combinatorics.BKWContactExamples.applied": 8061,
+      "MathPapers.Combinatorics.BKWMixedThetaPath.failed": 2452,
+      "MathPapers.Combinatorics.BKWMixedThetaPath.fixed": 2454,
+      "MathPapers.Combinatorics.BKWMixedThetaRigidity.obstruction": 2458,
+      "MathPapers.Combinatorics.BKWMixedThetaRigidity.third": 2459,
+      "MathPapers.Combinatorics.BKWMixedThetaRigidity.swap": 2460,
+      "MathPapers.Combinatorics.BKWMixedThetaRigidity.same": 2453,
+      "MathPapers.Combinatorics.BKWMixedThetaRigidity.rigid": 2462,
+      "MathPapers.Combinatorics.BKWMixedThetaGuard.force": 2707,
+      "MathPapers.Combinatorics.BKWMixedThetaChange.unique": 2708,
+      "MathPapers.Combinatorics.BKWMixedThetaChange.alternate": 2723,
+      "MathPapers.Combinatorics.BKWMixedThetaSolve.forced": 2546,
+      "MathPapers.Combinatorics.BKWMixedThetaSolve.solve": 2745,
+      "MathPapers.Combinatorics.BKWMixedThetaShared.small": 2713,
+      "MathPapers.Combinatorics.BKWMixedThetaShared.wall": 2719,
+      "MathPapers.Combinatorics.BKWMixedThetaDiagonal.full": 2731,
+      "MathPapers.Combinatorics.BKWMixedThetaDiagonal.obstruction": 2734,
+      "MathPapers.Combinatorics.BKWMixedThetaDiagonal.diagonal": 2736,
+      "MathPapers.Combinatorics.BKWMixedThetaSquare.pairs": 2919,
+      "MathPapers.Combinatorics.BKWMixedThetaMissing.fixed_side": 2938,
+      "MathPapers.Combinatorics.BKWMixedThetaMissing.separate": 2945,
+      "MathPapers.Combinatorics.BKWMixedThetaCommon.avoid": 2420,
+      "MathPapers.Combinatorics.BKWMixedThetaCommon.solve": 3167,
+      "MathPapers.Combinatorics.BKWMixedThetaExample.bad": 516,
+      "MathPapers.Combinatorics.BKWMixedThetaExample.repair": 2808,
+      "MathPapers.Combinatorics.BKWMixedThetaExample.common": 3168,
+      "MathPapers.Combinatorics.BKWContactStarWing.both": 3986,
+      "MathPapers.Combinatorics.BKWContactStarIntersect.fixed_size": 4398,
+      "MathPapers.Combinatorics.BKWContactStarTree.row_center": 8058,
+      "MathPapers.Combinatorics.BKWContactStarFault.far": 3088,
+      "MathPapers.Combinatorics.BKWContactStarIntersect.col_center": 8092,
+      "MathPapers.Combinatorics.BKWContactStarMatch.mark": 8097,
+      "MathPapers.Combinatorics.BKWContactStar.nine": 8101,
+      "MathPapers.Combinatorics.BKWContactStar.local_lists": 8105,
+      "MathPapers.Combinatorics.BKWContactStar.mixed": 8107,
+      "MathPapers.Combinatorics.BKWContactStarExamples.split_case": 8117,
+      "MathPapers.Combinatorics.BKWContactStarExamples.triangle_case": 8117,
+      "MathPapers.Combinatorics.BKWMixedTenShape.local_rest": 3322,
+      "MathPapers.Combinatorics.BKWMixedTenShape.width": 3360,
+      "MathPapers.Combinatorics.BKWMixedTenShape.thin": 3331,
+      "MathPapers.Combinatorics.BKWMixedTenShape.three": 2637,
+      "MathPapers.Combinatorics.BKWMixedTenBank.outside": 3325,
+      "MathPapers.Combinatorics.BKWMixedTenBank.divide": 3333,
+      "MathPapers.Combinatorics.BKWMixedTenBank.avoid": 3339,
+      "MathPapers.Combinatorics.BKWMixedTenBank.sub": 3349,
+      "MathPapers.Combinatorics.BKWMixedTenHoles.single": 3405,
+      "MathPapers.Combinatorics.BKWMixedTenHoles.port": 3412,
+      "MathPapers.Combinatorics.BKWMixedTenHoles.hole": 3414,
+      "MathPapers.Combinatorics.BKWMixedTenHoles.distinct": 3410,
+      "MathPapers.Combinatorics.BKWMixedTenSize.outer": 3246,
+      "MathPapers.Combinatorics.BKWMixedTenSize.port_count": 3378,
+      "MathPapers.Combinatorics.BKWMixedTenSize.sizes": 3379,
+      "MathPapers.Combinatorics.BKWMixedTenTriple.adjacent": 3445,
+      "MathPapers.Combinatorics.BKWMixedTenTriple.gap": 3441,
+      "MathPapers.Combinatorics.BKWMixedTenAssign.combine": 3219,
+      "MathPapers.Combinatorics.BKWMixedTenAssign.colors": 3229,
+      "MathPapers.Combinatorics.BKWMixedTenLeg.left": 3345,
+      "MathPapers.Combinatorics.BKWMixedTenLeg.right": 3345,
+      "MathPapers.Combinatorics.BKWMixedTenLeg.crossing": 3229,
+      "MathPapers.Combinatorics.BKWMixedTenLeg.leg_unique": 3335,
+      "MathPapers.Combinatorics.BKWMixedTenLeg.cross_miss": 3341,
+      "MathPapers.Combinatorics.BKWMixedTenLeg.leg_ne": 3336,
+      "MathPapers.Combinatorics.BKWMixedTenMiddle.clear": 3456,
+      "MathPapers.Combinatorics.BKWMixedTenMiddle.leg": 3516,
+      "MathPapers.Combinatorics.BKWMixedTenMiddle.common": 3469,
+      "MathPapers.Combinatorics.BKWMixedTenPlan.initial": 5426,
+      "MathPapers.Combinatorics.BKWMixedTenPlan.change": 3545,
+      "MathPapers.Combinatorics.BKWMixedTenFree.single": 3500,
+      "MathPapers.Combinatorics.BKWMixedTenFree.erase": 3534,
+      "MathPapers.Combinatorics.BKWMixedTenFree.at_port": 3342,
+      "MathPapers.Combinatorics.BKWMixedTenFree.away": 3448,
+      "MathPapers.Combinatorics.BKWMixedTenFree.two": 3639,
+      "MathPapers.Combinatorics.BKWMixedTenFree.room": 3746,
+      "MathPapers.Combinatorics.BKWMixedTenFree.shared": 3703,
+      "MathPapers.Combinatorics.BKWMixedTenPalette.legal": 3486,
+      "MathPapers.Combinatorics.BKWMixedTenRepaint.gap": 3503,
+      "MathPapers.Combinatorics.BKWMixedTenRepaint.common": 3505,
+      "MathPapers.Combinatorics.BKWMixedTenGap.plan": 3991,
+      "MathPapers.Combinatorics.BKWMixedTenCommon.plan": 4056,
+      "MathPapers.Combinatorics.BKWMixedTenPrepare.ready": 5677,
+      "MathPapers.Combinatorics.BKWMixedTenFinish.fill": 4490,
+      "MathPapers.Combinatorics.BKWMixedTenFinish.merge": 4776,
+      "MathPapers.Combinatorics.BKWMixedTenFinish.solve": 6520,
+      "MathPapers.Combinatorics.BKWMixedTenResult.large": 15450,
+      "MathPapers.Combinatorics.BKWMixedTenResult.boundary": 15459,
+      "MathPapers.Combinatorics.BKWMixedTenResult.reduce": 15875,
+      "MathPapers.Combinatorics.BKWMixedTenResult.eleven_or_fourteen": 15878,
+      "MathPapers.Combinatorics.BKWMixedTenExample.gap_list": 15886,
+      "MathPapers.Combinatorics.BKWMixedTenExample.shared_list": 15886,
+      "MathPapers.Combinatorics.BKWMixedFifteenSmall.small": 3267,
+      "MathPapers.Combinatorics.BKWMixedFifteenCount.degree_bound": 2248,
+      "MathPapers.Combinatorics.BKWMixedFifteenCount.volume": 3922,
+      "MathPapers.Combinatorics.BKWMixedFifteenCount.budget": 4247,
+      "MathPapers.Combinatorics.BKWMixedFifteenPaint.peel": 2822,
+      "MathPapers.Combinatorics.BKWMixedFifteenPaint.few_rows": 3951,
+      "MathPapers.Combinatorics.BKWMixedFifteenPaint.thin": 4256,
+      "MathPapers.Combinatorics.BKWMixedFifteenPaint.paint": 3966,
+      "MathPapers.Combinatorics.BKWMixedFifteenPaint.local_lists": 5757,
+      "MathPapers.Combinatorics.BKWMixedFifteenPaint.uniform": 5759,
+      "MathPapers.Combinatorics.BKWMixedFifteenPaint.solve": 6231,
+      "MathPapers.Combinatorics.BKWMixedFifteenResult.density": 6245,
+      "MathPapers.Combinatorics.BKWMixedFifteenResult.rows_lower": 15493,
+      "MathPapers.Combinatorics.BKWMixedFifteenResult.boundary": 15500,
+      "MathPapers.Combinatorics.BKWMixedFifteenResult.reduce": 15925,
+      "MathPapers.Combinatorics.BKWMixedFifteenResult.eleven_or_fifteen": 15928,
+      "MathPapers.Combinatorics.BKWMixedFifteenExample.fifteen": 15936,
+      "MathPapers.Combinatorics.BKWMixedFifteenExample.three": 6118,
+      "MathPapers.Combinatorics.BKWTripleContactCross.crossing": 4630,
+      "MathPapers.Combinatorics.BKWTripleContactColumn.enough": 4667,
+      "MathPapers.Combinatorics.BKWTripleContactTwo.tight_full": 4188,
+      "MathPapers.Combinatorics.BKWTripleContactTwin.twin": 4931,
+      "MathPapers.Combinatorics.BKWTripleContact.three": 8159,
+      "MathPapers.Combinatorics.BKWTripleContact.eleven": 8162,
+      "MathPapers.Combinatorics.BKWTripleContact.local_lists": 8164,
+      "MathPapers.Combinatorics.BKWTripleContact.mixed": 8166,
+      "MathPapers.Combinatorics.BKWTripleContactExamples.applied": 8175,
+      "MathPapers.Combinatorics.BKWFullContactSingle.linked_elsewhere": 8160,
+      "MathPapers.Combinatorics.BKWFullContactSingle.single": 4973,
+      "MathPapers.Combinatorics.BKWFullContactDisjoint.prepare": 8165,
+      "MathPapers.Combinatorics.BKWFullContactReserve.required": 5972,
+      "MathPapers.Combinatorics.BKWFullContactShared.clustered": 8169,
+      "MathPapers.Combinatorics.BKWFullContact.adjacent": 8180,
+      "MathPapers.Combinatorics.BKWFullContact.twelve": 8181,
+      "MathPapers.Combinatorics.BKWFullContact.local_lists": 8184,
+      "MathPapers.Combinatorics.BKWFullContact.mixed": 8186,
+      "MathPapers.Combinatorics.BKWFullContactExamples.applied": 8195,
       "MathPapers.Combinatorics.AlonSearch.boolean_grid_length": 3292
     }
   },
   "lean_toolchain": "leanprover/lean4:v4.19.0",
   "sha256": {
-    "MathPapers.lean": "60adcdb14cb307514460cefd5506803d370f7964be3081aa437f24be91be380b",
+    "MathPapers.lean": "2e87a832329b72707b8adc20817a9c7f0974a7b8d1086294ed361b438e065f29",
     "MathPapers/Combinatorics/ACKBinaryDeficit.lean": "003cb62dbe3a1b293aba29c9ab5cf5b78f86f28482a6ebb87eddbf099dbe6b38",
     "MathPapers/Combinatorics/ACKBinaryExact.lean": "bba0cac878ec1f7cdd9b73896cd317af7b7d482d913409319903c73f8379bdb5",
     "MathPapers/Combinatorics/ACKBinaryPositive.lean": "8c0c646cb7ca5f4ae8732aba67822fa1119978746a1dc0c2c991ee439f3234d3",
@@ -106697,6 +110015,18 @@
     "MathPapers/Combinatorics/BKWComponentSearch.lean": "8d83dd60add8b7762497d1ee34b3d558f8464c6d32c4c28d893200e40f11a514",
     "MathPapers/Combinatorics/BKWComponentTables.lean": "43aa02bdaa80d92ad3001bfc1f7027b2d6339412fd807c9fd56259315d74d1fe",
     "MathPapers/Combinatorics/BKWComponentWork.lean": "72e5dc492e94cb0b51d8fcedc0c7818b537861086c48f054298ab2e02efbd343",
+    "MathPapers/Combinatorics/BKWContact.lean": "a87193dce423b25e3db813011fc435d2c1ef080ab34cd09551577c0bf1b7b9d7",
+    "MathPapers/Combinatorics/BKWContactClean.lean": "f56f02f8f2daca10c2d0a055273efae579ce2e1c89845e965fb7c5dc4eafd24d",
+    "MathPapers/Combinatorics/BKWContactExamples.lean": "14af92b5b1ee07540cf03c3c79579936588b325e01c120f5ef2f62a4117f48e6",
+    "MathPapers/Combinatorics/BKWContactLast.lean": "9ff8323fdabe9e7d8038e315e4a22fb3cc63d9a647d8e47f78ddd6d7412d76ed",
+    "MathPapers/Combinatorics/BKWContactStar.lean": "9b21f3bf2a5e42d65bb34289f3498fbc2c482bfd7a042f20e788bd397fe17016",
+    "MathPapers/Combinatorics/BKWContactStarExamples.lean": "7e49c62c35d8985096d8f36180b213b9ce9ee109d60c07e4283cd8c095e937ef",
+    "MathPapers/Combinatorics/BKWContactStarFault.lean": "a518f4904b504c275f512e8ce4004fe3738ceeb3e6ce5354d459205a75660546",
+    "MathPapers/Combinatorics/BKWContactStarIntersect.lean": "269607a284182b1971021903a36fb1c0f415a935cc5c0a24c71f434936473fda",
+    "MathPapers/Combinatorics/BKWContactStarMatch.lean": "85b502c7c53ae3e4aac6231fba18c08300a1b450715e625b7734121eda89b805",
+    "MathPapers/Combinatorics/BKWContactStarSplit.lean": "968b04656e15206ad78aa5f482f9fe18d91f921e37545f959f5d8ea6f49c8f0b",
+    "MathPapers/Combinatorics/BKWContactStarTree.lean": "d8ad10acb6c389a58c4da44ba4311b1c3fed00392367aa844a2a3e72df18cdc6",
+    "MathPapers/Combinatorics/BKWContactStarWing.lean": "d5364eff69daf89989630af42791690dfab749314f10554f2742999b2ba436f2",
     "MathPapers/Combinatorics/BKWCoreAlgorithm.lean": "53c103865131e56012fd93398f3cea370ffa1b11af980a7ccfaa4c40633203da",
     "MathPapers/Combinatorics/BKWCoreCircuits.lean": "c938656299a9b51820d491c7fa9d317c176423f0b8a62fd2d6658fcc915c86c5",
     "MathPapers/Combinatorics/BKWCoreCircuitsTime.lean": "ae666655a3c0ede4908ae2eccbebe847a5d5c13d54523a50cc94af1f537d3572",
@@ -107074,6 +110404,12 @@
     "MathPapers/Combinatorics/BKWFourTwoTriple.lean": "00469cefc7f2356c607ce8ad9652ee3e9891d18bb06501dfda82c3970fb8a465",
     "MathPapers/Combinatorics/BKWFourWeights.lean": "51d0fec81b77e25bef1b46e70428c2a79577e93f68bad946f7bd45708133c0f0",
     "MathPapers/Combinatorics/BKWFullAlgorithm.lean": "ddd88330eaa03be953f86674a95c5ff07e8fdd6c5368002173077f92e25a427b",
+    "MathPapers/Combinatorics/BKWFullContact.lean": "1b169660879858c3f7c5d50145278d6833dc617acc9d4f54e7d61fd478582003",
+    "MathPapers/Combinatorics/BKWFullContactDisjoint.lean": "c598cb1d9a87aa3bb7d9989aee11a05bfeb16cfc203e1115338ac322f10e7ce4",
+    "MathPapers/Combinatorics/BKWFullContactExamples.lean": "c9e7ccaccb5367138bbcd9008fdaada20065a496704b5fe9e32e24840475cf1b",
+    "MathPapers/Combinatorics/BKWFullContactReserve.lean": "5ef1c63f53dd4448743384d5f8b797b9a6ce75897d871819aebd2967339edd25",
+    "MathPapers/Combinatorics/BKWFullContactShared.lean": "3a2641f33e600baac7bceb7770ccfae929befb1af44cd2555d63668f4648306e",
+    "MathPapers/Combinatorics/BKWFullContactSingle.lean": "bd9a3f2a931f3b372eaf26698b388050229e629a97dfbed55478e6455f1610b6",
     "MathPapers/Combinatorics/BKWFullTime.lean": "412aa81d08bd7cbc23be703487239044495d9cf6a5fcf941533cf29d29c2bb34",
     "MathPapers/Combinatorics/BKWGreedyEdges.lean": "a00e974dbfb734385c384d2385f84a6ca15e13347bc901836c77c3b76626b8ea",
     "MathPapers/Combinatorics/BKWGridDifference.lean": "2aa6fd2bea8168b51705aeaddb8f84fa825b811e749b2f12748cb77e634f2c39",
@@ -107210,7 +110546,7 @@
     "MathPapers/Combinatorics/BKWMixedCornerBlock.lean": "1ab65eb4da65ec6f63d91584ce3babb680bb345673e5e26d70175d5281e9cd80",
     "MathPapers/Combinatorics/BKWMixedCornerHall.lean": "fe165e2585c46655ef83137ecf75e16ccc4c50c5cf5fad880f555d1efa6659cf",
     "MathPapers/Combinatorics/BKWMixedCornerLocal.lean": "96db0256447cba145a89ae037978437ad326f5b6daf2379753bce2748c55121b",
-    "MathPapers/Combinatorics/BKWMixedCornerReduction.lean": "86a1797451a27f26efe40aa897347eddad32361422b29a1989beab611c27cc72",
+    "MathPapers/Combinatorics/BKWMixedCornerReduction.lean": "f2fecb188aa4dde2ba453ee756bf71514d05c9eb641dd50194f81e66a7e06c12",
     "MathPapers/Combinatorics/BKWMixedCornerRoom.lean": "1263810799b2544f651216d85e04396883380243e0d4da9fe3db97e9cf6cbc46",
     "MathPapers/Combinatorics/BKWMixedCornerShape.lean": "d1b734a9ee595dcd15f6a4693621c74a89d7b7bf15d719ac5404fff9c476b657",
     "MathPapers/Combinatorics/BKWMixedCornerTransfer.lean": "a2087ff77edd773c41a646b778f01ac54430380ab270671f96543612b0089215",
@@ -107232,6 +110568,11 @@
     "MathPapers/Combinatorics/BKWMixedDoubleReduction.lean": "0bb2c95130944db837f45da6383b8ca78d69df83cdb77741cd742a49cee3964e",
     "MathPapers/Combinatorics/BKWMixedDoubleSimple.lean": "b1523a35d9b176883ac9329f4bf87819d64f19386f776b829c0abb4825ca36af",
     "MathPapers/Combinatorics/BKWMixedDoubleSize.lean": "e6dbc1a93f3587c2f8681056017cd4cea366486411d7f08d71bda75effd4f40c",
+    "MathPapers/Combinatorics/BKWMixedFifteenCount.lean": "b43ae6f0a408bc52c73344e0c7e7bbfd21c93e8eaa0577ce1cb323b59d4009eb",
+    "MathPapers/Combinatorics/BKWMixedFifteenExample.lean": "eb65cbb5c34f7b3b228a9fc3b633a86111d9210b24b19bbbbcee47dab69f0cc0",
+    "MathPapers/Combinatorics/BKWMixedFifteenPaint.lean": "fa1bc75e6c6c6c6c2492868946a9f5f652a32d2089f76a146df24a1d8a04c9e9",
+    "MathPapers/Combinatorics/BKWMixedFifteenResult.lean": "2ab565fa1ea2ef19135a1454a04c3f4402eae470c9a613464b12e04b305bb57e",
+    "MathPapers/Combinatorics/BKWMixedFifteenSmall.lean": "ad6af657d2a3c5136afb1b00337e60950131b073673a0275a3171ab64aa65232",
     "MathPapers/Combinatorics/BKWMixedForkChoice.lean": "9e8353e42a132ec4e6964bbc234fe5cb004e2c24bea05c92646e80992599792c",
     "MathPapers/Combinatorics/BKWMixedForkCross.lean": "37ebdd5570a3a5149a6cc4f664bdb1719fabfccbc9beb09536b1029335090f46",
     "MathPapers/Combinatorics/BKWMixedForkExamples.lean": "5bf659d873981f43bb1924cda13901fb5eeec96486f371f9ff8a952dfca0bc45",
@@ -107240,6 +110581,18 @@
     "MathPapers/Combinatorics/BKWMixedForkRoom.lean": "61d99b73f9aaeed82e941cf6b4a6dfd81d0aa3a54540c3073fde052aed27af54",
     "MathPapers/Combinatorics/BKWMixedForkShape.lean": "326fbff3c9ecac566d1ade3be8edcddbf2fa4784609c633ade3344eeeff88f2e",
     "MathPapers/Combinatorics/BKWMixedForkTransfer.lean": "71353e080c1b4d8469f639444715b248c4dc7d0ff868b837566534720cb6e4e7",
+    "MathPapers/Combinatorics/BKWMixedHoldArm.lean": "1f1eb14a42039855a60d6a7451b1a737bdb36714b9668e99a76b699f78d992e7",
+    "MathPapers/Combinatorics/BKWMixedHoldBatch.lean": "5eebc0129eba12ea9931ef48f44b08d947726616764d637ee47940fdba0edac5",
+    "MathPapers/Combinatorics/BKWMixedHoldCount.lean": "916221cda137ad58d613d6f7e310d8729f5d2c8faab917c81a5905c4043c3b66",
+    "MathPapers/Combinatorics/BKWMixedHoldExample.lean": "7cb5ad10e240733cd596cad3278c2917f3320e58f512e7ec0f6fc2ba8c6c03d1",
+    "MathPapers/Combinatorics/BKWMixedHoldFinish.lean": "a72616eabedf45aef4d460b34c0ba6b992eb68f535f0ddea934991442cb691e9",
+    "MathPapers/Combinatorics/BKWMixedHoldFour.lean": "b0f9c2e397aceb5b4ac9a75e5916ba6791b5f35d25a0098c333f36f411d864dc",
+    "MathPapers/Combinatorics/BKWMixedHoldLate.lean": "e9240e8dd4d5a46dcddf12a56e34487fade94266863eada4910dcd86b04dea81",
+    "MathPapers/Combinatorics/BKWMixedHoldPalette.lean": "c5533c771adc902fa7a0dfe0a04606e48bb0d00d9b3b1bd65e219ffd5d575836",
+    "MathPapers/Combinatorics/BKWMixedHoldReserve.lean": "7a44f2f2ff22737c00fb1362a1904069a3dee6d5b189b6ed9b0fe4a826d42a60",
+    "MathPapers/Combinatorics/BKWMixedHoldResult.lean": "5868304e3e6fcb8081dc412a35718215c0ac4d333fd058ec5662ef74cc543595",
+    "MathPapers/Combinatorics/BKWMixedHoldSync.lean": "8a842c9c92bedd928f36204d44dcf9c8cb974c1579a73d23bc0ae195e51ab7da",
+    "MathPapers/Combinatorics/BKWMixedHoldTwo.lean": "23ce4c0087a1e7751e82c21ace192693cab09f3b61bfd21882a18b8a368a7f6b",
     "MathPapers/Combinatorics/BKWMixedNine.lean": "4424c5f0bf3bb3f7336415ea1879fea7f71c5ab922a5c9e2973ec741b5fac74e",
     "MathPapers/Combinatorics/BKWMixedNineAlgorithm.lean": "0de827cc2f802a50f4a33f64f962fd017ae05b1586acb033f78c44cc70498b0c",
     "MathPapers/Combinatorics/BKWMixedNineExamples.lean": "492d1cc92299ef358cc411d337a09d3dfb9463e268a8a4f821670b0d671b6814",
@@ -107258,6 +110611,35 @@
     "MathPapers/Combinatorics/BKWMixedRestResult.lean": "04b9d333a988fad2630e1973f3f2a07f8acd3171c1b88b3dcc71db0d2b23c26a",
     "MathPapers/Combinatorics/BKWMixedRestSet.lean": "992d71a9531a19e997ea9e9e808534360d6c2c751193a6728aa98d19522e5cc1",
     "MathPapers/Combinatorics/BKWMixedRestSync.lean": "972e90782ca6bbb2f3afa8b54a63869e64a2f12f20d7b534b882806ed8b0f226",
+    "MathPapers/Combinatorics/BKWMixedTenAssign.lean": "6cb25d8ed73b9dea4401af57bc0e262ad9cefb3fe05d081c650a44688e9f857b",
+    "MathPapers/Combinatorics/BKWMixedTenBank.lean": "5adb19e2b0e4d3fc63f0179e667bcb977b42650ccfdf1e448d221e7fad1eaa9b",
+    "MathPapers/Combinatorics/BKWMixedTenCommon.lean": "9c54e1e5f355298f86425fb18891158583cf3a71fa164feadcf7e78f35f6a113",
+    "MathPapers/Combinatorics/BKWMixedTenExample.lean": "fe86638344d53a97477cd5887afba834f2947268ddaf77eb7e509d2e27336222",
+    "MathPapers/Combinatorics/BKWMixedTenFinish.lean": "294e9f2814136589a027e6ffb7da4cc9ccfc935787e56d6b69ff06c47e54c056",
+    "MathPapers/Combinatorics/BKWMixedTenFree.lean": "414ad6a0392123ab82c69bbe3e246c79d617ee5a7f6779f031ae3a3bd1d3b93f",
+    "MathPapers/Combinatorics/BKWMixedTenGap.lean": "e42b6108dde5177a423f60d48fa2c4ad959ad261726142cc3de419d6eda5bcc7",
+    "MathPapers/Combinatorics/BKWMixedTenHoles.lean": "6028a1a90c5a30b8d974f9fa2f7e4d1500038f2a80571e2d0ec048b5689c8fdb",
+    "MathPapers/Combinatorics/BKWMixedTenLeg.lean": "6e2043d6a5459635744f18d980a9be2424f171503dbb1940b5335dab65d33529",
+    "MathPapers/Combinatorics/BKWMixedTenMiddle.lean": "fe89c19594a13515323e5bddd36b79a8f36cdd700581a06c70980d1f4b603921",
+    "MathPapers/Combinatorics/BKWMixedTenPalette.lean": "5a080255007d1402f9ed47424b407959e22bd11fa22259c898d61a29feab545a",
+    "MathPapers/Combinatorics/BKWMixedTenPlan.lean": "0109f846b7932cc66c694c6342fd2c84398671d171853d8feab57a80fcc44a6a",
+    "MathPapers/Combinatorics/BKWMixedTenPrepare.lean": "5df4da4027c494e3507e9f4e4b7d911c9dff8560bc5f324688b5cfc369f607af",
+    "MathPapers/Combinatorics/BKWMixedTenRepaint.lean": "6c519f9cf66e9b7d9003332d1f869c1a30a766e1fee9cdc58b16d421a04ae409",
+    "MathPapers/Combinatorics/BKWMixedTenResult.lean": "6c65aa3201083ab8ff2e63dd9dbf0c5c31dcceedafd56e0df69dc73b45e9f69c",
+    "MathPapers/Combinatorics/BKWMixedTenShape.lean": "60850a1bbee5960f006e385fb5bba4fe7d389c5a187fdd2e136d5d2d1d4f31f0",
+    "MathPapers/Combinatorics/BKWMixedTenSize.lean": "ab2362d6e420473d74b4989613f6d7d5a4e0ba217470b12b84156cacabc99ff7",
+    "MathPapers/Combinatorics/BKWMixedTenTriple.lean": "1fb97b270d10e3a7ac31a36224322a3f54d0b52ae7db375ba55db9371ac292c4",
+    "MathPapers/Combinatorics/BKWMixedThetaChange.lean": "670e7e214a277428521e05defd392e27160a36792bcca115fbff75764b6ec71b",
+    "MathPapers/Combinatorics/BKWMixedThetaCommon.lean": "d71697c9409767a151bfde1ea4da6ae2e5c621f019ebf2a4d4be781c56970f61",
+    "MathPapers/Combinatorics/BKWMixedThetaDiagonal.lean": "0f1bf9cedda9e6c38e8d50c150e5998121ef5c6fd239705ce87dda2186dd9c70",
+    "MathPapers/Combinatorics/BKWMixedThetaExample.lean": "b6899bb15363b1d411af8eea0ab4685f2c96afac373ab52999a1deb339087597",
+    "MathPapers/Combinatorics/BKWMixedThetaGuard.lean": "055dc70c523303b983fa663303c5945d1c63947ca8087a59de8fc145a8afd152",
+    "MathPapers/Combinatorics/BKWMixedThetaMissing.lean": "9767b837a4923a43086b35673321405cff1d24f790044419c06b88f08f7ae168",
+    "MathPapers/Combinatorics/BKWMixedThetaPath.lean": "4ee83f264e5db8ff29b8b4339aff4d6326e604fd4e2d3cec6fa43ac1b2eaa778",
+    "MathPapers/Combinatorics/BKWMixedThetaRigidity.lean": "3047b0ae23ada5f1bed5210e42be4e6b884eca0f97531c0684a788743b850b1a",
+    "MathPapers/Combinatorics/BKWMixedThetaShared.lean": "3448a5a9b12afce9db4ee3c19e20b9444b5981113b616798be09f2803211a523",
+    "MathPapers/Combinatorics/BKWMixedThetaSolve.lean": "e076642b4e750d9bbaa4700741e20028c0c8966e9acf91d3931a3dee5cfe0aa4",
+    "MathPapers/Combinatorics/BKWMixedThetaSquare.lean": "08c9a5d5fbc324710a12824b724a8c91d35986801f0a22bdf2df1967e1c0b985",
     "MathPapers/Combinatorics/BKWMixedTightBlock.lean": "044570f5ac02c5cb334d6d322995a479ce8696bbf62f4afcde40b23a70ffea84",
     "MathPapers/Combinatorics/BKWMixedTightChoice.lean": "2cfd4d2acb80ee59afa3b00c416b9eff29adb989674f098ed38cb6358725f818",
     "MathPapers/Combinatorics/BKWMixedTightCross.lean": "5d902a7f6b33fd29a3f54afb712a6b2f701b912219dee53223d54cc9d47b6bbb",
@@ -107490,6 +110872,17 @@
     "MathPapers/Combinatorics/BKWTreeClock.lean": "b1cd29be6ec4a8abe069cac0ab5fbc57291d35ccb5f2c572f8852025d611a7c9",
     "MathPapers/Combinatorics/BKWTrimRows.lean": "7cd3324fab7f9ece7220e4d8f67b88b324eee5c47e03ddaf1cfcd0ed0116e64c",
     "MathPapers/Combinatorics/BKWTrimSearch.lean": "dff967452d59adbbff81cb3685a85a55b95c58d56a48fd9647632ea845b0243c",
+    "MathPapers/Combinatorics/BKWTripleContact.lean": "a035e4615121729108ca2b84a18a051edbb6e64fed8fa2739e52245e7ff9d8be",
+    "MathPapers/Combinatorics/BKWTripleContactColumn.lean": "761433d0075bdb3931354a2f4b0884ba942969488706fd795f2fd3e9111903e5",
+    "MathPapers/Combinatorics/BKWTripleContactCross.lean": "f030f865064b081c8b9edf2cc88edd850f6fccdc29cd437806e5b520d4c160ff",
+    "MathPapers/Combinatorics/BKWTripleContactEmbed.lean": "f67d0d7449c66369bb4e642c7daf2d309263dbd29bc5decd8a806a965fd2e0db",
+    "MathPapers/Combinatorics/BKWTripleContactExamples.lean": "14a508755dd1516c878a42affdb8c2c1eaac33b46d4b45d0ff17c87325dd9efe",
+    "MathPapers/Combinatorics/BKWTripleContactFlags.lean": "ed096efe10a01b22bcfc7f2cd13b4e805df214b737175e38937601e28d81373b",
+    "MathPapers/Combinatorics/BKWTripleContactOverlap.lean": "a11d00c29c066b114878b9292727ddf53964bf75a0f194c27452d9b1edeea070",
+    "MathPapers/Combinatorics/BKWTripleContactRows.lean": "991f06a8abc61eb5e6fb349e86be2d7909481096306f7a425a582c9e7eb9d010",
+    "MathPapers/Combinatorics/BKWTripleContactSlots.lean": "c14c07e335f9020fc14e2587276424f4ad3191f6e3a5c3f40cf5dc91c04d4234",
+    "MathPapers/Combinatorics/BKWTripleContactTwin.lean": "dca53b78bb89002ec6a0cc76d24066f55607246a079c182068be00cd66fb218c",
+    "MathPapers/Combinatorics/BKWTripleContactTwo.lean": "38d3b5c85012b59385974bb848797b9d2539b0b7dadfcccd1c37477c66a6c85c",
     "MathPapers/Combinatorics/BKWTutteCuts.lean": "812514ea484ae10a35863213d5cdd60edfaeb486a07aa7a6c046984a69ef4c04",
     "MathPapers/Combinatorics/BKWTutteGadget.lean": "78d9a5a872922578a2472e2e151d8d1392196100812439802425e07ab5929b11",
     "MathPapers/Combinatorics/BKWTutteMatching.lean": "b1671c3a5c26edcf053275792427b80ad6c82412e300e4543ff152f5740e5b15",
@@ -107805,17 +111198,17 @@
     "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "lakefile.toml": "83b6a8189ac6ae7a3aab104b70a6f696dde2a9db48f869d8757d1e7e8b067fc4",
     "lake-manifest.json": "e4e4a6dc4a6d25a6fe0c3c64018e3d8c9d582280eb5d00b0441cb4cc7e27e1fa",
-    "scripts/verify.py": "b5a708b97674d59e57da2478f201519dabad1c93a5377126a0620c09408344fd",
+    "scripts/verify.py": "8ce58f3a098d9ec96572e80fde86eadbf28b03281c52537b195f86d6302a873f",
     "scripts/CheckAlonDependencies.lean": "c53e0f4b19204e3b84b93003e6f240757fc33f5a344ee30ab7c90da62e83d8ea",
-    "scripts/check_alon_negative_controls.py": "d1fdca70082ed980c71d0ef7073cd81f763fe005c7ecb00fb2693afa624ad86b",
+    "scripts/check_alon_negative_controls.py": "3cb5058ed3aad12680eeca2960f35c3936a42b7becc6dce474572cac0e0f2f3a",
     "scripts/CheckAlonGraphDependencies.lean": "1858954a72cb14d75fc19f159baee8e65a6597a6af7933dc3dcc7814ef3d2bcf",
     "scripts/CheckAlonCliqueDependencies.lean": "8788d95716e1b16865f25b1dc76468d4e4a23997681151cf9b5236b19dcda065",
     "scripts/CheckAlonCubeDependencies.lean": "68f8d6ebfbf6a8dc5aa7656127de9d3fc36deb24d09ef5626f6144cb53ddc988",
     "scripts/CheckAlonTarsiDependencies.lean": "2b9db493d63bb2bec50d01a4072087715de79ca0818be30d03d8a82ea2f0c3c5",
     "scripts/lake.sh": "ea98ca49de3d9013a8f9fa9f0504f9cf6c07e5af52510c2d45b44d7a6482ddfb",
     "scripts/cache.sh": "cfda857d5c43e8e60014de9b51e739e69ae5128a0f813b791d20feb7a7fe2f7d",
-    "papers/alon-1999-coverage.json": "e9abb8af42c4f90d4498553d785b261ac313692c41d2498afcf38e6ef30e6004",
-    "scripts/CheckAlonFinalDependencies.lean": "b62999930ae977045e6d0c1f78c23dd4273740c71488343d8352179732a6bd7e",
+    "papers/alon-1999-coverage.json": "04e5a46b91d95d7dcba53eb889516576698a165645049e12ad1cf0da48abfd7b",
+    "scripts/CheckAlonFinalDependencies.lean": "f91d88d36d0d6e66316b048962e596000298689e0b73deeebc8c6cc8432fc818",
     "papers/alon-1999-parity-port.json": "4abe01ab3287df68dca98fc8ecbc94109a532a1e59e27d7eddf632233e6dffa3",
     "scripts/prepare_alon_parity.py": "b011174bc97f42b1759588c4cc653c18771523d893857e77ace75a63eb846c78",
     "scripts/replay_bkw_four_certificate.py": "e8c45a72841ef9d5bcbd72c7942ecbbf6f9c15757e27eb6f31110826ad1dd1f6",
@@ -107867,5 +111260,5 @@
     ".lake/alon-parity/ErdosProblems/Erdos842/TriangleToggle.lean": "0e08f5ceef8b32805fc35c4a8e79051f72abacf4aab3483d1508dcded9c98258"
   },
   "scope": "Finite scalar variance and Alon's polynomial proofs of Theorems 3.2 and 4.1, Proposition 4.2, Lemma 4.4, Theorem 4.3 (binary Erdos-Heilbronn), both assertions of Theorem 4.5, Theorem 4.6, and Proposition 4.7. Theorem 4.5 uses equation (7)'s greedy cardinalities, positive strictly decreasing profiles, exact-total shrinking to the Proposition 4.2 ceiling, independently selected subsets and sumset monotonicity. Saturation, the staircase lower bound, prime two, single and empty families, empty coordinates and infeasible profiles are covered. The paper-facing integer interface retains the original nonempty and sorted-cardinality assumptions; the underlying bound works for any input order with positive last greedy size. Theorem 4.6 specializes the local integer Theorem 4.5 to a constant family using the proved greedy formula and adjacent-triangular-number identity. Sums of injective tuples are proved equivalent to sums of subsets of cardinality s. Empty selections, s greater than the set cardinality, full-cardinality selections and integer subtraction are treated explicitly; the global natural version uses s*card(A)+1-s^2 with truncated subtraction only after adding one. Proposition 4.7 uses h=X0*X1-1 directly in the local Theorem 4.1, with the proved binomial coefficient, nonvanishing below p, right-subset shrinking to total size p+3, and a separate singleton-side argument removing at most one inverse. Both natural and original integer bounds are checked. The coefficient extraction reuses only the generic local multinomial coefficient lemma; the Proposition 4.7 route is independent of the other local sumset bounds. Theorem 4.5 attains equality for every admissible profile using nested residue intervals, including wraparound and saturation. The upper bound and infeasible case are independent of the polynomial lower bound. Attainment of the original integer bound in Proposition 4.7 is classified for all nonempty feasible sizes. ANR (1995), published Theorem 4, p. 254, gives progressions through total size p+1. A reflected complement handles total p+2 for primes at least five. At that total the fields of orders two and three always give the full field. A singleton side has sharp minimum one less than the opposite size. Section 5 Theorem 5.1 is proved for finite subsets of arbitrary prime-field vector spaces by the finite span, equal-rank finite field in positive dimension, and the grid polynomial whose degree-n coefficient is choose(n,k). Equation (8) uses signed strict endpoints; beta is the least positive admissible degree on nonempty inputs, with zero for empty sizes. Rank zero, singleton grids, and characteristic-dependent coefficients are included. The sharpness assertion after Theorem 5.1 is proved by digit initial segments and two constructive set inclusions, including the exact dimension condition and an attained minimum for arbitrary feasible sizes in the original space. Theorem 6.1 for finite loopless multigraphs is proved from the Boolean-grid polynomial, handshake identity, Fermat degree indicator and endpoint subgraph without an existing regular-subgraph existence theorem. Proposition 6.2 is verified via the weighted inclusion-exclusion polynomial, exact counting on the Boolean grid, Fermat and the squarefree coefficient. Theorem 6.3 is verified by coordinate reflection, the squarefree coefficient of the origin-normalized polynomial, and the Boolean grid. Opposite coordinate faces attain the minimum for every omitted vertex, including dimension zero. Theorem 7.2 is verified via the signed graph-polynomial expansion, balanced edge reversals, and the integer list grid. The vertex-order sign, directed cycle coefficients, and disconnected Eulerian subgraphs are checked. Earlier coefficient and restricted-sum results retain their documented scopes. The Combinatorial Nullstellensatz, multinomial theorem and Vandermonde determinant facts are reused; no existing sumset theorem is imported or reached, and the restricted-sum proofs do not depend on the earlier Cauchy-Davenport proof. Sections 1–3 and 7–10 are mapped in papers/alon-1999-coverage.json. The proof of 7.3 uses a pinned source port of the Petrov parity calculation. Spherical embedding certificates encode planarity in 7.4. The Lean 4.19 build checks the 7.5 reduction. A separate Lean 4.34.0-rc2 run checks the closed 7.5 proof with the full four-color proof, the tetrahedron application and all 633 configuration dependencies. This run matches its archived evidence to the exact original and ported source bytes. Numbered conjectures 7.1 and 8.4 are definitions. The section 10 plane edge search enumerates the list grid. Its success for any three distinct labels per edge follows from the joint 7.5 theorem. The Boolean grid for regular subgraphs has exponential size. BKW Theorem 7 and Corollaries 7.1 and 7.2 use constructive alternator pruning, local Theorem 3 and cellular-map density bounds. Both list algorithms have a verified sequential word-cost polynomial. BKW Conjecture C is proved on every simple K_{2,n} by a certified edge-first solver. CGMN Lemma 8 and the padding and restriction proof cover all simple K_{a,t} with 1 <= a < t. The general bipartite multigraph statement remains registered as a conjecture. CGMN Propositions 3 and 7, Lemma 4 and Corollary 5 are also checked for the replacement construction. The Dirac subdivision and bad lists establish Proposition 6, closing both equalities in Theorem 2. BKW Conjecture C is also verified on K_(3,3) via an exact coefficient of minus one, under a one-shore degree condition and for components fitting a degree-preserving rectangle. The general colour comparison gives an edge-list counterexample from a total gap of three; the bipartite total gap is at most one and is attained by the CGMN family. The nonregular CGMN support subgraphs have exact total parameters; partial replacements have a list lower bound and a conditional ordinary colouring obstruction. Clique orientations with repeated local degrees cancel in opposite-parity pairs; a unique transitive orientation gives list colouring. Forest support, precoloured shores and bipartite support-degree budgets provide sufficient special cases of BKW Conjecture C. The mixed list property reduces to the simple-support 2-core. Bipartite cores satisfying the local degree-plus-neighbour bound have a verified polynomial solver. Common or shore-local edge palettes and the graph-only maximum-degree condition give verified polynomial special cases of BKW Conjecture C. Two-choosability of the simple support gives the BKW endpoint edge budget and a vertex budget of degree plus two. Balanced K4,4 has arbitrary shore and edge budgets 4/6/5 via a checked coefficient of 576 and the mixed 6/5 boundary is sharp. Balanced K5,5 has arbitrary mixed 7/6 lists, even with left vertices at six and matching edges at five, by a cyclic norm and an exact coefficient congruence modulo five; both uniform budgets are sharp. For every prime p, the balanced graph K(p,p) admits arbitrary mixed vertex/edge lists p+2/p+1 via a p-group fixed point count, the signed folded coefficient and the integer Nullstellensatz. For K(6,6), the integer graph coefficient 199065600 yields arbitrary 8/7 total lists. The count of reduced order-seven Latin squares is verified via signed cancellation and a finite exact-cover count. Paper-to-Lean correspondence is manually reviewed.",
-  "finished_at_utc": "2026-12-12T11:01:14.249058+00:00"
+  "finished_at_utc": "2026-12-12T15:31:29.790458+00:00"
 }

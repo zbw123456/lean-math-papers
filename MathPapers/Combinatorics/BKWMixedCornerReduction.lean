@@ -48,4 +48,3 @@ theorem equivalent :
     exact b.2.2 (h K b.1 b.2.1 s a d c)
 
 end MathPapers.Combinatorics.BKWMixedCornerReduction
-

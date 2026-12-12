@@ -555,6 +555,39 @@ import MathPapers.Combinatorics.BKWSparseTailLower
 import MathPapers.Combinatorics.BKWSparseTailSmall
 import MathPapers.Combinatorics.BKWSparseTail
 import MathPapers.Combinatorics.BKWSparseTailExamples
+import MathPapers.Combinatorics.BKWMixedHoldExample
+import MathPapers.Combinatorics.BKWContactLast
+import MathPapers.Combinatorics.BKWContactClean
+import MathPapers.Combinatorics.BKWContact
+import MathPapers.Combinatorics.BKWContactExamples
+import MathPapers.Combinatorics.BKWMixedThetaExample
+import MathPapers.Combinatorics.BKWContactStarWing
+import MathPapers.Combinatorics.BKWContactStarSplit
+import MathPapers.Combinatorics.BKWContactStarTree
+import MathPapers.Combinatorics.BKWContactStarFault
+import MathPapers.Combinatorics.BKWContactStarIntersect
+import MathPapers.Combinatorics.BKWContactStarMatch
+import MathPapers.Combinatorics.BKWContactStar
+import MathPapers.Combinatorics.BKWContactStarExamples
+import MathPapers.Combinatorics.BKWMixedTenExample
+import MathPapers.Combinatorics.BKWMixedFifteenExample
+import MathPapers.Combinatorics.BKWTripleContactSlots
+import MathPapers.Combinatorics.BKWTripleContactOverlap
+import MathPapers.Combinatorics.BKWTripleContactCross
+import MathPapers.Combinatorics.BKWTripleContactRows
+import MathPapers.Combinatorics.BKWTripleContactFlags
+import MathPapers.Combinatorics.BKWTripleContactColumn
+import MathPapers.Combinatorics.BKWTripleContactTwo
+import MathPapers.Combinatorics.BKWTripleContactEmbed
+import MathPapers.Combinatorics.BKWTripleContactTwin
+import MathPapers.Combinatorics.BKWTripleContact
+import MathPapers.Combinatorics.BKWTripleContactExamples
+import MathPapers.Combinatorics.BKWFullContactSingle
+import MathPapers.Combinatorics.BKWFullContactDisjoint
+import MathPapers.Combinatorics.BKWFullContactReserve
+import MathPapers.Combinatorics.BKWFullContactShared
+import MathPapers.Combinatorics.BKWFullContact
+import MathPapers.Combinatorics.BKWFullContactExamples
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -3043,6 +3076,170 @@ run_cmd do
     (`BKWSparseTail.mixed, #[localName `BKWSparseTail.local_lists]),
     (`BKWSparseTailExamples.cubic_case, #[localName `BKWSparseTailExamples.small, localName `BKWSparseTail.mixed]),
     (`BKWSparseTailExamples.wide_case, #[localName `BKWSparseTailExamples.large, localName `BKWSparseTail.mixed]),
+    (`BKWMixedHoldArm.out_left, #[localName `BKWMixedTightBlock.point_unique, localName `BKWMixedTightBlock.row_points]),
+    (`BKWMixedHoldArm.out_right, #[localName `BKWMixedTightBlock.point_unique, localName `BKWMixedTightBlock.row_points]),
+    (`BKWMixedHoldArm.fixed_rows, #[localName `BKWMixedHoldArm.out_left, localName `BKWMixedHoldArm.out_right, localName `BKWMixedCubeRows.active]),
+    (`BKWMixedHoldArm.crossing, #[localName `BKWForestBundles.shared_link]),
+    (`BKWMixedHoldReserve.fixed_color, #[localName `BKWMixedHoldReserve.keep_two]),
+    (`BKWMixedHoldReserve.left_pick, #[localName `BKWMixedHoldReserve.fixed_color, localName `BKWMixedCubeReserve.two_rows]),
+    (`BKWMixedHoldReserve.protect, #[localName `BKWMixedHoldReserve.left_pick, localName `BKWMixedHoldArm.overlap, localName `BKWMixedHoldArm.left_size, localName `BKWMixedHoldArm.right_size]),
+    (`BKWMixedHoldCount.single, #[localName `BKWMixedHoldArm.fixed_rows]),
+    (`BKWMixedHoldCount.both, #[localName `BKWMixedHoldCount.single]),
+    (`BKWMixedHoldCount.room, #[localName `BKWMixedHoldCount.both, localName `BKWMixedHoldCount.split_count]),
+    (`BKWMixedHoldBatch.cross_ok, #[localName `BKWMixedHoldArm.crossing]),
+    (`BKWMixedHoldBatch.initial, #[localName `BKWMixedHoldArm.fixed_rows, localName `BKWMixedHoldBatch.cross_ok]),
+    (`BKWMixedHoldBatch.complete, #[localName `BKWMixedHoldBatch.initial, localName `BKWMixedHoldCount.room, localName `BKWSevenBatch.batch_correct, localName `BKWTheoremThree.theorem_3]),
+    (`BKWMixedHoldPalette.preserved, #[localName `BKWMixedHoldArm.fixed_rows]),
+    (`BKWMixedHoldPalette.prepare, #[localName `BKWMixedHoldReserve.protect, localName `BKWMixedHoldBatch.complete, localName `BKWMixedHoldPalette.preserved, localName `BKWMixedCubePair.actual]),
+    (`BKWMixedHoldLate.reserve, #[localName `BKWThresholdAlternating.few]),
+    (`BKWMixedHoldSync.sync, #[localName `BKWMixedHoldLate.reserve, localName `BKWMixedRestChoice.reserve, localName `BKWMixedTightChoice.pair, localName `BKWMixedTightChoice.clique]),
+    (`BKWMixedHoldFinish.fill, #[localName `BKWMixedHoldSync.sync, localName `BKWMixedRestFill.join, localName `BKWMixedRestSync.touch_rest]),
+    (`BKWMixedHoldFinish.merge, #[localName `BKWMixedHoldFinish.fill, localName `BKWMixedRestFinish.more, localName `BKWElevenCubicFinish.merge]),
+    (`BKWMixedHoldFinish.solve, #[localName `BKWMixedHoldPalette.prepare, localName `BKWMixedHoldFinish.merge, localName `BKWElevenCubicFinish.finish, localName `BKWTheoremSeven.total_result]),
+    (`BKWMixedHoldFour.single, #[localName `BKWTwoHighShore.unused]),
+    (`BKWMixedHoldFour.paint, #[localName `BKWMixedHoldFour.single, localName `ACKTransversals.small_sharp]),
+    (`BKWMixedHoldFour.one, #[localName `BKWMixedHoldFour.paint]),
+    (`BKWMixedHoldTwo.two, #[localName `BKWVertexGraph.no_self]),
+    (`BKWMixedHoldResult.savings, #[localName `BKWMixedHoldFour.one, localName `BKWMixedHoldTwo.two, localName `BKWMixedHoldFinish.solve, localName `BKWMixedRestSet.count]),
+    (`BKWMixedHoldResult.boundary, #[localName `BKWMixedHoldResult.savings, localName `BKWMixedCubeResult.boundary, localName `BKWMixedPackSparse.num_low]),
+    (`BKWMixedHoldResult.rows_lower, #[localName `BKWMixedHoldResult.boundary, localName `BKWMixedPackResult.numeric]),
+    (`BKWMixedHoldResult.reduce, #[localName `BKWMixedHoldResult.rows_lower, localName `BKWMixedHoldResult.boundary, localName `BKWMixedRestResult.reduce]),
+    (`BKWMixedHoldResult.nine_or_fourteen, #[localName `BKWMixedHoldResult.reduce]),
+    (`BKWMixedHoldExample.example_graph, #[localName `BKWMixedHoldResult.nine_or_fourteen, localName `BKWMixedHoldExample.data]),
+    (`BKWContactLast.no_extra, #[localName `BKWContactLast.must_block, localName `BKWThreeBankResidual.hits_of_extra, localName `BKWFourDisjointBlock.blocker]),
+    (`BKWContactLast.no_second, #[localName `BKWContactLast.must_block, localName `BKWThreeBankResidual.hits_of_extra, localName `BKWFourDisjointBlock.blocker]),
+    (`BKWContactClean.fixed, #[localName `BKWContactLast.no_extra, localName `BKWFourBankPair.forced]),
+    (`BKWContactClean.meet, #[localName `BKWContactClean.fixed, localName `BKWContactLast.no_second, localName `BKWThreeFullShared.covered, localName `BKWFourMixedCluster.close_pair]),
+    (`BKWContact.shared, #[localName `BKWContactClean.meet, localName `BKWSparseTailSmall.degree]),
+    (`BKWContact.necessary, #[localName `BKWContact.shared, localName `BKWFourBankPair.avoid, localName `BKWFourDisjoint.reserve, localName `BKWContactLast.must_block]),
+    (`BKWContact.local_lists, #[localName `BKWContact.necessary]),
+    (`BKWContact.mixed, #[localName `BKWContact.local_lists]),
+    (`BKWContactExamples.applied, #[localName `BKWContactExamples.boundary, localName `BKWContactExamples.bipartite, localName `BKWContact.mixed]),
+    (`BKWMixedThetaPath.failed, #[localName `BKWMixedThetaPath.other, localName `BKWMixedThetaPath.tight]),
+    (`BKWMixedThetaPath.fixed, #[localName `BKWMixedThetaPath.failed]),
+    (`BKWMixedThetaRigidity.obstruction, #[localName `BKWMixedThetaPath.fixed]),
+    (`BKWMixedThetaRigidity.third, #[localName `BKWMixedThetaRigidity.obstruction, localName `BKWMixedThetaPath.fixed]),
+    (`BKWMixedThetaRigidity.swap, #[localName `BKWMixedThetaRigidity.third, localName `BKWMixedThetaPath.other]),
+    (`BKWMixedThetaRigidity.same, #[localName `BKWMixedThetaPath.failed]),
+    (`BKWMixedThetaRigidity.rigid, #[localName `BKWMixedThetaRigidity.swap, localName `BKWMixedThetaRigidity.same, localName `BKWMixedThetaRigidity.obstruction]),
+    (`BKWMixedThetaGuard.force, #[localName `BKWMixedThetaGuard.Safe]),
+    (`BKWMixedThetaChange.unique, #[localName `BKWMixedThetaGuard.force]),
+    (`BKWMixedThetaChange.alternate, #[localName `BKWMixedThetaChange.unique, localName `BKWMixedThetaGuard.flip, localName `BKWMixedThetaPath.other]),
+    (`BKWMixedThetaSolve.forced, #[localName `BKWMixedThetaRigidity.rigid, localName `BKWMixedThetaRigidity.obstruction, localName `BKWMixedThetaPath.failed]),
+    (`BKWMixedThetaSolve.solve, #[localName `BKWMixedThetaChange.alternate, localName `BKWMixedThetaSolve.forced, localName `BKWMixedThetaSolve.flip_paths]),
+    (`BKWMixedThetaShared.small, #[localName `BKWMixedThetaGuard.force]),
+    (`BKWMixedThetaShared.wall, #[localName `BKWMixedThetaShared.small, localName `BKWMixedThetaGuard.force]),
+    (`BKWMixedThetaDiagonal.full, #[localName `BKWMixedThetaShared.wall, localName `BKWMixedThetaShared.fresh]),
+    (`BKWMixedThetaDiagonal.obstruction, #[localName `BKWMixedThetaShared.wall, localName `BKWMixedThetaShared.flip, localName `BKWMixedThetaGuard.force]),
+    (`BKWMixedThetaDiagonal.diagonal, #[localName `BKWMixedThetaDiagonal.obstruction, localName `BKWMixedThetaDiagonal.full]),
+    (`BKWMixedThetaSquare.pairs, #[`Finset.card_image_of_injOn]),
+    (`BKWMixedThetaMissing.fixed_side, #[localName `BKWMixedThetaSquare.pairs, localName `BKWMixedThetaMissing.point, localName `BKWMixedThetaSquare.spare]),
+    (`BKWMixedThetaMissing.separate, #[localName `BKWMixedThetaSquare.pairs, localName `BKWMixedThetaMissing.point, localName `BKWMixedThetaSquare.spare, localName `BKWMixedThetaSquare.trapped]),
+    (`BKWMixedThetaCommon.avoid, #[localName `BKWMixedThetaPath.other]),
+    (`BKWMixedThetaCommon.solve, #[localName `BKWMixedThetaMissing.fixed_side, localName `BKWMixedThetaMissing.separate, localName `BKWMixedThetaMissing.flip, localName `BKWMixedThetaDiagonal.obstruction, localName `BKWMixedThetaDiagonal.full, localName `BKWMixedThetaCommon.avoid]),
+    (`BKWMixedThetaExample.bad, #[localName `BKWMixedThetaPath.Good]),
+    (`BKWMixedThetaExample.repair, #[localName `BKWMixedThetaSolve.solve]),
+    (`BKWMixedThetaExample.common, #[localName `BKWMixedThetaCommon.solve]),
+    (`BKWContactStarWing.both, #[localName `BKWContactStarWing.single, localName `BKWContactStarWing.shape, localName `BKWThreeFullPairs.plane]),
+    (`BKWContactStarIntersect.fixed_size, #[localName `BKWContactStarSplit.cover, localName `BKWContactStarSplit.blocked, localName `BKWContactStarWing.both]),
+    (`BKWContactStarTree.row_center, #[localName `BKWContactStarTree.include_root, localName `BKWContact.necessary, localName `BKWFourDisjointShared.common]),
+    (`BKWContactStarFault.far, #[localName `BKWContactStarFault.near, localName `BKWContactStarFault.vertex, localName `BKWFourBankHall.extra]),
+    (`BKWContactStarIntersect.col_center, #[localName `BKWContactStarIntersect.overlap, localName `BKWContactStarIntersect.fixed_size, localName `BKWContactStarTree.include_root, localName `BKWThreeBankCommon.common]),
+    (`BKWContactStarMatch.mark, #[localName `BKWContactStarMatch.matching, localName `BKWContactStarTree.row_center, localName `BKWContactStarIntersect.col_center, localName `BKWThreeFullForce.duo, localName `BKWThreeFullResidual.no_cols]),
+    (`BKWContactStar.nine, #[localName `BKWContactStar.universal, localName `BKWContactStar.full_contact, localName `BKWContactStarMatch.mark, localName `BKWContact.necessary]),
+    (`BKWContactStar.local_lists, #[localName `BKWContactStar.universal, localName `BKWContactStar.nine]),
+    (`BKWContactStar.mixed, #[localName `BKWContactStar.local_lists]),
+    (`BKWContactStarExamples.split_case, #[localName `BKWContactStarExamples.sample, localName `BKWContactStarExamples.bipartite, localName `BKWContactStar.mixed]),
+    (`BKWContactStarExamples.triangle_case, #[localName `BKWContactStarExamples.sample, localName `BKWContactStarExamples.bipartite, localName `BKWContactStar.mixed]),
+    (`BKWMixedTenShape.local_rest, #[localName `BKWMixedTenShape.unique, localName `BKWMixedTightFinish.embedded, localName `BKWMixedRestSet.in_cover]),
+    (`BKWMixedTenShape.width, #[localName `BKWMixedTenShape.local_rest, localName `BKWMixedPackPort.colors]),
+    (`BKWMixedTenShape.thin, #[localName `BKWMixedTenShape.local_rest, localName `BKWMixedPackPair.outer, localName `BKWMixedTenShape.unique]),
+    (`BKWMixedTenShape.three, #[localName `BKWEightConfigurations.neighbors_eq, localName `BKWSevenDiamond.opposite_ne]),
+    (`BKWMixedTenBank.outside, #[localName `BKWMixedTenShape.local_rest]),
+    (`BKWMixedTenBank.divide, #[localName `BKWMixedTenShape.local_rest, localName `BKWMixedPackPort.colors]),
+    (`BKWMixedTenBank.avoid, #[localName `BKWMixedForkShape.saturated, localName `BKWMixedTenShape.local_rest]),
+    (`BKWMixedTenBank.sub, #[localName `BKWMixedTenBank.avoid, localName `BKWMixedTenBank.divide, localName `BKWMixedTenBank.opposite_side]),
+    (`BKWMixedTenHoles.single, #[localName `BKWMixedTenBank.sub, localName `BKWMixedTenShape.three, localName `BKWMixedTenShape.thin, localName `BKWMixedTenShape.width]),
+    (`BKWMixedTenHoles.port, #[localName `BKWMixedTenHoles.single, localName `BKWMixedTenBank.outside]),
+    (`BKWMixedTenHoles.hole, #[localName `BKWMixedTenHoles.port, localName `BKWMixedTenHoles.single]),
+    (`BKWMixedTenHoles.distinct, #[localName `BKWMixedTenHoles.single]),
+    (`BKWMixedTenSize.outer, #[localName `BKWMixedTenShape.three, localName `BKWMixedPackPort.first, localName `BKWMixedPackPort.second]),
+    (`BKWMixedTenSize.port_count, #[localName `BKWMixedTenSize.outer, localName `BKWMixedTenBank.outside, localName `BKWMixedTenBank.divide]),
+    (`BKWMixedTenSize.sizes, #[localName `BKWMixedTenSize.port_count]),
+    (`BKWMixedTenTriple.adjacent, #[localName `BKWMixedTenHoles.hole, localName `BKWMixedTenSize.sizes, localName `BKWMixedTenTriple.one]),
+    (`BKWMixedTenTriple.gap, #[localName `BKWMixedTenHoles.hole, localName `BKWMixedTenHoles.distinct, localName `BKWMixedTenSize.sizes, localName `BKWMixedTenTriple.complete]),
+    (`BKWMixedTenAssign.combine, #[localName `BKWMixedTenBank.opposite_side]),
+    (`BKWMixedTenAssign.colors, #[localName `BKWMixedTenAssign.combine, localName `BKWMixedTenAssign.assign]),
+    (`BKWMixedTenLeg.left, #[localName `BKWMixedTenLeg.row, localName `BKWMixedChainShape.endpoints]),
+    (`BKWMixedTenLeg.right, #[localName `BKWMixedTenLeg.row, localName `BKWMixedChainShape.endpoints]),
+    (`BKWMixedTenLeg.crossing, #[localName `BKWMixedTenLeg.row, localName `BKWMixedTightInternal.other]),
+    (`BKWMixedTenLeg.leg_unique, #[localName `BKWMixedTenLeg.leg_ends, localName `BKWMixedTenShape.local_rest]),
+    (`BKWMixedTenLeg.cross_miss, #[localName `BKWMixedTenLeg.cross_ends, localName `BKWMixedTenShape.local_rest]),
+    (`BKWMixedTenLeg.leg_ne, #[localName `BKWMixedTenLeg.leg_unique]),
+    (`BKWMixedTenMiddle.clear, #[localName `BKWMixedCubeRows.active, localName `BKWMixedHoldArm.fixed_rows]),
+    (`BKWMixedTenMiddle.leg, #[localName `BKWMixedTenMiddle.clear, localName `BKWMixedTenMiddle.small, localName `BKWMixedTenLeg.leg_ends]),
+    (`BKWMixedTenMiddle.common, #[localName `BKWMixedTenMiddle.clear, localName `BKWMixedTenLeg.cross_ends]),
+    (`BKWMixedTenPlan.initial, #[localName `BKWMixedHoldReserve.protect, localName `BKWMixedHoldBatch.complete, localName `BKWTheoremThree.theorem_3]),
+    (`BKWMixedTenPlan.change, #[localName `BKWMixedHoldBatch.initial, localName `BKWMixedTightRoom.old]),
+    (`BKWMixedTenFree.single, #[localName `BKWMixedHoldCount.single, localName `BKWMixedHoldArm.fixed_rows]),
+    (`BKWMixedTenFree.erase, #[localName `BKWMixedTenFree.single]),
+    (`BKWMixedTenFree.at_port, #[localName `BKWForestBundles.shared_link, localName `BKWMixedTenBank.opposite_side]),
+    (`BKWMixedTenFree.away, #[localName `BKWMixedTenFree.at_port]),
+    (`BKWMixedTenFree.two, #[localName `BKWMixedTenMiddle.low, localName `BKWSevenPaint.free_card]),
+    (`BKWMixedTenFree.room, #[localName `BKWMixedTenMiddle.leg, localName `BKWMixedTenMiddle.small, localName `BKWSevenPaint.free_card]),
+    (`BKWMixedTenFree.shared, #[localName `BKWMixedTenMiddle.common, localName `BKWSevenPaint.free_card]),
+    (`BKWMixedTenPalette.legal, #[localName `BKWMixedTenPalette.lift, localName `BKWMixedHoldArm.fixed_rows]),
+    (`BKWMixedTenRepaint.gap, #[localName `BKWMixedTenPalette.legal, localName `BKWMixedTenPalette.pair, localName `BKWMixedTenRepaint.split, localName `BKWMixedTenLeg.cover]),
+    (`BKWMixedTenRepaint.common, #[localName `BKWMixedTenPalette.legal, localName `BKWMixedTenPalette.pair, localName `BKWMixedTenLeg.cover]),
+    (`BKWMixedTenGap.plan, #[localName `BKWMixedThetaSolve.solve, localName `BKWMixedTenTriple.gap, localName `BKWMixedTenLeg.left, localName `BKWMixedTenLeg.right, localName `BKWMixedTenFree.room, localName `BKWMixedTenFree.erase, localName `BKWMixedTenFree.away, localName `BKWMixedTenRepaint.gap, localName `BKWMixedTenAssign.colors, localName `BKWMixedTenPalette.safe]),
+    (`BKWMixedTenCommon.plan, #[localName `BKWMixedThetaCommon.solve, localName `BKWMixedTenTriple.adjacent, localName `BKWMixedTenLeg.crossing, localName `BKWMixedTenFree.shared, localName `BKWMixedTenFree.room, localName `BKWMixedTenRepaint.common, localName `BKWMixedTenAssign.colors]),
+    (`BKWMixedTenPrepare.ready, #[localName `BKWMixedTenPlan.initial, localName `BKWMixedTenGap.plan, localName `BKWMixedTenCommon.plan, localName `BKWMixedTenPlan.change, localName `BKWMixedHoldPalette.preserved, localName `BKWMixedCubePair.actual]),
+    (`BKWMixedTenFinish.fill, #[localName `BKWMixedHoldLate.reserve, localName `BKWMixedRestChoice.reserve, localName `BKWMixedTightChoice.clique, localName `BKWMixedRestFill.join]),
+    (`BKWMixedTenFinish.merge, #[localName `BKWMixedTenFinish.fill, localName `BKWElevenCubicFinish.merge]),
+    (`BKWMixedTenFinish.solve, #[localName `BKWMixedTenPrepare.ready, localName `BKWMixedTenFinish.merge, localName `BKWElevenCubicFinish.finish, localName `BKWTheoremSeven.total_result]),
+    (`BKWMixedTenResult.large, #[localName `BKWMixedTenFinish.solve, localName `BKWMixedHoldResult.boundary]),
+    (`BKWMixedTenResult.boundary, #[localName `BKWMixedTenResult.large, localName `BKWMixedPackResult.numeric, localName `BKWMixedPackShore.no_double, localName `BKWMixedPackSparse.num_low]),
+    (`BKWMixedTenResult.reduce, #[localName `BKWMixedTenResult.large, localName `BKWMixedTenResult.boundary, localName `BKWMixedHoldResult.reduce]),
+    (`BKWMixedTenResult.eleven_or_fourteen, #[localName `BKWMixedTenResult.reduce]),
+    (`BKWMixedTenExample.gap_list, #[localName `BKWMixedTenResult.eleven_or_fourteen, localName `BKWMixedTenExample.data_gap]),
+    (`BKWMixedTenExample.shared_list, #[localName `BKWMixedTenResult.eleven_or_fourteen, localName `BKWMixedTenExample.data_common]),
+    (`BKWMixedFifteenSmall.small, #[localName `ACKTransversals.small_sharp]),
+    (`BKWMixedFifteenCount.degree_bound, #[`Finset.card_image_le]),
+    (`BKWMixedFifteenCount.volume, #[localName `BKWMixedFifteenCount.degree_bound, localName `BKWSevenDensity.handshake]),
+    (`BKWMixedFifteenCount.budget, #[localName `BKWMixedPackSparse.independent_count, localName `BKWMixedPackSparse.independent, localName `BKWMixedPackSparse.num_low]),
+    (`BKWMixedFifteenPaint.peel, #[localName `BKWTwoHighShore.unused]),
+    (`BKWMixedFifteenPaint.few_rows, #[localName `BKWMixedFifteenCount.volume]),
+    (`BKWMixedFifteenPaint.thin, #[localName `BKWMixedFifteenCount.budget, localName `BKWMixedFifteenCount.volume]),
+    (`BKWMixedFifteenPaint.paint, #[localName `BKWMixedFifteenPaint.peel, localName `BKWMixedFifteenSmall.small, localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWMixedFifteenPaint.local_lists, #[localName `BKWMixedFifteenPaint.paint, localName `BKWShorePrecolor.local_edges, localName `BKWTheoremThree.theorem_3, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges]),
+    (`BKWMixedFifteenPaint.uniform, #[localName `BKWMixedFifteenPaint.local_lists]),
+    (`BKWMixedFifteenPaint.solve, #[localName `BKWMixedFifteenPaint.uniform, localName `BKWMixedFifteenPaint.thin]),
+    (`BKWMixedFifteenResult.density, #[localName `BKWMixedFifteenPaint.solve, localName `BKWMixedPackResult.setting]),
+    (`BKWMixedFifteenResult.rows_lower, #[localName `BKWMixedFifteenResult.density, localName `BKWMixedTenResult.large]),
+    (`BKWMixedFifteenResult.boundary, #[localName `BKWMixedFifteenResult.rows_lower, localName `BKWMixedHoldResult.savings, localName `BKWMixedPackShore.no_double, localName `BKWMixedPackSparse.num_low]),
+    (`BKWMixedFifteenResult.reduce, #[localName `BKWMixedFifteenResult.rows_lower, localName `BKWMixedFifteenResult.boundary, localName `BKWMixedTenResult.reduce]),
+    (`BKWMixedFifteenResult.eleven_or_fifteen, #[localName `BKWMixedFifteenResult.reduce]),
+    (`BKWMixedFifteenExample.fifteen, #[localName `BKWMixedFifteenResult.eleven_or_fifteen, localName `BKWMixedFifteenExample.data]),
+    (`BKWMixedFifteenExample.three, #[localName `BKWMixedFifteenPaint.uniform, localName `BKWMixedFifteenPaint.few_rows, localName `BKWMixedFifteenExample.data]),
+    (`BKWTripleContactCross.crossing, #[localName `BKWTripleContactCross.other, localName `BKWTripleContactOverlap.shared, localName `BKWTripleContactOverlap.apart, localName `BKWTripleContactSlots.slots, localName `BKWFourDisjointPacking.rigid]),
+    (`BKWTripleContactColumn.enough, #[localName `BKWTripleContactRows.row_ids, localName `BKWTripleContactRows.special, localName `BKWTripleContactFlags.force_row, localName `BKWTripleContactCross.crossing]),
+    (`BKWTripleContactTwo.tight_full, #[localName `BKWTripleContactTwo.unique, localName `BKWThreeFullPairs.plane, localName `BKWThreeFullPairs.alt, localName `BKWThreeFullGrid.point]),
+    (`BKWTripleContactTwin.twin, #[localName `BKWTripleContactTwin.meets, localName `BKWTripleContactTwo.tight_full, localName `BKWTripleContactEmbed.grid, localName `BKWContactStar.full_contact]),
+    (`BKWTripleContact.three, #[localName `BKWContactStarMatch.mark, localName `BKWTripleContactTwin.twin, localName `BKWTripleContactColumn.enough, localName `BKWTripleContactEmbed.member]),
+    (`BKWTripleContact.eleven, #[localName `BKWTripleContact.three, localName `BKWContact.necessary]),
+    (`BKWTripleContact.local_lists, #[localName `BKWTripleContact.eleven, localName `BKWTripleContact.three]),
+    (`BKWTripleContact.mixed, #[localName `BKWTripleContact.local_lists]),
+    (`BKWTripleContactExamples.applied, #[localName `BKWTripleContactExamples.boundary, localName `BKWTripleContactExamples.bipartite, localName `BKWTripleContact.mixed]),
+    (`BKWFullContactSingle.linked_elsewhere, #[localName `BKWTripleContact.three, localName `BKWContact.necessary]),
+    (`BKWFullContactSingle.single, #[localName `BKWTripleContactTwin.twin, localName `BKWTripleContactColumn.enough, localName `BKWContactStar.full_contact]),
+    (`BKWFullContactDisjoint.prepare, #[localName `BKWFullContactSingle.single, localName `BKWFullContactSingle.linked_elsewhere, localName `BKWContactStarFault.far, localName `BKWThreeFullForce.duo, localName `BKWThreeFullResidual.no_cols]),
+    (`BKWFullContactReserve.required, #[localName `BKWFullContactReserve.unique_colour, localName `BKWTripleContactSlots.slots, localName `BKWFourDisjointBlock.blocker, localName `BKWFourBankHall.extra]),
+    (`BKWFullContactShared.clustered, #[localName `BKWFullContactDisjoint.faulty, localName `BKWFullContactDisjoint.clean, localName `BKWFullContactDisjoint.prepare]),
+    (`BKWFullContact.adjacent, #[localName `BKWFullContactShared.clustered, localName `BKWFullContactShared.gather, localName `BKWFullContactReserve.required, localName `BKWContactStarFault.vertex]),
+    (`BKWFullContact.twelve, #[localName `BKWFullContact.adjacent]),
+    (`BKWFullContact.local_lists, #[localName `BKWFullContact.twelve, localName `BKWFullContact.adjacent]),
+    (`BKWFullContact.mixed, #[localName `BKWFullContact.local_lists]),
+    (`BKWFullContactExamples.applied, #[localName `BKWFullContactExamples.boundary, localName `BKWFullContactExamples.bipartite, localName `BKWFullContact.mixed]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -3450,6 +3647,31 @@ run_cmd do
     if (route.startsWith "BKWSparseTail") then
       rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
         "bkw_sparse_tail uses a different colouring route"
+    if (route.startsWith "BKWMixedHoldArm." || route.startsWith "BKWMixedHoldReserve." || route.startsWith "BKWMixedHoldCount." || route.startsWith "BKWMixedHoldBatch." || route.startsWith "BKWMixedHoldPalette." || route.startsWith "BKWMixedHoldLate." || route.startsWith "BKWMixedHoldSync." || route.startsWith "BKWMixedHoldFinish." || route.startsWith "BKWMixedHoldFour." || route.startsWith "BKWMixedHoldTwo." || route.startsWith "BKWMixedHoldResult." || route.startsWith "BKWMixedHoldExample.") then
+      rejected := forbid rejected #[localName `JMSBoundSubcubic.subcubic, localName `BKWRegularLists.regular_iff, localName `BKWMixedDoubleReduction.cubic]
+        "bkw_threshold_kernel_hold uses a different colouring route"
+    -- The longer prefix must report its own reason before the shared family guard.
+    if (route.startsWith "BKWContactStar") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_contact_star uses a different colouring route"
+    if (route.startsWith "BKWContact") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_hard_contact uses a different colouring route"
+    if (route.startsWith "BKWMixedThetaPath." || route.startsWith "BKWMixedThetaRigidity." || route.startsWith "BKWMixedThetaGuard." || route.startsWith "BKWMixedThetaChange." || route.startsWith "BKWMixedThetaSolve." || route.startsWith "BKWMixedThetaShared." || route.startsWith "BKWMixedThetaDiagonal." || route.startsWith "BKWMixedThetaSquare." || route.startsWith "BKWMixedThetaMissing." || route.startsWith "BKWMixedThetaCommon." || route.startsWith "BKWMixedThetaExample.") then
+      rejected := forbid rejected #[localName `JMSBoundSubcubic.subcubic, localName `BKWRegularLists.regular_iff, localName `BKWMixedDoubleReduction.cubic]
+        "bkw_threshold_kernel_theta uses a different colouring route"
+    if (route.startsWith "BKWMixedTenShape." || route.startsWith "BKWMixedTenBank." || route.startsWith "BKWMixedTenHoles." || route.startsWith "BKWMixedTenSize." || route.startsWith "BKWMixedTenTriple." || route.startsWith "BKWMixedTenAssign." || route.startsWith "BKWMixedTenLeg." || route.startsWith "BKWMixedTenMiddle." || route.startsWith "BKWMixedTenPlan." || route.startsWith "BKWMixedTenFree." || route.startsWith "BKWMixedTenPalette." || route.startsWith "BKWMixedTenRepaint." || route.startsWith "BKWMixedTenGap." || route.startsWith "BKWMixedTenCommon." || route.startsWith "BKWMixedTenPrepare." || route.startsWith "BKWMixedTenFinish." || route.startsWith "BKWMixedTenResult." || route.startsWith "BKWMixedTenExample.") then
+      rejected := forbid rejected #[localName `JMSBoundSubcubic.subcubic, localName `BKWRegularLists.regular_iff, localName `BKWMixedDoubleReduction.cubic]
+        "bkw_threshold_kernel_ten uses a different colouring route"
+    if (route.startsWith "BKWMixedFifteenSmall." || route.startsWith "BKWMixedFifteenCount." || route.startsWith "BKWMixedFifteenPaint." || route.startsWith "BKWMixedFifteenResult." || route.startsWith "BKWMixedFifteenExample.") then
+      rejected := forbid rejected #[localName `JMSBoundSubcubic.subcubic, localName `BKWRegularLists.regular_iff, localName `BKWMixedDoubleReduction.cubic]
+        "bkw_threshold_kernel_fifteen uses a different colouring route"
+    if (route.startsWith "BKWTripleContact") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_triple_contact uses a different colouring route"
+    if (route.startsWith "BKWFullContact") then
+      rejected := forbid rejected #[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad]
+        "bkw_full_contact uses a different colouring route"
     let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
           "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => route.startsWith n)
     if obstruction then
