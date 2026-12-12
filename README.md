@@ -122,7 +122,7 @@ python3 scripts/verify.py
 定理 6.1 的独立审计检查平方自由系数、组合零点定理、非空边集和端点度数，并检查传递依赖中的外部正则子图定理。
 定理 6.3 的审计追踪坐标翻转、原点消去、关键系数和组合零点定理，并单独核验坐标面构造独立于下界。
 定理 7.2 的审计检查边集展开、逐点入出度平衡、整数系数差与顶点编号符号，以及整数网格给出的合法着色。
-验证自动运行 748 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
+验证自动运行 1656 个临时负例，确认导入旧和集模块或省略必要证明步骤会被拒绝。
 失败会把报告状态改为 `failed`，不会保留旧的成功标记。报告只对其中记录的源码哈希有效。
 声明与论文语义是否一致仍要查看人工对照说明。
 
@@ -235,3 +235,77 @@ BKW 猜想 C 的共同边调色板和逐点调色板情形有可执行的顶点�
 [任意部分匹配的素数阶列表预算与三颗星反例](papers/bkw-arbitrary-matching-lists.md)
 
 两岸各六个顶点时，七阶归约拉丁方有符号差 276480 给出图系数 199065600。左岸六色、右岸八色、每条边七色可保证列表全着色。[六阶完全二部图的列表全着色](papers/bkw-six-square.md)
+
+[三色列表二部反例的最小阶与方形图的精确预算](papers/hmt-three-choosability.md)
+
+[二部列表反例阶数递推和具体的 40、304 阶列表](papers/hmt-recurrence.md)
+
+[非对称列表的乘积门槛及八点以内的全着色应用](papers/ack-asymmetric-threshold.md)
+
+[固定调色板的推论 1.1、1.2 与方形图的精确顶点预算](papers/hmt-fixed-palette.md)
+
+[八个顶点以内简单二部图的猜想 C 混合预算、立方体和两份系数证书](papers/bkw-eight-vertices.md)
+
+[任意正阶的整数折叠系数与复合模数边界](papers/bkw-integer-folded-coefficient.md)
+
+[素数阶方图的可执行求解器、输入长度界和分量限制](papers/bkw-prime-solver.md)
+
+[任意实际颜色的素数阶和非方形求解器与参数化费用](papers/bkw-named-lists.md)
+
+[九点以内的混合列表预算、五种缺列型与小核连通分量](papers/bkw-nine-vertices.md)
+
+[矩形图的三角边列表、逐行短边与可执行列选择](papers/cgmn-triangular-lists.md)
+
+[十点三正则宿主的混合列表全着色和普通全色数](papers/bkw-ten-cubic-hosts.md)
+
+[部分替换图的外部着色延伸、列表上界与精确色数](papers/cgmn-partial-upper.md)
+
+[任意阶小核分量的原色求解、分量局部预算及多项式成本](papers/bkw-component-solver.md)
+
+[十点三度简单二部图、五宿主分类与核分量推论](papers/bkw-ten-subcubic.md)
+
+[十点高次数简单二部图、四点岸及 ACK 命题 19 的二色阈值](papers/bkw-ten-high-degree.md)
+
+[矩形上任意 t−1 个短列表与全长列的密度条件](papers/cgmn-short-density.md)
+
+[替换图上连接边的损失计数、关联边分配与局部预算求解](papers/cgmn-connector-budgets.md)
+
+[六阶矩形的分岸列表、分量独立方向与核外逐点预算](papers/bkw-six-core-profile.md)
+
+[十点皇冠图的五色列表全着色](papers/bkw-crown-five.md)
+
+[奇素数阶幂等拉丁方的行列符号和与两次平移归约](papers/bkw-prime-crown-excess.md)
+
+[奇素数阶皇冠图的精确列表全色数](papers/bkw-crown-general.md)
+
+[四点岸、最大度至多四的简单二部图与四乘六的三类构形](papers/bkw-four-shore-degree-four.md)
+
+[皇冠图多项式的精确系数与奇素数整除次数](papers/bkw-crown-exact.md)
+
+[四阶幂等拉丁方分类与立方体图系数核对](papers/bkw-crown-four.md)
+
+[一至五阶皇冠图的统一界与二阶例外](papers/bkw-crown-boundary.md)
+
+[十点简单二部图归约到一个十九边宿主与稠密情形](papers/bkw-ten-five-reduction.md)
+
+[奇素数加一阶皇冠图与拉丁方升阶](papers/bkw-crown-plus.md)
+
+[任意阶的四点岸、列表缺额与度数和阶数的充分条件](papers/bkw-four-width.md)
+
+[素数阶及升一阶皇冠图的系数模素数平方](papers/bkw-crown-residue.md)
+
+[二元列表的一单位缺额精确门槛与十七点全着色应用](papers/ack-binary-deficit.md)
+
+[皇冠图系数与幂等方符号和的素数整除分类](papers/bkw-crown-divisor.md)
+
+[十九边五乘五宿主图的六点差分证书与列表全着色](papers/bkw-host-four.md)
+
+[十点以内全部简单二部图的列表全着色及二核分量推论](papers/bkw-ten-final.md)
+
+[补图完美匹配与正则二部端点表的精确列表界](papers/bkw-crown-host.md)
+
+[皇冠图嵌入的 Hall 障碍与无四圈推论](papers/bkw-crown-hall.md)
+
+[简单支撑 2-核统一列表回填与饱和平行边束判据](papers/bkw-crown-core.md)
+
+[任意无自环多重图两种全色数的 2-核精确公式](papers/bkw-crown-numbers.md)

@@ -1,211 +1,141 @@
-✔ [1114/1114] Built MathPapers.Combinatorics.BKWLatinBorder
 Build completed successfully.
-K6_MODULE_OK BKWLatinBorder mode=lake wall_seconds=2.32 sampled_peak_MiB=1284.8
-✔ [1115/1115] Built MathPapers.Combinatorics.BKWLatinSign
+K6_MODULE_OK BKWLatinBorder mode=lake wall_seconds=1.12 sampled_peak_MiB=391.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSign mode=lake wall_seconds=2.33 sampled_peak_MiB=1287.1
-✔ [1116/1116] Built MathPapers.Combinatorics.BKWLatinRelabel
+K6_MODULE_OK BKWLatinSign mode=lake wall_seconds=1.28 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinRelabel mode=lake wall_seconds=2.78 sampled_peak_MiB=1284.1
-✔ [1117/1117] Built MathPapers.Combinatorics.BKWLatinTrade
+K6_MODULE_OK BKWLatinRelabel mode=lake wall_seconds=1.28 sampled_peak_MiB=392.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinTrade mode=lake wall_seconds=3.25 sampled_peak_MiB=1300.2
-✔ [1118/1118] Built MathPapers.Combinatorics.BKWLatinTypes
+K6_MODULE_OK BKWLatinTrade mode=lake wall_seconds=1.27 sampled_peak_MiB=393.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinTypes mode=lake wall_seconds=3.56 sampled_peak_MiB=1386.5
-✔ [1119/1119] Built MathPapers.Combinatorics.BKWLatinIndex
+K6_MODULE_OK BKWLatinTypes mode=lake wall_seconds=1.28 sampled_peak_MiB=393.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinIndex mode=lake wall_seconds=2.63 sampled_peak_MiB=1311.0
-✔ [1120/1120] Built MathPapers.Combinatorics.BKWLatinRowBlocks
+K6_MODULE_OK BKWLatinIndex mode=lake wall_seconds=1.44 sampled_peak_MiB=393.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowBlocks mode=lake wall_seconds=2.02 sampled_peak_MiB=1260.1
-✔ [1121/1121] Built MathPapers.Combinatorics.BKWLatinRowCert0
+K6_MODULE_OK BKWLatinRowBlocks mode=lake wall_seconds=1.28 sampled_peak_MiB=391.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert0 mode=lake wall_seconds=6.03 sampled_peak_MiB=1692.8
-✔ [1122/1122] Built MathPapers.Combinatorics.BKWLatinRowCert1
+K6_MODULE_OK BKWLatinRowCert0 mode=lake wall_seconds=1.29 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert1 mode=lake wall_seconds=10.67 sampled_peak_MiB=1893.9
-✔ [1123/1123] Built MathPapers.Combinatorics.BKWLatinRowCert2
+K6_MODULE_OK BKWLatinRowCert1 mode=lake wall_seconds=1.28 sampled_peak_MiB=392.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert2 mode=lake wall_seconds=15.60 sampled_peak_MiB=2186.1
-✔ [1124/1124] Built MathPapers.Combinatorics.BKWLatinRowCert3
+K6_MODULE_OK BKWLatinRowCert2 mode=lake wall_seconds=1.27 sampled_peak_MiB=393.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert3 mode=lake wall_seconds=20.69 sampled_peak_MiB=2433.7
-✔ [1125/1125] Built MathPapers.Combinatorics.BKWLatinRowCert4
+K6_MODULE_OK BKWLatinRowCert3 mode=lake wall_seconds=1.12 sampled_peak_MiB=391.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert4 mode=lake wall_seconds=28.25 sampled_peak_MiB=2677.7
-✔ [1126/1126] Built MathPapers.Combinatorics.BKWLatinRowCert5
+K6_MODULE_OK BKWLatinRowCert4 mode=lake wall_seconds=1.12 sampled_peak_MiB=391.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinRowCert5 mode=lake wall_seconds=34.33 sampled_peak_MiB=2951.6
-✔ [1128/1128] Built MathPapers.Combinatorics.BKWLatinClassify
+K6_MODULE_OK BKWLatinRowCert5 mode=lake wall_seconds=1.13 sampled_peak_MiB=392.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinClassify mode=lake wall_seconds=2.94 sampled_peak_MiB=1288.8
-✔ [1116/1116] Built MathPapers.Combinatorics.BKWLatinSevenFiber
+K6_MODULE_OK BKWLatinClassify mode=lake wall_seconds=1.28 sampled_peak_MiB=391.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenFiber mode=lake wall_seconds=2.33 sampled_peak_MiB=1287.9
-✔ [1117/1117] Built MathPapers.Combinatorics.BKWLatinSevenRows
+K6_MODULE_OK BKWLatinSevenFiber mode=lake wall_seconds=1.12 sampled_peak_MiB=391.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenRows mode=lake wall_seconds=2.47 sampled_peak_MiB=1289.2
-✔ [1118/1118] Built MathPapers.Combinatorics.BKWLatinSevenMasks
+K6_MODULE_OK BKWLatinSevenRows mode=lake wall_seconds=1.42 sampled_peak_MiB=392.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenMasks mode=lake wall_seconds=2.32 sampled_peak_MiB=1308.7
-✔ [1119/1119] Built MathPapers.Combinatorics.BKWLatinSevenCover
+K6_MODULE_OK BKWLatinSevenMasks mode=lake wall_seconds=1.27 sampled_peak_MiB=393.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCover mode=lake wall_seconds=2.16 sampled_peak_MiB=1300.7
-✔ [1118/1118] Built MathPapers.Combinatorics.BKWLatinSevenCatalogue
+K6_MODULE_OK BKWLatinSevenCover mode=lake wall_seconds=1.28 sampled_peak_MiB=392.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCatalogue mode=lake wall_seconds=2.17 sampled_peak_MiB=1285.4
-✔ [1121/1121] Built MathPapers.Combinatorics.BKWLatinSevenJoin
+K6_MODULE_OK BKWLatinSevenCatalogue mode=lake wall_seconds=1.28 sampled_peak_MiB=392.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenJoin mode=lake wall_seconds=2.32 sampled_peak_MiB=1298.0
-✔ [1122/1122] Built MathPapers.Combinatorics.BKWLatinSevenCertificate
+K6_MODULE_OK BKWLatinSevenJoin mode=lake wall_seconds=1.28 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCertificate mode=lake wall_seconds=2.32 sampled_peak_MiB=1305.8
-✔ [1123/1123] Built MathPapers.Combinatorics.BKWLatinSevenLookup
+K6_MODULE_OK BKWLatinSevenCertificate mode=lake wall_seconds=1.28 sampled_peak_MiB=392.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLookup mode=lake wall_seconds=2.32 sampled_peak_MiB=1297.7
-✔ [1122/1122] Built MathPapers.Combinatorics.BKWLatinSevenData0
+K6_MODULE_OK BKWLatinSevenLookup mode=lake wall_seconds=1.28 sampled_peak_MiB=392.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData0 mode=lake wall_seconds=10.05 sampled_peak_MiB=2103.4
-✔ [1123/1123] Built MathPapers.Combinatorics.BKWLatinSevenData1
+K6_MODULE_OK BKWLatinSevenData0 mode=lake wall_seconds=1.41 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData1 mode=lake wall_seconds=8.83 sampled_peak_MiB=2056.8
-✔ [1124/1124] Built MathPapers.Combinatorics.BKWLatinSevenData2
+K6_MODULE_OK BKWLatinSevenData1 mode=lake wall_seconds=1.58 sampled_peak_MiB=392.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData2 mode=lake wall_seconds=8.98 sampled_peak_MiB=2059.1
-✔ [1125/1125] Built MathPapers.Combinatorics.BKWLatinSevenData3
+K6_MODULE_OK BKWLatinSevenData2 mode=lake wall_seconds=1.44 sampled_peak_MiB=394.3
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData3 mode=lake wall_seconds=8.66 sampled_peak_MiB=2031.8
-✔ [1126/1126] Built MathPapers.Combinatorics.BKWLatinSevenData4
+K6_MODULE_OK BKWLatinSevenData3 mode=lake wall_seconds=1.28 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenData4 mode=lake wall_seconds=8.96 sampled_peak_MiB=1988.2
-✔ [1129/1129] Built MathPapers.Combinatorics.BKWLatinSevenTree
+K6_MODULE_OK BKWLatinSevenData4 mode=lake wall_seconds=1.29 sampled_peak_MiB=392.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenTree mode=lake wall_seconds=7.58 sampled_peak_MiB=1656.8
-✔ [1120/1120] Built MathPapers.Combinatorics.BKWLatinSevenXor
+K6_MODULE_OK BKWLatinSevenTree mode=lake wall_seconds=1.28 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenXor mode=lake wall_seconds=2.00 sampled_peak_MiB=1262.4
-✔ [1123/1123] Built MathPapers.Combinatorics.BKWLatinSevenFactors
+K6_MODULE_OK BKWLatinSevenXor mode=lake wall_seconds=1.43 sampled_peak_MiB=392.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenFactors mode=lake wall_seconds=2.32 sampled_peak_MiB=1324.4
-✔ [1124/1124] Built MathPapers.Combinatorics.BKWLatinSevenMatch
+K6_MODULE_OK BKWLatinSevenFactors mode=lake wall_seconds=1.42 sampled_peak_MiB=391.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenMatch mode=lake wall_seconds=2.02 sampled_peak_MiB=1278.9
-✔ [1125/1125] Built MathPapers.Combinatorics.BKWLatinSevenWeight
+K6_MODULE_OK BKWLatinSevenMatch mode=lake wall_seconds=1.28 sampled_peak_MiB=393.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenWeight mode=lake wall_seconds=2.32 sampled_peak_MiB=1327.2
-✔ [1126/1126] Built MathPapers.Combinatorics.BKWLatinSevenJoinSum
+K6_MODULE_OK BKWLatinSevenWeight mode=lake wall_seconds=0.96 sampled_peak_MiB=392.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenJoinSum mode=lake wall_seconds=2.01 sampled_peak_MiB=1295.0
-✔ [1119/1119] Built MathPapers.Combinatorics.BKWLatinSevenSum
+K6_MODULE_OK BKWLatinSevenJoinSum mode=lake wall_seconds=0.96 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenSum mode=lake wall_seconds=2.01 sampled_peak_MiB=1275.4
-✔ [1128/1128] Built MathPapers.Combinatorics.BKWLatinSevenCorrect
+K6_MODULE_OK BKWLatinSevenSum mode=lake wall_seconds=0.96 sampled_peak_MiB=391.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCorrect mode=lake wall_seconds=2.32 sampled_peak_MiB=1309.4
-✔ [1131/1131] Built MathPapers.Combinatorics.BKWLatinSevenChunks
+K6_MODULE_OK BKWLatinSevenCorrect mode=lake wall_seconds=0.96 sampled_peak_MiB=390.9
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenChunks mode=lake wall_seconds=2.01 sampled_peak_MiB=1263.5
-✔ [1138/1138] Built MathPapers.Combinatorics.BKWLatinSevenLast0
+K6_MODULE_OK BKWLatinSevenChunks mode=lake wall_seconds=0.96 sampled_peak_MiB=392.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast0 mode=lake wall_seconds=5.27 sampled_peak_MiB=1586.5
-✔ [1139/1139] Built MathPapers.Combinatorics.BKWLatinSevenLast1
+K6_MODULE_OK BKWLatinSevenLast0 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast1 mode=lake wall_seconds=5.57 sampled_peak_MiB=1704.0
-✔ [1140/1140] Built MathPapers.Combinatorics.BKWLatinSevenLast2
+K6_MODULE_OK BKWLatinSevenLast1 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast2 mode=lake wall_seconds=5.73 sampled_peak_MiB=1714.1
-✔ [1141/1141] Built MathPapers.Combinatorics.BKWLatinSevenLast3
+K6_MODULE_OK BKWLatinSevenLast2 mode=lake wall_seconds=0.96 sampled_peak_MiB=390.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast3 mode=lake wall_seconds=6.17 sampled_peak_MiB=1615.6
-✔ [1142/1142] Built MathPapers.Combinatorics.BKWLatinSevenLast4
+K6_MODULE_OK BKWLatinSevenLast3 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast4 mode=lake wall_seconds=5.89 sampled_peak_MiB=1595.4
-✔ [1143/1143] Built MathPapers.Combinatorics.BKWLatinSevenLast5
+K6_MODULE_OK BKWLatinSevenLast4 mode=lake wall_seconds=1.41 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast5 mode=lake wall_seconds=5.27 sampled_peak_MiB=1629.7
-✔ [1144/1144] Built MathPapers.Combinatorics.BKWLatinSevenLast6
+K6_MODULE_OK BKWLatinSevenLast5 mode=lake wall_seconds=1.28 sampled_peak_MiB=391.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast6 mode=lake wall_seconds=5.57 sampled_peak_MiB=1666.1
-✔ [1145/1145] Built MathPapers.Combinatorics.BKWLatinSevenLast7
+K6_MODULE_OK BKWLatinSevenLast6 mode=lake wall_seconds=1.44 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLast7 mode=lake wall_seconds=2.94 sampled_peak_MiB=1363.6
-✔ [1146/1146] Built MathPapers.Combinatorics.BKWLatinSevenLastTable
+K6_MODULE_OK BKWLatinSevenLast7 mode=lake wall_seconds=1.28 sampled_peak_MiB=393.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenLastTable mode=lake wall_seconds=2.16 sampled_peak_MiB=1306.3
-✔ [1147/1147] Built MathPapers.Combinatorics.BKWLatinSevenEarly0
+K6_MODULE_OK BKWLatinSevenLastTable mode=lake wall_seconds=1.28 sampled_peak_MiB=392.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly0 mode=lake wall_seconds=4.33 sampled_peak_MiB=1519.6
-✔ [1148/1148] Built MathPapers.Combinatorics.BKWLatinSevenEarly1
+K6_MODULE_OK BKWLatinSevenEarly0 mode=lake wall_seconds=1.27 sampled_peak_MiB=393.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly1 mode=lake wall_seconds=4.48 sampled_peak_MiB=1519.5
-✔ [1149/1149] Built MathPapers.Combinatorics.BKWLatinSevenEarly2
+K6_MODULE_OK BKWLatinSevenEarly1 mode=lake wall_seconds=1.12 sampled_peak_MiB=390.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly2 mode=lake wall_seconds=4.47 sampled_peak_MiB=1484.3
-✔ [1150/1150] Built MathPapers.Combinatorics.BKWLatinSevenEarly3
+K6_MODULE_OK BKWLatinSevenEarly2 mode=lake wall_seconds=1.28 sampled_peak_MiB=391.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly3 mode=lake wall_seconds=4.17 sampled_peak_MiB=1521.2
-✔ [1151/1151] Built MathPapers.Combinatorics.BKWLatinSevenEarly4
+K6_MODULE_OK BKWLatinSevenEarly3 mode=lake wall_seconds=1.58 sampled_peak_MiB=392.6
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly4 mode=lake wall_seconds=4.17 sampled_peak_MiB=1511.5
-✔ [1152/1152] Built MathPapers.Combinatorics.BKWLatinSevenEarly5
+K6_MODULE_OK BKWLatinSevenEarly4 mode=lake wall_seconds=1.58 sampled_peak_MiB=393.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly5 mode=lake wall_seconds=4.18 sampled_peak_MiB=1512.2
-✔ [1153/1153] Built MathPapers.Combinatorics.BKWLatinSevenEarly6
+K6_MODULE_OK BKWLatinSevenEarly5 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly6 mode=lake wall_seconds=4.17 sampled_peak_MiB=1532.8
-✔ [1154/1154] Built MathPapers.Combinatorics.BKWLatinSevenEarly7
+K6_MODULE_OK BKWLatinSevenEarly6 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenEarly7 mode=lake wall_seconds=2.63 sampled_peak_MiB=1357.1
-✔ [1155/1155] Built MathPapers.Combinatorics.BKWLatinSevenFirstTable
+K6_MODULE_OK BKWLatinSevenEarly7 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenFirstTable mode=lake wall_seconds=2.02 sampled_peak_MiB=1297.8
-✔ [1156/1156] Built MathPapers.Combinatorics.BKWLatinSevenCount0
+K6_MODULE_OK BKWLatinSevenFirstTable mode=lake wall_seconds=1.27 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount0 mode=lake wall_seconds=30.28 sampled_peak_MiB=2406.8
-✔ [1157/1157] Built MathPapers.Combinatorics.BKWLatinSevenCount1
+K6_MODULE_OK BKWLatinSevenCount0 mode=lake wall_seconds=1.73 sampled_peak_MiB=392.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount1 mode=lake wall_seconds=28.16 sampled_peak_MiB=2497.8
-✔ [1158/1158] Built MathPapers.Combinatorics.BKWLatinSevenCount2
+K6_MODULE_OK BKWLatinSevenCount1 mode=lake wall_seconds=0.95 sampled_peak_MiB=390.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount2 mode=lake wall_seconds=26.13 sampled_peak_MiB=2494.3
-✔ [1159/1159] Built MathPapers.Combinatorics.BKWLatinSevenCount3
+K6_MODULE_OK BKWLatinSevenCount2 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount3 mode=lake wall_seconds=29.13 sampled_peak_MiB=2492.8
-✔ [1160/1160] Built MathPapers.Combinatorics.BKWLatinSevenCount4
+K6_MODULE_OK BKWLatinSevenCount3 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount4 mode=lake wall_seconds=29.37 sampled_peak_MiB=2434.6
-✔ [1161/1161] Built MathPapers.Combinatorics.BKWLatinSevenCount5
+K6_MODULE_OK BKWLatinSevenCount4 mode=lake wall_seconds=1.12 sampled_peak_MiB=392.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount5 mode=lake wall_seconds=30.71 sampled_peak_MiB=2503.5
-✔ [1162/1162] Built MathPapers.Combinatorics.BKWLatinSevenCount6
+K6_MODULE_OK BKWLatinSevenCount5 mode=lake wall_seconds=0.96 sampled_peak_MiB=390.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount6 mode=lake wall_seconds=30.19 sampled_peak_MiB=2550.4
-✔ [1163/1163] Built MathPapers.Combinatorics.BKWLatinSevenCount7
+K6_MODULE_OK BKWLatinSevenCount6 mode=lake wall_seconds=1.12 sampled_peak_MiB=393.0
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount7 mode=lake wall_seconds=30.45 sampled_peak_MiB=2485.1
-✔ [1164/1164] Built MathPapers.Combinatorics.BKWLatinSevenCount8
+K6_MODULE_OK BKWLatinSevenCount7 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.5
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount8 mode=lake wall_seconds=26.48 sampled_peak_MiB=2449.8
-✔ [1165/1165] Built MathPapers.Combinatorics.BKWLatinSevenCount9
+K6_MODULE_OK BKWLatinSevenCount8 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.4
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount9 mode=lake wall_seconds=27.12 sampled_peak_MiB=2491.4
-✔ [1166/1166] Built MathPapers.Combinatorics.BKWLatinSevenCount10
+K6_MODULE_OK BKWLatinSevenCount9 mode=lake wall_seconds=0.96 sampled_peak_MiB=393.2
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount10 mode=lake wall_seconds=27.93 sampled_peak_MiB=2536.4
-✔ [1167/1167] Built MathPapers.Combinatorics.BKWLatinSevenCount11
+K6_MODULE_OK BKWLatinSevenCount10 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount11 mode=lake wall_seconds=33.62 sampled_peak_MiB=2480.3
-✔ [1168/1168] Built MathPapers.Combinatorics.BKWLatinSevenCount12
+K6_MODULE_OK BKWLatinSevenCount11 mode=lake wall_seconds=1.11 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount12 mode=lake wall_seconds=31.81 sampled_peak_MiB=2444.9
-✔ [1169/1169] Built MathPapers.Combinatorics.BKWLatinSevenCount13
+K6_MODULE_OK BKWLatinSevenCount12 mode=lake wall_seconds=0.96 sampled_peak_MiB=392.1
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount13 mode=lake wall_seconds=32.50 sampled_peak_MiB=2451.6
-✔ [1170/1170] Built MathPapers.Combinatorics.BKWLatinSevenCount14
+K6_MODULE_OK BKWLatinSevenCount13 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.8
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenCount14 mode=lake wall_seconds=20.61 sampled_peak_MiB=2144.5
-✔ [1171/1171] Built MathPapers.Combinatorics.BKWLatinSevenValue
+K6_MODULE_OK BKWLatinSevenCount14 mode=lake wall_seconds=0.96 sampled_peak_MiB=391.7
 Build completed successfully.
-K6_MODULE_OK BKWLatinSevenValue mode=lake wall_seconds=2.71 sampled_peak_MiB=1280.1
-K6_CERTIFICATES_OK 7b8ba6b50f84df05ef3dd17c5a0655b65c737bf659d9d5772a79a4520d0350a7 modules=70 mode=lake wall_seconds=742.29 sampled_peak_MiB=2951.6
+K6_MODULE_OK BKWLatinSevenValue mode=lake wall_seconds=0.96 sampled_peak_MiB=392.1
+K6_CERTIFICATES_OK 7b8ba6b50f84df05ef3dd17c5a0655b65c737bf659d9d5772a79a4520d0350a7 modules=70 mode=lake wall_seconds=83.70 sampled_peak_MiB=394.3

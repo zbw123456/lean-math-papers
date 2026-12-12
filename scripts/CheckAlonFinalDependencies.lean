@@ -85,6 +85,221 @@ import MathPapers.Combinatorics.BKWPrimeFoldedExamples
 import MathPapers.Combinatorics.BKWPrimeSquare
 import MathPapers.Combinatorics.BKWMatchingExamples
 import MathPapers.Combinatorics.BKWSixSix
+import MathPapers.Combinatorics.HMTPartitionLayers
+import MathPapers.Combinatorics.HMTMinimalPalette
+import MathPapers.Combinatorics.HMTSmallOrders
+import MathPapers.Combinatorics.HMTThirteenReduction
+import MathPapers.Combinatorics.HMTNineOverlap
+import MathPapers.Combinatorics.HMTNineLinear
+import MathPapers.Combinatorics.HMTNineSixSeven
+import MathPapers.Combinatorics.HMTNineExamples
+import MathPapers.Combinatorics.HMTTheoremTwo
+import MathPapers.Combinatorics.HMTSelectorParity
+import MathPapers.Combinatorics.HMTParityCount
+import MathPapers.Combinatorics.HMTRecurrenceRows
+import MathPapers.Combinatorics.HMTRecurrenceConstruction
+import MathPapers.Combinatorics.HMTBadFamilies
+import MathPapers.Combinatorics.HMTTheoremThree
+import MathPapers.Combinatorics.HMTCorollaryThree
+import MathPapers.Combinatorics.HMTSquareWitness
+import MathPapers.Combinatorics.HMTCrossLists
+import MathPapers.Combinatorics.HMTRecurrenceExamples
+import MathPapers.Combinatorics.ACKTransversals
+import MathPapers.Combinatorics.ACKProductLists
+import MathPapers.Combinatorics.ACKResidualShore
+import MathPapers.Combinatorics.BKWFourSubgraphs
+import MathPapers.Combinatorics.HMTLayerOrders
+import MathPapers.Combinatorics.HMTPropertyB
+import MathPapers.Combinatorics.HMTMiddleProduct
+import MathPapers.Combinatorics.HMTSquareBudgets
+import MathPapers.Combinatorics.BKWCubicResidual
+import MathPapers.Combinatorics.BKWCubicShores
+import MathPapers.Combinatorics.BKWCubicThreeFour
+import MathPapers.Combinatorics.BKWCubicSmallOrder
+import MathPapers.Combinatorics.BKWCubicGrid
+import MathPapers.Combinatorics.BKWCubicPullback
+import MathPapers.Combinatorics.BKWCubicCube
+import MathPapers.Combinatorics.BKWCubicSplit
+import MathPapers.Combinatorics.BKWCubicPatterns
+import MathPapers.Combinatorics.BKWCubicTwins
+import MathPapers.Combinatorics.BKWCubicTableIndex
+import MathPapers.Combinatorics.BKWCubicSubgraph
+import MathPapers.Combinatorics.BKWCubicHostCover
+import MathPapers.Combinatorics.BKWCubicEight
+import MathPapers.Combinatorics.BKWCubicChoiceSearch
+import MathPapers.Combinatorics.BKWCubicSearchTime
+import MathPapers.Combinatorics.BKWCubicAlgorithm
+import MathPapers.Combinatorics.BKWCubicRuns
+import MathPapers.Combinatorics.BKWIntegerFoldedExamples
+import MathPapers.Combinatorics.BKWTrimRows
+import MathPapers.Combinatorics.BKWTrimSearch
+import MathPapers.Combinatorics.BKWPrimeSearch
+import MathPapers.Combinatorics.BKWPrimeComponents
+import MathPapers.Combinatorics.CGMNRectangleSearch
+import MathPapers.Combinatorics.BKWColorLabels
+import MathPapers.Combinatorics.BKWPaletteSolver
+import MathPapers.Combinatorics.BKWPaletteWork
+import MathPapers.Combinatorics.BKWPaletteCost
+import MathPapers.Combinatorics.BKWNamedLists
+import MathPapers.Combinatorics.BKWTwoHighShore
+import MathPapers.Combinatorics.BKWCubicNineOrder
+import MathPapers.Combinatorics.BKWComponentAssembly
+import MathPapers.Combinatorics.BKWSmallComponents
+import MathPapers.Combinatorics.BKWPartialHost
+import MathPapers.Combinatorics.BKWFourFivePatterns
+import MathPapers.Combinatorics.BKWLightGrid
+import MathPapers.Combinatorics.BKWLightGridBridge
+import MathPapers.Combinatorics.BKWFourFiveBlocks
+import MathPapers.Combinatorics.BKWFourFiveCollision
+import MathPapers.Combinatorics.BKWFourFiveHosts
+import MathPapers.Combinatorics.BKWFourFiveTransfer
+import MathPapers.Combinatorics.BKWMixedNine
+import MathPapers.Combinatorics.BKWMixedNineAlgorithm
+import MathPapers.Combinatorics.BKWMixedNineExamples
+import MathPapers.Combinatorics.CGMNTailRectangle
+import MathPapers.Combinatorics.CGMNProfileMinimum
+import MathPapers.Combinatorics.CGMNColumnSelection
+import MathPapers.Combinatorics.CGMNShortRows
+import MathPapers.Combinatorics.CGMNProfileSearch
+import MathPapers.Combinatorics.CGMNColumnAlgorithm
+import MathPapers.Combinatorics.CGMNColumnCorrect
+import MathPapers.Combinatorics.CGMNRecognizedRectangle
+import MathPapers.Combinatorics.BKWCubicTenHosts
+import MathPapers.Combinatorics.BKWRegularShoreEquality
+import MathPapers.Combinatorics.BKWCubicTenOrdinary
+import MathPapers.Combinatorics.BKWTenMissingCycleBlocks
+import MathPapers.Combinatorics.BKWTenMissingSplitBlocks
+import MathPapers.Combinatorics.BKWTenMissingCycle
+import MathPapers.Combinatorics.BKWTenMissingSplit
+import MathPapers.Combinatorics.BKWCubicTenBounds
+import MathPapers.Combinatorics.BKWCubicTenAlgorithms
+import MathPapers.Combinatorics.CGMNPartialGlue
+import MathPapers.Combinatorics.CGMNExteriorStars
+import MathPapers.Combinatorics.CGMNPartialBlockJoin
+import MathPapers.Combinatorics.CGMNPartialListUpper
+import MathPapers.Combinatorics.CGMNPartialEqual
+import MathPapers.Combinatorics.CGMNPartialComplete
+import MathPapers.Combinatorics.CGMNPartialBipartition
+import MathPapers.Combinatorics.CGMNPartialTransfer
+import MathPapers.Combinatorics.CGMNPartialShortBlocks
+import MathPapers.Combinatorics.CGMNPartialColorSearch
+import MathPapers.Combinatorics.CGMNPartialNumbering
+import MathPapers.Combinatorics.BKWComponentTables
+import MathPapers.Combinatorics.BKWComponentSearch
+import MathPapers.Combinatorics.BKWComponentWork
+import MathPapers.Combinatorics.BKWComponentBound
+import MathPapers.Combinatorics.BKWComponentCore
+import MathPapers.Combinatorics.BKWComponentClock
+import MathPapers.Combinatorics.BKWComponentCoreClock
+import MathPapers.Combinatorics.BKWComponentExamples
+import MathPapers.Combinatorics.BKWCubicTenShores
+import MathPapers.Combinatorics.BKWCubicTenPeel
+import MathPapers.Combinatorics.BKWCubicTenExceptions
+import MathPapers.Combinatorics.BKWCubicTenBoardData
+import MathPapers.Combinatorics.BKWCubicTenBoardCase0
+import MathPapers.Combinatorics.BKWCubicTenBoardCase1
+import MathPapers.Combinatorics.BKWCubicTenBoardCase2
+import MathPapers.Combinatorics.BKWCubicTenBoardProof
+import MathPapers.Combinatorics.BKWCubicTenBoardCover
+import MathPapers.Combinatorics.BKWCubicTenHostFamily
+import MathPapers.Combinatorics.BKWCubicTenTransfer
+import MathPapers.Combinatorics.BKWCubicTenCore
+import MathPapers.Combinatorics.BKWCubicTen
+import MathPapers.Combinatorics.BKWCubicTenExamples
+import MathPapers.Combinatorics.ACKFourPairPacking
+import MathPapers.Combinatorics.ACKFourPairThreshold
+import MathPapers.Combinatorics.ACKFourPairBoundary
+import MathPapers.Combinatorics.BKWHardShore
+import MathPapers.Combinatorics.BKWFourShoreFive
+import MathPapers.Combinatorics.BKWTenHighOrder
+import MathPapers.Combinatorics.BKWTenHighAlgorithm
+import MathPapers.Combinatorics.BKWTenHighExamples
+import MathPapers.Combinatorics.CGMNShortDensity
+import MathPapers.Combinatorics.CGMNDensityProfile
+import MathPapers.Combinatorics.CGMNDensityBoundary
+import MathPapers.Combinatorics.CGMNDensityColoring
+import MathPapers.Combinatorics.CGMNDensityExamples
+import MathPapers.Combinatorics.CGMNConnectorLoss
+import MathPapers.Combinatorics.CGMNAssignedConnectors
+import MathPapers.Combinatorics.CGMNConnectorChoice
+import MathPapers.Combinatorics.CGMNConnectorBudget
+import MathPapers.Combinatorics.CGMNConnectorMass
+import MathPapers.Combinatorics.BKWLocalBudgetSearch
+import MathPapers.Combinatorics.CGMNConnectorAlgorithm
+import MathPapers.Combinatorics.CGMNConnectorExamples
+import MathPapers.Combinatorics.BKWCoreListProfile
+import MathPapers.Combinatorics.BKWCoreFringeBudget
+import MathPapers.Combinatorics.BKWSixSubgraphs
+import MathPapers.Combinatorics.BKWSixCoreSubgraphs
+import MathPapers.Combinatorics.BKWSixTransferEdges
+import MathPapers.Combinatorics.BKWCrown
+import MathPapers.Combinatorics.BKWCrownExamples
+import MathPapers.Combinatorics.BKWCrownOrbit
+import MathPapers.Combinatorics.BKWCrownCharacter
+import MathPapers.Combinatorics.BKWCrownFunction
+import MathPapers.Combinatorics.BKWCrownFixed
+import MathPapers.Combinatorics.BKWCrownDiagonal
+import MathPapers.Combinatorics.BKWCrownExcess
+import MathPapers.Combinatorics.BKWCrownTransport
+import MathPapers.Combinatorics.BKWCrownGeneralLists
+import MathPapers.Combinatorics.BKWTenFourResidual
+import MathPapers.Combinatorics.BKWTenFourPairs
+import MathPapers.Combinatorics.BKWTenFourForce
+import MathPapers.Combinatorics.BKWTenFourPartition
+import MathPapers.Combinatorics.BKWTenFourOne
+import MathPapers.Combinatorics.BKWTenFourTwo
+import MathPapers.Combinatorics.BKWTenFourColumns
+import MathPapers.Combinatorics.BKWTenFourShore
+import MathPapers.Combinatorics.BKWTenFourExamples
+import MathPapers.Combinatorics.BKWCrownExactPrime
+import MathPapers.Combinatorics.BKWCrownFourComparison
+import MathPapers.Combinatorics.BKWCrownBoundary
+import MathPapers.Combinatorics.BKWTenFourMaximal
+import MathPapers.Combinatorics.BKWTenFourBoardGraph
+import MathPapers.Combinatorics.BKWTenFivePeel
+import MathPapers.Combinatorics.BKWTenFiveHosts
+import MathPapers.Combinatorics.BKWTenFiveFrame
+import MathPapers.Combinatorics.BKWTenFiveShape
+import MathPapers.Combinatorics.BKWTenFiveTransfer
+import MathPapers.Combinatorics.BKWTenFiveReduction
+import MathPapers.Combinatorics.BKWTenFiveAlgorithm
+import MathPapers.Combinatorics.BKWCrownPlusPower
+import MathPapers.Combinatorics.BKWCrownPlusSmall
+import MathPapers.Combinatorics.BKWWidthPacking
+import MathPapers.Combinatorics.BKWWidthDeficit
+import MathPapers.Combinatorics.BKWWidthThreshold
+import MathPapers.Combinatorics.BKWWidthLarge
+import MathPapers.Combinatorics.BKWWidthFour
+import MathPapers.Combinatorics.BKWWidthOrder
+import MathPapers.Combinatorics.BKWCrownResidue
+import MathPapers.Combinatorics.ACKBinarySplit
+import MathPapers.Combinatorics.ACKBinaryPositive
+import MathPapers.Combinatorics.ACKBinaryExact
+import MathPapers.Combinatorics.ACKBinaryDeficit
+import MathPapers.Combinatorics.BKWCrownDivisor
+import MathPapers.Combinatorics.BKWHostSixLight
+import MathPapers.Combinatorics.BKWHostSixGrid
+import MathPapers.Combinatorics.BKWHostSixLightBridge
+import MathPapers.Combinatorics.BKWHostFourBlocks0
+import MathPapers.Combinatorics.BKWHostFourBlocks1
+import MathPapers.Combinatorics.BKWHostFourBlocks2
+import MathPapers.Combinatorics.BKWHostFourBlocks3
+import MathPapers.Combinatorics.BKWHostFourBlocks4
+import MathPapers.Combinatorics.BKWHostFourBlocks5
+import MathPapers.Combinatorics.BKWHostFourBlocks6
+import MathPapers.Combinatorics.BKWHostFourBlocks7
+import MathPapers.Combinatorics.BKWHostFourBlocks8
+import MathPapers.Combinatorics.BKWHostFourBlocks9
+import MathPapers.Combinatorics.BKWHostFourBlocks10
+import MathPapers.Combinatorics.BKWHostFourBlocks11
+import MathPapers.Combinatorics.BKWHostFourBlocks
+import MathPapers.Combinatorics.BKWHostFour
+import MathPapers.Combinatorics.BKWTenFinal
+import MathPapers.Combinatorics.BKWTenFinalCore
+import MathPapers.Combinatorics.BKWCrownHostExamples
+import MathPapers.Combinatorics.BKWCrownHallSparse
+import MathPapers.Combinatorics.BKWCrownCoreExamples
+import MathPapers.Combinatorics.BKWCrownNumbersExamples
 import Lean.Util.CollectAxioms
 
 /-! Audit the elaborated proofs, including the cited ideal characterizations.
@@ -839,6 +1054,798 @@ run_cmd do
     (`BKWSixSix.other_side_lists, #[`MathPapers.Combinatorics.BKWSixSix.side_lists]),
     (`BKWSixSix.conjecture_C_six_six, #[`MathPapers.Combinatorics.BKWSixSix.coefficient, `MathPapers.Combinatorics.BKWSquareSixConditional.mixed_of_nonzero, `MathPapers.Combinatorics.CompleteTotalLists.to_totalLegal, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
     (`BKWSixSix.sharp_budgets, #[`MathPapers.Combinatorics.BKWSquareSixConditional.sharp_budgets, `MathPapers.Combinatorics.BKWTheoremCCounterexamples.uniform_failure, `MathPapers.Combinatorics.BKWSquareBadLists.padded_failure]),
+    (`HMTPartitionLayers.containing_count, #[localName `HMTPartitionLayers.missing_count, `Finset.card_image_of_injOn]),
+    (`HMTPartitionLayers.layer_bound, #[localName `HMTPartitionLayers.covering, localName `HMTPartitionLayers.missing_count, localName `HMTPartitionLayers.containing_count]),
+    (`HMTPartitionLayers.theorem_1, #[localName `HMTPartitionLayers.layer_bound, localName `HMTPartitionLayers.swap]),
+    (`HMTMinimalPalette.minimal, #[localName `HMTMinimalPalette.merge_row, localName `HMTMinimalPalette.pullback, localName `HMTMinimalPalette.merge_less, localName `HMTMinimalPalette.pool_image]),
+    (`HMTMinimalPalette.pair_count, #[`Finset.card_biUnion_le_card_mul, `Finset.card_powersetCard]),
+    (`HMTSmallOrders.nine_only, #[localName `HMTSmallOrders.lemma_2, localName `HMTMinimalPalette.pair_count, localName `HMTPartitionLayers.theorem_1]),
+    (`HMTThirteenReduction.padded_nine, #[localName `HMTThirteenReduction.repeat_cast]),
+    (`HMTThirteenReduction.hits_thirteen, #[localName `HMTMinimalPalette.minimal, localName `HMTSmallOrders.nine_only, localName `HMTThirteenReduction.padded_nine]),
+    (`HMTThirteenReduction.complete_thirteen, #[localName `HMTThirteenReduction.hits_thirteen, localName `BKWSquareBadLists.split_iff]),
+    (`HMTTheoremTwo.rectangles, #[localName `HMTNineSixSeven.nine_six_seven, localName `HMTThirteenReduction.complete_thirteen]),
+    (`HMTTheoremTwo.bipartite_thirteen, #[localName `HMTThirteenReduction.hits_thirteen, localName `HMTTheoremTwo.certificate]),
+    (`HMTTheoremTwo.fourteen, #[localName `ERTSevenTriples.total_obstruction, localName `BKWRegularLists.regular_iff]),
+    (`HMTTheoremTwo.theorem_2, #[localName `HMTTheoremTwo.bipartite_thirteen, localName `HMTTheoremTwo.fourteen]),
+    (`HMTTheoremTwo.square_three, #[localName `HMTTheoremTwo.rectangles, localName `ERTSevenTriples.total_obstruction]),
+    (`HMTTheoremTwo.least_budget, #[localName `HMTTheoremTwo.square_three, localName `BKWRegularLists.regular_iff, localName `BKWSquareBadLists.surplus_two_iff]),
+    (`HMTNineOverlap.weight, #[localName `HMTPartitionLayers.missing_count, `Finset.card_union_add_card_inter]),
+    (`HMTNineOverlap.meeting, #[`Finset.card_biUnion]),
+    (`HMTNineOverlap.remove_one, #[localName `HMTNineOverlap.meeting, localName `HMTNineOverlap.erase_gain, localName `HMTNineOverlap.weight]),
+    (`HMTNineOverlap.heavy_bound, #[localName `HMTNineOverlap.remove_one, localName `HMTNineOverlap.erase_gain, localName `HMTNineOverlap.raw]),
+    (`HMTNineLinear.repeated, #[localName `HMTNineLinear.same_pair, localName `HMTNineLinear.shared_four, `Finset.card_le_card_of_injOn]),
+    (`HMTNineLinear.account, #[localName `HMTNineLinear.repeated, localName `HMTNineOverlap.single]),
+    (`HMTNineLinear.linear_bound, #[localName `HMTNineLinear.account]),
+    (`HMTNineSixSeven.bad_bound, #[localName `HMTNineOverlap.heavy_bound, localName `HMTNineLinear.linear_bound]),
+    (`HMTNineSixSeven.four_partition, #[localName `HMTNineSixSeven.bad_bound, localName `HMTPartitionLayers.containing_count, `Finset.sdiff_nonempty_of_card_lt_card]),
+    (`HMTNineSixSeven.nine_six_seven, #[localName `HMTNineSixSeven.four_partition]),
+    (`HMTSelectorParity.covers, #[localName `HMTSelectorParity.can_choose, localName `HMTSelectorParity.toggle_parity, localName `HMTSelectorParity.mirror_toggle]),
+    (`HMTParityCount.inside_count, #[localName `HMTParityCount.parity_count, localName `HMTParityCount.mirror_count]),
+    (`HMTParityCount.outside_count, #[localName `HMTParityCount.parity_count]),
+    (`HMTRecurrenceRows.row_size, #[localName `HMTRecurrenceRows.enlarged_card, localName `HMTRecurrenceRows.trans_card]),
+    (`HMTRecurrenceRows.left_trans, #[localName `HMTSelectorParity.encode_all, localName `HMTRecurrenceRows.rows_index]),
+    (`HMTRecurrenceRows.right_trans, #[localName `HMTSelectorParity.encode_all, localName `HMTSelectorParity.mirror_twice]),
+    (`HMTRecurrenceConstruction.inherited_cover, #[localName `HMTRecurrenceRows.pair_member, localName `HMTPartitionLayers.left_sub]),
+    (`HMTRecurrenceConstruction.non_hits, #[localName `HMTRecurrenceConstruction.inherited_cover, localName `HMTSelectorParity.covers, localName `HMTRecurrenceRows.left_trans, localName `HMTRecurrenceRows.right_trans]),
+    (`HMTBadFamilies.from_graph, #[`Finset.exists_subset_card_eq, localName `HMTTheoremTwo.shore]),
+    (`HMTBadFamilies.to_graph, #[localName `BKWSquareBadLists.split_iff, localName `BKWCompleteBipartite.bipartite]),
+    (`HMTTheoremThree.order_step, #[localName `HMTRecurrenceConstruction.non_hits, localName `HMTRecurrenceConstruction.sizes]),
+    (`HMTTheoremThree.exists_bad, #[localName `HMTTheoremThree.bad_step, localName `HMTTheoremThree.zero_base, localName `HMTTheoremThree.one_base]),
+    (`HMTTheoremThree.least_assignment, #[localName `HMTTheoremThree.attained, localName `HMTBadFamilies.from_graph]),
+    (`HMTTheoremThree.theorem_3, #[localName `HMTTheoremThree.least_assignment, localName `HMTTheoremThree.order_step, localName `HMTBadFamilies.to_graph, localName `HMTTheoremThree.minimum]),
+    (`HMTTheoremThree.least_three, #[localName `HMTTheoremTwo.theorem_2, localName `HMTTheoremThree.least_spec]),
+    (`HMTCorollaryThree.least_one, #[localName `HMTTheoremThree.one_base, localName `HMTPartitionLayers.theorem_1]),
+    (`HMTCorollaryThree.least_two, #[localName `HMTCorollaryThree.six, localName `HMTMinimalPalette.minimal, localName `HMTSmallOrders.lemma_2, localName `HMTMinimalPalette.pair_count, localName `HMTPartitionLayers.theorem_1]),
+    (`HMTCorollaryThree.forty, #[localName `HMTCorollaryThree.forty_rows, localName `HMTBadFamilies.to_graph]),
+    (`HMTCorollaryThree.three_hundred_four, #[localName `HMTCorollaryThree.three_hundred_four_rows, localName `HMTCorollaryThree.forty_rows, localName `HMTBadFamilies.to_graph]),
+    (`HMTCorollaryThree.corollary_3_1, #[localName `HMTTheoremThree.theorem_3, localName `HMTCorollaryThree.least_two]),
+    (`HMTSquareWitness.square_rows, #[localName `HMTRecurrenceConstruction.sizes, localName `HMTRecurrenceConstruction.non_hits, localName `HMTCorollaryThree.triangle_bad]),
+    (`HMTSquareWitness.vertex_bad, #[localName `HMTSquareWitness.square_rows, localName `HMTSquareWitness.extend_old, localName `BKWSquareBadLists.split_iff]),
+    (`HMTSquareWitness.total_witness, #[localName `HMTSquareWitness.vertex_size, localName `HMTSquareWitness.vertex_bad, localName `BKWRegularLists.fixed_iff, localName `BKWRegularLists.recover_vertex]),
+    (`HMTSquareWitness.four_surplus, #[localName `HMTSquareWitness.total_witness, localName `HMTSquareWitness.surplus_obstruction]),
+    (`HMTSquareWitness.six_surplus, #[localName `HMTSquareWitness.total_witness, localName `HMTSquareWitness.surplus_obstruction]),
+    (`HMTRecurrenceExamples.fano_ert, #[localName `HMTRecurrenceExamples.rename, localName `ERTSevenTriples.line, localName `HMTSquareWitness.assignment]),
+    (`HMTCrossLists.preserve, #[localName `HMTCrossLists.trans_meet, localName `HMTCrossLists.enlarged_trans, localName `HMTSelectorParity.encode_parity]),
+    (`HMTCrossLists.square_cross, #[localName `HMTCrossLists.preserve]),
+    (`ACKTransversals.blocked, #[`Finset.eq_of_subset_of_card_le, `Finset.card_image_le]),
+    (`ACKTransversals.disjoint_rows, #[localName `ACKTransversals.blocked, `Finset.card_image_iff]),
+    (`ACKTransversals.small_sharp, #[localName `ACKTransversals.disjoint_rows, localName `ACKTransversals.blocked]),
+    (`ACKProductLists.block_card, #[localName `ACKProductLists.cell_eq]),
+    (`ACKProductLists.transversal_card, #[localName `ACKProductLists.cell_eq]),
+    (`ACKProductLists.indexed, #[localName `ACKProductLists.rightRow]),
+    (`ACKProductLists.obstruction, #[localName `ACKProductLists.indexed, localName `ACKProductLists.transversal]),
+    (`ACKProductLists.proposition_5, #[localName `ACKProductLists.obstruction, localName `ACKProductLists.block_card, localName `ACKProductLists.row_card]),
+    (`ACKProductLists.sharp, #[localName `ACKTransversals.small_sharp, localName `ACKProductLists.proposition_5]),
+    (`ACKProductLists.fewer, #[`Finset.card_image_le, `Finset.card_le_card]),
+    (`ACKResidualShore.edge_first, #[localName `ACKResidualShore.vertices, localName `BKWShorePrecolor.local_edges, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges]),
+    (`ACKResidualShore.mixed, #[localName `ACKResidualShore.edge_first, localName `ACKTransversals.small_sharp, localName `BKWBalancedOrder.degree_le_opposite]),
+    (`BKWFourSubgraphs.four_profile, #[localName `BKWRectangleRestriction.pullback_profile, localName `BKWFourFour.four_six_five]),
+    (`BKWFourSubgraphs.four_components, #[localName `BKWBalancedSubgraphs.components, localName `BKWFourFour.key_coefficient]),
+    (`BKWFourSubgraphs.four_core, #[localName `BKWBalancedSubgraphs.core_components, localName `BKWCoreTransfer.lift_mixed, localName `BKWFourFour.key_coefficient]),
+    (`BKWFourSubgraphs.three_five, #[localName `ACKResidualShore.mixed]),
+    (`BKWFourSubgraphs.eight_vertices, #[localName `BKWFourSubgraphs.three_five, localName `BKWFourSubgraphs.four_components, localName `BKWBalancedOrder.either_shore]),
+    (`BKWFourSubgraphs.punctured_budget, #[localName `BKWFourSubgraphs.three_five]),
+    (`HMTLayerOrders.ceil_bound, #[localName `HMTLayerOrders.layerCeil]),
+    (`HMTLayerOrders.certificate, #[localName `HMTBadFamilies.from_graph, localName `HMTMinimalPalette.minimal, localName `HMTMinimalPalette.pair_count, localName `HMTPartitionLayers.theorem_1]),
+    (`HMTLayerOrders.corollary_1_1, #[localName `HMTLayerOrders.certificate, localName `HMTLayerOrders.weight_pos, localName `HMTLayerOrders.ceil_bound, localName `HMTTheoremThree.attained]),
+    (`HMTLayerOrders.mid_eq, #[localName `HMTLayerOrders.binom_eq]),
+    (`HMTLayerOrders.lower_of_table, #[localName `HMTLayerOrders.certificate, localName `HMTLayerOrders.mid_eq, localName `HMTLayerOrders.binom_eq]),
+    (`HMTLayerOrders.four_lower, #[localName `HMTLayerOrders.lower_of_table]),
+    (`HMTLayerOrders.five_lower, #[localName `HMTLayerOrders.lower_of_table]),
+    (`HMTLayerOrders.six_lower, #[localName `HMTLayerOrders.lower_of_table]),
+    (`HMTLayerOrders.seven_lower, #[localName `HMTLayerOrders.lower_of_table]),
+    (`HMTLayerOrders.eight_lower, #[localName `HMTLayerOrders.lower_of_table]),
+    (`HMTPropertyB.attained, #[localName `HMTPropertyB.layer_fails]),
+    (`HMTPropertyB.ground_mono, #[localName `HMTPropertyB.attained]),
+    (`HMTPropertyB.middle_bound, #[localName `HMTPropertyB.attained, localName `HMTPropertyB.indexed, localName `HMTPartitionLayers.layer_bound]),
+    (`HMTPropertyB.corollary_1_2, #[localName `HMTPropertyB.ground_mono, localName `HMTPropertyB.middle_bound]),
+    (`HMTPropertyB.graph_witness, #[localName `HMTBadFamilies.to_graph, localName `HMTPropertyB.indexed]),
+    (`HMTPropertyB.seven, #[localName `ERTSevenTriples.row_obstruction]),
+    (`HMTPropertyB.m_three, #[localName `HMTTheoremTwo.theorem_2, localName `HMTPropertyB.graph_witness, localName `HMTPropertyB.seven]),
+    (`HMTPropertyB.exact_double, #[localName `HMTPropertyB.m_three, localName `HMTTheoremThree.least_three]),
+    (`HMTMiddleProduct.product_ratio, #[localName `HMTMiddleProduct.balance]),
+    (`HMTMiddleProduct.formula, #[localName `HMTMiddleProduct.product_ratio, localName `HMTMiddleProduct.one_factor]),
+    (`HMTMiddleProduct.erdos_product, #[localName `HMTMiddleProduct.formula, localName `HMTPropertyB.middle_bound]),
+    (`HMTSquareBudgets.order_suffices, #[localName `HMTTheoremThree.minimum]),
+    (`HMTSquareBudgets.square_upper, #[localName `HMTSquareBudgets.order_suffices, localName `BKWRegularLists.regular_iff]),
+    (`HMTSquareBudgets.four_exact, #[localName `HMTLayerOrders.four_lower, localName `HMTSquareBudgets.exact_budget, localName `ERTSevenTriples.total_obstruction]),
+    (`HMTSquareBudgets.five_exact, #[localName `HMTLayerOrders.five_lower, localName `HMTSquareBudgets.exact_budget, localName `HMTSquareWitness.four_surplus]),
+    (`HMTSquareBudgets.order_intervals, #[localName `HMTLayerOrders.six_lower, localName `HMTCorollaryThree.corollary_3_1, localName `HMTTheoremThree.theorem_3]),
+    (`BKWCubicResidual.spared, #[localName `ACKTransversals.small_sharp, `Finset.exists_mem_ne]),
+    (`BKWCubicResidual.three_four, #[localName `BKWCubicResidual.shared, localName `BKWCubicResidual.spared]),
+    (`BKWCubicShores.degree_profile, #[localName `BKWCubicShores.shore_degree_sum]),
+    (`BKWCubicThreeFour.mixed, #[localName `BKWCubicShores.degree_profile, localName `BKWCubicResidual.three_four, localName `BKWShorePrecolor.local_edges, localName `MZNCompleteBipartite.residual_count]),
+    (`BKWCubicSmallOrder.unbalanced, #[localName `BKWCubicThreeFour.mixed, localName `BKWBalancedSubgraphs.three_components, localName `BKWCubicSmallOrder.degree_both]),
+    (`BKWCubicSmallOrder.seven, #[localName `BKWCubicSmallOrder.unbalanced, localName `BKWCoreTransfer.lift_mixed, localName `BKWCubicSmallOrder.core_minimum]),
+    (`BKWCubicGrid.signed_sum, #[localName `BKWCubicGrid.sample_eq, localName `BKWGridDifference.coefficient, localName `BKWGridDifference.scan_eq_sum]),
+    (`BKWCubicGrid.choose_slots, #[localName `BKWCubicGrid.degree_bound, localName `BKWCubicGrid.eval_eq, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWCubicPullback.table, #[localName `BKWCubicPullback.extend_lists, localName `BKWCubicGrid.choose_slots, localName `BKWCubicPullback.total_of_items]),
+    (`BKWCubicCube.coefficient_value, #[localName `BKWCubicGrid.signed_sum, localName `BKWCubicCube.trace_agrees, localName `BKWCubicCube.scan_value]),
+    (`BKWCubicCube.lists, #[localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.conflicts, localName `BKWCubicPullback.table]),
+    (`BKWCubicSplit.coefficient_value, #[localName `BKWCubicGrid.signed_sum, localName `BKWCubicSplit.trace_agrees, localName `BKWCubicSplit.scan_value]),
+    (`BKWCubicSplit.lists, #[localName `BKWCubicSplit.coefficient_value, localName `BKWCubicSplit.conflicts, localName `BKWCubicPullback.table]),
+    (`BKWCubicPatterns.matching, #[`Finset.all_card_le_biUnion_card_iff_existsInjective']),
+    (`BKWCubicPatterns.hall_failure, #[localName `BKWCubicPatterns.trans_mem, `Finset.card_eq_one]),
+    (`BKWCubicTwins.twin_model, #[localName `BKWCubicTwins.three_columns, localName `BKWCubicTwins.number_pair]),
+    (`BKWCubicTwins.classify, #[localName `BKWCubicPatterns.matching, localName `BKWCubicPatterns.hall_failure, localName `BKWCubicTwins.twin_model, localName `BKWCubicPatterns.flip]),
+    (`BKWCubicTableIndex.missing_count, #[localName `BKWCubicTableIndex.covered, localName `BKWCubicTableIndex.key_simple, localName `BKWEightConfigurations.neighbor_count]),
+    (`BKWCubicSubgraph.subgraph, #[localName `BKWCubicSubgraph.rows, localName `BKWCubicPullback.extend_lists, localName `BKWCoreInduced.legal_on_items]),
+    (`BKWCubicHostCover.use_model, #[localName `BKWCubicTableIndex.join_bijective, localName `BKWCubicSubgraph.subgraph, localName `BKWCubicHostCover.has_link, localName `BKWCubicHostCover.paint]),
+    (`BKWCubicHostCover.four_four, #[localName `BKWCubicHostCover.use_model, localName `BKWCubicTableIndex.missing_count, localName `BKWCubicTwins.classify]),
+    (`BKWCubicEight.subcubic, #[localName `BKWCubicHostCover.four_four, localName `BKWCubicSmallOrder.unbalanced, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWCubicEight.eight, #[localName `BKWCubicEight.subcubic, localName `BKWFourSubgraphs.eight_vertices, localName `BKWRectangleComponents.small_degree]),
+    (`BKWCubicEight.small_core, #[localName `BKWCubicEight.eight, localName `BKWCoreTransfer.lift_mixed, localName `BKWCoreCircuits.induced_degree]),
+    (`BKWCubicEight.cube_exact, #[localName `BKWCubicCube.lists, localName `BKWSevenChoice.total_lower]),
+    (`BKWCubicChoiceSearch.found, #[localName `BKWCubicChoiceSearch.attempt_found, localName `BKWCubicChoiceSearch.split]),
+    (`BKWCubicChoiceSearch.complete, #[localName `BKWCubicChoiceSearch.attempt_none, localName `BKWCubicChoiceSearch.split]),
+    (`BKWCubicSearchTime.cost_bound, #[localName `BKWCubicChoiceSearch.attempt_cost, localName `BKWCubicSearchTime.charge_le, localName `BKWCubicChoiceSearch.keep_len]),
+    (`BKWCubicSearchTime.objects_le, #[localName `BKWCubicShores.shore_degree_sum, localName `BKWBalancedOrder.degree_le_opposite]),
+    (`BKWCubicAlgorithm.solve_correct, #[localName `BKWCubicEight.eight, localName `BKWCubicAlgorithm.solve_of_coloring, localName `BKWCubicChoiceSearch.complete, localName `BKWCubicChoiceSearch.found]),
+    (`BKWCubicAlgorithm.time, #[localName `BKWCubicSearchTime.cost_bound, localName `BKWCubicSearchTime.objects_le]),
+    (`BKWIntegerFoldedRanks.forced, #[localName `BKWIntegerFoldedRanks.goodAt, localName `BKWIntegerFoldedRanks.compatibleAt]),
+    (`BKWIntegerFoldedRanks.constructed, #[localName `BKWIntegerFoldedRanks.ordinary_value, localName `BKWIntegerFoldedRanks.upper_value, localName `BKWIntegerFoldedRanks.lower_value]),
+    (`BKWIntegerFoldedRanks.pair_sign, #[localName `BKWIntegerFoldedRanks.constant_sign, `Int.units_mul_self]),
+    (`BKWIntegerFoldedRanks.count_slice, #[localName `BKWPrimeFoldedCount.two_images, `Fintype.card_perm]),
+    (`BKWIntegerFoldedSlices.slice_terms, #[localName `BKWIntegerFoldedSlices.integer_terms, `Matrix.det_vandermonde, `Matrix.det_apply']),
+    (`BKWIntegerFoldedSlices.terminal, #[localName `BKWIntegerFoldedSlices.slice_terms, localName `BKWPrimeFoldedTerms.at_col]),
+    (`BKWIntegerFoldedSlices.coefficient_slice, #[localName `BKWIntegerFoldedSlices.column_sum, localName `BKWIntegerFoldedRanks.forced, localName `BKWIntegerFoldedRanks.constructed, localName `BKWIntegerFoldedRanks.unique_column, localName `BKWIntegerFoldedRanks.pair_sign, localName `BKWIntegerFoldedRanks.count_slice]),
+    (`BKWIntegerFoldedValue.exact_coefficient, #[localName `BKWIntegerFoldedValue.binomial_form, localName `BKWIntegerFoldedValue.truncated, localName `BKWIntegerFoldedSlices.coefficient_slice, localName `BKWIntegerFoldedSlices.terminal, `add_pow]),
+    (`BKWIntegerFoldedValue.standard, #[localName `BKWIntegerFoldedValue.exact_coefficient, localName `BKWPrimeFoldedOffsets.canonical_sign]),
+    (`BKWIntegerFoldedValue.proper_divisor, #[localName `BKWIntegerFoldedValue.smaller_modulus, localName `BKWIntegerFoldedValue.exact_coefficient, `Nat.dvd_factorial]),
+    (`BKWIntegerFoldedValue.prime_power, #[localName `BKWIntegerFoldedValue.smaller_modulus, localName `BKWIntegerFoldedValue.exact_coefficient]),
+    (`BKWIntegerFoldedModuli.composite_factorial, #[localName `BKWIntegerFoldedModuli.composite_product, localName `BKWIntegerFoldedModuli.two_factors]),
+    (`BKWIntegerFoldedModuli.same_order, #[localName `BKWIntegerFoldedModuli.maps_to_folded, localName `BKWIntegerFoldedModuli.composite_factorial, localName `BKWIntegerFoldedValue.exact_coefficient, `ZMod.wilsons_lemma]),
+    (`BKWIntegerFoldedModuli.four_exact, #[localName `BKWIntegerFoldedValue.standard, localName `BKWIntegerFoldedModuli.maps_to_folded]),
+    (`BKWIntegerFoldedExamples.middle_slice, #[localName `BKWIntegerFoldedSlices.coefficient_slice, localName `BKWIntegerFoldedSlices.terminal]),
+    (`BKWIntegerFoldedExamples.order_nine, #[localName `BKWIntegerFoldedValue.prime_power, localName `BKWIntegerFoldedModuli.same_order]),
+    (`BKWTrimRows.kept, #[localName `BKWTrimRows.invariant]),
+    (`BKWTrimRows.room, #[localName `BKWTrimRows.kept]),
+    (`BKWTrimRows.originally, #[localName `BKWTrimRows.invariant]),
+    (`BKWTrimRows.linear, #[localName `BKWTrimRows.invariant]),
+    (`BKWTrimSearch.answer, #[localName `BKWTrimSearch.prepared_colors]),
+    (`BKWTrimSearch.lift_legal, #[localName `BKWTrimRows.originally]),
+    (`BKWTrimSearch.complete, #[localName `BKWTrimSearch.lift_legal, localName `BKWCubicAlgorithm.solve_of_coloring, localName `BKWCubicChoiceSearch.complete]),
+    (`BKWTrimSearch.cap_width, #[localName `BKWTrimRows.width]),
+    (`BKWTrimSearch.time, #[localName `BKWTrimRows.linear, localName `BKWCubicSearchTime.cost_bound, localName `BKWTrimSearch.cap_width]),
+    (`BKWPrimeSearch.same_matching, #[localName `BKWTrimRows.kept]),
+    (`BKWPrimeSearch.matching_correct, #[localName `BKWTrimSearch.complete, localName `BKWPrimeSearch.same_matching, localName `BKWPrimeMatchingLists.endpoint_tables, localName `BKWPrimeSquare.coefficient_mod_prime]),
+    (`BKWPrimeSearch.uniform_correct, #[localName `BKWTrimSearch.complete, localName `BKWPrimeSquare.conjecture_C_prime_square]),
+    (`BKWPrimeSearch.linear_input, #[localName `BKWTrimSearch.time, localName `BKWTrimRows.linear, localName `BKWCubicSearchTime.cost_bound]),
+    (`BKWPrimeComponents.profile, #[localName `BKWPrimeMatchingLists.prescribed, localName `BKWRectangleRestriction.pullback_profile]),
+    (`BKWPrimeComponents.uniform_host, #[localName `BKWPrimeSquare.matching_lists]),
+    (`BKWPrimeComponents.separate_components, #[localName `BKWBalancedSubgraphs.components, localName `BKWPrimeComponents.uniform_host]),
+    (`BKWPrimeComponents.prime_degree, #[localName `BKWPrimeComponents.separate_components]),
+    (`CGMNRectangleSearch.rectangle, #[localName `CGMNLemmaEight.padded_rectangle, localName `BKWTrimSearch.complete]),
+    (`CGMNRectangleSearch.lemma_8, #[localName `CGMNRectangleSearch.rectangle]),
+    (`CGMNRectangleSearch.empty_shore, #[localName `BKWTrimSearch.complete, localName `CompleteTotalLists.to_totalLegal]),
+    (`CGMNRectangleSearch.linear_input, #[localName `BKWTrimSearch.time]),
+    (`BKWColorLabels.cardinal, #[localName `BKWColorLabels.contains]),
+    (`BKWColorLabels.in_range, #[localName `BKWColorLabels.contains]),
+    (`BKWColorLabels.decoded_row, #[localName `BKWColorLabels.in_range]),
+    (`BKWColorLabels.restore, #[localName `BKWColorLabels.decoded_row]),
+    (`BKWColorLabels.mixed, #[localName `BKWColorLabels.restore, localName `BKWColorLabels.cardinal]),
+    (`BKWPaletteSolver.unpack_encoded, #[localName `BKWColorLabels.in_range, localName `BKWVariableLists.decode_some]),
+    (`BKWPaletteSolver.recover_good, #[localName `BKWPaletteSolver.unpack_encoded, localName `BKWColorLabels.restore]),
+    (`BKWPaletteSolver.succeeds, #[localName `BKWPaletteSolver.recover_good]),
+    (`BKWPaletteSolver.same_edges, #[localName `BKWColorLabels.cardinal]),
+    (`BKWPaletteSolver.matching_correct, #[localName `BKWPaletteSolver.succeeds, localName `BKWPrimeSearch.matching_correct, localName `BKWPaletteSolver.same_edges]),
+    (`BKWPaletteSolver.prime_correct, #[localName `BKWPaletteSolver.succeeds, localName `BKWPrimeSearch.uniform_correct]),
+    (`BKWPaletteSolver.rectangle_correct, #[localName `CGMNRectangleSearch.rectangle, localName `BKWPaletteSolver.succeeds]),
+    (`BKWPaletteSolver.empty, #[localName `CGMNRectangleSearch.empty_shore, localName `BKWPaletteSolver.succeeds]),
+    (`BKWPaletteWork.colors, #[localName `BKWPaletteWork.row_spec]),
+    (`BKWPaletteWork.cost, #[localName `BKWPaletteWork.row_spec]),
+    (`BKWPaletteWork.trimmed_entries, #[localName `BKWTrimRows.width]),
+    (`BKWPaletteCost.answer, #[localName `BKWTrimSearch.prepared_colors, localName `BKWPaletteWork.colors]),
+    (`BKWPaletteCost.linear_input, #[localName `BKWTrimRows.linear, localName `BKWPaletteWork.cost, localName `BKWPaletteWork.trimmed_entries, localName `BKWPaletteWork.support_length, localName `BKWTrimSearch.time]),
+    (`BKWNamedLists.short_edges, #[localName `BKWTrimRows.kept]),
+    (`BKWNamedLists.matching, #[localName `BKWPaletteSolver.matching_correct, localName `BKWNamedLists.short_edges, localName `BKWTrimSearch.lift_legal]),
+    (`BKWNamedLists.prime, #[localName `BKWPaletteSolver.prime_correct, localName `BKWPaletteCost.answer]),
+    (`BKWNamedLists.rectangle, #[localName `BKWPaletteSolver.rectangle_correct, localName `BKWPaletteCost.answer]),
+    (`BKWNamedLists.empty, #[localName `BKWPaletteSolver.empty, localName `BKWTrimSearch.lift_legal]),
+    (`BKWNamedLists.linear_input, #[localName `BKWPaletteCost.linear_input]),
+    (`BKWTwoHighShore.common_bound, #[localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWTwoHighShore.vertices, #[localName `BKWTwoHighShore.common_bound, localName `BKWTwoHighShore.unused, localName `ACKTransversals.small_sharp]),
+    (`BKWTwoHighShore.mixed, #[localName `BKWTwoHighShore.vertices, localName `BKWShorePrecolor.local_edges, localName `MZNCompleteBipartite.residual_count]),
+    (`BKWCubicNineOrder.count_high, #[localName `BKWCubicShores.shore_degree_sum]),
+    (`BKWCubicNineOrder.four_five, #[localName `BKWCubicNineOrder.count_high, localName `BKWTwoHighShore.mixed]),
+    (`BKWCubicNineOrder.subcubic, #[localName `BKWCubicNineOrder.four_five, localName `BKWCubicHostCover.four_four, localName `BKWCubicSmallOrder.unbalanced, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWComponentAssembly.assemble, #[localName `BKWComponentAssembly.same_group, localName `BKWComponentAssembly.active_group, localName `BKWCoreInduced.seed_valid]),
+    (`BKWComponentAssembly.mixed, #[localName `BKWComponentAssembly.assemble]),
+    (`BKWSmallComponents.eight, #[localName `BKWComponentAssembly.mixed, localName `BKWCubicEight.eight, localName `BKWSmallComponents.induced_cap]),
+    (`BKWSmallComponents.core_eight, #[localName `BKWSmallComponents.eight, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWSmallComponents.core_nine_subcubic, #[localName `BKWSmallComponents.nine_subcubic, localName `BKWCubicNineOrder.subcubic, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWPartialHost.on_subset, #[localName `BKWCubicPullback.extend_lists, localName `BKWCoreInduced.legal_on_items]),
+    (`BKWPartialHost.one_last, #[localName `BKWCubicPullback.total_of_items, `Finset.sdiff_nonempty_of_card_lt_card]),
+    (`BKWPartialHost.representatives, #[`Finset.all_card_le_biUnion_card_iff_existsInjective']),
+    (`BKWPartialHost.first_set, #[localName `BKWPartialHost.representatives, localName `BKWPartialHost.on_subset, localName `BKWCubicPullback.total_of_items]),
+    (`BKWLightGrid.assemble, #[localName `BKWLightGrid.cut, localName `BKWLightGrid.entries]),
+    (`BKWLightGridBridge.scan_eq, #[localName `BKWLightGridBridge.factor_eq, localName `BKWLightGridBridge.weight_eq]),
+    (`BKWFourFiveBlocks.numerical, #[localName `BKWLightGrid.assemble, localName `BKWLightGrid.cut]),
+    (`BKWFourFiveCollision.coefficient_value, #[localName `BKWFourFiveBlocks.numerical, localName `BKWLightGridBridge.scan_eq, localName `BKWCubicGrid.signed_sum, localName `BKWFourFiveCollision.trace_agrees, localName `BKWFourFiveCollision.scan_value]),
+    (`BKWFourFiveCollision.lists, #[localName `BKWFourFiveCollision.coefficient_value, localName `BKWFourFiveCollision.conflicts, localName `BKWCubicPullback.table]),
+    (`BKWFourFivePatterns.col_injective, #[localName `BKWFourFivePatterns.order_injective]),
+    (`BKWFourFivePatterns.normalize, #[localName `BKWFourFivePatterns.kind, localName `BKWFourFivePatterns.colKey, localName `BKWFourFivePatterns.rowKey]),
+    (`BKWFourFivePatterns.classify, #[localName `BKWFourFivePatterns.renumber, localName `BKWFourFivePatterns.normalize, localName `BKWFourFivePatterns.col_injective, localName `BKWFourFivePatterns.row_injective]),
+    (`BKWFourFiveHosts.split_lists, #[localName `BKWPartialHost.one_last, localName `BKWPartialHost.on_subset, localName `BKWFourFour.conjecture_C_four_four]),
+    (`BKWFourFiveHosts.star_lists, #[localName `BKWPartialHost.first_set, localName `BKWCubicCube.lists]),
+    (`BKWFourFiveHosts.lists, #[localName `BKWFourFiveHosts.split_lists, localName `BKWFourFiveHosts.star_lists, localName `BKWFourFiveCollision.lists]),
+    (`BKWFourFiveTransfer.mixed, #[localName `BKWFourFiveTransfer.joined, localName `BKWFourFiveTransfer.missing, localName `BKWFourFivePatterns.classify, localName `BKWFourFiveHosts.lists, localName `BKWCubicSubgraph.subgraph]),
+    (`BKWMixedNine.large_ordered, #[localName `BKWFourFiveTransfer.mixed, localName `BKWFourSubgraphs.three_five, localName `BKWRectangleComponents.single_rectangle]),
+    (`BKWMixedNine.nine, #[localName `BKWMixedNine.large_ordered, localName `BKWCubicNineOrder.subcubic, localName `BKWCubicEight.eight]),
+    (`BKWMixedNine.components, #[localName `BKWComponentAssembly.mixed, localName `BKWMixedNine.nine]),
+    (`BKWMixedNine.core_components, #[localName `BKWMixedNine.components, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWMixedNine.necessary_component, #[localName `BKWMixedNine.core_components]),
+    (`BKWMixedNineAlgorithm.solve_correct, #[localName `BKWMixedNine.nine, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWMixedNineAlgorithm.time, #[localName `BKWCubicSearchTime.cost_bound, localName `BKWMixedNineAlgorithm.objects_le]),
+    (`CGMNTailRectangle.fill_room, #[localName `CGMNTailRectangle.read]),
+    (`CGMNTailRectangle.embedded, #[localName `CGMNTailRectangle.fill_room, localName `CGMNAugmentedDirections.profile_coloring]),
+    (`CGMNTailRectangle.ordered, #[localName `CGMNTailRectangle.embedded, localName `CGMNTailRectangle.tail_high]),
+    (`CGMNTailRectangle.total, #[localName `CGMNTailRectangle.count]),
+    (`CGMNProfileMinimum.lower, #[localName `CGMNProfileMinimum.distinct_sum, localName `CGMNSquareExtension.high_count]),
+    (`CGMNProfileMinimum.attained, #[localName `CGMNTailRectangle.total, localName `CGMNTailRectangle.tail_high]),
+    (`CGMNProfileMinimum.minimum, #[localName `CGMNProfileMinimum.lower, localName `CGMNProfileMinimum.attained]),
+    (`CGMNColumnSelection.nested_hall, #[localName `CGMNColumnSelection.eligible_mono]),
+    (`CGMNColumnSelection.permute, #[localName `CGMNColumnSelection.position_injective, localName `BKWMatchingExtension.exists_permutation]),
+    (`CGMNColumnSelection.profile, #[localName `CGMNTailRectangle.ordered, localName `CGMNColumnSelection.nested_hall, localName `CGMNColumnSelection.permute]),
+    (`CGMNShortRows.union_test, #[localName `CGMNShortRows.excluded]),
+    (`CGMNShortRows.at_most_one, #[localName `CGMNShortRows.union_test, localName `CGMNShortRows.prefix_size]),
+    (`CGMNShortRows.rectangle, #[localName `CGMNColumnSelection.profile]),
+    (`CGMNShortRows.short_per_row, #[localName `CGMNShortRows.rectangle, localName `CGMNShortRows.at_most_one]),
+    (`CGMNShortRows.shared_long, #[localName `CGMNShortRows.rectangle, localName `CGMNShortRows.common_columns]),
+    (`CGMNProfileSearch.trimmed, #[localName `BKWTrimRows.kept]),
+    (`CGMNProfileSearch.encoded, #[localName `BKWColorLabels.cardinal]),
+    (`CGMNProfileSearch.natural, #[localName `CGMNShortRows.rectangle, localName `CGMNProfileSearch.trimmed, localName `BKWTrimSearch.complete]),
+    (`CGMNProfileSearch.arbitrary, #[localName `CGMNProfileSearch.natural, localName `CGMNProfileSearch.encoded, localName `BKWPaletteSolver.succeeds, localName `BKWPaletteCost.answer]),
+    (`CGMNProfileSearch.one_short, #[localName `CGMNProfileSearch.arbitrary, localName `CGMNShortRows.at_most_one]),
+    (`CGMNColumnAlgorithm.probe_spec, #[localName `CGMNColumnAlgorithm.every_spec]),
+    (`CGMNColumnAlgorithm.push_valid, #[localName `CGMNColumnAlgorithm.probe_spec]),
+    (`CGMNColumnCorrect.fresh, #[localName `CGMNColumnAlgorithm.first_spec, localName `CGMNColumnAlgorithm.probe_spec]),
+    (`CGMNColumnCorrect.sound, #[localName `CGMNColumnAlgorithm.push_valid, localName `CGMNColumnAlgorithm.first_spec]),
+    (`CGMNColumnCorrect.complete, #[localName `CGMNColumnCorrect.fresh]),
+    (`CGMNColumnCorrect.decision, #[localName `CGMNColumnCorrect.complete, localName `CGMNColumnCorrect.sound, localName `CGMNColumnSelection.nested_hall]),
+    (`CGMNColumnCorrect.time, #[localName `CGMNColumnAlgorithm.first_cost, localName `CGMNColumnAlgorithm.probe_spec]),
+    (`CGMNRecognizedRectangle.reordered, #[localName `CGMNColumnCorrect.decision, localName `CGMNShortRows.rectangle, localName `CGMNRecognizedRectangle.original]),
+    (`CGMNRecognizedRectangle.recognized, #[localName `CGMNProfileSearch.arbitrary, localName `CGMNColumnCorrect.decision]),
+    (`CGMNRecognizedRectangle.measured, #[localName `CGMNColumnCorrect.time]),
+    (`BKWRegularShoreEquality.missing, #[localName `BKWTheoremCCounterexamples.avoids_incident, localName `BKWSevenChoice.star_injection]),
+    (`BKWRegularShoreEquality.matched, #[localName `BKWRegularShoreEquality.missing, localName `BKWSevenChoice.star_injection]),
+    (`BKWRegularShoreEquality.balanced, #[localName `BKWRegularShoreEquality.matched, `Finset.filter_card_add_filter_neg_card_eq_card]),
+    (`BKWRegularShoreEquality.rectangle, #[localName `BKWRegularShoreEquality.balanced, `Finset.one_lt_card]),
+    (`BKWCubicTenOrdinary.four_impossible, #[localName `BKWRegularShoreEquality.rectangle, localName `BKWCubicTenHosts.no_rectangle, localName `BKWCubicTenHosts.endpoints, localName `BKWCubicTenHosts.regular]),
+    (`BKWCubicTenOrdinary.cycle_exact, #[localName `BKWCubicTenOrdinary.four_impossible, localName `BKWCubicTenOrdinary.cycle_legal, localName `BKWForestBundles.star_lower]),
+    (`BKWCubicTenOrdinary.split_exact, #[localName `BKWCubicTenOrdinary.split_legal, localName `BKWForestBundles.star_lower]),
+    (`BKWTenMissingCycleBlocks.numerical, #[localName `BKWLightGrid.assemble, localName `BKWLightGrid.cut]),
+    (`BKWTenMissingSplitBlocks.numerical, #[localName `BKWLightGrid.assemble, localName `BKWLightGrid.cut]),
+    (`BKWTenMissingCycle.coefficient_value, #[localName `BKWTenMissingCycleBlocks.numerical, localName `BKWLightGridBridge.scan_eq, localName `BKWCubicGrid.signed_sum, localName `BKWTenMissingCycle.trace_agrees]),
+    (`BKWTenMissingSplit.coefficient_value, #[localName `BKWTenMissingSplitBlocks.numerical, localName `BKWLightGridBridge.scan_eq, localName `BKWCubicGrid.signed_sum, localName `BKWTenMissingSplit.trace_agrees]),
+    (`BKWTenMissingCycle.lists, #[localName `BKWTenMissingCycle.coefficient_value, localName `BKWTenMissingCycle.conflicts, localName `BKWCubicPullback.table, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWTenMissingSplit.lists, #[localName `BKWTenMissingSplit.coefficient_value, localName `BKWTenMissingSplit.conflicts, localName `BKWCubicPullback.table, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWCubicTenBounds.mixed, #[localName `BKWTenMissingCycle.lists, localName `BKWTenMissingSplit.lists]),
+    (`BKWCubicTenBounds.cycle_list_exact, #[localName `BKWCubicTenBounds.mixed, localName `BKWCubicTenOrdinary.cycle_exact, localName `BKWForestBundles.ordinary_of_lists]),
+    (`BKWCubicTenBounds.split_list_bounds, #[localName `BKWCubicTenBounds.mixed, localName `BKWCubicTenOrdinary.split_exact]),
+    (`BKWCubicTenAlgorithms.correct, #[localName `BKWCubicTenBounds.mixed, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWCubicTenAlgorithms.time_for_slots, #[localName `BKWCubicSearchTime.cost_bound, localName `BKWCubicSearchTime.charge_le]),
+    (`BKWCubicTenAlgorithms.time, #[localName `BKWCubicTenAlgorithms.time_for_slots]),
+    (`CGMNPartialGlue.at_private, #[localName `CGMNPartialDegrees.private_star]),
+    (`CGMNPartialGlue.at_terminal, #[localName `CGMNPartialDegrees.terminal_star]),
+    (`CGMNPartialGlue.at_external, #[localName `CGMNPartialDegrees.unreplaced_star]),
+    (`CGMNPartialGlue.assemble, #[localName `CGMNPartialGlue.at_private, localName `CGMNPartialGlue.at_terminal, localName `CGMNPartialGlue.at_external]),
+    (`CGMNExteriorStars.port_value, #[localName `CGMNExteriorStars.on_first, localName `CGMNExteriorStars.on_second, localName `CGMNReplacement.port_cases]),
+    (`CGMNExteriorStars.prepare, #[localName `CGMNExteriorStars.port_value, localName `CGMNExteriorStars.star_choices]),
+    (`CGMNPartialBlockJoin.join, #[localName `CGMNPartialBlockJoin.port_inside, localName `CGMNPartialBlockJoin.port_outside]),
+    (`CGMNPartialListUpper.connector_ends, #[localName `CGMNPartialBlockJoin.port_inside, localName `CGMNPartialBlockJoin.port_outside, localName `CGMNReplacement.mate_first]),
+    (`CGMNPartialListUpper.extend, #[localName `CGMNPartialGlue.assemble, localName `CGMNPartialBlockJoin.join, localName `CGMNBlockUpper.colour_block, localName `CGMNPartialListUpper.connector_ends]),
+    (`CGMNPartialListUpper.independent_lists, #[localName `CGMNPartialListUpper.extend, localName `CGMNExteriorStars.prepare]),
+    (`CGMNPartialListUpper.total, #[localName `CGMNPartialListUpper.independent_lists, localName `CGMNPartialGlue.to_totalLegal]),
+    (`CGMNPartialEqual.equal_of_obstruction, #[localName `CGMNPartialEqual.palette_monotone, localName `CGMNColorGap.common_total]),
+    (`CGMNPartialEqual.exact_thresholds, #[localName `CGMNPartialEqual.equal_of_obstruction, localName `CGMNPartialOrdinary.no_ordinary, localName `CGMNPartialListUpper.total]),
+    (`CGMNPartialComplete.independent, #[localName `CGMNPartialComplete.right_mem]),
+    (`CGMNPartialComplete.connected, #[localName `CGMNPartialComplete.left_mem, localName `CGMNPartialComplete.right_mem, localName `BKWCompleteBipartite.cross_linked]),
+    (`CGMNPartialComplete.partial_square, #[localName `CGMNPartialComplete.independent, localName `CGMNPartialComplete.connected, localName `CGMNPartialEqual.exact_thresholds]),
+    (`CGMNPartialComplete.fifty_vertices, #[localName `CGMNPartialComplete.partial_square]),
+    (`CGMNPartialBipartition.lift, #[localName `CGMNPartialBipartition.at_port, localName `CGMNBipartiteReplacement.endpoint_iff]),
+    (`CGMNPartialBipartition.port_color, #[localName `CGMNPartialBipartition.same_block]),
+    (`CGMNPartialBipartition.descend, #[localName `CGMNPartialBipartition.port_color]),
+    (`CGMNPartialBipartition.equivalence, #[localName `CGMNPartialBipartition.lift, localName `CGMNPartialBipartition.descend]),
+    (`CGMNPartialTransfer.from_base, #[localName `CGMNPartialListUpper.extend, localName `CGMNPartialTransfer.baseRow]),
+    (`CGMNPartialTransfer.bipartite_upper, #[localName `CGMNPartialBipartition.equivalence, localName `CGMNPartialDegrees.partial_regular, localName `MZNCompleteBipartite.edgeStage_correct, localName `CGMNColorGap.list_extension]),
+    (`CGMNPartialTransfer.support_exact, #[localName `CGMNPartialTransfer.bipartite_upper, localName `CGMNPartialLower.list_lower]),
+    (`CGMNPartialShortBlocks.block, #[localName `CGMNPartialShortBlocks.residual_long, localName `CGMNShortRows.short_per_row]),
+    (`CGMNPartialShortBlocks.independent_lists, #[localName `CGMNPartialShortBlocks.block, localName `CGMNPartialBlockJoin.join, localName `CGMNExteriorStars.prepare, localName `CGMNPartialGlue.assemble]),
+    (`CGMNPartialColorSearch.natural, #[localName `BKWTrimSearch.complete, localName `BKWTrimRows.room]),
+    (`CGMNPartialColorSearch.solve, #[localName `CGMNPartialColorSearch.natural, localName `BKWPaletteSolver.succeeds, localName `BKWPaletteCost.answer]),
+    (`CGMNPartialColorSearch.on_replacement, #[localName `CGMNPartialColorSearch.solve, localName `CGMNPartialListUpper.total, localName `CGMNPartialTransfer.bipartite_upper]),
+    (`CGMNPartialColorSearch.work, #[localName `BKWPaletteCost.linear_input]),
+    (`CGMNPartialNumbering.numbered_upper, #[localName `CGMNPartialNumbering.inclusion, localName `CGMNSubgraphColoring.choose_mono, localName `CGMNPartialListUpper.total, localName `CGMNPartialTransfer.bipartite_upper]),
+    (`CGMNPartialNumbering.correct, #[localName `CGMNPartialNumbering.numbered_upper, localName `CGMNPartialColorSearch.solve]),
+    (`CGMNPartialNumbering.input_bound, #[localName `CGMNPartialColorSearch.work]),
+    (`BKWComponentTables.root_part, #[localName `BKWVertexGraph.component_eq_of_mem]),
+    (`BKWComponentTables.root_root, #[localName `BKWComponentTables.same_root, localName `BKWComponentTables.root_part]),
+    (`BKWComponentTables.read_key, #[localName `BKWComponentTables.root]),
+    (`BKWComponentTables.selected, #[localName `BKWComponentTables.root_root, localName `BKWComponentTables.read_key, localName `BKWComponentTables.root_part]),
+    (`BKWComponentTables.local_valid, #[localName `BKWCoreInduced.seed_valid]),
+    (`BKWComponentSearch.read, #[localName `BKWComponentTables.selected, localName `BKWComponentTables.read_key]),
+    (`BKWComponentSearch.assemble_correct, #[localName `BKWComponentSearch.read, localName `BKWComponentAssembly.same_group, localName `BKWTheoremSeven.total_result]),
+    (`BKWComponentSearch.of_components, #[localName `BKWComponentSearch.assemble_correct, localName `BKWComponentTables.local_valid, localName `CGMNPartialColorSearch.solve]),
+    (`BKWComponentSearch.nine, #[localName `BKWComponentSearch.of_components, localName `BKWMixedNine.nine]),
+    (`BKWComponentSearch.global_budget, #[localName `BKWSmallComponents.induced_cap, localName `BKWCoreInduced.take_get]),
+    (`BKWComponentWork.under_ceiling, #[localName `BKWComponentWork.ceiling]),
+    (`BKWComponentWork.input_subset, #[localName `BKWNineRestriction.embed_index]),
+    (`BKWComponentWork.vertex_owner, #[localName `BKWComponentTables.same_root, localName `BKWVertexGraph.component_eq_of_mem]),
+    (`BKWComponentWork.edge_owner, #[localName `BKWComponentWork.vertex_owner]),
+    (`BKWComponentWork.partition_bound, #[`Finset.sum_comm]),
+    (`BKWComponentWork.input_once, #[localName `BKWComponentWork.partition_bound, localName `BKWComponentWork.vertex_owner, localName `BKWComponentWork.edge_owner, localName `BKWComponentWork.input_subset]),
+    (`BKWComponentBound.local_work, #[localName `BKWPaletteCost.linear_input, localName `BKWComponentWork.under_ceiling]),
+    (`BKWComponentBound.all_components, #[localName `BKWComponentWork.input_once, localName `BKWComponentBound.local_work]),
+    (`BKWComponentBound.degree_bound, #[localName `BKWBalancedOrder.degree_le_opposite]),
+    (`BKWComponentBound.nine, #[localName `BKWComponentBound.all_components, localName `BKWComponentBound.degree_bound, localName `BKWMixedNineAlgorithm.objects_le]),
+    (`BKWComponentCore.correct, #[localName `BKWComponentSearch.nine, localName `BKWComponentSearch.global_budget, localName `BKWCoreTransfer.solve_correct]),
+    (`BKWComponentClock.agrees, #[localName `BKWComponentClock.finish, localName `BKWComponentClock.partitions, localName `BKWComponentClock.keys]),
+    (`BKWComponentClock.charged, #[localName `BKWComponentClock.partitions, localName `BKWComponentClock.cellRows, localName `BKWComponentClock.finish]),
+    (`BKWComponentClock.structural_polynomial, #[localName `BKWComponentClock.structural, localName `BKWSixClock.phase]),
+    (`BKWComponentClock.nine, #[localName `BKWComponentClock.charged, localName `BKWComponentClock.structural_polynomial, localName `BKWComponentBound.nine]),
+    (`BKWComponentCoreClock.agrees, #[localName `BKWComponentClock.agrees, localName `BKWCoreTime.findM]),
+    (`BKWComponentCoreClock.entries_le, #[localName `BKWComponentWork.input_subset]),
+    (`BKWComponentCoreClock.nine, #[localName `BKWComponentClock.nine, localName `BKWCoreTime.overhead, localName `BKWComponentCoreClock.entries_le]),
+    (`BKWComponentCoreClock.colored, #[localName `BKWComponentCore.correct, localName `BKWComponentCoreClock.agrees, localName `BKWComponentCoreClock.nine]),
+    (`BKWCubicTenShores.imbalanced, #[localName `BKWCubicNineOrder.count_high, localName `BKWTwoHighShore.mixed]),
+    (`BKWCubicTenShores.small_shore, #[localName `BKWCubicSmallOrder.unbalanced, localName `BKWCubicHostCover.four_four, localName `BKWCubicTenShores.imbalanced]),
+    (`BKWCubicTenShores.reduce_balanced, #[localName `BKWCubicTenShores.small_shore, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWCubicTenPeel.restore_valid, #[localName `BKWSevenPaint.extend, localName `BKWCubicTenPeel.passes]),
+    (`BKWCubicTenPeel.peel, #[localName `BKWCubicTenPeel.restore_valid, localName `BKWCoreInduced.seed_valid]),
+    (`BKWCubicTenPeel.from_eight, #[localName `BKWCubicTenPeel.peel, localName `BKWCubicNineOrder.subcubic]),
+    (`BKWCubicTenExceptions.host0, #[localName `BKWCubicTenPeel.from_eight, localName `BKWCubicTenPeel.passes]),
+    (`BKWCubicTenExceptions.host1, #[localName `BKWCubicTenPeel.from_eight, localName `BKWCubicTenPeel.passes]),
+    (`BKWCubicTenExceptions.host2, #[localName `BKWCubicTenPeel.from_eight, localName `BKWCubicTenPeel.passes]),
+    (`BKWCubicTenBoardCase0.verified, #[localName `BKWCubicTenBoardData.slice, localName `BKWCubicTenBoardData.accept, localName `BKWCubicTenBoardData.receipt]),
+    (`BKWCubicTenBoardCase1.verified, #[localName `BKWCubicTenBoardData.slice, localName `BKWCubicTenBoardData.accept, localName `BKWCubicTenBoardData.receipt]),
+    (`BKWCubicTenBoardCase2.verified, #[localName `BKWCubicTenBoardData.slice, localName `BKWCubicTenBoardData.accept, localName `BKWCubicTenBoardData.receipt]),
+    (`BKWCubicTenBoardProof.first_row, #[localName `BKWCubicTenBoardProof.columnRank, localName `BKWCubicTenBoardData.bit]),
+    (`BKWCubicTenBoardProof.sorted, #[localName `BKWFourFivePatterns.order_strict, localName `BKWCubicTenBoardProof.sort_injective]),
+    (`BKWCubicTenBoardProof.select, #[localName `BKWCubicTenBoardProof.first_row, localName `BKWCubicTenBoardProof.tag_unique, localName `BKWCubicTenBoardProof.tag_exists, localName `BKWCubicTenBoardProof.count_comp]),
+    (`BKWCubicTenBoardCover.sorted_test, #[localName `BKWCubicTenBoardCover.test, localName `BKWCubicTenBoardData.prepared]),
+    (`BKWCubicTenBoardCover.read, #[localName `BKWCubicTenBoardProof.all_iff, localName `BKWCubicTenBoardData.accept]),
+    (`BKWCubicTenBoardCover.cover, #[localName `BKWCubicTenBoardCover.read, localName `BKWCubicTenBoardCover.sorted_test, localName `BKWCubicTenBoardProof.select, localName `BKWCubicTenBoardProof.sorted]),
+    (`BKWCubicTenHostFamily.lists, #[localName `BKWCubicTenExceptions.host0, localName `BKWCubicTenExceptions.host1, localName `BKWCubicTenExceptions.host2, localName `BKWCubicTenBounds.mixed]),
+    (`BKWCubicTenTransfer.degree_count, #[localName `BKWCubicTenBoardProof.count_eq, localName `BKWCubicTenTransfer.number_filter, localName `BKWEightConfigurations.neighbor_count]),
+    (`BKWCubicTenTransfer.transfer, #[localName `BKWCubicTenHostFamily.link, localName `BKWCubicTenHostFamily.lists, localName `BKWCubicTenTransfer.joined, localName `BKWCubicSubgraph.subgraph]),
+    (`BKWCubicTenTransfer.balanced, #[localName `BKWCubicTenTransfer.transfer, localName `BKWCubicTenBoardCover.cover, localName `BKWCubicTenTransfer.degree_count, localName `BKWTwoHighShore.mixed]),
+    (`BKWCubicTenCore.five_four, #[localName `BKWCubicTenTransfer.balanced, localName `BKWCubicTenShores.reduce_balanced]),
+    (`BKWCubicTenCore.mixed, #[localName `BKWCubicTenCore.five_four, localName `BKWRectangleComponents.small_degree]),
+    (`BKWCubicTenCore.core_components, #[localName `BKWCubicTenCore.mixed, localName `BKWMixedNine.nine, localName `BKWComponentAssembly.mixed, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWCubicTenCore.slot_bound, #[localName `BKWEightEuler.all_degrees, localName `BKWSectionSeven.degree_le_max]),
+    (`BKWCubicTen.checked, #[localName `BKWCubicTenBoardCase0.verified, localName `BKWCubicTenBoardCase1.verified, localName `BKWCubicTenBoardCase2.verified]),
+    (`BKWCubicTen.mixed, #[localName `BKWCubicTen.checked, localName `BKWCubicTenCore.mixed]),
+    (`BKWCubicTen.core_components, #[localName `BKWCubicTen.checked, localName `BKWCubicTenCore.core_components]),
+    (`BKWCubicTen.necessary_component, #[localName `BKWCubicTen.checked, localName `BKWCubicTenCore.necessary, localName `BKWCubicTenCore.core_components]),
+    (`BKWCubicTen.solve_correct, #[localName `BKWCubicTen.mixed, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWCubicTen.time, #[localName `BKWCubicTenAlgorithms.time_for_slots, localName `BKWCubicTenCore.slot_bound]),
+    (`ACKFourPairPacking.disjoint_templates, #[localName `ACKFourPairPacking.image_overlap, localName `ACKFourPairPacking.paritySets]),
+    (`ACKFourPairPacking.overlap_templates, #[localName `ACKFourPairPacking.image_overlap, localName `ACKFourPairPacking.boundary, localName `ACKFourPairPacking.allowed]),
+    (`ACKFourPairPacking.project, #[localName `ACKFourPairPacking.separated]),
+    (`ACKFourPairThreshold.overlap, #[localName `ACKFourPairPacking.project, localName `ACKFourPairPacking.overlap_templates, localName `ACKFourPairThreshold.pair_cover, localName `ACKFourPairThreshold.merge]),
+    (`ACKFourPairThreshold.positive, #[localName `ACKFourPairThreshold.overlap, localName `ACKFourPairPacking.disjoint_templates, localName `ACKFourPairPacking.project]),
+    (`ACKFourPairBoundary.obstruction, #[localName `ACKFourPairBoundary.pairs, localName `ACKFourPairBoundary.triples, localName `ACKFourPairBoundary.pad]),
+    (`ACKFourPairBoundary.exact_threshold, #[localName `ACKFourPairBoundary.obstruction, localName `ACKFourPairThreshold.positive]),
+    (`BKWHardShore.vertices, #[localName `BKWTwoHighShore.unused, localName `BKWVertexGraph.swap]),
+    (`BKWHardShore.local_edges_first, #[localName `BKWHardShore.vertices, localName `BKWShorePrecolor.local_edges, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.extend_edges]),
+    (`BKWFourShoreFive.universal, #[localName `BKWEightConfigurations.neighbor_count, localName `BKWCubicTableIndex.key_simple]),
+    (`BKWFourShoreFive.full_bound, #[localName `BKWFourShoreFive.universal, localName `BKWSectionSeven.degree_le_max]),
+    (`BKWFourShoreFive.local_profile, #[localName `ACKFourPairThreshold.positive, localName `BKWFourShoreFive.full_bound, localName `BKWHardShore.local_edges_first]),
+    (`BKWFourShoreFive.mixed, #[localName `BKWFourShoreFive.local_profile, localName `BKWBalancedOrder.degree_le_opposite]),
+    (`BKWTenHighOrder.square, #[localName `BKWBalancedSubgraphs.components, localName `BKWFiveFive.matching_lists]),
+    (`BKWTenHighOrder.ordered, #[localName `BKWFourShoreFive.mixed, localName `BKWTenHighOrder.square, localName `BKWRectangleComponents.single_rectangle, localName `BKWBalancedOrder.thin_shore]),
+    (`BKWTenHighOrder.high, #[localName `BKWTenHighOrder.ordered, localName `BKWBalancedOrder.flip]),
+    (`BKWTenHighAlgorithm.slots, #[localName `BKWCubicShores.shore_degree_sum, localName `BKWBalancedOrder.degree_le_opposite]),
+    (`BKWTenHighAlgorithm.solve_correct, #[localName `BKWTenHighOrder.high, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWTenHighAlgorithm.time, #[localName `BKWTenHighAlgorithm.slots, localName `BKWCubicSearchTime.cost_bound]),
+    (`BKWTenHighExamples.five_edges, #[localName `BKWFourShoreFive.mixed, localName `BKWTenHighExamples.graph]),
+    (`CGMNShortDensity.prefix_le_suffix, #[`Finset.sum_le_sum]),
+    (`CGMNShortDensity.prefix_average, #[localName `CGMNShortDensity.prefix_le_suffix, localName `CGMNShortRows.prefix_size]),
+    (`CGMNShortDensity.sorted_prefix, #[localName `CGMNShortDensity.prefix_average, `Finset.card_biUnion_le]),
+    (`CGMNDensityProfile.prefix_room, #[localName `CGMNDensityProfile.slopes]),
+    (`CGMNDensityProfile.common_sub, #[localName `CGMNShortDensity.common, localName `CGMNColumnSelection.eligible]),
+    (`CGMNDensityProfile.sorted_checks, #[localName `CGMNDensityProfile.prefix_room, localName `CGMNShortDensity.sorted_prefix, localName `CGMNShortRows.union_test, localName `CGMNDensityProfile.common_sub]),
+    (`CGMNDensityProfile.total_checks, #[localName `CGMNDensityProfile.sorted_checks]),
+    (`CGMNDensityBoundary.at_zero, #[localName `CGMNShortDensity.common, localName `CGMNColumnSelection.eligible]),
+    (`CGMNDensityBoundary.necessary, #[localName `CGMNDensityBoundary.at_zero]),
+    (`CGMNDensityBoundary.missing_columns, #[localName `CGMNShortDensity.common]),
+    (`CGMNDensityBoundary.separated_count, #[localName `CGMNDensityBoundary.missing_columns, `Finset.card_biUnion]),
+    (`CGMNDensityBoundary.separated_iff, #[localName `CGMNDensityBoundary.necessary, localName `CGMNDensityBoundary.separated_count, localName `CGMNDensityProfile.total_checks]),
+    (`CGMNDensityBoundary.full_row_count, #[localName `CGMNDensityBoundary.full_row, localName `CGMNShortDensity.shortCount]),
+    (`CGMNDensityBoundary.full_row_fails, #[localName `CGMNDensityBoundary.necessary, localName `CGMNDensityBoundary.full_row]),
+    (`CGMNDensityColoring.matrix, #[localName `CGMNRecognizedRectangle.reordered, localName `CGMNColumnCorrect.decision]),
+    (`CGMNDensityColoring.trimmed_search, #[localName `CGMNDensityColoring.matrix, localName `CGMNProfileSearch.trimmed, localName `BKWTrimSearch.complete]),
+    (`CGMNDensityColoring.paint, #[localName `CGMNDensityColoring.trimmed_search, localName `BKWPaletteSolver.succeeds, localName `CGMNProfileSearch.encoded]),
+    (`CGMNDensityColoring.few_short, #[localName `CGMNDensityColoring.paint, localName `CGMNDensityProfile.total_checks]),
+    (`CGMNDensityColoring.with_common, #[localName `CGMNDensityColoring.paint, localName `CGMNDensityProfile.sorted_checks]),
+    (`CGMNConnectorLoss.short_iff, #[localName `CGMNConnectorLoss.hits, localName `CGMNColumnSelection.long]),
+    (`CGMNConnectorLoss.loss_count, #[localName `CGMNConnectorLoss.short_iff, `Finset.sum_comm]),
+    (`CGMNConnectorLoss.residual_block, #[localName `CGMNDensityColoring.matrix]),
+    (`CGMNConnectorLoss.block, #[localName `CGMNConnectorLoss.loss_count, localName `CGMNConnectorLoss.residual_block, localName `CGMNDensityProfile.total_checks]),
+    (`CGMNAssignedConnectors.incident_hall, #[localName `BKWSevenDensity.handshake]),
+    (`CGMNAssignedConnectors.assignment, #[localName `CGMNAssignedConnectors.incident_hall]),
+    (`CGMNAssignedConnectors.select_ports, #[localName `CGMNAssignedConnectors.assignment]),
+    (`CGMNAssignedConnectors.distinct_ends, #[localName `CGMNReplacement.port_first, localName `CGMNReplacement.port_second]),
+    (`CGMNConnectorChoice.per_edge, #[localName `CGMNAssignedConnectors.distinct_ends, localName `CGMNReplacement.mate_second, localName `CGMNReplacement.mate_first]),
+    (`CGMNConnectorChoice.one_zero, #[`Finset.sum_erase_add]),
+    (`CGMNConnectorChoice.all_ports, #[localName `CGMNAssignedConnectors.select_ports, localName `CGMNConnectorChoice.per_edge, localName `CGMNConnectorChoice.one_zero]),
+    (`CGMNConnectorBudget.extend, #[localName `CGMNConnectorLoss.block, localName `CGMNBlockUpper.join_blocks, localName `CGMNBlockTransfer.assemble]),
+    (`CGMNConnectorBudget.oriented, #[localName `CGMNConnectorChoice.all_ports, localName `CGMNConnectorBudget.extend]),
+    (`CGMNConnectorMass.heavy_bound, #[`Finset.sum_le_sum_of_subset_of_nonneg]),
+    (`CGMNConnectorMass.choose, #[localName `CGMNConnectorMass.heavy_bound]),
+    (`CGMNConnectorMass.local_mass, #[localName `CGMNConnectorLoss.hits, `Finset.sum_comm]),
+    (`CGMNConnectorMass.charged_palette, #[localName `CGMNConnectorBudget.oriented, localName `CGMNConnectorMass.choose]),
+    (`CGMNConnectorMass.large_connectors, #[localName `CGMNConnectorMass.charged_palette, localName `CGMNConnectorMass.local_mass]),
+    (`BKWLocalBudgetSearch.kept, #[localName `BKWTrimRows.room]),
+    (`BKWLocalBudgetSearch.encoded, #[localName `BKWColorLabels.cardinal]),
+    (`BKWLocalBudgetSearch.natural, #[localName `BKWLocalBudgetSearch.kept, localName `BKWTrimSearch.complete]),
+    (`BKWLocalBudgetSearch.solve, #[localName `BKWLocalBudgetSearch.natural, localName `BKWLocalBudgetSearch.encoded, localName `BKWPaletteSolver.succeeds]),
+    (`CGMNConnectorAlgorithm.numbered, #[localName `CGMNConnectorMass.large_connectors, localName `CGMNConnectorAlgorithm.inclusion, localName `CGMNSubgraphColoring.restrict_legal, localName `CGMNBlockTransfer.to_totalLegal]),
+    (`CGMNConnectorAlgorithm.correct, #[localName `CGMNConnectorAlgorithm.numbered, localName `BKWLocalBudgetSearch.solve]),
+    (`CGMNConnectorAlgorithm.cost, #[localName `BKWPaletteCost.linear_input]),
+    (`BKWCoreListProfile.padded_supply, #[localName `BKWCoreListProfile.padded, `Finset.card_le_card]),
+    (`BKWCoreListProfile.scan_pad, #[localName `BKWCoreFill.scan, localName `BKWCoreListProfile.padded]),
+    (`BKWCoreListProfile.scan_edges, #[localName `BKWCoreFill.scan_correct, localName `BKWCoreListProfile.scan_pad, localName `BKWCoreListProfile.padded_supply]),
+    (`BKWCoreListProfile.vertex_room, #[localName `BKWCoreListProfile.survivingRows, localName `BKWCoreLeaf.stage_edge]),
+    (`BKWCoreListProfile.add_leaf, #[localName `BKWCoreListProfile.scan_edges, localName `BKWCoreListProfile.vertex_room, localName `BKWSevenPaint.extend]),
+    (`BKWCoreListProfile.restore, #[localName `BKWCoreListProfile.add_leaf, localName `BKWCoreSets.coreOn_subset, localName `BKWCoreSets.active_mono]),
+    (`BKWCoreListProfile.solve_correct, #[localName `BKWCoreListProfile.restore, localName `BKWCoreInduced.seed_valid, localName `BKWTheoremSeven.total_result, localName `BKWTheoremSeven.decode_full]),
+    (`BKWCoreFringeBudget.bundle_bound, #[localName `BKWCoreFringeBudget.row_mem, localName `BKWCoreLeaf.other_mem, localName `BKWSevenAlternator.ends]),
+    (`BKWCoreFringeBudget.simple_bundle, #[localName `BKWCoreFringeBudget.bundle, localName `BKWRectangleSubgraphs.simple]),
+    (`BKWCoreFringeBudget.enough, #[localName `BKWCoreFringeBudget.bundle_bound, localName `BKWCoreListProfile.room]),
+    (`BKWCoreFringeBudget.simple_room, #[localName `BKWCoreFringeBudget.enough, localName `BKWCoreFringeBudget.simple_bundle]),
+    (`BKWSixSubgraphs.layout_profile, #[localName `BKWSixSubgraphs.widen, localName `BKWRectangleRestriction.pullback_profile, localName `BKWSixSix.side_lists]),
+    (`BKWSixSubgraphs.layout_uniform, #[localName `BKWSixSubgraphs.layout_profile]),
+    (`BKWSixSubgraphs.components_profile, #[localName `BKWSixSubgraphs.layout_profile, localName `BKWRectangleSubgraphs.shoreLayout, localName `BKWRectangleComponents.shore_bound, localName `BKWRectangleComponents.component_edges]),
+    (`BKWSixSubgraphs.components_uniform, #[localName `BKWSixSubgraphs.components_profile]),
+    (`BKWSixCoreSubgraphs.core_profile, #[localName `BKWSixSubgraphs.components_profile, localName `BKWCoreListProfile.solve_correct, localName `BKWCoreInduced.take_get]),
+    (`BKWSixCoreSubgraphs.core_parallel, #[localName `BKWSixCoreSubgraphs.core_profile, localName `BKWCoreFringeBudget.enough]),
+    (`BKWSixCoreSubgraphs.induced_simple, #[localName `BKWCoreInduced.first_end, localName `BKWCoreInduced.second_end]),
+    (`BKWSixCoreSubgraphs.core_simple, #[localName `BKWSixCoreSubgraphs.core_profile, localName `BKWSixCoreSubgraphs.induced_simple, localName `BKWCoreFringeBudget.simple_room]),
+    (`BKWSixCoreSubgraphs.core_uniform, #[localName `BKWSixSubgraphs.components_uniform, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWSixTransferEdges.sample_coloring, #[localName `BKWSixCoreSubgraphs.core_profile, localName `BKWCoreListProfile.add_leaf]),
+    (`BKWCrownCatalogue.encode_mem, #[localName `BKWCrownCatalogue.search_contains, localName `BKWCrownCatalogue.rows_apart, localName `BKWCrownCatalogue.mem_catalogue]),
+    (`BKWCrownLatinExhaustion.exhaustive, #[localName `BKWCrownLatinData.table_eq, localName `BKWCrownLatinBranch0.branch_0, localName `BKWCrownLatinBranch0.branch_1, localName `BKWCrownLatinBranch0.branch_2, localName `BKWCrownLatinBranch0.branch_3, localName `BKWCrownLatinBranch1.branch_4, localName `BKWCrownLatinBranch1.branch_5, localName `BKWCrownLatinBranch1.branch_6, localName `BKWCrownLatinBranch1.branch_7, localName `BKWCrownLatinBranch2.branch_8, localName `BKWCrownLatinBranch2.branch_9, localName `BKWCrownLatinBranch2.branch_10, localName `BKWCrownLatinBranch2.branch_11, localName `BKWCrownLatinBranch3.branch_12, localName `BKWCrownLatinBranch3.branch_13, localName `BKWCrownLatinBranch3.branch_14, localName `BKWCrownLatinBranch3.branch_15, localName `BKWCrownLatinBranch4.branch_16, localName `BKWCrownLatinBranch4.branch_17, localName `BKWCrownLatinBranch4.branch_18, localName `BKWCrownLatinBranch4.branch_19, localName `BKWCrownLatinBranch5.branch_20, localName `BKWCrownLatinBranch5.branch_21, localName `BKWCrownLatinBranch5.branch_22, localName `BKWCrownLatinBranch5.branch_23]),
+    (`BKWCrownLatinSign.score_sum, #[localName `BKWCrownLatinSign.score_encode, localName `BKWCrownLatinSign.sum_over_grid, localName `BKWCrownCatalogue.encode_mem]),
+    (`BKWCrownLatinValue.positive_card, #[localName `BKWCrownLatinSign.count_sign, localName `BKWCrownLatinExhaustion.exhaustive, localName `BKWCrownLatinValue.positive_table]),
+    (`BKWCrownLatinValue.negative_card, #[localName `BKWCrownLatinSign.count_sign, localName `BKWCrownLatinExhaustion.exhaustive, localName `BKWCrownLatinValue.negative_table]),
+    (`BKWCrownLatinValue.card, #[localName `BKWCrownCatalogue.equivOfValid, localName `BKWCrownLatinExhaustion.valid_squares, localName `BKWCrownLatinExhaustion.exhaustive]),
+    (`BKWCrownLatinValue.signed_count, #[localName `BKWCrownLatinSign.score_sum, localName `BKWCrownLatinExhaustion.valid_squares, localName `BKWCrownLatinExhaustion.exhaustive]),
+    (`BKWCrownGrid.aligned, #[`Finite.surjective_of_injective, localName `BKWCrownGrid.column]),
+    (`BKWCrownGrid.diagonal_injective, #[localName `BKWCrownGrid.aligned]),
+    (`BKWCrownPolynomial.formula_ne_zero, #[localName `BKWCrownPolynomial.vand_ne_zero, `Matrix.det_vandermonde_ne_zero_iff]),
+    (`BKWCrownPolynomial.extract, #[localName `BKWGridDifference.coefficient, localName `BKWGridDifference.moments, localName `BKWCrownPolynomial.degree_bound, localName `BKWCrownPolynomial.eval_poly]),
+    (`BKWCrownWeights.vand_permutation, #[`Matrix.det_vandermonde, `Matrix.det_permute]),
+    (`BKWCrownWeights.paint_score, #[localName `BKWCrownWeights.painted_mass, localName `BKWCrownWeights.painted_cross, localName `BKWCrownWeights.row_vand, localName `BKWCrownWeights.column_vand, localName `BKWCrownWeights.vand_permutation]),
+    (`BKWCrownCoefficient.coefficient_by_sign, #[localName `BKWCrownGrid.gridEquiv, localName `BKWCrownGrid.aligned, localName `BKWCrownWeights.paint_score, localName `BKWCrownCoefficient.good_sum, localName `BKWCrownPolynomial.extract, localName `BKWCrownGrid.normalize, localName `BKWCrownGrid.paint_good, localName `BKWCrownGrid.column_entry]),
+    (`BKWCrownSelection.select, #[`MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero, localName `BKWCrownPolynomial.degree_bound, localName `BKWCrownPolynomial.formula_ne_zero]),
+    (`BKWCrownEndpoints.cross_iff, #[localName `BKWCrownEndpoints.link, localName `BKWCrownEndpoints.graph]),
+    (`BKWCrownEndpoints.realize, #[localName `BKWCrownEndpoints.conflicts, localName `BKWCrownEndpoints.separate, localName `BKWCubicPullback.extend_lists, localName `BKWCubicPullback.total_of_items]),
+    (`BKWCrown.coefficient, #[localName `BKWCrownCoefficient.coefficient_by_sign, localName `BKWCrownLatinValue.signed_count, localName `BKWCrownGrid.gridEquiv, localName `BKWCrownPolynomial.extract, localName `BKWCrownWeights.paint_score]),
+    (`BKWCrown.lists, #[localName `BKWCrown.coefficient, localName `BKWCrownSelection.select, localName `BKWCrownEndpoints.realize, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWCrown.list_number, #[localName `BKWCrown.lists, localName `BKWSevenChoice.total_lower, localName `BKWCrown.maximum]),
+    (`BKWCrownOrbit.fixed_weight, #[localName `BKWCrownOrbit.fixedFiber, localName `BKWCrownOrbit.weightAction, localName `BKWCrownOrbit.by_weight, `IsPGroup.card_modEq_card_fixedPoints]),
+    (`BKWCrownCharacter.character_unit, #[localName `BKWCrownCharacter.multiplier]),
+    (`BKWCrownCharacter.quadratic, #[localName `BKWCrownCharacter.character_unit]),
+    (`BKWCrownCharacter.mobius_sum, #[`Finset.sum_bij']),
+    (`BKWCrownCharacter.sign_sum_eq, #[localName `BKWCrownCharacter.mobius_sum]),
+    (`BKWCrownCharacter.residue_ne_zero, #[localName `BKWCrownCharacter.sign_sum_eq, `MulChar.sum_one_eq_card_units, `MulChar.sum_eq_zero_of_ne_one]),
+    (`BKWCrownFunction.linear_fixed, #[localName `BKWCrownFunction.linear, localName `BKWCrownFunction.shift]),
+    (`BKWCrownFunction.additive, #[localName `BKWCrownFunction.shift]),
+    (`BKWCrownFunction.fixed_form, #[localName `BKWCrownFunction.additive]),
+    (`BKWCrownFixed.shift_sign, #[localName `BKWCrownFixed.translate_sign, localName `BKWCrownFunction.shift]),
+    (`BKWCrownFixed.even_translation, #[localName `BKWCrownFixed.translate_sign]),
+    (`BKWCrownFixed.linear_sign, #[localName `BKWCrownCharacter.character_unit, localName `BKWCrownFunction.linear]),
+    (`BKWCrownFixed.complete_sum, #[localName `BKWCrownFunction.classification, localName `BKWCrownOrbit.fixed_weight, localName `BKWCrownFixed.shift_sign, localName `BKWCrownFixed.even_translation, localName `BKWCrownFixed.linear_sign, localName `BKWCrownFunction.fixed_form, localName `BKWCrownFunction.linear_fixed, localName `BKWCrownFunction.slope]),
+    (`BKWCrownFixed.complete_nonzero, #[localName `BKWCrownFixed.complete_sum, localName `BKWCrownCharacter.residue_ne_zero, localName `BKWCrownCharacter.quadratic]),
+    (`BKWCrownDiagonal.formula, #[localName `BKWCrownDiagonal.move]),
+    (`BKWCrownDiagonal.extend_fixed, #[localName `BKWCrownDiagonal.extend]),
+    (`BKWCrownExcess.invariant, #[localName `BKWCrownExcess.conjugate, localName `BKWCrownDiagonal.move]),
+    (`BKWCrownExcess.extend_weight, #[localName `BKWCrownExcess.conjugate, localName `BKWCrownFixed.weight]),
+    (`BKWCrownExcess.excess_mod, #[localName `BKWCrownDiagonal.extract, localName `BKWCrownDiagonal.correspondence, localName `BKWCrownOrbit.fixed_weight, localName `BKWCrownExcess.invariant, localName `BKWCrownExcess.extend_weight, localName `BKWCrownFixed.complete_nonzero, localName `BKWCrownDiagonal.extend_fixed, localName `BKWCrownDiagonal.formula]),
+    (`BKWCrownExcess.excess_ne_zero, #[localName `BKWCrownExcess.excess_mod]),
+    (`BKWCrownTransport.transport_sign, #[localName `BKWCrownTransport.transport, localName `BKWLatinSign.sign]),
+    (`BKWCrownTransport.signed_count, #[localName `BKWCrownExcess.excess_ne_zero, localName `BKWCrownTransport.transport_sign, localName `BKWCrownCharacter.mobius_sum, localName `BKWCrownFunction.classification]),
+    (`BKWCrownGeneralMoment.weight_ne_zero, #[`Matrix.adjugate_fin_succ_eq_det_submatrix, `Matrix.det_vandermonde_ne_zero_iff, localName `BKWCrownGeneralMoment.natural_injective]),
+    (`BKWCrownGeneralMoment.moment, #[`Matrix.adjugate_mul, localName `BKWCrownGeneralMoment.weight]),
+    (`BKWCrownGeneralGrid.aligned, #[`Finite.surjective_of_injective, localName `BKWCrownGeneralGrid.column]),
+    (`BKWCrownGeneralGrid.diagonal_injective, #[localName `BKWCrownGeneralGrid.aligned]),
+    (`BKWCrownGeneralPolynomial.formula_ne_zero, #[localName `BKWCrownGeneralPolynomial.vand_ne_zero, `Matrix.det_vandermonde_ne_zero_iff]),
+    (`BKWCrownGeneralPolynomial.degree_bound, #[localName `BKWCrownGeneralPolynomial.double_pairs, localName `BKWCrownGeneralPolynomial.target_sum]),
+    (`BKWCrownGeneralPolynomial.extract, #[localName `BKWTensorDifference.coefficient, localName `BKWCrownGeneralMoment.moment, localName `BKWCrownGeneralPolynomial.degree_bound, localName `BKWCrownGeneralPolynomial.eval_poly]),
+    (`BKWCrownGeneralWeights.scale_ne_zero, #[localName `BKWCrownGeneralMoment.weight_ne_zero, localName `BKWCrownGeneralMoment.lead_ne_zero]),
+    (`BKWCrownGeneralWeights.vand_permutation, #[`Matrix.det_vandermonde, `Matrix.det_permute]),
+    (`BKWCrownGeneralWeights.paint_score, #[localName `BKWCrownGeneralWeights.painted_mass, localName `BKWCrownGeneralWeights.painted_cross, localName `BKWCrownGeneralWeights.row_vand, localName `BKWCrownGeneralWeights.column_vand, localName `BKWCrownGeneralWeights.vand_permutation]),
+    (`BKWCrownGeneralCoefficient.weighted_identity, #[localName `BKWCrownGeneralGrid.gridEquiv, localName `BKWCrownGeneralGrid.aligned, localName `BKWCrownGeneralWeights.paint_score, localName `BKWCrownGeneralCoefficient.good_sum, localName `BKWCrownGeneralPolynomial.extract, localName `BKWCrownGeneralGrid.normalize, localName `BKWCrownGeneralGrid.paint_good, localName `BKWCrownGeneralGrid.column_entry]),
+    (`BKWCrownGeneralCoefficient.coefficient_iff, #[localName `BKWCrownGeneralCoefficient.weighted_identity, localName `BKWCrownGeneralWeights.scale_ne_zero]),
+    (`BKWCrownGeneralCoefficient.coefficient, #[localName `BKWCrownTransport.signed_count, localName `BKWCrownGeneralCoefficient.coefficient_iff]),
+    (`BKWCrownGeneralSelection.select, #[`MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero, localName `BKWCrownGeneralPolynomial.degree_bound, localName `BKWCrownGeneralPolynomial.formula_ne_zero]),
+    (`BKWCrownGeneralSelection.prime_grid, #[localName `BKWCrownGeneralSelection.select, localName `BKWCrownGeneralCoefficient.coefficient]),
+    (`BKWCrownGeneralGraph.cross_iff, #[localName `BKWCrownGeneralGraph.occurs, localName `BKWCrownGeneralGraph.off, localName `BKWCrownGeneralGraph.unique]),
+    (`BKWCrownGeneralGraph.maximum, #[localName `BKWCrownGeneralGraph.degree, localName `BKWCrownGeneralGraph.right_degree, localName `BKWCrownGeneralGraph.left_degree]),
+    (`BKWCrownGeneralEndpoints.realize, #[localName `BKWCrownGeneralEndpoints.conflicts, localName `BKWCrownGeneralEndpoints.separate, localName `BKWCubicPullback.extend_lists, localName `BKWCubicPullback.total_of_items]),
+    (`BKWCrownGeneralLists.lists_of_excess, #[localName `BKWCrownGeneralCoefficient.coefficient_iff, localName `BKWCrownGeneralSelection.select, localName `BKWCrownGeneralEndpoints.realize]),
+    (`BKWCrownGeneralLists.lists, #[localName `BKWCrownGeneralSelection.prime_grid, localName `BKWCrownGeneralEndpoints.realize, localName `BKWCrownTransport.signed_count, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWCrownGeneralLists.list_number, #[localName `BKWCrownGeneralLists.lists, localName `BKWSevenChoice.total_lower, localName `BKWCrownGeneralGraph.maximum, localName `BKWCrownGeneralLists.sharp_of_lists]),
+    (`BKWCrownGeneralLists.conjecture_C, #[localName `BKWCrownGeneralLists.lists, localName `BKWCrownGeneralGraph.maximum]),
+    (`BKWCrownGeneralGraph.bipartite, #[localName `BKWCrownGeneralGraph.first, localName `BKWCrownGeneralGraph.second]),
+    (`BKWTenFourResidual.separated, #[localName `BKWTenFourResidual.triples, localName `BKWTenFourResidual.zone, localName `BKWTenFourResidual.digit]),
+    (`BKWTenFourResidual.free_bound, #[localName `BKWTenFourResidual.free, localName `HMTPartitionLayers.swap]),
+    (`BKWTenFourResidual.two_free, #[localName `ACKTransversals.small_sharp, localName `BKWTenFourResidual.free]),
+    (`BKWTenFourResidual.one_free, #[localName `BKWTenFourResidual.free, localName `BKWTenFourResidual.need]),
+    (`BKWTenFourResidual.weighted, #[localName `BKWTenFourResidual.separated, localName `BKWTenFourResidual.free_bound, localName `BKWTenFourResidual.two_free, localName `BKWTenFourResidual.one_free]),
+    (`BKWTenFourPairs.rigid, #[localName `BKWTenFourPairs.splitLists]),
+    (`BKWTenFourForce.avoid_color, #[localName `BKWShorePrecolor.local_edges, localName `BKWShorePrecolor.edge_palette, localName `BKWTheoremThree.theorem_3]),
+    (`BKWTenFourForce.prescribe, #[localName `BKWTenFourForce.avoid_color]),
+    (`BKWTenFourForce.tight, #[localName `BKWTenFourForce.prescribe, localName `MZNCompleteBipartite.residual_count, localName `MZNCompleteBipartite.residual_mem]),
+    (`BKWTenFourPartition.vertices, #[localName `BKWTwoHighShore.unused, localName `BKWVertexGraph.swap]),
+    (`BKWTenFourPartition.finish, #[localName `BKWTenFourPartition.vertices, localName `MZNCompleteBipartite.extend_edges]),
+    (`BKWTenFourOne.pad, #[localName `BKWTenFourResidual.weighted]),
+    (`BKWTenFourOne.one, #[localName `BKWTenFourOne.pad, localName `BKWTenFourPartition.finish, localName `BKWTheoremThree.theorem_3]),
+    (`BKWTenFourTwo.obstruction, #[localName `BKWTenFourPairs.rigid, localName `BKWTenFourPartition.finish]),
+    (`BKWTenFourTwo.two, #[localName `BKWTenFourTwo.obstruction, localName `BKWTenFourForce.tight, localName `BKWFourShoreFive.universal]),
+    (`BKWTenFourColumns.excess, #[localName `BKWCubicShores.shore_degree_sum, localName `BKWFourShoreFive.fullColumns]),
+    (`BKWTenFourColumns.no_full, #[localName `ACKFourPairThreshold.positive, localName `BKWHardShore.local_edges_first]),
+    (`BKWTenFourColumns.minimum, #[localName `BKWTenFourColumns.excess, localName `BKWTenFourColumns.no_full, localName `BKWTenFourOne.one, localName `BKWTenFourTwo.two]),
+    (`BKWTenFourShore.narrow, #[localName `BKWTenFourColumns.minimum, localName `BKWCoreTransfer.lift_mixed, localName `BKWMixedNine.nine, localName `BKWCubicSmallOrder.core_minimum]),
+    (`BKWTenFourShore.degree_four, #[localName `BKWTenFourShore.narrow, localName `BKWBalancedOrder.flip]),
+    (`BKWTenFourExamples.lists0, #[localName `BKWTenFourExamples.board0, localName `BKWTenFourShore.narrow]),
+    (`BKWTenFourExamples.lists1, #[localName `BKWTenFourExamples.board1, localName `BKWTenFourShore.narrow]),
+    (`BKWTenFourExamples.lists2, #[localName `BKWTenFourExamples.board2, localName `BKWTenFourShore.narrow]),
+    (`BKWCrownExact.moment_prod, #[localName `BKWCrownGeneralMoment.moment, `Finset.induction_on]),
+    (`BKWCrownExact.weight_row, #[localName `BKWCrownExact.moment_prod, `Finset.sum_eq_single_of_mem]),
+    (`BKWCrownExact.mass_links, #[localName `BKWCrownExact.weight_row, `Finset.prod_comm]),
+    (`BKWCrownExact.links_sign, #[localName `BKWCrownExact.triangular, `Matrix.det_vandermonde]),
+    (`BKWCrownExact.signed_mass, #[localName `BKWCrownExact.mass_links, localName `BKWCrownExact.links_sign]),
+    (`BKWCrownExact.scale_value, #[localName `BKWCrownExact.signed_mass, localName `BKWCrownExact.mass_links]),
+    (`BKWCrownExact.exact_coefficient, #[localName `BKWCrownGeneralCoefficient.weighted_identity, localName `BKWCrownExact.scale_value, localName `BKWCrownGeneralMoment.lead_ne_zero]),
+    (`BKWCrownExactPrime.signed_sum, #[localName `BKWCrownExcess.excess_mod, localName `BKWCrownTransport.transport_sign, localName `BKWCrownTransport.transport]),
+    (`BKWCrownExactPrime.factor, #[localName `BKWCrownExact.exact_coefficient, `Nat.factorial_succ]),
+    (`BKWCrownExactPrime.quotient_nonzero, #[localName `BKWCrownExactPrime.signed_sum, `Nat.Prime.dvd_factorial]),
+    (`BKWCrownExactPrime.exact_power, #[localName `BKWCrownExactPrime.quotient_nonzero, localName `BKWCrownExactPrime.factor, localName `BKWCrownExact.exact_coefficient, localName `BKWCrownExcess.excess_mod]),
+    (`BKWCrownFourLatin.forced, #[localName `BKWCrownFourLatin.Viable, localName `BKWCrownFourLatin.Possible]),
+    (`BKWCrownFourLatin.row, #[localName `BKWCrownFourLatin.admissible, localName `BKWCrownFourLatin.forced]),
+    (`BKWCrownFourLatin.classify, #[localName `BKWCrownFourLatin.key_choice, localName `BKWCrownFourLatin.row, localName `BKWCrownFourLatin.forced]),
+    (`BKWCrownFourLatin.card, #[localName `BKWCrownFourLatin.classify, localName `BKWCrownFourLatin.distinct, localName `BKWCrownFourLatin.models]),
+    (`BKWCrownFourLatin.positive, #[localName `BKWCrownFourLatin.inverse, `Equiv.Perm.sign_symm]),
+    (`BKWCrownFourLatin.signed_sum, #[localName `BKWCrownFourLatin.positive, localName `BKWCrownFourLatin.models, localName `BKWCrownFourLatin.classify]),
+    (`BKWCrownFour.coefficient, #[localName `BKWCrownFourLatin.signed_sum, localName `BKWCrownExactPrime.order_four, localName `BKWCrownExact.exact_coefficient]),
+    (`BKWCrownFour.lists, #[localName `BKWCrownFour.coefficient, localName `BKWCrownGeneralSelection.select, localName `BKWCrownGeneralEndpoints.realize, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWCrownFour.list_number, #[localName `BKWCrownFour.lists, localName `BKWCrownGeneralLists.sharp_of_lists, localName `BKWSevenChoice.total_lower]),
+    (`BKWCrownFourComparison.position_slot, #[localName `BKWCrownGeneralEndpoints.slot, localName `BKWCubicCube.position]),
+    (`BKWCrownFourComparison.orientations, #[localName `BKWCrownFourComparison.oriented, localName `BKWCrownFourComparison.star, localName `BKWCrownFourComparison.descending, localName `BKWCubicCube.pairs]),
+    (`BKWCrownFourComparison.coefficients, #[localName `BKWCrownFour.coefficient, localName `BKWCubicCube.coefficient_value]),
+    (`BKWCrownFourComparison.cube, #[localName `BKWCrownFourComparison.graph_eq, localName `BKWCrownFour.list_number]),
+    (`BKWCrownBoundary.excess_one, #[localName `BKWCrownBoundary.unique_singleton, localName `BKWCrownBoundary.singleton, localName `BKWLatinSign.sign]),
+    (`BKWCrownBoundary.excess_two, #[localName `BKWCrownBoundary.empty_two, localName `BKWCrownGeneralCoefficient.excess]),
+    (`BKWCrownBoundary.coefficient_one, #[localName `BKWCrownBoundary.excess_one, localName `BKWCrownExact.exact_coefficient]),
+    (`BKWCrownBoundary.coefficient_two, #[localName `BKWCrownBoundary.excess_two, localName `BKWCrownExact.exact_coefficient]),
+    (`BKWCrownBoundary.forest, #[localName `BKWTotalColoring.neighbor_degree, localName `BKWForestLeaves.row_adj_iff, localName `BKWCrownGeneralGraph.degree, `SimpleGraph.Walk.IsCycle.snd_ne_penultimate]),
+    (`BKWCrownBoundary.one, #[localName `BKWCrownBoundary.forest, localName `BKWForestSharp.exact_numbers, localName `BKWCrownGeneralLists.lists_of_excess, localName `BKWCrownBoundary.excess_one]),
+    (`BKWCrownBoundary.two, #[localName `BKWCrownBoundary.forest, localName `BKWForestSharp.exact_numbers]),
+    (`BKWCrownBoundary.no_two, #[localName `BKWCrownBoundary.two, localName `BKWForestSharp.ordinary_lower]),
+    (`BKWCrownBoundary.small, #[localName `BKWCrownBoundary.one, localName `BKWCrownBoundary.two, localName `BKWCrownGeneralLists.six_cycle, localName `BKWCrownFour.list_number, localName `BKWCrownGeneralLists.list_number]),
+    (`BKWCrownBoundary.small_conjecture_C, #[localName `BKWCrownBoundary.small, localName `BKWForestColoring.forest_conjecture_C, localName `BKWCrownGeneralGraph.maximum]),
+    (`BKWTenFourMaximal.blocked, #[localName `BKWTenFourMaximal.add_cell, localName `BKWTenFourMaximal.maximal]),
+    (`BKWTenFourMaximal.five_by_five, #[localName `BKWTenFourMaximal.blocked, localName `BKWTenFourMaximal.bounded]),
+    (`BKWTenFourBoardGraph.data_bounded, #[localName `BKWCubicTenTransfer.number_filter, localName `BKWTenFourMaximal.bounded]),
+    (`BKWTenFourBoardGraph.inclusion, #[localName `BKWCubicTenTransfer.joined, localName `BKWTenFourBoardGraph.link]),
+    (`BKWTenFivePeel.base, #[localName `BKWMixedNine.nine, localName `BKWCubicSmallOrder.induced_simple]),
+    (`BKWTenFivePeel.peel, #[localName `BKWTenFivePeel.base, localName `BKWCubicTenPeel.peel]),
+    (`BKWTenFiveHosts.lists0, #[localName `BKWTenFivePeel.peel, localName `BKWTenFiveHosts.host0]),
+    (`BKWTenFiveHosts.lists1, #[localName `BKWTenFivePeel.peel, localName `BKWTenFiveHosts.host1]),
+    (`BKWTenFiveHosts.lists2, #[localName `BKWTenFivePeel.peel, localName `BKWTenFiveHosts.host2]),
+    (`BKWTenFiveHosts.lists3, #[localName `BKWTenFivePeel.peel, localName `BKWTenFiveHosts.host3]),
+    (`BKWTenFiveFrame.fork, #[localName `BKWTenFourMaximal.five_by_five, localName `BKWTenFiveFrame.order]),
+    (`BKWTenFiveShape.corner, #[localName `BKWTenFourMaximal.five_by_five, localName `BKWTenFiveFrame.frame]),
+    (`BKWTenFiveShape.marked, #[localName `BKWTenFiveShape.corner, localName `BKWTenFiveShape.rev]),
+    (`BKWTenFiveShape.shapes, #[localName `BKWTenFiveShape.marked, localName `BKWTenFiveShape.absent]),
+    (`BKWTenFiveTransfer.crown, #[localName `BKWCrown.lists, localName `BKWTenFiveTransfer.relabel, localName `BKWTenFiveTransfer.restrict]),
+    (`BKWTenFiveTransfer.maximal_case, #[localName `BKWTenFiveTransfer.crown, localName `BKWTenFiveFrame.fork, localName `BKWTenFiveShape.shapes, localName `BKWTenFiveTransfer.edges, localName `BKWTenFiveHosts.lists0, localName `BKWTenFiveHosts.lists1, localName `BKWTenFiveHosts.lists2, localName `BKWTenFiveHosts.lists3]),
+    (`BKWTenFiveReduction.square, #[localName `BKWTenFourMaximal.extend, localName `BKWTenFourBoardGraph.data_bounded, localName `BKWTenFourBoardGraph.inclusion, localName `BKWTenFiveTransfer.maximal_case, localName `BKWTenFiveTransfer.compose]),
+    (`BKWTenFiveReduction.necessary, #[localName `BKWTenFiveReduction.square, localName `BKWTenFourShore.degree_four, localName `BKWTenHighOrder.high, localName `BKWCubicTen.mixed, localName `BKWCubicSubgraph.rows]),
+    (`BKWTenFiveReduction.dense, #[localName `BKWTenFiveReduction.necessary, localName `BKWTenFiveTransfer.crown]),
+    (`BKWTenFiveReduction.equivalence, #[localName `BKWTenFiveReduction.necessary, localName `BKWTenFiveHosts.host4, localName `BKWCrown.coefficient]),
+    (`BKWTenFiveAlgorithm.outside, #[localName `BKWTenFiveReduction.necessary, localName `BKWTenFiveAlgorithm.exceptional]),
+    (`BKWTenFiveAlgorithm.solve_correct, #[localName `BKWTenFiveAlgorithm.outside, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWTenFiveAlgorithm.time, #[localName `BKWTenHighAlgorithm.time, localName `BKWTenHighAlgorithm.slots]),
+    (`BKWCrownPlusAction.invariant, #[localName `BKWCrownPlusAction.move, `Equiv.Perm.sign_permCongr]),
+    (`BKWCrownPlusAction.sum_fixed, #[localName `BKWCrownOrbit.fixed_weight, localName `BKWCrownPlusAction.invariant]),
+    (`BKWCrownPlusFill.filled, #[localName `BKWCrownPlusFill.hole_value, localName `BKWCrownPlusFill.f, `Equiv.removeNone_some]),
+    (`BKWCrownPlusFill.complement_off, #[localName `BKWCrownPlusAction.covar, localName `BKWCrownPlusFill.filled, localName `BKWCrownPlusFill.g]),
+    (`BKWCrownPlusFill.complement, #[localName `BKWCrownPlusFill.sum_all, localName `BKWCrownPlusFill.complement_off]),
+    (`BKWCrownPlusFill.bottom, #[localName `BKWCrownPlusFill.complement, localName `BKWCrownPlusFill.hole_value, localName `BKWCrownPlusAction.covar, `Equiv.removeNone_none]),
+    (`BKWCrownPlusLift.row_eq, #[localName `BKWCrownPlusLift.liftPerm, localName `BKWCrownPlusLift.entry, localName `BKWCrownDiagonal.extend]),
+    (`BKWCrownPlusLift.col_eq, #[localName `BKWCrownPlusLift.liftPerm, localName `BKWCrownPlusLift.entry, localName `BKWCrownDiagonal.extend]),
+    (`BKWCrownPlusLift.last_row, #[localName `BKWCrownPlusAction.shift, localName `BKWCrownPlusLift.entry]),
+    (`BKWCrownPlusLift.last_col, #[localName `BKWCrownPlusAction.shift, localName `BKWCrownPlusLift.entry]),
+    (`BKWCrownPlusLift.liftPerm_sign, #[`Equiv.optionCongr_sign, `Equiv.Perm.sign_swap]),
+    (`BKWCrownPlusLift.parity_lift, #[localName `BKWCrownPlusLift.row_eq, localName `BKWCrownPlusLift.col_eq, localName `BKWCrownPlusLift.last_row, localName `BKWCrownPlusLift.last_col, localName `BKWCrownPlusLift.liftPerm_sign, localName `BKWCrownPlusLift.shift_sign, localName `BKWCrownFixed.even_translation, localName `BKWCrownExcess.extend_weight]),
+    (`BKWCrownPlusBijection.fixed_ext, #[localName `BKWCrownPlusAction.covar]),
+    (`BKWCrownPlusBijection.restore, #[localName `BKWCrownPlusBijection.fixed_ext, localName `BKWCrownPlusFill.bottom, localName `BKWCrownPlusFill.right, localName `BKWCrownPlusFill.filled, localName `BKWCrownPlusFill.hole_value, localName `BKWCrownPlusFill.extract]),
+    (`BKWCrownPlusBijection.extract_lift, #[localName `BKWCrownPlusBijection.hole_lift, localName `BKWCrownPlusFill.filled, localName `BKWCrownPlusFill.right]),
+    (`BKWCrownPlusBijection.weighted, #[localName `BKWCrownPlusAction.sum_fixed, localName `BKWCrownPlusBijection.correspondence, localName `BKWCrownPlusBijection.restore, localName `BKWCrownPlusBijection.extract_lift, localName `BKWCrownPlusLift.parity_lift, localName `BKWCrownPlusBijection.count_offsets]),
+    (`BKWCrownPlusBijection.nonzero, #[localName `BKWCrownPlusBijection.weighted, localName `BKWCrownFixed.complete_nonzero]),
+    (`BKWCrownPlusLists.transport_sign, #[`Equiv.Perm.sign_permCongr, localName `BKWCrownPlusLists.transport]),
+    (`BKWCrownPlusLists.residue, #[localName `BKWCrownPlusLists.transport_sign, localName `BKWCrownPlusBijection.weighted]),
+    (`BKWCrownPlusLists.signed_mod, #[localName `BKWCrownPlusLists.residue, localName `BKWCrownFixed.complete_nonzero]),
+    (`BKWCrownPlusLists.lists, #[localName `BKWCrownPlusLists.signed_count, localName `BKWCrownGeneralLists.lists_of_excess, localName `BKWCrownPlusLists.signed_mod, `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero]),
+    (`BKWCrownPlusLists.list_number, #[localName `BKWCrownPlusLists.lists, localName `BKWCrownGeneralLists.sharp_of_lists, localName `BKWSevenChoice.total_lower]),
+    (`BKWCrownPlusLists.conjecture_C, #[localName `BKWCrownPlusLists.lists, localName `BKWCrownGeneralGraph.maximum]),
+    (`BKWCrownPlusPower.factor, #[localName `BKWCrownExact.exact_coefficient, `Nat.factorial_succ]),
+    (`BKWCrownPlusPower.quotient_nonzero, #[localName `BKWCrownPlusLists.signed_mod, `Nat.Prime.dvd_factorial]),
+    (`BKWCrownPlusPower.exact_power, #[localName `BKWCrownPlusPower.factor, localName `BKWCrownPlusPower.quotient_nonzero]),
+    (`BKWCrownPlusSmall.small, #[localName `BKWCrownPlusLists.six, localName `BKWCrownPlusLists.eight, localName `BKWCrownGeneralLists.order_seven, localName `BKWCrownBoundary.small]),
+    (`BKWCrownPlusSmall.small_conjecture_C, #[localName `BKWCrownPlusSmall.small, localName `BKWCrownBoundary.small_conjecture_C]),
+    (`BKWWidthPacking.bound, #[localName `BKWWidthPacking.free, localName `ACKTransversals.chosen]),
+    (`BKWWidthPacking.packed, #[localName `BKWWidthPacking.bound, localName `BKWWidthPacking.free]),
+    (`BKWWidthDeficit.reduce, #[localName `HMTPartitionLayers.hits, localName `ACKTransversals.shoreChoosable]),
+    (`BKWWidthDeficit.sufficient, #[localName `BKWWidthDeficit.reduce, localName `BKWWidthPacking.packed, localName `ACKTransversals.small_sharp]),
+    (`BKWWidthThreshold.volume, #[localName `BKWCubicShores.shore_degree_sum, localName `BKWSectionSeven.degree_le_max]),
+    (`BKWWidthThreshold.local_lists, #[localName `BKWHardShore.local_edges_first, localName `BKWBalancedOrder.degree_le_opposite, localName `BKWTheoremThree.theorem_3]),
+    (`BKWWidthThreshold.threshold, #[localName `BKWWidthThreshold.volume, localName `BKWWidthThreshold.local_lists, localName `BKWWidthDeficit.sufficient]),
+    (`BKWWidthThreshold.boundary, #[localName `BKWWidthThreshold.threshold, localName `BKWWidthThreshold.twice_le]),
+    (`BKWWidthLarge.critical, #[localName `BKWWidthThreshold.threshold, localName `BKWWidthLarge.power]),
+    (`BKWWidthLarge.directed, #[localName `BKWWidthThreshold.boundary, localName `BKWWidthLarge.critical, localName `BKWFourShoreFive.mixed]),
+    (`BKWWidthLarge.either, #[localName `BKWWidthLarge.directed, localName `BKWBalancedOrder.flip]),
+    (`BKWWidthLarge.order_bound, #[localName `BKWWidthLarge.either, localName `BKWBalancedOrder.shore_sum]),
+    (`BKWWidthFour.core_order, #[localName `BKWCubicSmallOrder.core_minimum, localName `BKWCubicShores.shore_degree_sum]),
+    (`BKWWidthFour.cubic, #[localName `BKWWidthFour.core_order, localName `BKWCoreTransfer.lift_mixed, localName `BKWCubicTen.mixed]),
+    (`BKWWidthFour.mixed, #[localName `BKWWidthFour.cubic, localName `BKWTenFourShore.degree_four, localName `BKWWidthLarge.either]),
+    (`BKWWidthFour.four, #[localName `BKWWidthFour.mixed, localName `BKWWidthDeficit.sufficient]),
+    (`BKWWidthOrder.direct, #[localName `BKWWidthThreshold.threshold, localName `BKWWidthThreshold.boundary]),
+    (`BKWWidthOrder.either, #[localName `BKWWidthOrder.direct, localName `BKWBalancedOrder.flip]),
+    (`BKWWidthOrder.order_bound, #[localName `BKWWidthOrder.either, localName `BKWWidthOrder.width_bound, localName `BKWWidthOrder.mono]),
+    (`BKWWidthOrder.twenty, #[localName `BKWWidthOrder.order_bound, localName `BKWWidthPacking.packed]),
+    (`BKWCrownMultiplier.scaled, #[`Matrix.det_vandermonde, `Finset.prod_pow_eq_pow_sum]),
+    (`BKWCrownMultiplier.multiplier_power, #[localName `BKWCrownMultiplier.scaled, `Matrix.det_permute, `Equiv.Perm.sign_permCongr, `Matrix.det_vandermonde_ne_zero_iff]),
+    (`BKWCrownMultiplier.pair_count, #[localName `BKWCrownGeneralPolynomial.double_pairs]),
+    (`BKWCrownMultiplier.value, #[localName `BKWCrownMultiplier.multiplier_power, localName `BKWCrownMultiplier.pair_count, `ZMod.pow_card]),
+    (`BKWCrownMultiplier.character_sum, #[localName `BKWCrownMultiplier.value, `FiniteField.sum_pow_lt_card_sub_one]),
+    (`BKWCrownMultiplier.weight_sum, #[localName `BKWCrownMultiplier.character_sum, localName `BKWCrownCharacter.sign_sum_eq, localName `BKWCrownFixed.complete_sum]),
+    (`BKWCrownResidue.finite_sum, #[localName `BKWCrownMultiplier.weight_sum, localName `BKWCrownExcess.extend_weight, localName `BKWCrownDiagonal.correspondence, localName `BKWCrownOrbit.fixed_weight]),
+    (`BKWCrownResidue.prime_excess, #[localName `BKWCrownResidue.finite_sum, localName `BKWCrownTransport.transport_sign]),
+    (`BKWCrownResidue.plus_excess, #[localName `BKWCrownPlusLists.residue, localName `BKWCrownMultiplier.weight_sum]),
+    (`BKWCrownResidue.prime_quotient, #[localName `BKWCrownResidue.prime_excess, `ZMod.wilsons_lemma, localName `BKWCrownMultiplier.pair_count]),
+    (`BKWCrownResidue.plus_quotient, #[localName `BKWCrownResidue.plus_excess, `ZMod.wilsons_lemma]),
+    (`BKWCrownResidue.lift_congruence, #[`Int.modEq_iff_dvd, `ZMod.intCast_eq_intCast_iff_dvd_sub]),
+    (`BKWCrownResidue.prime_coefficient, #[localName `BKWCrownResidue.prime_quotient, localName `BKWCrownExactPrime.factor, localName `BKWCrownResidue.lift_congruence]),
+    (`BKWCrownResidue.plus_coefficient, #[localName `BKWCrownResidue.plus_quotient, localName `BKWCrownPlusPower.factor, localName `BKWCrownResidue.lift_congruence]),
+    (`ACKBinarySplit.forced, #[localName `ACKTransversals.disjoint_rows, localName `ACKTransversals.small_sharp]),
+    (`ACKBinarySplit.other, #[localName `BKWWidthPacking.packed, localName `ACKBinarySplit.containing]),
+    (`ACKBinaryPositive.joined, #[localName `ACKBinarySplit.forced, localName `ACKBinarySplit.other]),
+    (`ACKBinaryPositive.positive, #[localName `ACKBinaryPositive.joined, localName `BKWWidthPacking.packed]),
+    (`ACKBinaryExact.triangle_bad, #[localName `ACKBinaryExact.triangle, localName `ACKTransversals.shoreChoosable]),
+    (`ACKBinaryExact.obstruction, #[localName `ACKBinaryExact.shrink, localName `ACKBinaryExact.triangle_bad]),
+    (`ACKBinaryExact.exact_threshold, #[localName `ACKBinaryPositive.positive, localName `ACKBinaryExact.obstruction, localName `ACKBinaryExact.fewer]),
+    (`ACKBinaryExact.five_rows, #[localName `ACKBinaryExact.exact_threshold, localName `ACKBinaryExact.obstruction]),
+    (`ACKBinaryDeficit.sufficient, #[localName `ACKBinaryPositive.positive, localName `BKWWidthDeficit.reduce, localName `BKWWidthPacking.packed]),
+    (`ACKBinaryDeficit.directed, #[localName `ACKBinaryDeficit.sufficient, localName `BKWWidthThreshold.local_lists, localName `BKWWidthThreshold.volume, localName `BKWTheoremThree.theorem_3]),
+    (`ACKBinaryDeficit.seven, #[localName `ACKBinaryDeficit.directed, localName `BKWWidthThreshold.boundary]),
+    (`ACKBinaryDeficit.seventeen, #[localName `ACKBinaryDeficit.seven, localName `BKWWidthOrder.width_bound]),
+    (`BKWCrownDivisorAction.invariant, #[localName `BKWCrownDivisorAction.move, `Equiv.Perm.sign_permCongr]),
+    (`BKWCrownDivisorAction.sum_fixed, #[localName `BKWCrownOrbit.fixed_weight, localName `BKWCrownDivisorAction.invariant]),
+    (`BKWCrownDivisorTwist.boundary, #[localName `BKWCrownDivisorAction.covar]),
+    (`BKWCrownDivisorTwist.col_shift, #[localName `BKWCrownDivisorTwist.boundary, localName `BKWCrownDivisorAction.shift]),
+    (`BKWCrownDivisorTwist.untwist, #[localName `BKWCrownDivisorTwist.twist, localName `BKWCrownDivisorTwist.columns]),
+    (`BKWCrownDivisorTwist.col_sign, #[localName `BKWCrownDivisorTwist.col_shift, `Equiv.Perm.sign_sumCongr, localName `BKWCrownFixed.even_translation]),
+    (`BKWCrownDivisorTwist.row_sign, #[`Equiv.Perm.sign_sumCongr, localName `BKWCrownDivisorTwist.columns]),
+    (`BKWCrownDivisorTwist.sign_twist, #[localName `BKWCrownDivisorTwist.row_sign, localName `BKWCrownDivisorTwist.col_sign]),
+    (`BKWCrownDivisorCancel.moved, #[localName `BKWCrownDivisorTwist.twist, `Equiv.swap_apply_left]),
+    (`BKWCrownDivisorCancel.opposite, #[localName `BKWCrownDivisorTwist.sign_twist, localName `BKWCrownDivisorCancel.unit_two, `Equiv.Perm.sign_swap]),
+    (`BKWCrownDivisorCancel.cancel, #[localName `BKWCrownDivisorCancel.opposite, localName `BKWCrownDivisorCancel.moved, localName `BKWCrownDivisorTwist.untwist, `Finset.sum_involution]),
+    (`BKWCrownDivisorCancel.transport_sign, #[`Equiv.Perm.sign_permCongr, localName `BKWCrownDivisorCancel.transport]),
+    (`BKWCrownDivisorCancel.excess_zero, #[localName `BKWCrownDivisorAction.sum_fixed, localName `BKWCrownDivisorCancel.cancel, localName `BKWCrownDivisorCancel.transport_sign]),
+    (`BKWCrownDivisorCancel.excess_dvd, #[localName `BKWCrownDivisorCancel.excess_zero, `ZMod.intCast_zmod_eq_zero_iff_dvd]),
+    (`BKWCrownDivisorThree.positive, #[localName `BKWCrownDivisorThree.symmetry, localName `BKWLatinSign.sign]),
+    (`BKWCrownDivisorThree.signed_sum, #[localName `BKWCrownDivisorThree.unique, localName `BKWCrownDivisorThree.positive]),
+    (`BKWCrownDivisorThree.coefficient, #[localName `BKWCrownDivisorThree.signed_sum, localName `BKWCrownExact.exact_coefficient]),
+    (`BKWCrownDivisor.square_of_excess, #[localName `BKWCrownExact.exact_coefficient, `Nat.dvd_factorial]),
+    (`BKWCrownDivisor.square_of_gap, #[localName `BKWCrownDivisorCancel.excess_dvd, localName `BKWCrownDivisor.square_of_excess]),
+    (`BKWCrownDivisor.necessary, #[localName `BKWCrownDivisorThree.coefficient, localName `BKWCrownExactPrime.exact_power, localName `BKWCrownPlusPower.exact_power]),
+    (`BKWCrownDivisor.sufficient, #[localName `BKWCrownDivisorCancel.excess_dvd, localName `BKWCrownBoundary.excess_two]),
+    (`BKWCrownDivisor.signed_iff, #[localName `BKWCrownDivisor.necessary, localName `BKWCrownDivisor.square_of_excess, localName `BKWCrownDivisor.sufficient]),
+    (`BKWCrownDivisor.square_iff, #[localName `BKWCrownDivisor.necessary, localName `BKWCrownDivisor.square_of_excess, localName `BKWCrownDivisor.sufficient]),
+    (`BKWCrownDivisor.square_iff_signed, #[localName `BKWCrownDivisor.signed_iff, localName `BKWCrownDivisor.square_iff]),
+    (`BKWCrownDivisor.residue, #[localName `BKWCrownDivisor.square_of_gap, localName `BKWCrownBoundary.coefficient_two, localName `BKWCrownDivisorThree.coefficient, localName `BKWCrownResidue.prime_coefficient, localName `BKWCrownResidue.plus_coefficient]),
+    (`BKWHostSixGrid.coefficient, #[localName `BKWHostSixGrid.moments, localName `BKWHostSixGrid.grid_moment]),
+    (`BKWHostSixGrid.signed_sum, #[localName `BKWHostSixGrid.coefficient, localName `BKWHostSixGrid.sample_eq, localName `BKWHostSixGrid.trace_correct, localName `BKWHostSixGrid.scan_eq_sum, localName `BKWCubicGrid.degree_bound]),
+    (`BKWHostSixLight.assemble, #[localName `BKWHostSixLight.cut, localName `BKWHostSixLight.entries]),
+    (`BKWHostSixLightBridge.scan_eq, #[localName `BKWHostSixLightBridge.weight_eq, localName `BKWHostSixLightBridge.product_eq, localName `BKWHostSixLightBridge.factor_eq]),
+    (`BKWHostFourBlocks.numerical, #[localName `BKWHostSixLight.assemble]),
+    (`BKWHostFour.scan_value, #[localName `BKWHostFourBlocks.numerical, localName `BKWHostSixLightBridge.scan_eq]),
+    (`BKWHostFour.coefficient_value, #[localName `BKWHostSixGrid.signed_sum, localName `BKWHostFour.trace_agrees, localName `BKWHostFour.scan_value]),
+    (`BKWHostFour.lists4, #[localName `BKWTenFiveHosts.host4, localName `BKWHostFour.coefficient_value, localName `BKWHostFour.conflicts, localName `BKWHostFour.distinct, localName `BKWCubicPullback.table, localName `BKWCubicGrid.choose_slots]),
+    (`BKWTenFinal.mixed, #[localName `BKWTenFiveReduction.equivalence, localName `BKWHostFour.lists4, localName `BKWHostFour.coefficient_value, localName `BKWCrown.coefficient, localName `BKWTenFiveHosts.lists0, localName `BKWTenFiveHosts.lists1, localName `BKWTenFiveHosts.lists2, localName `BKWTenFiveHosts.lists3, localName `BKWCubicTen.mixed, localName `BKWTenFourShore.degree_four, localName `BKWTenHighOrder.high]),
+    (`BKWTenFinal.solve_correct, #[localName `BKWTenFinal.mixed, localName `BKWCubicAlgorithm.solve_of_coloring]),
+    (`BKWTenFinal.time, #[localName `BKWTenHighAlgorithm.time, localName `BKWTenHighAlgorithm.slots]),
+    (`BKWTenFinalCore.local_case, #[localName `BKWTenFinal.mixed, localName `BKWWidthFour.four, localName `BKWWidthOrder.either]),
+    (`BKWTenFinalCore.core_components, #[localName `BKWTenFinalCore.local_case, localName `BKWComponentAssembly.mixed, localName `BKWCoreTransfer.lift_mixed]),
+    (`BKWTenFinalCore.small_components, #[localName `BKWTenFinalCore.core_components, localName `BKWTenFinal.mixed]),
+    (`BKWTenFinalCore.necessary, #[localName `BKWTenFinalCore.core_components, localName `BKWWidthOrder.enough]),
+    (`BKWCrownHostEmbedding.join_bijective, #[localName `BKWCrownHostEmbedding.side_of, localName `BKWCrownHostEmbedding.join]),
+    (`BKWCrownHostEmbedding.embed, #[localName `BKWCrownHostEmbedding.join_bijective, localName `BKWCrownGeneralGraph.cross_iff, localName `BKWCrownHostEmbedding.MissingMatching]),
+    (`BKWCrownHostEmbedding.restrict, #[localName `BKWCrownHostEmbedding.embed, localName `BKWCubicSubgraph.subgraph, localName `BKWCubicSubgraph.rows]),
+    (`BKWCrownHostRegular.degree_sum, #[localName `BKWCubicShores.shore_degree_sum]),
+    (`BKWCrownHostRegular.balanced, #[localName `BKWCrownHostRegular.degree_sum, localName `BKWBalancedOrder.shore_sum]),
+    (`BKWCrownHostRegular.unique_missing, #[localName `BKWEightConfigurations.neighbor_count, localName `BKWCubicTableIndex.key_simple, `Finset.card_sdiff]),
+    (`BKWCrownHostRegular.partition, #[localName `BKWCrownHostRegular.balanced, localName `BKWCrownHostRegular.degree_sum]),
+    (`BKWCrownHostRegular.matching, #[localName `BKWCrownHostRegular.unique_missing, localName `BKWVertexGraph.swap]),
+    (`BKWCrownHost.host, #[localName `BKWCrownGeneralLists.lists, localName `BKWCrownPlusLists.lists, localName `BKWCrownBoundary.small]),
+    (`BKWCrownHost.upper, #[localName `BKWCrownHost.host, localName `BKWCrownHostEmbedding.restrict]),
+    (`BKWCrownHost.upper_of_excess, #[localName `BKWCrownGeneralLists.lists_of_excess, localName `BKWCrownHostEmbedding.restrict]),
+    (`BKWCrownHost.one_lower, #[localName `BKWForestBundles.bundle_lower, localName `BKWForestBundles.ordinary_of_lists]),
+    (`BKWCrownHost.lower, #[localName `BKWCrownHost.one_lower, localName `BKWSevenChoice.total_lower, localName `BKWForestBundles.star_lower]),
+    (`BKWCrownHost.exact_matching, #[localName `BKWCrownHost.upper, localName `BKWCrownHost.lower]),
+    (`BKWCrownHost.mixed_matching, #[localName `BKWCrownHost.upper, localName `BKWCrownBoundary.small_conjecture_C, localName `BKWCrownHostEmbedding.restrict]),
+    (`BKWCrownHost.exact_regular, #[localName `BKWCrownHost.exact_matching, localName `BKWCrownHostRegular.partition, localName `BKWCrownHostRegular.matching, localName `BKWCrownHostRegular.maximum]),
+    (`BKWCrownHost.regular_conjecture_C, #[localName `BKWCrownHost.mixed_matching, localName `BKWCrownHostRegular.partition, localName `BKWCrownHostRegular.matching, localName `BKWCrownHostRegular.maximum]),
+    (`BKWCrownHostExamples.path_exact, #[localName `BKWCrownHost.exact_matching, localName `BKWCrownHostExamples.path_simple, localName `BKWCrownHostExamples.path_matching]),
+    (`BKWCrownHostExamples.no_matching, #[localName `BKWCrownHostEmbedding.MissingMatching, localName `BKWCubicSplit.graph]),
+    (`BKWCrownHostExamples.small_regular, #[localName `BKWCrownHost.exact_regular]),
+    (`BKWCrownHall.outside, #[localName `BKWCrownHall.mem_missing, localName `BKWCrownHall.Rectangle]),
+    (`BKWCrownHall.into_hall, #[localName `BKWCrownHall.outside, `Finset.card_sdiff]),
+    (`BKWCrownHall.matching, #[localName `BKWCrownHall.into_hall, `Finset.all_card_le_biUnion_card_iff_existsInjective']),
+    (`BKWCrownHall.no_large, #[`Finset.card_union_of_disjoint, `Finset.card_image_of_injective]),
+    (`BKWCrownHall.matching_iff, #[localName `BKWCrownHall.no_large, localName `BKWCrownHall.matching]),
+    (`BKWCrownHall.exact_no_large, #[localName `BKWCrownHall.matching_iff, localName `BKWCrownHost.exact_matching]),
+    (`BKWCrownHall.mixed_no_large, #[localName `BKWCrownHall.matching_iff, localName `BKWCrownHost.mixed_matching]),
+    (`BKWCrownHallCommon.common_one, #[localName `BKWCrownHallCommon.CommonBound, `Finset.card_le_one]),
+    (`BKWCrownHallCommon.degree_bound, #[localName `BKWTotalColoring.neighbor_degree, `Finset.card_image_of_injective]),
+    (`BKWCrownHallCommon.common_bound, #[`Finset.one_lt_card, `Finset.card_image_of_injective]),
+    (`BKWCrownHallCommon.no_large_of_common, #[localName `BKWCrownHallCommon.common_bound, localName `BKWCrownHallCommon.degree_bound]),
+    (`BKWCrownHallCommon.no_large_of_no_four, #[localName `BKWCrownHallCommon.no_large_of_common, localName `BKWCrownHallCommon.common_one]),
+    (`BKWCrownHallCommon.exact_common, #[localName `BKWCrownHallCommon.no_large_of_common, localName `BKWCrownHall.exact_no_large]),
+    (`BKWCrownHallCommon.exact_no_four, #[localName `BKWCrownHallCommon.no_large_of_no_four, localName `BKWCrownHall.exact_no_large]),
+    (`BKWCrownHallCommon.mixed_no_four, #[localName `BKWCrownHallCommon.no_large_of_no_four, localName `BKWCrownHall.mixed_no_large]),
+    (`BKWCrownHallSparse.area, #[localName `BKWCubicShores.shore_degree_sum, localName `BKWTotalColoring.neighbor_degree]),
+    (`BKWCrownHallSparse.no_large_sparse, #[localName `BKWCrownHallSparse.area, localName `BKWCrownHallCommon.degree_bound]),
+    (`BKWCrownHallSparse.exact_sparse, #[localName `BKWCrownHallSparse.no_large_sparse, localName `BKWCrownHall.exact_no_large]),
+    (`BKWCrownHallSparse.mixed_sparse, #[localName `BKWCrownHallSparse.no_large_sparse, localName `BKWCrownHall.mixed_no_large]),
+    (`BKWCrownHallSparse.tight, #[localName `BKWCrownHall.no_large, localName `BKWCrownHallSparse.obstruction, localName `BKWCrownHostExamples.side]),
+    (`BKWCrownCoreLeaf.vertex_bound, #[localName `BKWForestBundles.mem_bundle, localName `BKWCoreLeaf.other_mem, localName `BKWSevenAlternator.reverse_end]),
+    (`BKWCrownCoreLeaf.scan_edges, #[localName `BKWCoreLeaf.edge_room, localName `BKWSevenPaint.extend, localName `BKWCoreLeaf.step_stage]),
+    (`BKWCrownCoreLeaf.add_leaf, #[localName `BKWCrownCoreLeaf.vertex_bound, localName `BKWCrownCoreLeaf.scan_edges, localName `BKWSevenPaint.extend]),
+    (`BKWCrownCoreLeaf.restore_uniform, #[localName `BKWCrownCoreLeaf.add_leaf, localName `BKWForestRank.picked, localName `BKWCoreSets.active_mono]),
+    (`BKWCrownCoreTransfer.solve_uniform, #[localName `BKWCrownCoreLeaf.restore_uniform, localName `BKWCoreInduced.seed_valid, localName `BKWTheoremSeven.total_result, localName `BKWTheoremSeven.decode_full, localName `BKWCoreInduced.seed_get]),
+    (`BKWCrownCoreTransfer.lift_uniform, #[localName `BKWCrownCoreTransfer.solve_uniform]),
+    (`BKWCrownCoreTransfer.reserve_of_lists, #[localName `BKWForestBundles.bundle_lower, localName `BKWForestBundles.ordinary_of_lists]),
+    (`BKWCrownCoreTransfer.uniform_iff, #[localName `BKWCrownCoreTransfer.reserve_of_lists, localName `BKWCrownCoreTransfer.lift_uniform, localName `BKWCoreTransfer.induced_mixed]),
+    (`BKWCrownCoreTransfer.saturation, #[localName `BKWForestBundles.full_stars, localName `BKWForestBundles.isolated_pair, localName `BKWForestBundles.bundle_le]),
+    (`BKWCrownCoreTransfer.max_iff, #[localName `BKWForestBundles.isolated_pair, localName `BKWCrownCoreTransfer.uniform_iff]),
+    (`BKWCrownCore.simple_room, #[localName `BKWVertexGraph.no_self, localName `BKWForestBundles.mem_bundle]),
+    (`BKWCrownCore.upper, #[localName `BKWCrownCoreTransfer.lift_uniform]),
+    (`BKWCrownCore.exact_core, #[localName `BKWCrownCoreTransfer.max_iff, localName `BKWCrownCore.upper, localName `BKWForestBundles.bundle_lower, localName `BKWSevenChoice.total_lower]),
+    (`BKWCrownCore.exact_hall, #[localName `BKWCrownHall.matching, localName `BKWCrownCore.exact_core, localName `BKWCrownHost.upper]),
+    (`BKWCrownCore.exact_regular_core, #[localName `BKWCrownHost.exact_regular, localName `BKWCrownCore.exact_core]),
+    (`BKWCrownCore.simple_iff, #[localName `BKWCrownCore.simple_room, localName `BKWCrownCoreTransfer.uniform_iff]),
+    (`BKWCrownCoreExamples.fails, #[localName `BKWCrownCoreTransfer.max_iff]),
+    (`BKWCrownCoreExamples.succeeds, #[localName `BKWCrownCoreTransfer.lift_uniform, localName `BKWCrownCoreExamples.no_items]),
+    (`BKWCrownCoreExamples.relaxed, #[localName `BKWCrownCoreTransfer.lift_uniform, localName `BKWCrownCoreExamples.no_items]),
+    (`BKWCrownCoreExamples.edgeless, #[localName `BKWCrownCoreTransfer.lift_uniform, localName `BKWCrownCoreExamples.no_items]),
+    (`BKWCrownNumbersPalette.ordinary_induced, #[localName `BKWCoreTransfer.legal_restrict, localName `BKWCrownNumbersPalette.palette_restrict]),
+    (`BKWCrownNumbersPalette.ordinary_lift, #[localName `BKWCrownCoreTransfer.solve_uniform, localName `BKWCrownNumbersPalette.palette_restrict, localName `BKWSevenChoice.palette_get]),
+    (`BKWCrownNumbersPalette.cap_room, #[localName `BKWForestBundles.bundle_le, localName `BKWVertexGraph.no_self]),
+    (`BKWCrownNumbersThreshold.no_vertices, #[localName `BKWCrownCoreExamples.no_items]),
+    (`BKWCrownNumbersThreshold.list_iff, #[localName `BKWCrownCoreTransfer.lift_uniform, localName `BKWCoreTransfer.induced_mixed, localName `BKWForestSharp.ordinary_lower, localName `BKWCrownNumbersPalette.cap_room, localName `BKWCrownNumbersThreshold.no_vertices]),
+    (`BKWCrownNumbersThreshold.ordinary_iff, #[localName `BKWCrownNumbersPalette.ordinary_lift, localName `BKWCrownNumbersPalette.ordinary_induced, localName `BKWForestSharp.ordinary_lower, localName `BKWCrownNumbersPalette.cap_room, localName `BKWCrownNumbersThreshold.no_vertices]),
+    (`BKWCrownNumbersThreshold.list_least, #[localName `BKWCrownNumbersPalette.lists_mono, localName `BKWCrownNumbersThreshold.list_iff]),
+    (`BKWCrownNumbersThreshold.ordinary_least, #[localName `BKWCrownNumbersPalette.ordinary_mono, localName `BKWCrownNumbersThreshold.ordinary_iff]),
+    (`BKWCrownNumbersThreshold.finite_budget, #[localName `BKWSevenPaint.extend, localName `BKWTheoremSeven.total_result]),
+    (`BKWCrownNumbers.list_min, #[localName `BKWCrownNumbersThreshold.finite_budget, `Nat.sInf_mem]),
+    (`BKWCrownNumbers.ordinary_min, #[localName `BKWForestBundles.ordinary_of_lists, localName `BKWCrownNumbersThreshold.finite_budget, `Nat.sInf_mem]),
+    (`BKWCrownNumbers.list_formula, #[localName `BKWCrownNumbersThreshold.list_least, localName `BKWCrownNumbers.list_min]),
+    (`BKWCrownNumbers.ordinary_formula, #[localName `BKWCrownNumbersThreshold.ordinary_least, localName `BKWCrownNumbers.ordinary_min]),
+    (`BKWCrownNumbers.comparison, #[localName `BKWCrownNumbers.list_min, localName `BKWCrownNumbers.ordinary_min, localName `BKWForestBundles.ordinary_of_lists]),
+    (`BKWCrownNumbers.gap, #[localName `BKWCrownNumbers.list_formula, localName `BKWCrownNumbers.ordinary_formula]),
+    (`BKWCrownNumbers.gap_le, #[localName `BKWCrownNumbers.gap]),
+    (`BKWCrownNumbers.equal_iff, #[localName `BKWCrownNumbers.comparison, localName `BKWCrownNumbers.list_formula, localName `BKWCrownNumbers.ordinary_formula]),
+    (`BKWCrownNumbers.empty_core, #[localName `BKWCrownNumbers.comparison, localName `BKWCrownNumbersThreshold.no_vertices, localName `BKWCrownNumbers.list_formula, localName `BKWCrownNumbers.ordinary_formula]),
+    (`BKWCrownNumbersExamples.void_values, #[localName `BKWCrownNumbers.empty_core]),
+    (`BKWCrownNumbersExamples.isolated_values, #[localName `BKWCrownNumbers.empty_core]),
+    (`BKWCrownNumbersExamples.pair_values, #[localName `BKWCrownNumbers.empty_core]),
+    (`BKWCrownNumbersExamples.tail_values, #[localName `BKWCrownNumbers.empty_core]),
     (`AlonSearch.boolean_grid_length, #[localName `AlonSearch.gridPoints_length])]
   for (name, required) in routes do
     let root := localName name
@@ -945,6 +1952,80 @@ run_cmd do
              localName `BKWTotalColoring.solve, localName `BKWSquareBadLists.padded_failure,
              localName `BKWTheoremCCounterexamples.uniform_failure].contains dep) then
         throwError "Six-square positivity uses an unrelated colouring route: {root}, {dep}"
+      if (name.toString.startsWith "HMTPartitionLayers." || name.toString.startsWith "HMTMinimalPalette." || name.toString.startsWith "HMTSmallOrders." || name.toString.startsWith "HMTThirteenReduction." || name.toString.startsWith "HMTNineOverlap." || name.toString.startsWith "HMTNineLinear." || name.toString.startsWith "HMTNineSixSeven." || name.toString.startsWith "HMTNineExamples." || name.toString.startsWith "HMTTheoremTwo.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWThreeThree.five_four, localName `BKWSectionSeven.theorem_C].contains dep) then
+        throwError "hmt_three_choosability uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "HMTSelectorParity" || name.toString.startsWith "HMTParityCount" || name.toString.startsWith "HMTRecurrenceRows" || name.toString.startsWith "HMTRecurrenceConstruction" || name.toString.startsWith "HMTBadFamilies" || name.toString.startsWith "HMTTheoremThree" || name.toString.startsWith "HMTCorollaryThree" || name.toString.startsWith "HMTSquareWitness" || name.toString.startsWith "HMTCrossLists" || name.toString.startsWith "HMTRecurrenceExamples") && (#[localName `BKWSquareBadLists.explicit_bad, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSquareBadLists.padded_failure].contains dep) then
+        throwError "hmt_recurrence uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "ACK" || name.toString.startsWith "BKWFourSubgraphs.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C, localName `HMTTheoremTwo.theorem_2].contains dep) then
+        throwError "ack_asymmetric_threshold uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "HMTLayerOrders." || name.toString.startsWith "HMTPropertyB." || name.toString.startsWith "HMTMiddleProduct." || name.toString.startsWith "HMTSquareBudgets.") && (#[localName `BKWThreeThree.five_four, localName `BKWFourFour.conjecture_C_four_four, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
+        throwError "hmt_fixed_palette uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCubicResidual." || name.toString.startsWith "BKWCubicShores." || name.toString.startsWith "BKWCubicThreeFour." || name.toString.startsWith "BKWCubicSmallOrder." || name.toString.startsWith "BKWCubicGrid." || name.toString.startsWith "BKWCubicPullback." || name.toString.startsWith "BKWCubicCube." || name.toString.startsWith "BKWCubicSplit." || name.toString.startsWith "BKWCubicPatterns." || name.toString.startsWith "BKWCubicTwins." || name.toString.startsWith "BKWCubicTableIndex." || name.toString.startsWith "BKWCubicSubgraph." || name.toString.startsWith "BKWCubicHostCover." || name.toString.startsWith "BKWCubicEight." || name.toString.startsWith "BKWCubicChoiceSearch." || name.toString.startsWith "BKWCubicSearchTime." || name.toString.startsWith "BKWCubicAlgorithm." || name.toString.startsWith "BKWCubicRuns.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_eight_vertices uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWIntegerFoldedRanks" || name.toString.startsWith "BKWIntegerFoldedSlices" || name.toString.startsWith "BKWIntegerFoldedValue" || name.toString.startsWith "BKWIntegerFoldedModuli" || name.toString.startsWith "BKWIntegerFoldedExamples") && (#[localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWPrimeSquare.coefficient_mod_prime, localName `BKWThreeThreeCertificate.key_coefficient, localName `BKWSectionSevenQuestions.conjecture_C].contains dep) then
+        throwError "bkw_integer_folded_coefficient uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWTrimRows." || name.toString.startsWith "BKWTrimSearch." || name.toString.startsWith "BKWPrimeSearch." || name.toString.startsWith "BKWPrimeComponents.") && (#[localName `BKWCubicAlgorithm.solve_correct, localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWSectionSeven.theorem_C].contains dep) then
+        throwError "bkw_prime_solver uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "CGMNRectangleSearch." || name.toString.startsWith "BKWColorLabels." || name.toString.startsWith "BKWPaletteSolver." || name.toString.startsWith "BKWPaletteWork." || name.toString.startsWith "BKWPaletteCost." || name.toString.startsWith "BKWNamedLists.") && (#[localName `BKWCubicAlgorithm.solve_correct, localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
+        throwError "bkw_named_lists uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWTwoHighShore." || name.toString.startsWith "BKWCubicNineOrder." || name.toString.startsWith "BKWComponentAssembly." || name.toString.startsWith "BKWSmallComponents." || name.toString.startsWith "BKWPartialHost." || name.toString.startsWith "BKWFourFivePatterns." || name.toString.startsWith "BKWLightGrid." || name.toString.startsWith "BKWLightGridBridge." || name.toString.startsWith "BKWFourFiveBlocks." || name.toString.startsWith "BKWFourFiveCollision." || name.toString.startsWith "BKWFourFiveHosts." || name.toString.startsWith "BKWFourFiveTransfer." || name.toString.startsWith "BKWMixedNine." || name.toString.startsWith "BKWMixedNineAlgorithm." || name.toString.startsWith "BKWMixedNineExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_nine_vertices uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "CGMNTailRectangle." || name.toString.startsWith "CGMNProfileMinimum." || name.toString.startsWith "CGMNColumnSelection." || name.toString.startsWith "CGMNShortRows." || name.toString.startsWith "CGMNProfileSearch." || name.toString.startsWith "CGMNColumnAlgorithm." || name.toString.startsWith "CGMNColumnCorrect." || name.toString.startsWith "CGMNRecognizedRectangle.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
+        throwError "cgmn_short_rectangle_lists uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCubicTenHosts." || name.toString.startsWith "BKWRegularShoreEquality." || name.toString.startsWith "BKWCubicTenOrdinary." || name.toString.startsWith "BKWTenMissingCycleBlocks." || name.toString.startsWith "BKWTenMissingSplitBlocks." || name.toString.startsWith "BKWTenMissingCycle." || name.toString.startsWith "BKWTenMissingSplit." || name.toString.startsWith "BKWCubicTenBounds." || name.toString.startsWith "BKWCubicTenAlgorithms.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_ten_cubic_hosts uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "CGMNPartialGlue." || name.toString.startsWith "CGMNExteriorStars." || name.toString.startsWith "CGMNPartialBlockJoin." || name.toString.startsWith "CGMNPartialListUpper." || name.toString.startsWith "CGMNPartialEqual." || name.toString.startsWith "CGMNPartialComplete." || name.toString.startsWith "CGMNPartialBipartition." || name.toString.startsWith "CGMNPartialTransfer." || name.toString.startsWith "CGMNPartialShortBlocks." || name.toString.startsWith "CGMNPartialColorSearch." || name.toString.startsWith "CGMNPartialNumbering.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
+        throwError "cgmn_partial_upper uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWComponentTables." || name.toString.startsWith "BKWComponentSearch." || name.toString.startsWith "BKWComponentWork." || name.toString.startsWith "BKWComponentBound." || name.toString.startsWith "BKWComponentCore." || name.toString.startsWith "BKWComponentClock." || name.toString.startsWith "BKWComponentCoreClock." || name.toString.startsWith "BKWComponentExamples.") && (#[localName `CGMNPartialColorSearch.on_replacement, localName `BKWSectionSeven.theorem_D].contains dep) then
+        throwError "bkw_component_solver uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCubicTenShores." || name.toString.startsWith "BKWCubicTenPeel." || name.toString.startsWith "BKWCubicTenExceptions." || name.toString.startsWith "BKWCubicTenBoardData." || name.toString.startsWith "BKWCubicTenBoardCase0." || name.toString.startsWith "BKWCubicTenBoardCase1." || name.toString.startsWith "BKWCubicTenBoardCase2." || name.toString.startsWith "BKWCubicTenBoardProof." || name.toString.startsWith "BKWCubicTenBoardCover." || name.toString.startsWith "BKWCubicTenHostFamily." || name.toString.startsWith "BKWCubicTenTransfer." || name.toString.startsWith "BKWCubicTenCore." || name.toString.startsWith "BKWCubicTen." || name.toString.startsWith "BKWCubicTenExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_ten_subcubic uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "ACKFourPairPacking." || name.toString.startsWith "ACKFourPairThreshold." || name.toString.startsWith "ACKFourPairBoundary." || name.toString.startsWith "BKWHardShore." || name.toString.startsWith "BKWFourShoreFive." || name.toString.startsWith "BKWTenHighOrder." || name.toString.startsWith "BKWTenHighAlgorithm." || name.toString.startsWith "BKWTenHighExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_ten_high_degree uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "CGMNShortDensity." || name.toString.startsWith "CGMNDensityProfile." || name.toString.startsWith "CGMNDensityBoundary." || name.toString.startsWith "CGMNDensityColoring." || name.toString.startsWith "CGMNDensityExamples.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
+        throwError "cgmn_short_density uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "CGMNConnectorLoss." || name.toString.startsWith "CGMNAssignedConnectors." || name.toString.startsWith "CGMNConnectorChoice." || name.toString.startsWith "CGMNConnectorBudget." || name.toString.startsWith "CGMNConnectorMass." || name.toString.startsWith "BKWLocalBudgetSearch." || name.toString.startsWith "CGMNConnectorAlgorithm." || name.toString.startsWith "CGMNConnectorExamples.") && (#[localName `CGMNLemmaEight.conjecture_C_rectangular, localName `BKWPrimeSquare.conjecture_C_prime_square].contains dep) then
+        throwError "cgmn_connector_budgets uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCoreListProfile." || name.toString.startsWith "BKWCoreFringeBudget." || name.toString.startsWith "BKWSixSubgraphs." || name.toString.startsWith "BKWSixCoreSubgraphs." || name.toString.startsWith "BKWSixTransferEdges.") && (#[localName `BKWSectionSeven.theorem_C, localName `CGMNLemmaEight.conjecture_C_rectangular].contains dep) then
+        throwError "bkw_six_core_profile uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownLatin." || name.toString.startsWith "BKWCrownCatalogue." || name.toString.startsWith "BKWCrownLatinData." || name.toString.startsWith "BKWCrownLatinBranch0." || name.toString.startsWith "BKWCrownLatinBranch1." || name.toString.startsWith "BKWCrownLatinBranch2." || name.toString.startsWith "BKWCrownLatinBranch3." || name.toString.startsWith "BKWCrownLatinBranch4." || name.toString.startsWith "BKWCrownLatinBranch5." || name.toString.startsWith "BKWCrownLatinExhaustion." || name.toString.startsWith "BKWCrownLatinSign." || name.toString.startsWith "BKWCrownLatinValue." || name.toString.startsWith "BKWCrownGrid." || name.toString.startsWith "BKWCrownEndpoints." || name.toString.startsWith "BKWCrownPolynomial." || name.toString.startsWith "BKWCrownWeights." || name.toString.startsWith "BKWCrownCoefficient." || name.toString.startsWith "BKWCrownSelection." || name.toString.startsWith "BKWCrownExamples." || name.toString.startsWith "BKWCrown.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient].contains dep) then
+        throwError "bkw_crown_five uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownOrbit." || name.toString.startsWith "BKWCrownCharacter." || name.toString.startsWith "BKWCrownFunction." || name.toString.startsWith "BKWCrownFixed." || name.toString.startsWith "BKWCrownDiagonal." || name.toString.startsWith "BKWCrownExcess." || name.toString.startsWith "BKWCrownTransport.") && (#[localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient].contains dep) then
+        throwError "bkw_prime_crown_excess uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownGeneralMoment." || name.toString.startsWith "BKWCrownGeneralGrid." || name.toString.startsWith "BKWCrownGeneralPolynomial." || name.toString.startsWith "BKWCrownGeneralWeights." || name.toString.startsWith "BKWCrownGeneralCoefficient." || name.toString.startsWith "BKWCrownGeneralSelection." || name.toString.startsWith "BKWCrownGeneralGraph." || name.toString.startsWith "BKWCrownGeneralEndpoints." || name.toString.startsWith "BKWCrownGeneralLists.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count].contains dep) then
+        throwError "bkw_crown_general uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWTenFourResidual." || name.toString.startsWith "BKWTenFourPairs." || name.toString.startsWith "BKWTenFourForce." || name.toString.startsWith "BKWTenFourPartition." || name.toString.startsWith "BKWTenFourOne." || name.toString.startsWith "BKWTenFourTwo." || name.toString.startsWith "BKWTenFourColumns." || name.toString.startsWith "BKWTenFourShore." || name.toString.startsWith "BKWTenFourExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_four_shore_degree_four uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownExact." || name.toString.startsWith "BKWCrownExactPrime.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count].contains dep) then
+        throwError "bkw_crown_exact uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownFourLatin." || name.toString.startsWith "BKWCrownFour.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value].contains dep) then
+        throwError "bkw_crown_four uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownBoundary.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value].contains dep) then
+        throwError "bkw_crown_boundary uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWTenFourMaximal." || name.toString.startsWith "BKWTenFourBoardGraph." || name.toString.startsWith "BKWTenFivePeel." || name.toString.startsWith "BKWTenFiveHosts." || name.toString.startsWith "BKWTenFiveFrame." || name.toString.startsWith "BKWTenFiveShape." || name.toString.startsWith "BKWTenFiveTransfer." || name.toString.startsWith "BKWTenFiveReduction." || name.toString.startsWith "BKWTenFiveAlgorithm.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_ten_five_reduction uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownPlusAction." || name.toString.startsWith "BKWCrownPlusFill." || name.toString.startsWith "BKWCrownPlusLift." || name.toString.startsWith "BKWCrownPlusBijection." || name.toString.startsWith "BKWCrownPlusLists." || name.toString.startsWith "BKWCrownPlusPower.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownGeneralLists.lists, localName `BKWCrownGeneralLists.list_number, localName `BKWCrownTransport.signed_count, localName `BKWCrownFour.lists].contains dep) then
+        throwError "bkw_crown_plus uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWWidthPacking." || name.toString.startsWith "BKWWidthDeficit." || name.toString.startsWith "BKWWidthThreshold." || name.toString.startsWith "BKWWidthLarge." || name.toString.startsWith "BKWWidthFour." || name.toString.startsWith "BKWWidthOrder.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_four_width uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownMultiplier." || name.toString.startsWith "BKWCrownResidue.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownExactPrime.exact_power, localName `BKWCrownPlusPower.exact_power, localName `BKWCrownExactPrime.quotient_nonzero, localName `BKWCrownPlusPower.quotient_nonzero, localName `BKWCrownFixed.complete_nonzero].contains dep) then
+        throwError "bkw_crown_residue uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "ACKBinarySplit." || name.toString.startsWith "ACKBinaryPositive." || name.toString.startsWith "ACKBinaryExact." || name.toString.startsWith "ACKBinaryDeficit.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad, localName `BKWSquareBadLists.cannot_split].contains dep) then
+        throwError "ack_binary_deficit uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownDivisorAction." || name.toString.startsWith "BKWCrownDivisorTwist." || name.toString.startsWith "BKWCrownDivisorCancel." || name.toString.startsWith "BKWCrownDivisorThree." || name.toString.startsWith "BKWCrownDivisor.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownGeneralLists.lists, localName `BKWCrownGeneralLists.list_number, localName `BKWCrownPlusLists.lists].contains dep) then
+        throwError "bkw_crown_divisor uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWHostSixLight." || name.toString.startsWith "BKWHostSixGrid." || name.toString.startsWith "BKWHostSixLightBridge." || name.toString.startsWith "BKWHostFourBlocks." || name.toString.startsWith "BKWHostFour.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure].contains dep) then
+        throwError "bkw_host_four uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWTenFinal." || name.toString.startsWith "BKWTenFinalCore.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSquareBadLists.padded_failure, localName `BKWSquareBadLists.explicit_bad].contains dep) then
+        throwError "bkw_ten_final uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownHostEmbedding." || name.toString.startsWith "BKWCrownHostRegular." || name.toString.startsWith "BKWCrownHost." || name.toString.startsWith "BKWCrownHostExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCubicSplit.lists, localName `BKWCubicEight.small_core].contains dep) then
+        throwError "bkw_crown_host uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownHall." || name.toString.startsWith "BKWCrownHallCommon." || name.toString.startsWith "BKWCrownHallSparse.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWFourFour.key_coefficient, localName `BKWLatinSevenValue.signed_count, localName `BKWPrimeFoldedValue.prime_coefficient, localName `BKWCrownLatinValue.signed_count, localName `BKWCubicCube.coefficient_value, localName `BKWCubicCube.lists, localName `BKWCubicEight.cube_exact, localName `BKWCubicCube.scan_value, localName `BKWCrownHost.exact_regular, localName `BKWCrownHost.regular_conjecture_C, localName `BKWCrownHostRegular.matching, localName `BKWCubicSplit.lists].contains dep) then
+        throwError "bkw_crown_hall uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownCoreLeaf." || name.toString.startsWith "BKWCrownCoreTransfer." || name.toString.startsWith "BKWCrownCore." || name.toString.startsWith "BKWCrownCoreExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWCoreTransfer.mixed_iff_core, localName `BKWCoreTransfer.solve_correct, localName `BKWCoreFill.restoreOn_correct, localName `BKWCoreFill.scan_correct, localName `BKWCoreLeaf.vertex_room].contains dep) then
+        throwError "bkw_crown_core uses a different colouring route: {root}, {dep}"
+      if (name.toString.startsWith "BKWCrownNumbersPalette." || name.toString.startsWith "BKWCrownNumbersThreshold." || name.toString.startsWith "BKWCrownNumbers." || name.toString.startsWith "BKWCrownNumbersExamples.") && (#[localName `BKWSectionSeven.theorem_C, localName `BKWSectionSevenQuestions.conjecture_C, localName `BKWCoreTransfer.mixed_iff_core, localName `BKWCoreTransfer.solve_correct, localName `BKWCoreFill.restoreOn_correct, localName `BKWCoreFill.scan_correct, localName `BKWCoreLeaf.vertex_room, localName `CGMNColorGap.parameters, localName `CGMNColorGap.edge_feasible, localName `BKWForestSharp.exact_numbers, localName `BKWCrownCore.exact_core].contains dep) then
+        throwError "bkw_crown_numbers uses a different colouring route: {root}, {dep}"
       let obstruction := ["CGMNFourLists.", "CGMNChainPropagation.", "CGMNBadAssignment.",
           "CGMNTheoremTwo.proposition_6", "CGMNCompleteBase.bad_lists"].any (fun n => name.toString.startsWith n)
       if obstruction && (#[localName `CGMNReplacementBounds.proposition_3, localName `CGMNReplacementBounds.proposition_7,

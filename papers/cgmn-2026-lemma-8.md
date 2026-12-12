@@ -45,3 +45,11 @@ Lean 的 `lemma_8_total` 给出仓库标准多重图表示下的结论。它同�
 [方形图的 Hall 扩展与逐格预算](cgmn-2026-square-extension.md)
 
 [由推论 11 与命题 12 直接推出引理 8](cgmn-2026-augmented-directions.md)
+
+[矩形图的三角边列表、逐行短边与可执行列选择](cgmn-triangular-lists.md)
+
+[部分替换图的外部着色延伸、列表上界与精确色数](cgmn-partial-upper.md)
+
+[矩形上任意 t−1 个短列表与全长列的密度条件](cgmn-short-density.md)
+
+[替换图上连接边的损失计数、关联边分配与局部预算求解](cgmn-connector-budgets.md)
